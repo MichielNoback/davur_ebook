@@ -294,6 +294,21 @@ Side notes:
 - The `_book/` folder holds stale pages from older builds (e.g. `basic-r---coding.html`); clean it before publishing.
 - Rendering several formats in one R session breaks, because ch. 2 overwrites `airquality$Month` in the global environment. `_build.sh` (one `Rscript` per format) and `tools/build_book.R` avoid this. The chapter should not modify built-in datasets.
 
+### Rebuild on R 4.6.2 (2026-12-10, after the relock)
+
+Relocked with R 4.6.2: ggplot2 4.0.5, dplyr **1.2.1**, tidyr 1.3.2, bookdown 0.48, ggbiplot 0.6.5.
+
+| Format | Result |
+|--------|--------|
+| gitbook | **Fails** in a normal build at `group-keys` (ch. 10): dplyr 1.2 turned the deprecated `group_keys(...)` into an error. In audit mode it renders fully (0.7 min). |
+| epub_book | **Fails**: HTML widgets (`DT`, plotly), as before. |
+
+Changes compared to the R 4.4.3 baseline:
+- The `ggbiplot` error is **gone**: the book's code runs with ggplot2 4.0.5. The other ch. 15 issues remain.
+- **New breaking error:** `group_keys(sex, Dose)` in ch. 10 must become `group_by(sex, Dose) |> group_keys()`.
+- Unchanged: the whale-selenium URL returns 404 (ch. 19); deprecation warnings for `stat()`, `..density..`,
+  `size` → `linewidth` and external vectors in `select()`.
+
 ## 7. renv (project-local package library)
 
 - Set up in this step: `renv.lock`, `.Rprofile` and `renv/` are committed; the library itself is ignored.

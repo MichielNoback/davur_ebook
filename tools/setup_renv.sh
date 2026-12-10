@@ -3,9 +3,9 @@
 # Run detached: tools/launch.sh renv-setup bash tools/setup_renv.sh
 # Packages come from DESCRIPTION (Imports); renv snapshot type "explicit" locks exactly those.
 #
-# Binary packages only: compiling from source fails on this Mac (C++ headers missing in the
-# Xcode Command Line Tools), and CRAN no longer builds the newest versions for R 4.4.
-# So: first reuse what the user library already has (hydrate), then install the rest as binaries.
+# Binary packages preferred (fast, no compiler needed): first reuse what the user library already
+# has (hydrate), then install the rest as CRAN binaries. Source builds work on this Mac since
+# 2026-12-10 (C++ fixed), but Fortran source builds do not yet (see CLAUDE.md, gfortran note).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

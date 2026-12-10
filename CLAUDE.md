@@ -19,7 +19,7 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
 - **R version**: the current R release (user upgrades R on this Mac, then re-run `tools/setup_renv.sh` to relock).
-  Until then renv.lock is on R 4.4.3. Current CRAN tidyverse.
+  renv.lock relocked on R 4.6.2 (2026-12-10). Current CRAN tidyverse.
 - **Pipe**: native `|>` everywhere; one short note on `%>%` so students recognise it.
 - **Chapter order** of the wrangling block: dplyr → tidyr → base-R mangling (last chapter of the block, or appendix).
 - **EDA**: merge ch. 14 + 15 into one finished tidyverse EDA chapter.
@@ -58,3 +58,10 @@ Decided 2026-12-10:
 - Long jobs (builds, installs) run detached: `tools/launch.sh [--stall-min N] [--slow-min N] <name> <cmd>`;
   watcher log in `logs/<name>.watch.log` (OK/SLOW/STALLED/FINISHED/ENDED). `logs/` is not committed.
 - Build script `tools/build_book.R [format ...]` writes a per-chunk heartbeat and a per-format summary.
+
+## To revisit later
+- **gfortran (noted 2026-12-10):** Fortran source builds will fail on this Mac. `~/.R/Makevars` sets
+  `FLIBS = -L/usr/local/opt/gcc/lib` (Intel Homebrew path) while `gfortran` is Homebrew's arm64 one in
+  `/opt/homebrew`. Fix: install CRAN's gfortran (https://mac.r-project.org/tools/) and remove the
+  `FC`/`F77`/`FLIBS` lines from `~/.R/Makevars`. Not urgent while CRAN binaries exist for the current R.
+  (The C++ problem was fixed on 2026-12-10 by renaming a stale `CommandLineTools/usr/include/c++` folder.)
