@@ -1,5 +1,94 @@
-[![Build Status](https://travis-ci.com/rstudio/bookdown-demo.svg?branch=master)](https://travis-ci.com/rstudio/bookdown-demo)
+# Data Analysis and Visualization using R (DAVuR) — ebook
 
-This is a minimal example of a book based on R Markdown and **bookdown** (https://github.com/rstudio/bookdown). Please see the page "[Get Started](https://bookdown.org/yihui/bookdown/get-started.html)" at https://bookdown.org/yihui/bookdown/ for how to compile this example into HTML. You may generate a copy of the book in `bookdown::pdf_book` format by calling `bookdown::render_book('index.Rmd', 'bookdown::pdf_book')`. More detailed instructions are available here https://bookdown.org/yihui/bookdown/build-the-book.html.
+Sources of the ebook that accompanies the DAVuR courses (R and the tidyverse for Life Science
+students, Hanze University of Applied Sciences, Groningen). The rendered book is also used as
+reference material during an offline exam.
 
-You can find the preview of this example at https://bookdown.org/yihui/bookdown-demo/.
+The book is written in R Markdown and built with [bookdown](https://bookdown.org/).
+
+## Contents
+
+| File | Chapter |
+|------|---------|
+| `index.Rmd` | Getting started |
+| `02-toolbox.Rmd` … `17-packages.Rmd` | Course chapters |
+| `18-exercises_base.Rmd` | Exercises |
+| `19-exercises_base-solutions.Rmd` | Exercise solutions |
+| `data/`, `figures/`, `pics/`, `scripts/` | Datasets, images and helper scripts used by the chapters |
+
+A revision for the 2027 course round is in progress; see [REVISION_PLAN.md](REVISION_PLAN.md).
+
+## Requirements
+
+- R (the version is recorded in `renv.lock`) and, for the PDF version, a LaTeX distribution
+  (e.g. TinyTeX: `tinytex::install_tinytex()`).
+- [renv](https://rstudio.github.io/renv/): the project uses its own package library, so the book always
+  builds with the same package versions.
+
+## Setup
+
+Clone the repository and restore the package library once:
+
+```r
+# in R, with the project folder as working directory (or open DAVuR.Rproj)
+install.packages("renv")   # if not yet installed
+renv::restore()
+```
+
+The `.Rprofile` activates renv automatically in every R session started in this folder.
+
+### Adding or updating packages
+
+`DESCRIPTION` (field `Imports`) is the list of packages the book needs; renv locks exactly those
+(snapshot type "explicit").
+
+```r
+# add a package: first add it to Imports in DESCRIPTION, then
+renv::install("newpackage")
+renv::snapshot()
+
+# update packages deliberately
+renv::update()
+renv::snapshot()
+```
+
+Commit `renv.lock` (and `DESCRIPTION`) after every change.
+
+## Building the book
+
+```mermaid
+flowchart LR
+    A[index.Rmd + chapter .Rmd files] --> B[bookdown::render_book]
+    R[renv.lock / project library] --> B
+    D[data/ figures/] --> B
+    B --> G[_book/ gitbook HTML]
+    B --> P[_book/DAVuR.pdf]
+    B --> E[_book/DAVuR.epub]
+```
+
+Quick build of all formats:
+
+```sh
+./_build.sh
+```
+
+Builds take several minutes. To run one detached, with progress monitoring, use:
+
+```sh
+tools/launch.sh build Rscript tools/build_book.R            # gitbook, pdf_book, epub_book
+tools/launch.sh build Rscript tools/build_book.R gitbook    # HTML only
+```
+
+- `logs/build.log`: full render output
+- `logs/build.heartbeat`: chunks done / total and the chunk in progress
+- `logs/build.watch.log`: watcher status (OK / SLOW / STALLED / FINISHED / ENDED)
+- `logs/build-summary.txt`: result and duration per format
+
+The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
+and warns when one chunk runs longer than `--slow-min` minutes (default 5).
+
+## License
+
+See [LICENSE](LICENSE).
+
+Copyright © Michiel Noback, Hanze University of Applied Sciences, Groningen, The Netherlands.

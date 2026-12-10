@@ -1,6 +1,29 @@
-Package: placeholder
+Package: davur.ebook
 Type: Book
-Title: Does not matter.
-Version: 0.0.1
-Imports: bookdown
-Remotes: rstudio/bookdown
+Title: Data Analysis and Visualization using R (DAVuR) ebook
+Version: 2027.0.0
+Description: Sources of the DAVuR ebook. This file lists the packages needed to
+    build the book; renv (snapshot type "explicit") locks their versions in renv.lock.
+Imports:
+    bookdown,
+    corrplot,
+    dplyr,
+    DT,
+    GGally,
+    ggbiplot,
+    ggExtra,
+    ggplot2,
+    ggpubr,
+    gridExtra,
+    hexbin,
+    kableExtra,
+    knitr,
+    lubridate,
+    plotly,
+    RColorBrewer,
+    rmarkdown,
+    scales,
+    shiny,
+    stringr,
+    tidyr,
+    xfun

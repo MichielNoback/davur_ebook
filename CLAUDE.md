@@ -1,0 +1,51 @@
+# DAVuR ebook — project notes for Claude
+
+## What this is
+Bookdown sources of the ebook "Data Analysis and Visualization using R" (R + tidyverse course,
+Life Science students, Hanze UAS). The rendered book is **also reference material during an
+offline exam**, so: everything must work without internet (local data, local cheat sheets),
+and findability (headings, summaries, reference tables) matters as much as didactics.
+
+## Current project: revision for the next course round (started 2026-12-10)
+Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per step:
+
+1. **Review** the chapter (correctness & currency, exam usability, didactics & flow, build hygiene).
+2. **Suggestions**, with open choices put to the user as multiple-choice questions.
+3. **Redesign** the chapter after agreement (and its exercises + solutions in ch. 18/19).
+4. **Build check**: render (at least gitbook) via `tools/launch.sh build Rscript tools/build_book.R gitbook`
+   and check `logs/build-summary.txt` plus warnings in the output.
+5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
+
+## Global decisions (fill in as they are made; apply to every chapter)
+- Target environment: R 4.4.x, current CRAN tidyverse; package versions locked in `renv.lock`.
+- _(pending)_ pipe style, chapter order, exercise/solution policy, Quarto vs bookdown — see REVISION_PLAN.md "Open decisions".
+
+## Chapter status
+| File | Chapter | Status |
+|------|---------|--------|
+| index.Rmd | Getting started | not started |
+| 02-toolbox.Rmd | The toolbox | not started |
+| 03-R-basics.Rmd | Basic R | not started |
+| 04-complex-datatypes.Rmd | Complex datatypes & file reading | not started |
+| 05-ggplot-first.Rmd | ggplot2 basics | not started |
+| 06-build-in-functions.Rmd | Built-in functions | not started |
+| 07-flow-control-scripting.Rmd | Flow control & scripting | not started |
+| 08-tidyr.Rmd | tidyr | not started |
+| 09-data-mangling-base-r.Rmd | Base R data mangling | not started |
+| 10-data-mangling-dplyr.Rmd | dplyr | not started |
+| 11-regex-text-processing.Rmd | Regex & stringr | not started |
+| 12-advanced-ggplot.Rmd | ggplot2 revisited | not started |
+| 13-date-time.Rmd | Date-time | not started |
+| 14-eda-1.Rmd | EDA I | not started |
+| 15-eda-2.Rmd | EDA II | not started |
+| 16-interactivity.Rmd | Interactivity | not started |
+| 17-packages.Rmd | Packages (+ renv) | not started |
+| 18-exercises_base.Rmd | Exercises | revised per chapter |
+| 19-exercises_base-solutions.Rmd | Solutions | revised per chapter |
+
+## Environment and tooling
+- `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports),
+  snapshot type "explicit". Add a package: add it to DESCRIPTION, `renv::install()`, `renv::snapshot()`.
+- Long jobs (builds, installs) run detached: `tools/launch.sh [--stall-min N] [--slow-min N] <name> <cmd>`;
+  watcher log in `logs/<name>.watch.log` (OK/SLOW/STALLED/FINISHED/ENDED). `logs/` is not committed.
+- Build script `tools/build_book.R [format ...]` writes a per-chunk heartbeat and a per-format summary.

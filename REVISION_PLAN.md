@@ -1,0 +1,304 @@
+# Revision plan — DAVuR ebook (course round 2027)
+
+Result of step 1: the whole book skimmed (all 19 source files read in full), assets and build checked.
+Review focus: **correctness & currency**, **exam usability** (the book is the reference during an
+offline exam), **didactics & flow**, **build hygiene**.
+
+Contents: 1. Main findings · 2. Proposed high-level changes · 3. Open decisions ·
+4. Per-chapter findings · 5. Build hygiene · 6. Baseline build · 7. renv · 8. Order of the chapter pass
+
+---
+
+## 1. Main findings
+
+1. **It is out of date for the current tidyverse.** About 55 uses of deprecated or superseded APIs:
+   `stat()`/`..density..` → `after_stat()`; `aes_string()` → `.data[[ ]]`; `gather()`;
+   `top_n()`, `sample_n()/sample_frac()`, `select_if()`, `summarize_if/_at/_all()`, `recode()`,
+   `transmute()`, `one_of()`; `size=` for lines → `linewidth=`; `separate()` → `separate_wider_*()`.
+   The native pipe `|>`, `.by =`, `case_when()`, `join_by()` and `slice_max()` are missing. The installed ggplot2 is 4.0.1, a major release.
+2. **Things are broken or unfinished in places a student will notice during the exam.**
+   - The cheat-sheet links to `graphics/…pdf` (dplyr, stringr, lubridate) point to a folder that does not exist.
+   - Ch. 11 refers to `data/hit_proteins.txt`, which does not exist.
+   - Ch. 15 has "TO BE DONE" sections (contingency table, k-means, hierarchical clustering) and a chunk header broken across lines.
+   - Ch. 16 has an empty link `[here]()`.
+3. **The book is not self-contained offline.** Chapters 14 and 19 read data from GitHub *while the book is built*. Exercises point to external repos and the old course site `michielnoback.github.io/bincourses`. Ch. 19 even writes to `../urine.csv`, outside the repo.
+4. **Factual errors**, a selection:
+   - "factor" is listed as an atomic type (ch. 3).
+   - `read.table` is said to import "as factor" (not true since R 4.0).
+   - Boxplot whiskers are described as min/max, and outliers as "1.5·IQR from the median" (ch. 5).
+   - `geom_freqpoly` is called a density plot.
+   - `write.table` is said to be comma-separated by default.
+   - `drop_na` is attributed to dplyr.
+   - The circle "surface" is given as 4πr² (that is a sphere).
+   - The rowwise example `mean(a, b, c)` is wrong.
+   - The "z-score" uses `abs()`.
+   - "Dependent or explanatory" variable is used as if the two terms meant the same thing.
+   - The percentage of smokers is computed upside down (ch. 15).
+   - Solution bugs: `my_max` ignores its argument, `my_mean` mishandles NA, `elapsed_time` wraps after 24 h, and the Prosite regex contains a stray space.
+5. **There are leftovers from older formats.** Mentions of "slides", "presentation", "next course", "DAVuR1" and "the next chapter" that point to an earlier chapter. Ch. 15 has its own YAML header. Chapters 16 and 17 have setup chunks *before* their `#` heading, so those chunks land in the previous chapter.
+6. **The infrastructure is the bookdown-demo template.**
+   - `README.md`, `.travis.yml`, `_deploy.sh` (with Yihui's git identity) and `_publish.R` all come from the template.
+   - `_output.yml` has an "edit" link to `rstudio/bookdown-demo`, and `index.Rmd` has `github-repo: rstudio/bookdown-demo`.
+   - The `Dockerfile` uses an outdated Alpine image.
+7. **Every chapter's setup chunk calls `knitr::opts_knit$set(cache=, tidy=…)`.** Those are *chunk* options, so the call does nothing. It is copied into 15 files.
+
+## 2. Proposed high-level changes
+
+| # | Change | Rationale |
+|---|--------|-----------|
+| A | **New chapter "Reading and writing data"**, made from `read.table` in ch. 4 and write/save/`png` in ch. 6, plus `readr::read_csv`, `readxl`, `saveRDS` and `ggsave` | File I/O is now split over ch. 4 and ch. 6. readr is used in the exercises and EDA but never taught. `ggsave()` is missing. |
+| B | **Move the base-R plotting section of ch. 3 to an appendix** ("Base R graphics, reference") | The book itself calls it deprecated. It is ~300 lines in the most important beginner chapter. |
+| C | **Reorder the data-wrangling block: dplyr (10) before tidyr (8), base-R mangling (9) last or as an appendix** | tidyr uses tibbles, regex and the pipe before they are introduced. The pipe appears in ch. 5, 9 and 12 before ch. 10 explains it. |
+| D | **Introduce the pipe early** (end of ch. 3 or start of ch. 5) and use one pipe style throughout | Consistency; the exam reader looks up syntax. |
+| E | **Rework dplyr (10) for the current API**: `case_when`/`if_else`, all join types with `join_by`, `.by`, `slice_*`, `across` with `\(x)`, and drop superseded verbs | dplyr is the core of the course and has changed the most. |
+| F | **Merge EDA I and II (14, 15) into one finished EDA chapter**, or finish ch. 15 and cut PCA/clustering | Ch. 15 is unfinished. The split "base R vs tidyverse EDA" is weak, and both are long. |
+| G | **Extend ch. 17 to "Packages and reproducible projects"** with renv and RStudio projects (`here`, no `setwd`) | Your renv request. Ch. 6 still recommends `setwd()`. |
+| H | **New appendix "Quick reference" for the exam**: local cheat sheets (`cheatsheets/` folder), one function-overview table per topic, a regex syntax table, a ggplot geom/scale/theme table and a "common errors" list | Findability during the offline exam; removes the broken cheat-sheet links. |
+| I | **Revise exercises (18) and solutions (19) with their chapters** and align the section numbering. Add date-time and EDA exercise sections, make all data local and fix the solution bugs. | Exercises now drift from the chapters (e.g. bacterial growth sits under "ggplot2 revisited" in 18 but under "date-time" in 19). |
+| J | **Make ch. 16 (interactivity) HTML-only**: plotly is evaluated only in HTML output and shown as a screenshot in PDF/epub | plotly/DT break PDF/epub builds. |
+| K | **Replace the infrastructure**: real README, GitHub Actions (or none) instead of Travis, a Docker image with `renv::restore()`, and delete the demo scripts | Hygiene; the current files are dead or misleading. |
+| L | **Per-chapter standard parts**: learning goals at the top, a short "Summary / key functions" box at the end, one global knitr setup in `index.Rmd` instead of 15 copies | Exam usability and consistency. |
+
+Not proposed: removing chapters 16 (interactivity) or 17 (packages). They are optional material
+but cheap to keep, once ch. 16 no longer breaks the PDF.
+
+## 3. Open decisions (to be asked as multiple-choice questions after this step)
+
+1. Chapter order: accept C (dplyr → tidyr → base-R mangling last) or keep the current order?
+2. Pipe style: native `|>`, or keep `%>%`?
+3. Base-R plotting: move to an appendix (B), or delete?
+4. EDA: merge 14+15 (F), or finish ch. 15 as is?
+5. Solutions in the exam version of the book: keep, hide, or build an exam variant without ch. 19?
+6. R Markdown vs Quarto: the *text* teaches R Markdown. Teach Quarto instead? Migrating the book itself to a Quarto book is a separate, larger decision; recommendation: keep bookdown this round.
+7. Output formats: are PDF and epub still needed, or only the HTML gitbook?
+8. R version: renv is locked on this machine's R 4.4.3. Should the book target the R version the students will install (probably R 4.6)?
+9. File names: renumber the files so they match the rendered chapter numbers? The book has no `01-` file.
+
+## 4. Per-chapter findings
+
+**index.Rmd — Getting started.**
+- Metadata is wrong: `github-repo: rstudio/bookdown-demo`, a typo in the description ("Technolog") and a missing ")".
+- The shortcuts are Windows-only; Mac keys are missing.
+- `write_bib()` rewrites `packages.bib` on every build.
+- Good place for the global knitr setup and a "how to use this book in the exam" section.
+
+**02 Toolbox.**
+- Typos: "tool a clerk", "with with".
+- The phrase "such as this one!" is left over from slides.
+- Links: the Kaggle wine link, `rstudio.com` URLs (now posit.co) and data links into the old `davur1` repo.
+- The polar plot is duplicated in ch. 12.
+- RStudio screenshots are probably outdated.
+- R Markdown vs Quarto: see open decision 6.
+
+**03 Basic R** (823 lines).
+- Title typo "fuctions".
+- The table of atomic types includes factor and lacks complex/raw.
+- The logical examples are written as `true`/`false`.
+- `^` is called a unary operator.
+- `floor()` is said to equal `%/%` (not for negative numbers).
+- A dangling sentence: "If you want a more detailed".
+- The base-plotting half is marked optional and deprecated → proposal B.
+- No pipe yet → proposal D.
+
+**04 Complex datatypes & file reading.**
+- The setup chunk is labelled `ch-03`.
+- Factors are called "one of the five base types".
+- `read.table` is said to give factors (wrong since R 4.0).
+- "A dataframe is NOT a list": `typeof()` *is* list, so this is misleading.
+- The file-reading half belongs in the new I/O chapter (A).
+- The `subset()` section is marked optional.
+
+**05 ggplot2 basics.**
+- Typo: "dose10mg and dose10mg".
+- `stat()` is deprecated.
+- The boxplot definition is wrong (whiskers, outliers).
+- `geom_freqpoly` is called a density plot.
+- `facet_wrap(. ~ x)` should be `~ x`.
+- The beaver example has a bug (`b2_start` uses `beaver1`).
+- `%>%` is used before it is introduced.
+- `gridExtra` should become `patchwork`.
+- `DT::datatable` breaks the PDF.
+- The quotes cite "Wickham 2010/2012" without bib entries.
+
+**06 Built-in functions.**
+- Title: "Build-in".
+- Typos: "interquantile", "inclusi".
+- The `pnorm` explanation is confusing.
+- `drop_na` is attributed to dplyr.
+- `write.table` is said to be comma-separated by default.
+- `setwd()` is recommended.
+- `save()` vs `saveRDS()`.
+- `ggsave()` is missing.
+- The ggplot-to-png example is the source of the stray `myplot.png`.
+
+**07 Flow control & scripting.**
+- "Next presentation" is left over from slides, and a bullet starts with `_`.
+- Java-style terminology ("method body", "`return()` is a method call").
+- Says functions can return only one value.
+- The style-guide link is old (`adv-r.had.co.nz`); use style.tidyverse.org.
+- `&&` vs `&` is not explained.
+- The `switch()` mention is fine.
+- A good spot for the apply family (bridge to ch. 9) or `purrr::map` (decision).
+
+**08 tidyr.**
+- The WHO link is likely dead.
+- The text says `"(T.).(…)"` but the code uses `"(T.)_(…)"`.
+- "In a later presentation".
+- `separate()` is superseded.
+- `complete()`, `fill()`, `nest()` and `separate_wider_*` are missing.
+- Uses tibble and regex before they are introduced (proposal C).
+
+**09 Base R data mangling.**
+- "for loops are highly discouraged because inefficient" is outdated.
+- Headings are missing `{-}`.
+- Typo `mean_weigth`.
+- Refers to "dplyr functions discussed below" (they are in another chapter).
+- The content is good reference material → move after dplyr or to an appendix.
+
+**10 dplyr** (1010 lines; the biggest update).
+- Superseded functions: `top_n`, `sample_*`, `select_if`, `summarize_if`, `recode*`, `transmute`, `one_of`.
+- The made-up `tibble::list()`.
+- The `rowwise` example `mean(a, b, c)` is a bug, plus the typo "Lenght".
+- `my_z` uses `abs()`.
+- Text and code differ in the `if_any` example (60 vs 62).
+- The tibble "Recycling" paragraph ends mid-sentence.
+- Only `full_join` is covered.
+- `case_when`, `.by`, `|>` and `slice_*` are missing.
+- The cheat-sheet link is broken.
+
+**11 Regex & stringr.**
+- "Last presentation in the tidyverse series" and "DAVuR1" are leftovers.
+- `data/hit_proteins.txt` is missing.
+- `{ ,n}` is written with a space.
+- "Anchoring" is explained before the example that motivates it.
+- Escaping (`\\.`, `fixed()`) is missing, and so are `str_match`/`str_replace` with groups (they appear only in the exercises).
+- Cheat-sheet link is broken.
+
+**12 ggplot2 revisited.**
+- `aes_string` and `!!sym()` should become `.data[[ ]]`. The closing summary ("use aes_string … do.call") contradicts the code.
+- `par(mfrow)` is used with ggplot.
+- `gather()`.
+- `size=` should be `linewidth=` in `element_line`/`element_rect`.
+- "geom_rectangle" does not exist.
+- The STHDA link.
+- `kableExtra` and `DT` are loaded but not used.
+- "Next chapter" points back to tidyr.
+- The PTSD case study is good; keep it.
+
+**13 Date-time.**
+- "quite an expensive package" (should be "extensive").
+- The cheat-sheet link is broken.
+- The variable name `ts` masks `stats::ts`.
+- `mutate(date = dmy(ts$date))` uses `$` inside `mutate`.
+- The setup chunk is labelled `setup-stringr`.
+- Durations, periods and intervals are skipped; the bacterial-growth exercise needs them.
+
+**14 EDA I.**
+- Text says "8 attributes" in one place and "9 attributes" in another.
+- "dependent or explanatory".
+- A stray "The ".
+- The R² claim is not computed.
+- Base-R boxplot loop.
+- Download at build time (a local copy exists).
+
+**15 EDA II.**
+- Its own YAML header.
+- Unfinished sections (TODO, empty k-means/clustering).
+- The chunk header `{r \nmap…}` is broken, and so is the text "A **_\nmap_**" (should be "heatmap").
+- The percentage of smokers is wrong.
+- The inline code typo `{r nrow(data)}`.
+- `gather`, `summarise_at`, `select(selection)` (needs `all_of`).
+- The `dummies` package is archived.
+- `ggbiplot` is installed from GitHub (now on CRAN).
+- The xor example has no seed.
+
+**16 Interactivity.**
+- The setup chunk sits before the heading.
+- `..density..`.
+- Empty link, and the unfinished sentence "(instead of )".
+- plotly breaks PDF/epub (J).
+
+**17 Packages.**
+- The setup chunk sits before the heading.
+- "but one of them your own" (should be "none of them").
+- The text mentions an `@export` tag that the code does not show.
+- `ggplot::` typo.
+- tidyr is listed in Imports but only used in `data-raw`.
+- `*.Rproj` in `.gitignore`.
+- `testthat` and `devtools::check()` are missing.
+- Add renv here (G).
+
+**18/19 Exercises & solutions.**
+- The download link points to `17-exercises_base.Rmd`, and the YAML says "DAVuR1".
+- `cut()` on USArrests is duplicated.
+- The wealth exercise has `"c"` twice and its probabilities sum to 1.45.
+- The circle area formula is wrong.
+- The `interquantile_range` signature differs between exercise and solution (`higher = 100` vs `upper = 1`).
+- The chunk header typo `{rlowry-…}`.
+- Network reads at build time.
+- Solution bugs (see §1).
+- No exercises for date-time, EDA, interactivity or packages.
+- The Quick-R and old course-site links.
+
+## 5. Build hygiene
+
+- **Stray tracked files:** `myplot.png`, `now.json`, `.travis.yml`, `_deploy.sh`, `_publish.R`, `toc.css` (only used by `_publish.R`).
+- **Unused assets:** `data/ChickWeight_weight_gain.Rdata`, `data/gene_expression_data.txt`,
+  `data/rubellacasesbycountrybymonth.csv` (the tidyr text mentions rubella but never uses it),
+  `pics/64px-*.png`, `scripts/ggplot2_volcano.R`, `scripts/plot_with_marginal_histograms.R`.
+  `data/ambiguity-codes.Rmd` is the source of the linked `.html`; keep it.
+- **Missing assets:** `graphics/` (3 cheat sheets) and `data/hit_proteins.txt`.
+- **Network dependencies at build time:** ch. 14 (yeast, guarded by a local copy) and ch. 19
+  (diauxic, global temperature ×2, whale selenium, urine, pigs, population).
+  Proposal: copy all course datasets into `data/` and read them locally.
+- **`_output.yml`:** the edit link points to bookdown-demo, the `bs4_book` entry is unused and epub is listed as a download.
+
+## 6. Baseline build
+
+Built on 2026-12-10 with R 4.4.3 and the renv-locked packages (ggplot2 4.0.1, dplyr 1.1.4, tidyr 1.3.1).
+I used `tools/build_book.R --keep-going --skip=ggbiplot,pca2`, so all chunks were evaluated and errors were collected.
+
+| Format | Result |
+|--------|--------|
+| gitbook | **Fails** in a normal build at chunk `ggbiplot` (ch. 15). With the two ggbiplot chunks skipped and errors kept, it renders fully (647/649 chunks) in about 2 minutes. |
+| pdf_book | **Fails**: "Functions that produce HTML output found in document targeting latex output" (`DT::datatable` in ch. 5, plotly in ch. 16). |
+| epub_book | **Fails**: same cause, for epub3. |
+
+The previous build of `_book/` is therefore not reproducible with current packages.
+
+Unintended errors (deliberate `error = TRUE` demonstrations not counted):
+- `ggbiplot` / `pca2` (ch. 15): `could not find function "check_number_decimal"`. ggbiplot 0.6.5 is incompatible with ggplot2 4.x. It happens at print time, so `error = TRUE` does not catch it.
+- `read-remote-file-1` (ch. 19): the whale-selenium URL in the old `davur1` repo returns **404**. The exercise in ch. 18 points students to the same dead URL.
+
+Deprecation warnings that show up in the rendered book (lifecycle prints each once per 8 hours, so this list is a lower bound):
+- dplyr `group_keys(...)` (ch. 10)
+- tidyselect external vector in `select()` (ch. 15)
+- `..density..` (ch. 19)
+- `stat()` (ch. 5)
+- `size` → `linewidth` in `element_line`, `element_rect` and line geoms (ch. 12)
+
+Side notes:
+- The `_book/` folder holds stale pages from older builds (e.g. `basic-r---coding.html`); clean it before publishing.
+- Rendering several formats in one R session breaks, because ch. 2 overwrites `airquality$Month` in the global environment. `_build.sh` (one `Rscript` per format) and `tools/build_book.R` avoid this. The chapter should not modify built-in datasets.
+
+## 7. renv (project-local package library)
+
+- Set up in this step: `renv.lock`, `.Rprofile` and `renv/` are committed; the library itself is ignored.
+- `DESCRIPTION` is now the dependency manifest (Imports). Snapshot type "explicit" locks exactly those packages.
+- Setup notes for this machine: compiling packages from source fails (C++ headers missing in the Xcode
+  Command Line Tools: `'cstring' file not found`), and CRAN builds no binaries of the newest versions for R 4.4.
+  `tools/setup_renv.sh` therefore reuses the user library (`renv::hydrate`) and installs missing packages as binaries.
+  Reinstalling the Command Line Tools (`xcode-select --install`) would fix source builds.
+- **Dockerfile:** `conoria/alpine-r-bookdown` does not know renv. Proposal: `rocker/r-ver:<R version>`,
+  copy `renv.lock`, run `renv::restore()`, then render. Not applied yet (proposal K).
+- **`_build.sh`:** works unchanged, because `.Rprofile` activates renv for every `Rscript`.
+  For long builds use `tools/launch.sh build Rscript tools/build_book.R`.
+- **Teaching renv** (ch. 17, proposal G): why a project library; `renv::init()`, `install()`, `snapshot()`,
+  `restore()`, `status()`; what to commit; the link with RStudio projects. One exercise: clone a project and restore it.
+
+## 8. Order of the chapter-by-chapter pass
+
+0. Global setup (one global knitr setup in `index.Rmd`, `_output.yml`, README, cleanup of stray files), then the decisions from §3.
+1. index → 02 → 03 → 04 (+ new I/O chapter, A) → 05 → 06 → 07 → the data-wrangling block in the agreed order
+   → 11 → 12 → 13 → EDA → 16 → 17 (+ renv) → appendices (base plotting, quick reference).
+2. Exercises and solutions are revised **together with their chapter**, not at the end.

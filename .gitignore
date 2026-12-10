@@ -4,3 +4,5 @@
 _book/
 _bookdown_files/
 rsconnect
+logs/
+DAVuR.Rmd
