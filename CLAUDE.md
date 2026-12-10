@@ -17,8 +17,17 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
-- Target environment: R 4.4.x, current CRAN tidyverse; package versions locked in `renv.lock`.
-- _(pending)_ pipe style, chapter order, exercise/solution policy, Quarto vs bookdown — see REVISION_PLAN.md "Open decisions".
+Decided 2026-12-10:
+- **R version**: the current R release (user upgrades R on this Mac, then re-run `tools/setup_renv.sh` to relock).
+  Until then renv.lock is on R 4.4.3. Current CRAN tidyverse.
+- **Pipe**: native `|>` everywhere; one short note on `%>%` so students recognise it.
+- **Chapter order** of the wrangling block: dplyr → tidyr → base-R mangling (last chapter of the block, or appendix).
+- **EDA**: merge ch. 14 + 15 into one finished tidyverse EDA chapter.
+- **Base-R plotting** (ch. 3): move to an appendix.
+- **Solutions** (ch. 19): stay in the book, also in the exam version.
+- **Output formats**: HTML gitbook is primary; epub is nice-to-have; drop PDF.
+- **Reporting tool**: teach R Markdown; the toolbox chapter also discusses Quarto. The book itself stays bookdown.
+- Still open: file renumbering (REVISION_PLAN.md §3 item 9).
 
 ## Chapter status
 | File | Chapter | Status |

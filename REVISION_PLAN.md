@@ -62,7 +62,20 @@ Contents: 1. Main findings · 2. Proposed high-level changes · 3. Open decision
 Not proposed: removing chapters 16 (interactivity) or 17 (packages). They are optional material
 but cheap to keep, once ch. 16 no longer breaks the PDF.
 
-## 3. Open decisions (to be asked as multiple-choice questions after this step)
+## 3. Open decisions
+
+**Decided on 2026-12-10** (recorded in CLAUDE.md):
+1. Order: dplyr → tidyr → base-R mangling.
+2. Pipe: `|>`.
+3. Base plotting: appendix.
+4. EDA: merge 14+15.
+5. Solutions: keep in the book.
+6. Teach R Markdown and discuss Quarto in the toolbox chapter.
+7. Formats: HTML is primary, epub nice-to-have, no PDF.
+8. R version: current release.
+9. File renumbering: still open.
+
+Original questions:
 
 1. Chapter order: accept C (dplyr → tidyr → base-R mangling last) or keep the current order?
 2. Pipe style: native `|>`, or keep `%>%`?
