@@ -350,3 +350,54 @@ Changes compared to the R 4.4.3 baseline:
   New `Dockerfile` (rocker/r-ver 4.6.2 + `renv::restore()`), not yet tested.
   The unused data, scripts and pics are left for the chapter pass, because exercises may link to the data folder on GitHub.
 - Build: gitbook OK, epub OK (normal build, no skipped chunks).
+
+### 2026-12-10 — Review of index.Rmd + ch. 2 (toolbox) — review done, decisions pending
+Status: the review has been presented. The four open questions below were **not yet answered** (session ended).
+No chapter files have been changed yet.
+
+**Correctness & currency**
+- index: "Tinytech" should be TinyTeX. No install pointers for R/RStudio. The copyright line says "Hanze University of Applied Science" (should be "Sciences").
+  Front matter keeps `output: bookdown::gitbook` and `documentclass: book`, which are leftovers now that `_output.yml` rules and PDF is dropped.
+- index shortcuts: Windows only, written as `ctr`. Mac keys are missing.
+- ch. 2 typos: "tool a clerk", "with with", "helps your read". "presentations (such as this one!)" is left over from the slides.
+- ch. 2 has a **duplicate "Tool 3: R Markdown" heading** (an unnumbered one and a numbered `##` one, copied from the example), so it shows up in the TOC twice.
+- The R Markdown example uses `markdown_logo.jpg` (the file is .png) and `fig.caption` (the option is `fig.cap`).
+- The polar plot uses `geom_bar(stat = "identity")`, which should be `geom_col()`. The `se()` helper is defined inside the figure chunk. The same plot appears again in ch. 12.
+- "Base plotting … deprecated" is too strong: base graphics are not deprecated, and they are going to an appendix.
+- The rstudio.com links should become posit.co. The PDF setup video is Windows-only and outdated.
+  "You need MS Word to knit to Word" is wrong: Word is only needed to open the result.
+- The Quarto section is still missing (agreed: discuss it in ch. 2).
+- Screenshots are dated: the RStudio panes shot is from about 2013 (it shows a "Workspace" tab and `qplot`),
+  the Markdown overview shows the old "Knit HTML" UI, and the code-chunk and TextEdit shots are from 2020.
+
+**Exam usability (offline)**
+- The "Data Files" list is dead: the three davur1 links return 404 and the Kaggle wine link is gone.
+  Three of the four files already exist in `data/`; the wine file is not in `data/`.
+  **Book-wide, there are 22 remote raw.githubusercontent/davur1 URLs (ch. 2, 4, 18, 19).**
+- Online-only resources: the screencasts, the R Markdown reference PDF (rstudio.com, "also available at the exam" but linked online)
+  and bioconductor.org. The R cheat sheet is local (good).
+- The shortcut list is useful during the exam but hidden under "Getting started".
+
+**Didactics & flow**
+- Ch. 2 mixes three things: motivation, a tool tour and an R Markdown tutorial.
+  The tutorial is screenshot-driven, and there is no small "first .Rmd" walkthrough.
+- The scatter demo uses base `plot()` with unseeded `rnorm()`, so the output differs between builds.
+- There are no "key points" or standard chapter parts (proposal L).
+
+**Build hygiene**
+- A hidden chunk runs `airquality$Month <- factor(...)`, which changes the built-in dataset for all later chapters
+  (the cause of the earlier facet bug). It should use a local copy.
+- The Data Files section uses raw `<ul>/<a>` HTML; Markdown works better in epub.
+
+**Suggestions without open choice:** fix the typos, the duplicate heading, `fig.cap`/.png, `geom_col()`, the posit.co links, the TinyTeX name and the copyright line;
+use a local `airquality` copy; seed or drop the random demo; remove the front-matter leftovers; add a short "Installing R and RStudio" list
+with a pointer to renv in ch. 17; add a "Key points" box to ch. 2.
+
+**Open questions (ask again at the start of the next session)**
+1. *Data links (book-wide):* (a, recommended) code reads `data/xxx`, plus a data-files table in an appendix that links to this repo's raw URLs;
+   (b) local `data/` only; (c) keep remote URLs and fix them, which does not work offline.
+2. *Quarto depth:* (a, recommended) a short comparison box; (b) a full side-by-side section; (c) one paragraph and a link.
+3. *Screenshots:* (a, recommended) the user makes new ones from a shot list; (b) replace with text, code and tables where possible
+   (the Markdown overview becomes a searchable syntax table); (c) both; (d) keep them for now.
+4. *Shortcuts:* (a, recommended) a Win + Mac table in ch. 2, adding the pipe, comment and help shortcuts, later copied to the quick-reference appendix;
+   (b) keep them in index and add the Mac keys; (c) put them only in the quick-reference appendix.

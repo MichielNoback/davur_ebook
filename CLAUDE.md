@@ -16,6 +16,12 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
    and check `logs/build-summary.txt` plus warnings in the output.
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
+## Resume here (last session ended 2026-12-10)
+The review of index.Rmd + ch. 2 is written up in `REVISION_PLAN.md` → Log, "Review of index.Rmd + ch. 2".
+**Next:** ask its 4 open questions again (data links, Quarto depth, screenshots, shortcuts) as multiple-choice,
+ask whether the user wants to add anything, and then redesign index + ch. 2 (step 3 of the workflow).
+Data links is a book-wide decision: record the answer under Global decisions.
+
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
 - **R version**: the current R release (user upgrades R on this Mac, then re-run `tools/setup_renv.sh` to relock).
@@ -31,14 +37,14 @@ Decided 2026-12-10:
 - **Global setup**: `index.Rmd` chunk `global-setup` sources `scripts/utils.R`. `options(digits = 3)` starts
   in ch. 5 (ch. 2-4 keep R's default). Chapters must not set knitr options or digits themselves.
 - **Reporting tool**: teach R Markdown; the toolbox chapter also discusses Quarto. The book itself stays bookdown.
-- Still open: file renumbering (REVISION_PLAN.md §3 item 9).
+- **File renumbering**: postponed until the whole chapter pass is finished (decided 2026-12-10).
 
 ## Chapter status
 | File | Chapter | Status |
 |------|---------|--------|
 | _(global)_ | Global setup (knitr setup, formats, cleanup) | **done 2026-12-10** |
-| index.Rmd | Getting started | not started |
-| 02-toolbox.Rmd | The toolbox | not started |
+| index.Rmd | Getting started | review done, 4 questions pending (REVISION_PLAN Log) |
+| 02-toolbox.Rmd | The toolbox | review done, 4 questions pending (REVISION_PLAN Log) |
 | 03-R-basics.Rmd | Basic R | not started |
 | 04-complex-datatypes.Rmd | Complex datatypes & file reading | not started |
 | 05-ggplot-first.Rmd | ggplot2 basics | not started |
