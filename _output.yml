@@ -1,3 +1,5 @@
+# Output formats: HTML gitbook (primary, interactive) and epub (static).
+# PDF was dropped in the 2027 revision (see REVISION_PLAN.md).
 bookdown::gitbook:
   css: style.css
   config:
@@ -6,15 +8,7 @@ bookdown::gitbook:
         <li><a href="./">DAVuR ebook</a></li>
       after: |
         <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
-    edit: https://github.com/rstudio/bookdown-demo/edit/master/%s
+    edit: https://github.com/MichielNoback/davur_ebook/edit/main/%s
     download: ["epub"]
-bookdown::pdf_book:
-  includes:
-    in_header: preamble.tex
-  latex_engine: xelatex
-  citation_package: natbib
-  keep_tex: yes
-bookdown::epub_book: default
-bookdown::bs4_book:
-    css: style.css
-
+bookdown::epub_book:
+  stylesheet: style.css

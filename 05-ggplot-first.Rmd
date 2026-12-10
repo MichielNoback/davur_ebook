@@ -1,15 +1,11 @@
 # Basics of the `ggplot2` package {#ggplot2}
 
 ```{r, include=FALSE}
+## Book-wide from here on: print 3 significant digits (chapters 02-04 use R's default)
 options(digits = 3)
-## Utility functions: show_palette()
-source("scripts/utils.R")
 library(tidyr)
 library(DT)
 library(ggplot2)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 ```
 
 In this chapter, we'll explore the basics of the `ggplot2` package. This package is one of the most popular packages of R, and the de facto standard for creating publishable visualizations. A later chapter will present more details of it possibilities.
@@ -226,9 +222,10 @@ dose_response_tidy <- pivot_longer(data = dose_response,
                                    names_to = "dose",
                                    values_to = "response")
 
-DT::datatable(dose_response_tidy, 
-              options = list(pageLength = 15,
-                             dom = 'tpli'))
+## interactive table in HTML, plain table in epub (helper from scripts/utils.R)
+show_table(dose_response_tidy, 
+           options = list(pageLength = 15,
+                          dom = 'tpli'))
 ```
 
 The data is tidy now, and ready for use within ggplot2.

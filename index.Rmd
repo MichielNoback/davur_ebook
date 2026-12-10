@@ -8,8 +8,8 @@ documentclass: book
 bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
-github-repo: rstudio/bookdown-demo
-description: "This gitbook accompanies some courses in Data Analysis & Visualization using R (DAVuR) of the Institute of Life Science and Technolog at the Hanze University of Applied Science (Groningen, The Netherlands."
+github-repo: MichielNoback/davur_ebook
+description: "This gitbook accompanies the courses in Data Analysis & Visualization using R (DAVuR) of the Institute of Life Science and Technology at the Hanze University of Applied Sciences (Groningen, The Netherlands)."
 ---
 
 # Getting started
@@ -25,11 +25,20 @@ You should have installed R, RStudio and optionally Tinytech or some other Latex
 Copyright &copy; Michiel Noback, Hanze University of Applied Science, Groningen, The Netherlands
 
 
-```{r include=FALSE}
-# automatically create a bib database for R packages
-knitr::write_bib(c(
-  .packages(), 'bookdown', 'knitr', 'rmarkdown'
-), 'packages.bib')
+```{r global-setup, include=FALSE}
+## Global setup for the whole book (chapters are knitted in one R session).
+## Chapter-specific packages are loaded in each chapter's own setup chunk.
+## Note: options(digits = 3) is set at the start of the ggplot2 chapter (05), not here,
+## so chapters 02-04 keep R's default printing of data.
+## Helpers: show_palette(), show_table(), show_interactive()
+source("scripts/utils.R")
+
+## Bib database for R packages; only rewritten when its contents change,
+## so a build does not modify a tracked file for nothing.
+bib_new <- capture.output(knitr::write_bib(c(.packages(), "bookdown", "knitr", "rmarkdown")))
+if (!file.exists("packages.bib") || !identical(readLines("packages.bib"), bib_new)) {
+    writeLines(bib_new, "packages.bib")
+}
 ```
 
 

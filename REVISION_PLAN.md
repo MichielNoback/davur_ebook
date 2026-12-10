@@ -330,3 +330,23 @@ Changes compared to the R 4.4.3 baseline:
 1. index → 02 → 03 → 04 (+ new I/O chapter, A) → 05 → 06 → 07 → the data-wrangling block in the agreed order
    → 11 → 12 → 13 → EDA → 16 → 17 (+ renv) → appendices (base plotting, quick reference).
 2. Exercises and solutions are revised **together with their chapter**, not at the end.
+
+---
+
+## Log
+
+### 2026-12-10 — Global setup (step 0 of the chapter pass) — done
+- One global setup chunk in `index.Rmd` (sources `scripts/utils.R`; `packages.bib` is only rewritten when its contents change).
+  Removed the no-op `knitr::opts_knit$set(cache, tidy)` from 14 chapters and the repeated `options(digits = 3)`.
+  `digits = 3` is now set once at the start of ch. 5, so the rendered output of every chapter is unchanged.
+  This was verified by diffing the rendered text before and after.
+- Chapter tops fixed: ch. 15 lost its stray YAML header; the setup chunks of ch. 16 and 17 no longer sit above the chapter heading.
+- Formats: `_output.yml` has HTML gitbook + epub; PDF and `bs4_book` are removed, and the edit link points to `MichielNoback/davur_ebook`.
+  Interactive elements use `show_table()` / `show_interactive()`, which check whether the output is a web page
+  (`knitr::is_html_output()` counts epub as HTML, so epub is excluded explicitly).
+- Compatibility fixes needed for a clean build: ch. 10 `group_keys(...)` → `group_by(...) %>% group_keys()` (defunct in dplyr 1.2);
+  ch. 19 reads the local `data/whale_selenium.txt`; the exercise text in ch. 18 links to this repo instead of the dead `davur1` URL.
+- Removed: `.travis.yml`, `_deploy.sh`, `_publish.R`, `toc.css`, `now.json`, `myplot.png`, `preamble.tex`.
+  New `Dockerfile` (rocker/r-ver 4.6.2 + `renv::restore()`), not yet tested.
+  The unused data, scripts and pics are left for the chapter pass, because exercises may link to the data folder on GitHub.
+- Build: gitbook OK, epub OK (normal build, no skipped chunks).

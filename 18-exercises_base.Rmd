@@ -1,12 +1,5 @@
 # Exercises
 
-```{r, include=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
-```
-
 This chapter only contains exercises, where subsections correspond to the previous chapters. 
 The solutions of tehse exercises are in the next chapter, which also has a numbering parallel to this one.
 
@@ -903,7 +896,7 @@ In this section you will encounter some exercises revolving around the different
 On the course website under [Resources](https://michielnoback.github.io/bincourses/course_contents/davur/resources.html) you will find a link to file `whale_selenium.txt`. You could download it into your working directory manually or use `download.file()` to obtain it. However, there is a third way to get its contents without actually downloading it as a local copy. You can read it directly using `read.table()` as shown here.
 
 ```{r read-remote-file, eval = FALSE}
-whale_sel_url <- "https://raw.githubusercontent.com/MichielNoback/davur1/gh-pages/exercises/data/whale_selenium.txt"
+whale_sel_url <- "https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/whale_selenium.txt"
 whale_selenium <- read.table(whale_sel_url,
     header = T,
     row.names = 1)

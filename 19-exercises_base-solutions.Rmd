@@ -1,11 +1,6 @@
 # Exercise solutions
 
 ```{r exercise-sol-setup, include=FALSE}
-#this is for rounding numbers in this session
-options(digits=3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 library(ggplot2)
 library(tidyr)
 library(dplyr)
@@ -1192,8 +1187,8 @@ As you may know, (lung) cancer patients are especially vulnerable for influenza 
 ### Whale selenium 
 
 ```{r read-remote-file-1}
-whale_sel_url <- "https://raw.githubusercontent.com/MichielNoback/davur1/gh-pages/exercises/data/whale_selenium.txt"
-whale_selenium <- read.table(whale_sel_url,
+## the book reads its local copy; online: https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/whale_selenium.txt
+whale_selenium <- read.table("data/whale_selenium.txt",
         header = T,
         row.names = 1)
 ```

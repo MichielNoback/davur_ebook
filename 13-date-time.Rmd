@@ -1,10 +1,6 @@
 # Working with date-time data {#date-time}
 
 ```{r setup-stringr, include=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 library(dplyr)
 library(tidyr)
 library(ggplot2)

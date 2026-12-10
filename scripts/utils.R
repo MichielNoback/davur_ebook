@@ -18,3 +18,32 @@ show_palette <- function(pal, cols = 4) {
 #custom_col <- c("#FFDB6D", "#C4961A", "#F4EDCA",
 #                "#D16103", "#C3D7A4", "#52854C", "#4E84C4", "#293352")
 #show_palette(custom_col)
+
+## ---------------------------------------------------------------------------
+## Output-format helpers: interactive widgets in HTML, static versions elsewhere (epub).
+## The book is built as HTML gitbook (interactive) and epub (static).
+## Note: knitr::is_html_output() counts epub as HTML (epub is XHTML inside), so exclude it.
+
+#' TRUE when rendering to a web page that can run JavaScript widgets (not epub).
+is_web_output <- function() {
+  knitr::is_html_output(excludes = c("epub", "epub2", "epub3"))
+}
+
+#' Show a data frame as an interactive DT table in HTML, as a plain table otherwise.
+#' @param df a data frame or tibble
+#' @param ... passed on to DT::datatable() (HTML only)
+#' @param n_static maximum number of rows shown in non-HTML output
+show_table <- function(df, ..., n_static = 15) {
+  if (is_web_output()) {
+    DT::datatable(df, ...)
+  } else {
+    knitr::kable(utils::head(df, n_static))
+  }
+}
+
+#' Show an interactive widget (e.g. plotly) in HTML, and a static alternative otherwise.
+#' @param widget an htmlwidget, e.g. the result of plotly::plot_ly() or plotly::ggplotly()
+#' @param static a static equivalent, e.g. a ggplot object; only evaluated for non-HTML output
+show_interactive <- function(widget, static) {
+  if (is_web_output()) widget else static
+}

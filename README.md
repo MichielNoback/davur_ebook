@@ -20,8 +20,7 @@ A revision for the 2027 course round is in progress; see [REVISION_PLAN.md](REVI
 
 ## Requirements
 
-- R (the version is recorded in `renv.lock`) and, for the PDF version, a LaTeX distribution
-  (e.g. TinyTeX: `tinytex::install_tinytex()`).
+- R (the version is recorded in `renv.lock`) and Pandoc (bundled with RStudio).
 - [renv](https://rstudio.github.io/renv/): the project uses its own package library, so the book always
   builds with the same package versions.
 
@@ -61,12 +60,15 @@ flowchart LR
     A[index.Rmd + chapter .Rmd files] --> B[bookdown::render_book]
     R[renv.lock / project library] --> B
     D[data/ figures/] --> B
-    B --> G[_book/ gitbook HTML]
-    B --> P[_book/DAVuR.pdf]
-    B --> E[_book/DAVuR.epub]
+    B --> G[_book/ gitbook HTML, interactive]
+    B --> E[_book/DAVuR.epub, static]
 ```
 
-Quick build of all formats:
+The book is built as an HTML gitbook (primary; interactive tables and plots) and an epub
+(static: interactive elements are replaced by plain tables and ggplot2 figures through the
+helpers `show_table()` and `show_interactive()` in `scripts/utils.R`). There is no PDF version.
+
+Quick build of both formats:
 
 ```sh
 ./_build.sh
@@ -75,7 +77,7 @@ Quick build of all formats:
 Builds take several minutes. To run one detached, with progress monitoring, use:
 
 ```sh
-tools/launch.sh build Rscript tools/build_book.R            # gitbook, pdf_book, epub_book
+tools/launch.sh build Rscript tools/build_book.R            # gitbook and epub_book
 tools/launch.sh build Rscript tools/build_book.R gitbook    # HTML only
 ```
 
@@ -86,6 +88,13 @@ tools/launch.sh build Rscript tools/build_book.R gitbook    # HTML only
 
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).
+
+With Docker (renv-locked packages, not yet tested):
+
+```sh
+docker build -t davur-ebook .
+docker run --rm -v "$PWD/_book:/book/_book" davur-ebook
+```
 
 ## License
 

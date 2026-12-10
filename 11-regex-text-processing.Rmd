@@ -1,10 +1,6 @@
 # Text processing with regex {#regex}
 
 ```{r setup-stringrr, include=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 library(stringr)
 ```
 

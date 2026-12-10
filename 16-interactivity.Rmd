@@ -1,14 +1,8 @@
+# Adding interactivity
 
 ```{r interactivity-setup, include=FALSE, message=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
-
 library(shiny)
 ```
-
-# Adding interactivity
 
 There are several ways to create interactive documents and apps using R:
 
@@ -24,12 +18,16 @@ This is the simplest form of interactivity. Note that it only works with html ou
 
 ```{r plotly, message=FALSE, warning=FALSE}
 library(plotly)
-plot_ly(data = iris, 
-        x = ~Petal.Length, 
-        y = ~Petal.Width, 
-        color = ~Species, 
-        type = "scatter", 
-        mode = "markers")
+p <- plot_ly(data = iris, 
+             x = ~Petal.Length, 
+             y = ~Petal.Width, 
+             color = ~Species, 
+             type = "scatter", 
+             mode = "markers")
+## In the HTML version of this book the interactive plot is shown;
+## in the epub version a static ggplot2 equivalent (helper from scripts/utils.R).
+show_interactive(p, static = ggplot(iris, aes(Petal.Length, Petal.Width, color = Species)) +
+                     geom_point())
 ```
 
 Note the use of the tilde prefix with the variables (`~Petal.Length`); they are necessary in plotly, toherwise you get an error: `Error in plot_ly(...) object 'Petal.Length' not found`.  

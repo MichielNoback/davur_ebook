@@ -1,16 +1,11 @@
 # Package `ggplot2` revisited {#ggplot2-adv}
 
 ```{r, include=FALSE}
-options(digits = 3)
-## Utility functions: show_palette()
 library(ggplot2)
 library(dplyr)
 library(tidyr)
 library(kableExtra)
 library(DT)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 ```
 
 

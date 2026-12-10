@@ -1,12 +1,8 @@
 # Data mangling with dplyr {#dplyr}
 
 ```{r dplyr-setup, include=FALSE}
-options(digits = 3,
-        tibble.print_min = 6,
+options(tibble.print_min = 6,
         tibble.print_max = 8)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 library(dplyr)
 library(tidyr)
 library(ggplot2)
@@ -762,7 +758,8 @@ The last grouping-related function, `group_keys()`, only returns a tibble explai
 
 ```{r group-keys}
 dose_response_long %>%
-    group_keys(sex, Dose)
+    group_by(sex, Dose) %>%
+    group_keys()
 ```
 
 #### Apply a function to each group {-}

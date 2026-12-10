@@ -26,12 +26,17 @@ Decided 2026-12-10:
 - **Base-R plotting** (ch. 3): move to an appendix.
 - **Solutions** (ch. 19): stay in the book, also in the exam version.
 - **Output formats**: HTML gitbook is primary; epub is nice-to-have; drop PDF.
+  Interactive elements: per-element switch via `show_table()` / `show_interactive()` (scripts/utils.R):
+  DT/plotly in HTML, kable/static ggplot in epub. Never call `DT::datatable()` or print a widget directly.
+- **Global setup**: `index.Rmd` chunk `global-setup` sources `scripts/utils.R`. `options(digits = 3)` starts
+  in ch. 5 (ch. 2-4 keep R's default). Chapters must not set knitr options or digits themselves.
 - **Reporting tool**: teach R Markdown; the toolbox chapter also discusses Quarto. The book itself stays bookdown.
 - Still open: file renumbering (REVISION_PLAN.md §3 item 9).
 
 ## Chapter status
 | File | Chapter | Status |
 |------|---------|--------|
+| _(global)_ | Global setup (knitr setup, formats, cleanup) | **done 2026-12-10** |
 | index.Rmd | Getting started | not started |
 | 02-toolbox.Rmd | The toolbox | not started |
 | 03-R-basics.Rmd | Basic R | not started |

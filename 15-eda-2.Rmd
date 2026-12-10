@@ -1,23 +1,4 @@
----
-output:
-  bookdown::html_document2:
-    # number_sections: no
-    toc: true
-    toc_float:
-      collapsed: false
-    # fig_width: 8
-    # fig_height: 4
----
-
 # Exploratory Data Analysis II {#eda-2}
-
-```{r setup-eda-2, include=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
-
-```
 
 
 ## Introduction

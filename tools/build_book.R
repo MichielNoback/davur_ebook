@@ -1,7 +1,7 @@
 # Build the book, one output format at a time, writing a heartbeat after every code chunk.
 #
 # Run detached:  tools/launch.sh build Rscript tools/build_book.R [--keep-going] [format ...]
-#   format        gitbook, pdf_book and/or epub_book (default: all three, as in _build.sh)
+#   format        gitbook and/or epub_book (default: both, as in _build.sh)
 #   --keep-going  render chunk errors into the output instead of stopping (error = TRUE),
 #                 and list every failing chunk in logs/build-errors.txt. For audits only.
 #   --skip=a,b    do not evaluate the chunks with these labels (e.g. known plot-time errors,
@@ -16,7 +16,7 @@ keep_going <- "--keep-going" %in% args
 skip_arg <- grep("^--skip=", args, value = TRUE)
 skip <- if (length(skip_arg)) strsplit(sub("^--skip=", "", skip_arg), ",")[[1]] else character(0)
 formats <- setdiff(args, c("--keep-going", skip_arg))
-if (!length(formats)) formats <- c("gitbook", "pdf_book", "epub_book")
+if (!length(formats)) formats <- c("gitbook", "epub_book")
 
 hb_file <- Sys.getenv("HEARTBEAT_FILE", "logs/build.heartbeat")
 dir.create("logs", showWarnings = FALSE)

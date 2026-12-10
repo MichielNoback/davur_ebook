@@ -1,10 +1,6 @@
 # Old school data mangling {#mangling}
 
 ```{r, include=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 library(ggplot2)
 ```
 

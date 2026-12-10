@@ -1,10 +1,6 @@
 # Exploratory Data Analysis I {#eda-1}
 
 ```{r eda-1-setup, include=FALSE}
-options(digits = 3)
-knitr::opts_knit$set(cache = TRUE,
-                     tidy = TRUE,
-                     tidy.opts = list(blank = FALSE, width.cutoff = 60))
 library(dplyr)
 library(ggplot2)
 library(gridExtra)
@@ -244,6 +240,8 @@ knitr::kable(tmp)
 
 tmp <- t(aggregate( . ~ loc, data = yeast_data[, -1], FUN = median))
 knitr::kable(tmp)
+
+options(digits = 3) # restore the book-wide setting
 
 ```
 
