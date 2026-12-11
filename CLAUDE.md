@@ -19,8 +19,7 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 ## Resume here (last session 2026-12-11)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6" and "ch. 7" are done
 (REVISION_PLAN Log, 2026-12-11; shot list for new screenshots is there).
-**Next:** review of ch. 8 (tidyr), step 1 of the chapter workflow. Note: by the agreed order (dplyr → tidyr →
-base-R mangling) it may make sense to do ch. 10 (dplyr) first; ask the user.
+**Next:** review of ch. 10 (dplyr), step 1 of the chapter workflow; then ch. 8 (tidyr), then ch. 9 (base R).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -28,6 +27,8 @@ Decided 2026-12-10:
   renv.lock relocked on R 4.6.2 (2026-12-10). Current CRAN tidyverse.
 - **Pipe**: native `|>` everywhere; one short note on `%>%` so students recognise it.
 - **Chapter order** of the wrangling block: dplyr → tidyr → base-R mangling (last chapter of the block, or appendix).
+  Re-confirmed 2026-12-11: tidy data + a first `pivot_longer()` are taught in ch. 5, so dplyr can come first;
+  the tidyr chapter may use dplyr. Chapters are revised in this order (10, 8, 9).
 - **EDA**: merge ch. 14 + 15 into one finished tidyverse EDA chapter.
 - **Base-R plotting** (ch. 3): move to an appendix.
 - **Solutions** (ch. 19): stay in the book, also in the exam version.

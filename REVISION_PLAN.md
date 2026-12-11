@@ -837,3 +837,11 @@ Optional (new; I add them to the text when they exist):
   tibbles, interquantile signature `upper = 1`, distance methods lower case + `switch()` + pearson as 1 - r,
   `gc_percentage()` without regex). **All solutions evaluated** (error demos with `error = TRUE`); known bugs fixed.
 - Build: gitbook OK (724/725 chunks), no warnings, all new cross-references resolve.
+
+### 2026-12-11 — Order of the wrangling block re-checked: dplyr → tidyr confirmed
+The user asked how dplyr can come first when it assumes tidy data. Findings: the tidy-data rules and a first
+`pivot_longer()` are already taught in ch. 5 (`dose_response`); dplyr's verbs work on any data frame, and its
+chapter uses mostly built-in, already tidy datasets. The original arguments (tibbles, pipe before introduction) are
+solved by ch. 3/4. Remaining argument for dplyr first: realistic tidying uses dplyr (mutate/filter after a pivot;
+the measles + rubella example needs a join). **Decision: keep dplyr → tidyr.** To do in the dplyr revision: the
+hidden pivot of `dose_response` in the setup chunk of ch. 10 becomes visible code that refers back to ch. 5.
