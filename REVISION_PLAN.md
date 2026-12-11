@@ -588,3 +588,83 @@ Optional (new; I add them to the text when they exist):
 **Open points**
 - Ch. 6 (`boxplot()`) and ch. 14 (base EDA) can point to appendix \@ref(base-graphics) when they are revised.
 - Ch. 6 "Dealing with NAs" now partly overlaps ch. 3: trim it to the extras (`complete.cases()`, `na.omit()`, ...) in step ch. 6.
+
+### 2026-12-11 — Review of ch. 4 (Complex datatypes & file reading) — review done, decisions pending
+
+**Correctness**
+- Factors are called "one of the five base types" (they are integer vectors with a levels attribute; ch. 3 now says so).
+- `read.table()` without header is said to give "all columns as factor": since R 4.0 they are character (the header line
+  is read as data). "Factors where numeric expected indicate missed NA values" → character columns.
+- `read.table()` argument table: `as.is` and `stringsAsFactors` are obsolete, `T`/`F`; missing: `colClasses`, `skip`,
+  `quote`, `nrows`, and the `read.csv()`/`read.delim()`/`read.csv2()` shortcuts.
+- `class(genes)` "it is NOT a list though" — `typeof()` is list; a data frame _is_ a list of equal-length columns.
+- `genes[c(T, F), 1]` "every uneven row" → odd rows. "6-number summary" for `summary()` (is 5-number + mean, fine) — ok.
+- Recovering numbers from a numeric factor via `as.integer(levels(x))[x]`; the common idiom is `as.numeric(as.character(x))`.
+- A variable named `select` (shadows `dplyr::select`); setup chunk labelled `setup-ch-03`; `tidy = FALSE`/`prompt = TRUE`
+  chunk options; the "pancreas/colon" renaming plus a hidden chunk to undo it; `rnorm()` without a seed.
+
+**Structure / didactics**
+- Base `plot()` on factors (4×) — base graphics is now an appendix; ggplot (whale, ChickWeight) is used before ch. 5
+  introduces it.
+- Not taught but needed: selecting **rows with a condition** (`df[df$x > 5, ]`), modifying/removing a column
+  (`df$x <- NULL`, used in exercise Lowry F), `order()`/`sort()` (used in exercise Island surfaces, taught nowhere),
+  `drop = FALSE`, `str()`/`View()`/`glimpse()`.
+- The file-reading half belongs with the writing parts of ch. 6 (`write.table`, `save`, `png`) → proposal A.
+  `readr` (`read_csv`, `read_delim`) and `readxl` are used in exercises/EDA but never taught; `saveRDS()` is missing;
+  `ggsave()` appears only in solutions. Ch. 6 still recommends `setwd()` (proposal G).
+- `subset()` section marked optional ("next course: dplyr").
+- forcats (`fct_relevel`, `fct_infreq`, `fct_lump`) is not mentioned anywhere in the book.
+
+**Exercises (18) / solutions (19)**
+- Creating factors B: label list has `"c"` twice (should be `"d" = "rich"`); female `prob` sums to 1.45 (0.497 → 0.047?).
+- List actions B: the solution `house_admin[2]` prints `$Rose`, which is not the asked output; only `[[2]]`/`$Rose` match.
+- Named vectors uses a `for` loop and `substr()` (ch. 7/11) — fine as "read and modify", but note it.
+- Lowry: E names `even`/`odd` swapped; G chunk header broken (` ```{rlowry-...`) and column `mean` vs asked `mean_abs`.
+- Island surfaces: asks for column `Surface`, examples and solution use `Area`.
+- USArrests D: no solution.
+- File reading: solutions only for files 01–08; files 02–15 not linked, so not offline in `_book/`.
+
+**Decisions (2026-12-11)**
+- New chapter **"Reading and writing data"** (`04b-reading-writing-data.Rmd`, `#data-io`; renumbered later), built from the
+  reading half of ch. 4 and the I/O sections of ch. 6 (file system, write, save, plots to file), plus readr, readxl,
+  `saveRDS()`, `ggsave()` and project-relative paths. Ch. 4 becomes "Factors, lists and data frames".
+- **readr first**, base `read.table()` family alongside, with an argument mapping table.
+- Ch. 4 keeps **ggplot previews** (base `plot()` on factors replaced by ggplot).
+- Ch. 4 adds conditional row selection, changing/removing columns, `drop = FALSE`, inspection functions, and sorting with
+  `sort()`/`order()`. No forcats. `subset()` is dropped.
+- File-reading practice: all 15 files linked (offline) and solutions for all 15, **readr only**.
+
+### 2026-12-11 — Step "ch. 4 + new I/O chapter" done
+- **Ch. 4 rewritten** as "Factors, Lists and Data Frames" (`#complex-datatypes`, file name unchanged): learning goals;
+  factors (levels/labels/ordered, `droplevels()`, the numeric-factor pitfall with `as.numeric(as.character())`,
+  ggplot previews instead of base `plot()`); lists (selection table, `[[var]]` vs `$`, modify/remove);
+  data frames (create, tibble, inspection table, `[row, col]`, `drop = FALSE`, **conditional rows** incl. `NA`,
+  add/change/remove/rename columns, `rbind()`/`cbind()`); **sorting** (`sort()`, `order()`); key points + reference table.
+  `subset()` dropped.
+- **New chapter `04b-reading-writing-data.Rmd`** (`#data-io`): working directory, RStudio projects, relative paths
+  (no `setwd()`); pre-reading checklist mapped to readr arguments; readr (`read_csv/csv2/tsv/delim`, `col_types`,
+  decimal comma with the `read_csv2()` pitfall, `na`, `comment`, `skip`, `col_names`, literal data via `I()`,
+  checking, non-syntactic names); base `read.*` family with a readr↔base argument table; readxl (with
+  `readxl_example()`, offline); writing (`write_csv`, `write.csv(row.names = FALSE)`); `saveRDS()`/`readRDS()` vs
+  `save()`/`load()`; `ggsave()` and base devices; key points.
+- **Ch. 6**: I/O sections (file system, write, save, plots to file) removed; one pointer to `#data-io`.
+- **Exercises**: ch. 4 section renamed; wealth labels/probabilities fixed; Named vectors explains `for`/`substr`;
+  Islands uses `Area`; USArrests D removed (duplicate of the `cut()` exercise in Functions (II)).
+  New section "Reading and writing data": File reading practice with links to all 15 files (now copied into
+  `_book/data/file_reading/`, offline) and "Round trip" (csv vs rds).
+- **Solutions**: List B corrected; Lowry evaluated and fixed (odd/even, chunk header, `mean_abs`);
+  all 15 file-reading solutions with readr (evaluated, with a `stopifnot()` check: 50 × 6, numeric columns, no problems);
+  Round trip solution.
+- Catalog `used_in` updated for whale_selenium.txt, dose_response.txt, untidy5.csv, file_reading.
+- Verified: readr keeps IDs with leading zeros (`001`) as text (base `read.table()` makes them integers);
+  `read_csv2()` on decimal-point data multiplies by 10 (file03) — both are in the text.
+
+**Open points**
+- Pre-existing warning in the solutions: `..density..` (ggplot2 ≥ 3.4) in "USArrests (II)" → fix in step ch. 5.
+- Ch. 5 and later may still refer to "the previous chapter" for file reading; check per chapter.
+- **Screenshot 1 done (2026-12-11)**: the user made a new `RStudio_screen3.png` (layout: editor | console over
+  environment | help). Cropped to the window, red labels 1–4 added in the old style, resized to 1400 × 870
+  (labelling script: Pillow, not kept in the repo). Ch. 2 pane list updated to this layout, with a note on
+  Tools → Global Options → Pane Layout and the default layout. The old image is kept by the user as
+  `figures/RStudio_screen3_old.png` (not referenced, not committed).
+- Ch. 2: the pane-layout note is an info box under the figure ("Changing the pane layout", step by step), on request.

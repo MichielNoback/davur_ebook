@@ -11,7 +11,7 @@ The book is written in R Markdown and built with [bookdown](https://bookdown.org
 | File | Chapter |
 |------|---------|
 | `index.Rmd` | Getting started |
-| `02-toolbox.Rmd` … `17-packages.Rmd` | Course chapters |
+| `02-toolbox.Rmd` … `17-packages.Rmd` | Course chapters; `04b-reading-writing-data.Rmd` sits between ch. 4 and 5 until the files are renumbered |
 | `18-exercises_base.Rmd` | Exercises |
 | `19-exercises_base-solutions.Rmd` | Exercise solutions |
 | `90-appendix-datasets.Rmd` | Appendix: all datasets, with download links |

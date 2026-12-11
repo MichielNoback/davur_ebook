@@ -100,12 +100,28 @@ RStudio is made by the company Posit. When you start it, it looks like this:
 
 ![The four panes of RStudio](figures/RStudio_screen3.png)
 
-You work in four panes:
+You work in four panes (numbered as in the screenshot):
 
 1. **Source editor** (top left): where you write scripts and R Markdown documents, i.e. code you want to keep and run more than once.
-2. **Console** (bottom left): where R runs your code, line by line, and shows the results.
-3. **Environment and History** (top right): the data and other objects you have in memory, and the commands you ran so far.
+2. **Console** (top right): where R runs your code, line by line, and shows the results.
+3. **Environment and History** (bottom left): the data and other objects you have in memory, and the commands you ran so far.
 4. **Files, Plots, Packages, Help and Viewer** (bottom right).
+
+::: info
+**Changing the pane layout**
+The layout in the screenshot puts the editor and the console side by side, which works well on a wide screen.
+In a fresh installation of RStudio, the console is at the bottom left and the environment at the top right.
+You can arrange the panes as you like:
+
+1. Open Tools → Global Options... and choose **Pane Layout** (or View → Panes → Pane Layout...).
+2. Each of the four quadrants has a dropdown menu: choose which pane goes where (Source, Console, or one of the two
+   tab groups).
+3. Below the two tab-group quadrants, tick which tabs (Environment, History, Files, Plots, Help, ...) they contain.
+4. Click OK. The new layout is used from then on.
+
+To make a pane fill the whole window for a moment, use View → Panes → Zoom Source / Zoom Console / ...;
+View → Panes → Show All Panes restores the layout.
+:::
 
 Use the console for quick calculations, to try a piece of code or to look something up.
 Use the source editor for everything that lives longer than a few minutes: analyses you want to repeat, or develop further,

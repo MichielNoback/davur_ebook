@@ -364,7 +364,7 @@ The exponent `^` has a higher precedence than the pipe, so the squares are calcu
 ```
 
 
-## Complex datatypes
+## Factors, lists and data frames
 
 ### Creating factors
 
@@ -387,7 +387,7 @@ wealth_male <- sample(x = letters[1:4],
 wealth_female <- sample(x = letters[1:4], 
                  size = 1000,
                  replace= TRUE, 
-                 prob = c(0.8, 0.15, 0.497, 0.003))
+                 prob = c(0.8, 0.15, 0.047, 0.003))
 
 wealth_labels <- c("poor", "middle class", "wealthy", "rich")
 
@@ -419,10 +419,14 @@ house_admin[1]
 **B**  
 
 ```{r house-admin-a2, eval=FALSE}
-house_admin[2]
-#OR
 house_admin$Rose
+#OR
+house_admin[[2]]
+#OR
+house_admin[["Rose"]]
 ```
+
+Note that `house_admin[2]` is not correct: single brackets return a list, which prints with `$Rose` above it.
 
 **C**  
 
@@ -485,59 +489,59 @@ mol_weight
 ### Lowry
 
 
-```{r lowry-bsa-a, eval = FALSE}
+```{r lowry-bsa-a}
 bsa_conc <- c(0,	0,	0.025,	0.025,	0.075,	0.075,	0.125,	0.125)
 ```
 
 
-```{r lowry-od-a, eval = FALSE}
+```{r lowry-od-a}
 OD750 <- c(0.063,	0.033,	0.16,	0.181,	0.346,	0.352,	0.491,	0.488)
 ```
 
 **A**  
 
-```{r lowry-dataframe-a, eval = FALSE}
+```{r lowry-dataframe-a}
 dilution <- data.frame(bsa_conc, OD750)
 ```
 
 **B**  
 
-```{r lowry-names-a, eval = FALSE}
+```{r lowry-names-a}
 names(dilution) <- c("prot_conc", "absorption")
 ```
 
 **C**  
 
-```{r lowry-new-data-a, eval = FALSE}
+```{r lowry-new-data-a}
 bsa_conc2 <- c(0.175,	0.175,	0.25,	0.25)
 OD750_2 <- c(0.597,	0.595,	0.743,	0.742)
 ```
 
 
-```{r lowry-new-df-a, eval = FALSE}
+```{r lowry-new-df-a}
 df_temp <- data.frame("prot_conc" = bsa_conc2,
                       "absorption" = OD750_2)
 ```
 
 **D**  
 
-```{r lowry-new-data-rbind-a, eval = FALSE}
+```{r lowry-new-data-rbind-a}
 dilution <- rbind(dilution, df_temp)
 ```
 
 
 **E**  
 
-```{r lowry-cbind-a, eval = FALSE}
-even <- dilution[c(T, F), ]
-odd <- dilution[c(F, T), ]
+```{r lowry-cbind-a}
+odd <- dilution[c(TRUE, FALSE), ]  # rows 1, 3, 5, ...
+even <- dilution[c(FALSE, TRUE), ] # rows 2, 4, 6, ...
 dilution_duplo <- cbind(odd, even)
 dilution_duplo
 ```
 
 **F**  
 
-```{r lowry-names-change-a, eval = FALSE}
+```{r lowry-names-change-a}
 dilution_duplo[, 3] <- NULL
 names(dilution_duplo) <- c("prot_conc", "abs1", "abs2")
 dilution_duplo
@@ -545,8 +549,8 @@ dilution_duplo
 
 **G**  
 
-```{rlowry-duplo-mean-a, eval = FALSE}
-dilution_duplo$mean <- (dilution_duplo$abs1 + dilution_duplo$abs2) / 2
+```{r lowry-duplo-mean-a}
+dilution_duplo$mean_abs <- (dilution_duplo$abs1 + dilution_duplo$abs2) / 2
 dilution_duplo
 ```
 
@@ -605,134 +609,183 @@ USArrests[USArrests$Assault < USArrests$Murder * 10, ]
 ```
 
 
+## Reading and writing data
+
 ### File reading practice
 
+For each file, the format is given first. The files without a header line get these column names:
+
+```{r file-reading-setup}
+library(readr)
+options(readr.show_col_types = FALSE) # hide the column report of each read
+column_names <- c("transcript_id", "fold_induction", "protein_id",
+                  "protein_length", "family", "location")
+```
+
+In the files with a header line, the column names contain spaces (`fold induction`) or, in the semicolon-separated files,
+start with a space (` protein length`). `trim_ws = TRUE` removes those spaces in `read_delim()`; `read_csv()` and `read_tsv()`
+do this by default. Rename the columns with `names(df) <- column_names` to make them easier to use.
 
 **File 01**  
+Format: comma-separated, comment lines with `#`, missing values `ND`.
 
-```{r file-reading-parctice-1, eval = FALSE}
-my_dir <- "data/file_reading"
-my_file <- "file01.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    comment.char = "#",
-    header = T,
-    sep = ",",
-    dec = ".",
-    na.strings = "ND",
-    as.is = c(1, 3))
+```{r file-reading-practice-01}
+df_01 <- read_csv("data/file_reading/file01.txt", comment = "#", na = "ND")
 ```
 
 **File 02**  
+Format: tab-separated, comment lines with `$`, decimal comma, missing values `?`.
 
-```{r file-reading-parctice-2, eval = FALSE}
-my_file <- "file02.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    comment.char = "$",
-    header = T,
-    sep = "\t",
-    dec = ",",
-    na.strings = "?",
-    as.is = c(1, 3)
-)
+```{r file-reading-practice-02}
+df_02 <- read_tsv("data/file_reading/file02.txt", comment = "$", na = "?",
+                   locale = locale(decimal_mark = ","))
 ```
 
 **File 03**  
+Format: semicolon-separated with decimal _points_, missing values `ND`. Not `read_csv2()`: that expects decimal commas!
 
-```{r file-reading-parctice-3, eval = FALSE}
-my_file <- "file03.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    header = T,
-    sep = ";",
-    dec = ".",
-    na.strings = "ND",
-    as.is = c(1, 3)
-)
+```{r file-reading-practice-03}
+df_03 <- read_delim("data/file_reading/file03.txt", delim = ";", na = "ND", trim_ws = TRUE)
 ```
 
 **File 04**  
+Format: tab-separated, decimal comma, missing values `no data`.
 
-```{r file-reading-parctice-4, eval = FALSE}
-my_file <- "file04.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    header = T,
-    sep = "\t",
-    dec = ",",
-    na.strings = "no data",
-    as.is = c(1, 3)
-)
+```{r file-reading-practice-04}
+df_04 <- read_tsv("data/file_reading/file04.txt", na = "no data",
+                   locale = locale(decimal_mark = ","))
 ```
 
 **File 05**  
+Format: semicolon-separated, comment lines with `#`, missing values `ND`.
 
-```{r file-reading-parctice-5, eval = FALSE}
-my_file <- "file05.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    comment.char = "#",
-    header = T,
-    sep = ";",
-    dec = ".",
-    na.strings = "ND",
-    as.is = c(1, 3)
-)
+```{r file-reading-practice-05}
+df_05 <- read_delim("data/file_reading/file05.txt", delim = ";", comment = "#", na = "ND", trim_ws = TRUE)
 ```
 
 **File 06**  
+Format: comma-separated, comment lines with `#`, missing values `-`.
 
-```{r file-reading-parctice-6, eval = FALSE}
-my_file <- "file06.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    comment.char = "#",
-    header = T,
-    sep = ",",
-    dec = ".",
-    na.strings = "-",
-    as.is = c(1, 3))
-my_data
+```{r file-reading-practice-06}
+df_06 <- read_csv("data/file_reading/file06.txt", comment = "#", na = "-")
 ```
 
 **File 07**  
+Format: semicolon-separated, comment lines with `#`, missing values `-`, **no header line**.
 
-```{r file-reading-parctice-7, eval = FALSE}
-my_file <- "file07.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    comment.char = "#",
-    header = F,
-    sep = ";",
-    dec = ".",
-    na.strings = "-",
-    as.is = c(1, 3))
+```{r file-reading-practice-07}
+df_07 <- read_delim("data/file_reading/file07.txt", delim = ";", comment = "#", na = "-",
+                     col_names = column_names)
 ```
 
 **File 08**  
+Format: semicolon-separated, comment line with `@`, missing values `ND`.
 
-```{r file-reading-parctice-8, eval = FALSE}
-my_file <- "file08.txt"
-my_path <- paste0(my_dir, "/", my_file)
-my_data <- read.table(
-    my_path,
-    comment.char = "@",
-    header = T,
-    sep = ";",
-    dec = ".",
-    na.strings = "ND",
-    as.is = c(1, 3))
+```{r file-reading-practice-08}
+df_08 <- read_delim("data/file_reading/file08.txt", delim = ";", comment = "@", na = "ND", trim_ws = TRUE)
 ```
 
-(More files, but solutions omitted.)
+**File 09**  
+Format: semicolon-separated, missing values `?`.
+
+```{r file-reading-practice-09}
+df_09 <- read_delim("data/file_reading/file09.txt", delim = ";", na = "?", trim_ws = TRUE)
+```
+
+**File 10**  
+Format: comma-separated, missing values `no data`, **no header line**.
+
+```{r file-reading-practice-10}
+df_10 <- read_csv("data/file_reading/file10.txt", na = "no data", col_names = column_names)
+```
+
+**File 11**  
+Format: semicolon-separated, missing values `-`.
+
+```{r file-reading-practice-11}
+df_11 <- read_delim("data/file_reading/file11.txt", delim = ";", na = "-", trim_ws = TRUE)
+```
+
+**File 12**  
+Format: comma-separated, missing values `-1` (a numeric code: dangerous, because it looks like a real value).
+
+```{r file-reading-practice-12}
+df_12 <- read_csv("data/file_reading/file12.txt", na = "-1")
+```
+
+**File 13**  
+Format: comma-separated, comment lines with `$`, missing values `?`, **no header line**.
+
+```{r file-reading-practice-13}
+df_13 <- read_csv("data/file_reading/file13.txt", comment = "$", na = "?", col_names = column_names)
+```
+
+**File 14**  
+Format: comma-separated, comment lines with `$`, missing values `no data`.
+
+```{r file-reading-practice-14}
+df_14 <- read_csv("data/file_reading/file14.txt", comment = "$", na = "no data")
+```
+
+**File 15**  
+Format: tab-separated, comment lines with `#`, decimal comma, missing values `?`.
+
+```{r file-reading-practice-15}
+df_15 <- read_tsv("data/file_reading/file15.txt", comment = "#", na = "?",
+                   locale = locale(decimal_mark = ","))
+```
+
+**Check all files**  
+Each data frame should have 50 rows and 6 columns, with numeric columns 2 (fold induction) and 4 (protein length):
+
+```{r file-reading-practice-check}
+all_files <- list(df_01, df_02, df_03, df_04, df_05, df_06, df_07, df_08,
+                  df_09, df_10, df_11, df_12, df_13, df_14, df_15)
+for (df in all_files) {
+  stopifnot(nrow(df) == 50, ncol(df) == 6,
+            is.numeric(df[[2]]), is.numeric(df[[4]]), nrow(problems(df)) == 0)
+}
+dplyr::glimpse(df_15)
+options(readr.show_col_types = NULL) # back to the default
+```
+
+### Round trip
+
+**A**  
+
+```{r round-trip-a}
+dose_response <- read_delim("data/dose_response.txt", delim = ";",
+                            col_types = cols(patient = col_character(),
+                                             sex = col_factor()))
+```
+
+**B**  
+
+```{r round-trip-b}
+csv_file <- tempfile(fileext = ".csv") # or e.g. "results/dose_response.csv"
+write_csv(dose_response, csv_file)
+dose_response_csv <- read_csv(csv_file, show_col_types = FALSE)
+dplyr::glimpse(dose_response_csv)
+```
+
+The types are not all the same: a text file stores no column types, so `read_csv()` guesses them again.
+`sex` comes back as a character column instead of a factor (the levels and their order are lost).
+The patient IDs stay text, because `write_csv()` writes them as `001` and readr keeps values with leading zeros as text;
+`read.csv()` would have turned them into the numbers 1, 2, 3.
+
+**C**  
+
+```{r round-trip-c}
+rds_file <- tempfile(fileext = ".rds")
+saveRDS(dose_response, rds_file)
+dose_response_rds <- readRDS(rds_file)
+dplyr::glimpse(dose_response_rds)
+identical(dose_response, dose_response_rds)
+```
+
+An `.rds` file restores the object exactly, including column types and factor levels. Use it for your own
+intermediate results. Use a csv file to share data with other people or software, and to archive data:
+it can be opened by any program, now and in the future.
 
 
 ## Basics of the `ggplot2` package

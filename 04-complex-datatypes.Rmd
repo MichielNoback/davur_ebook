@@ -1,504 +1,416 @@
-# Complex Datatypes and File Reading {#complex-datatypes}
+# Factors, Lists and Data Frames {#complex-datatypes}
 
-```{r setup-ch-03, include=FALSE}
-library(dplyr)
-library(ggplot2)
-```
+::: info
+**In this chapter you will learn**
 
-
-## Factors: Nominal & Ordinal scales
-
-Although factors are not actually a complex datatype but very much one of the five base types in R, I saved them because they have some more complex and sometimes puzzling behaviour. 
-
-:::definitions
-Factors represent different discrete levels of a variable - the _nominal_ and _ordinal_ scales known from statistics. 
+- what factors are, and how to use them for nominal and ordinal data;
+- how to set the order and the labels of factor levels;
+- how to create lists and select their elements with `[ ]`, `[[ ]]` and `$`;
+- how to create and inspect data frames;
+- how to select columns and rows of a data frame, also with a condition;
+- how to add, change, rename and remove columns, and combine data frames;
+- how to sort vectors and data frames.
 :::
 
-For instance:  
+The atomic vectors of chapter \@ref(basic-r) hold a single type of data. Real datasets combine several types
+(a patient ID, a sex, an age, a measurement), and use categories such as "treated/untreated". This chapter introduces
+the data structures for that: factors, lists and, most important of all, data frames.
 
-- eye color (brown, blue, green)
-- weight class (underweight, normal, obese)
-- autism spectrum (none, minimal, heavy) 
+## Factors {#factors}
 
+::: definitions
+A **_factor_** represents a categorical variable: a variable with a fixed set of possible values, its **_levels_**.
+Factors are used for the _nominal_ and _ordinal_ measurement scales from statistics.
+:::
 
-#### Factor creation {-}
+- **_Nominal_** variables have no order, for example eye color (brown, blue, green) or treatment (control, drug A, drug B).
+- **_Ordinal_** variables have an order, but no distance between the levels, for example a weight class
+  (underweight, normal, overweight, obese) or a pain score (none, mild, moderate, severe).
 
-Factors are used to represent data in nominal and ordinal scales. **_Nominal_** has no order (e.g. eye color). **_Ordinal_** has order (e.g. autism spectrum), but can not be calculated with, other than ordering from high to low. No _distance_ is defined between separate levels. The following functions are used to create factors:
+Under the hood, a factor is an integer vector in which each number refers to one of the levels.
+That makes factors efficient, but it also explains some surprising behaviour, as you will see.
 
-- `factor()`: constructor function, from factor, character, numeric or logical 
-- `as.factor()`: coercion function, from factor, character, numeric or logical 
-- `cut()`: conversion function from numeric vector
+### Creating factors {#factor-creation}
 
-So what is the difference between `factor()` and `as.factor()`? Function `as.factor()` is a _wrapper_ for `factor()`. The difference lies in behaviour when the input is a factor itself: `factor` will omit unused levels. Besides this, `as.factor()` does not specify the arguments for labels and levels.
+Create a factor with `factor()`, or convert an existing vector with `as.factor()`:
 
-```{r, results='hold'}
-x <- factor(c("a", "b"), levels = c("a", "b", "c"))
-x
-factor(x)
-as.factor(x)
-```
-
-Suppose you have surveyed the eye color of your class room and found these values
-
-```{r eye-color-1, tidy=FALSE}
+```{r eye-color-1}
 eye_colors <- c("green", "blue", "brown", "brown", "blue",
-    "brown", "brown", "brown", "blue", "brown", "green",
-    "brown", "brown", "blue", "blue", "brown")
+                "brown", "brown", "brown", "blue", "brown", "green",
+                "brown", "brown", "blue", "blue", "brown")
+eye_colors_f <- factor(eye_colors)
+eye_colors_f
+levels(eye_colors_f)
+nlevels(eye_colors_f)
 ```
 
-Next you would like to plot or tabulate these findings. Simply plotting gives an error:
+`table()` counts how often each level occurs:
 
-```{r eye-color-2, error=TRUE, out.width='80%', fig.asp=.75, fig.align='center', results='hold'}
-plot(eye_colors)
+```{r eye-color-2}
+table(eye_colors_f)
 ```
 
-However, plotting a character vector converted to a factor is easy
+Factors are the natural way to represent groups in a plot.
+Here is a preview of a bar chart made with the `ggplot2` package, which you will learn in chapter \@ref(ggplot2):
 
-```{r eye-color-3, out.width='80%', fig.asp=.75, fig.align='center'}
-eye_colors <- as.factor(eye_colors)
-plot(eye_colors)
+```{r eye-color-3, out.width = '70%', fig.asp = 0.6, fig.align = 'center'}
+library(ggplot2)
+ggplot(data = data.frame(eye_color = eye_colors_f),
+       mapping = aes(x = eye_color)) +
+  geom_bar()
 ```
 
-Factors are also really easy to tabulate and filter
+### Levels, labels and order {#factor-levels}
 
-```{r eye_-olor-4}
-table(eye_colors)
-sum(eye_colors == "blue")
+By default, the levels are sorted alphabetically (or numerically, for numbers). That is rarely the order you want.
+Use the `levels =` argument to set the order; it is used in tables, plots and model output.
+Values that are not among the levels become `NA`, and levels that do not occur in the data are kept:
+
+```{r class-sizes-1}
+class_sizes <- c("big", "small", "huge", "huge", "small", "big", "small", "big")
+class_sizes_f <- factor(class_sizes, levels = c("small", "normal", "big", "huge"))
+table(class_sizes_f)
 ```
 
-#### Levels, Labels and Ordering {-}
+With `labels =` you give the levels other names, for example to turn codes into readable text.
+The labels are matched to the levels in the same order:
 
-When working with ordinal scales, defining the order of the factors (levels) is crucial. By default, R uses the _natural ordering_ which means it will stick to either numerical (`numeric`, `integer` and `logical`) or alphabetical ordering (`character`). When you want a different ordering you need to specify this. You can even define missing levels, as shown in the following example.
-
-```{r class-sizes-1, out.width='80%', fig.asp=.75, fig.align='center'}
-classSizes <- factor(c("big", "small", "huge", "huge", 
-    "small","big","small","big"),
-    levels = c("small", "normal", "big", "huge"),
-    ordered = TRUE) #make it an ordinal scale!
-plot(classSizes)
+```{r factor-labels}
+pain <- c(0, 2, 1, 3, 2, 2, 0, 1)
+pain_f <- factor(pain,
+                 levels = c(0, 1, 2, 3),
+                 labels = c("none", "mild", "moderate", "severe"))
+pain_f
 ```
 
-When you have factor, you can do a -limited- set of calulations with it. However, comparators only work with ordinal scale. As with all equality tests, `sum()` works as well:
+To make an **ordinal** factor, add `ordered = TRUE`. Ordered factors can be compared with `<` and `>`:
 
 ```{r class-sizes-2}
-classSizes < "big" ## only with in Ordinal scale
-sum(classSizes == "huge") 
+pain_ord <- factor(pain,
+                   levels = c(0, 1, 2, 3),
+                   labels = c("none", "mild", "moderate", "severe"),
+                   ordered = TRUE)
+pain_ord
+pain_ord >= "moderate"
+sum(pain_ord >= "moderate")
 ```
 
-#### Convert existing factors {-}
+For an unordered factor, such a comparison gives `NA` with a warning, because the levels have no order.
 
-When you already have an unordered factor, you can make it ordered by using the function `ordered()` together with a fvector specifying the levels.
+Two more useful functions:
 
-```{r class-sizes-3}
-classSizes <- factor(c("big", "small", "huge", "huge",
-    "small", "big", "small", "big"))
-classSizes <- ordered(classSizes,
-                    levels = c("small", "big", "huge"))
-classSizes
+- `droplevels()` removes levels that do not occur (anymore), for example after a selection;
+- `factor(x)` on an existing factor does the same; `as.factor(x)` leaves an existing factor unchanged.
+
+```{r droplevels-demo}
+droplevels(class_sizes_f)
 ```
 
-#### When calculations get corrupted {-}
+### Factors with numbers: a pitfall {#factor-pitfall}
 
-Especially when a factor consists of numeric levels, calculations can get your mind screwed big time: 
+A factor is not a number, even when its levels look like numbers. Arithmetic does not work,
+and `as.numeric()` gives the internal level codes, _not_ the values:
 
-```{r calc-on-factor-error}
-x <- factor(c(3, 4, 5, 4))
-x + 1
-as.integer(x) + 1
-as.integer(levels(x)) + 1
+```{r calc-on-factor-error, warning = TRUE}
+doses <- factor(c(10, 50, 100, 50))
+doses + 1
+as.numeric(doses)                  # the level codes 1, 3, 2, 3!
+as.numeric(as.character(doses))    # the actual values
 ```
 
-The only way to get the numbers back with numeric factors is by using this trick
+Convert to character first, then to numeric. Better still: only make a factor of numbers when you really need categories.
 
-```{r}
-x
-as.integer(levels(x))[x]
-```
+### Factors in practice {#factors-in-practice}
 
-But this makes for really unintelligible code so try to prevent this at all costs!
+You will see factors all the time, for groups like diet, treatment or genotype.
+The built-in dataset `ChickWeight` (the weights of chicks on four diets) has a factor column `Diet`,
+so ggplot automatically makes one box per diet:
 
-#### The power of factors {-}
-
-Factors are used all the time e.g. for defining treated/untreated. That's why R knows how to deal with them so well:
-
-```{r factor-plotting, out.width='80%', fig.asp=.75, fig.align='center'}
-with(ChickWeight, plot(weight ~ Diet))
-```
-
-You will see many many examples of factors in the subsequent chapters of this ebook.
-
-But it's time to switch to a better plotting platform. Here is the same plot with the `ggplot2` library:
-
-```{r factor-plotting-ggplot, out.width='80%', fig.asp=.75, fig.align='center'}
+```{r factor-plotting-ggplot, out.width = '70%', fig.asp = 0.6, fig.align = 'center'}
 ggplot(data = ChickWeight,
        mapping = aes(x = Diet, y = weight, fill = Diet)) +
   geom_boxplot() +
+  labs(x = "Diet", y = "Weight (g)") +
   theme(legend.position = "none")
 ```
 
-From here on, I will only use the base R plotting system for quick-and-dirty visualizations, just like you should.
-
-
-## Lists
-
-:::definitions
-A list is an **_ordered collection of objects_**. These objects can be of any type: vectors (also of different types), dataframes, lists.
+::: attention
+Data files are read in as character columns, not factors (chapter \@ref(data-io)).
+Convert a column to a factor yourself with `factor()` when you need a specific level order or labels.
 :::
 
-#### List creation {-}
+## Lists {#lists}
 
-Create a list with or without element names:  
+::: definitions
+A **_list_** is an ordered collection of elements that can each be of any type and length:
+vectors of different types, data frames, or other lists.
+:::
 
-- `list(element1, element2, ...)`  
-- `list(name1 = element1, name2 = element2, ...)`
+Lists are used whenever results of different shapes belong together. For instance, many statistical functions
+(such as `t.test()` and `lm()`) return a list with all their results.
 
-Without names:
+### Creating lists {#list-creation}
 
-```{r list-action1, results='hold'}
-x <- c(2, 3, 1);  y <- c("foo", "bar")
-l <- list(x, y)
-l
-```
-
-With names:
+Create a list with `list()`, preferably with a name for each element:
 
 ```{r list-named-elements-1}
-x <- c(2, 3, 1)
-y <- c("foo", "bar")
-l <- list("numbers" = x, "words" = y)
-l
+patient <- list(id = "P007",
+                age = 54,
+                medication = c("metformin", "lisinopril"),
+                visits = c(2023, 2024, 2026))
+patient
 ```
 
-This is the preferred way to create and use them because it gives you more and easier ways to access its elements and it makes for much more reradable code. That's why you will only see lists with named elements from here on.
+`str()` gives a compact overview of the structure of any R object; for a list it shows each element on one line:
 
-#### Making selections on lists {-}
-
-Accessing named elements can be done in three ways:
-
-- By index, within double or single brackets: `[[<index>]]` or `[<index>]`
-- By name of the element, within double or single brackets: `[[<name>]]` or `[<name>]`
-- By name of the element, using the dollar sign on the list name: `$<name>`
-
-Here are all three:
-
-```{r list-named-elements-2, results='hold'}
-l[[2]]        # index
-l[["words"]]  # name of element with double brackets
-l$words       # name of element with dollar sign
+```{r list-str}
+str(patient)
 ```
 
-:::attention
-Single bracket selection on a list returns a list; double brackets and `$` return a vector.
+### Selecting from lists {#list-selection}
+
+There are three ways to get at the elements of a list:
+
+| Notation | Returns | Example |
+|----------|---------|---------|
+| `[[index]]` or `[["name"]]` | the element itself | `patient[[3]]`, `patient[["medication"]]` |
+| `$name` | the element itself | `patient$medication` |
+| `[index]` or `["name"]` | a (shorter) **list** containing the element(s) | `patient[3]`, `patient[c("id", "age")]` |
+
+```{r list-named-elements-2}
+patient$medication       # the vector
+patient[["medication"]]  # the same
+patient["medication"]    # a list with one element
+```
+
+::: attention
+Single brackets `[ ]` on a list return a list; double brackets `[[ ]]` and `$` return the element itself.
+Use single brackets to select several elements: `patient[c("id", "age")]`.
 :::
 
-```{r list-brackets-1, results='hold'}
-l[2]
-l[[2]]
-l$words
+Selections can be **_chained_**: first select the element, then select within it.
+
+```{r list-action2}
+patient$medication[2]
+patient[["visits"]][1]
 ```
 
-In R, selections are often **_chained_**. In the following example the second vector element of the second list element is selected.
-
-```{r list-action2, results = 'hold'}
-l
-l[[2]][2] 
-```
-
-When you need multiple elements of a list, use **_single brackets_**. Remember: single brackets return a list; that's why you need single brackets here.
-
-```{r list-vector-indexing}
-l[c(1,2,1)]
-```
-
-Accessing named elements has its limitations. You can not use a variable in combination with the dollar sign selector.
+The `$` notation only works with a literal name. When the name is stored in a variable, use double brackets:
 
 ```{r list-named-elements-3}
-select <- "words"
-l[[select]] ## OK
-l$select ##fails - no element with name "select"
+field <- "age"
+patient[[field]]   # OK: the element called "age"
+patient$field      # NULL: there is no element called "field"
 ```
 
-Chaining of selectors can become awkward, as this example demonstrates.
+Change, add or remove elements with an assignment; assigning `NULL` removes an element:
 
-```{r list-brackets-2}
-l[2]["words"][1]$words  ## mind****
+```{r list-modify}
+patient$age <- 55           # change
+patient$smoker <- FALSE     # add
+patient$visits <- NULL      # remove
+str(patient)
 ```
 
+## Data frames {#data-frames}
 
-## Dataframes
-
-:::definitions
-A dataframe is an **_ordered collection of vectors_**. These vectors can have _differing types_ but must have _equal lengths_.
+::: definitions
+A **_data frame_** is a list of vectors (the **_columns_**) that all have the **same length**.
+Each column has a single type, but different columns can have different types.
 :::
 
-A dataframe is very similar to the square grid-like structures you have probably worked with in Excel. Variables are in columns in which all elements are of the same type. Examples (observations) are in rows - they _can_ have differing types.
+A data frame looks like a spreadsheet: each column is a variable and each row is an observation (a patient, a sample,
+a measurement). It is the most important data structure for data analysis in R.
 
-Dataframes can be constructed using the `data.frame()` function in the same way as the `list` function:  
-`data.frame(column1 = vector1, column2 = vector2, ...)` 
+### Creating data frames {#data-frame-creation}
 
-Here is a first example.
+Most of the time, data frames are read from a file (chapter \@ref(data-io)). You can also create one with `data.frame()`,
+in the same way as a list:
 
-```{r data-frame-1, tidy=FALSE}
-geneNames <- c("P53","BRCA1","VAMP1", "FHIT")
-sig <- c(TRUE, TRUE, FALSE, FALSE)
-meanExp <- c(4.5, 7.3, 5.4, 2.4)
-genes <- data.frame(
-    "name" = geneNames,  
-    "significant" = sig,  
-    "expression" = meanExp)  
+```{r data-frame-1}
+genes <- data.frame(name = c("TP53", "BRCA1", "VAMP1", "FHIT"),
+                    significant = c(TRUE, TRUE, FALSE, FALSE),
+                    expression = c(4.5, 7.3, 5.4, 2.4))
 genes
 ```
 
-By wrapping this dataframe in a more modern variant of `data.frame`, the `tibble`, you can see the structure: each column has a single datatype but rows can have differing types for neighboring fields.
+The tidyverse uses a modern variant of the data frame: the **_tibble_**. A tibble is a data frame
+that prints more compactly, shows the type of each column and never prints more rows than fit on the screen.
+Functions from the tidyverse (such as `readr::read_csv()`) return tibbles; they work everywhere a data frame works.
 
 ```{r df-to-tibble}
-dplyr::as_tibble(genes)
+tibble::as_tibble(genes)
 ```
 
+### Inspecting data frames {#data-frame-inspection}
 
-### Importing dataframes using `read.table()`
+Always look at your data before you analyse it. These functions help, here shown on the built-in dataset `airquality`
+(daily air quality measurements in New York, May to September 1973):
 
-Usually your data comes from file, loaded into memory as a `data.frame`. The most common data transfer- and storage format is text. The text file will have column separators that can be any of a wide range of characters called **_delimiters_**, but tab- or comma-delimited fields are most common.  
+| Function | Shows |
+|----------|-------|
+| `head(df)`, `tail(df)` | the first or last 6 rows |
+| `str(df)` | the structure: dimensions, and type and first values of each column |
+| `dplyr::glimpse(df)` | the same as `str()`, in tidyverse style |
+| `summary(df)` | a summary of each column: minimum, quartiles, mean, maximum, number of `NA`s |
+| `dim(df)`, `nrow(df)`, `ncol(df)` | the number of rows and/or columns |
+| `names(df)` (or `colnames(df)`) | the column names |
+| `View(df)` | the data as a spreadsheet in RStudio (interactive use only) |
 
-Here is an example dataset in a file (see [whale_selenium.txt](data/whale_selenium.txt)) where the separator is a space character:
-
-    whale liver.Se tooth.Se  
-    1 6.23 140.16  
-    2 6.79 133.32  
-    3 7.92 135.34  
-    ...  
-    19 41.23 206.30  
-    20 45.47 141.31  
-
-To load this data into an R session you can use the function `read.table()`. Let's try
-
-```{r data-frame-io1}
-whale_selenium <- read.table("data/whale_selenium.txt")
-head(whale_selenium) # first rows
-str(whale_selenium) # structure
+```{r data-frame-inspect}
+head(airquality, n = 4)
+str(airquality)
+summary(airquality)
 ```
 
-That is not entirely correct: all columns are imported as a factor while obviously they should be numeric. The cause of this is that, when loading the data,  
+### Selecting columns {#column-selection}
 
-- there is no special consideration for the header line
-- the separator is assumed to be a space
-- the decimal is assumed to be a dot "."
+Because a data frame is a list of columns, the list selections work too:
 
-(and some more assumptions)
-
-Therefore, to read a file correctly, you have to specify its format in every detail. in this case,  
-
-- the first line is a header with column names
-- the first column contains the row names
-
-Here is a new attempt with some **_format specifications_**:
-
-
-```{r data-frame-io2}
-whale_selenium <- read.table(
-    file = "data/whale_selenium.txt",
-    header = TRUE,
-    row.names = 1)
+```{r column-selection}
+genes$name               # a vector
+genes[["expression"]]    # a vector
+genes["expression"]      # a data frame with one column
 ```
 
-Before proceeding with your data, you should always perform some checks. Several helper methods exist for this purpose:
+### Selecting rows and columns: `[row, column]` {#row-col-selection}
 
-- `head()` shows you the first `n` lines
-- `str()` gives you a structure description: what types have the columns and what dimension does the data frame have?
-- `summary()` gives you a 6-number sumary of the data
+A data frame has two dimensions, so you can select with two indices, separated by a comma: `df[rows, columns]`.
+Each of them can be
 
-```{r data-frame-inspect, prompt = TRUE}
-head(whale_selenium, n=4) 
-str(whale_selenium) 
-summary(whale_selenium) 
+- positions (numbers): `genes[2, 3]`, `genes[1:2, ]`;
+- names (for columns): `genes[, c("name", "expression")]`;
+- a logical vector: `genes[c(TRUE, FALSE, TRUE, FALSE), ]`;
+- empty, which means "all": `genes[2, ]` is the whole second row.
+
+```{r data-frame2}
+genes[2, 1]                      # row 2, column 1
+genes[2, ]                       # row 2, all columns
+genes[1:2, c("name", "expression")] # rows 1 and 2, two columns
+genes[, 3]                       # column 3, as a vector
 ```
 
-### File I/O in detail
+When the result is a single column, R returns a vector instead of a data frame.
+Use `drop = FALSE` to keep a data frame:
 
-Whatever the contents of a file, you always need to address (some of) these questions:
-
-- Are there comment lines at the top?
-- Is there a header line with column names?
-- What is the column separator?
-- Are there quotes around character data?
-- How are missing values encoded?
-- How are numeric values encoded?
-- Are there dates (a special challenge)
-- What is the type in each column?
-    - character / numeric / factor / date-time
-
-
-#### Some `read.table()` arguments {-}
-
-| arg              | specifies          | example           | 
-|------------------|--------------------|-------------------| 
-| **sep**          | field separator    | sep = ":"         | 
-| **header**       | is there a header  | header = F        | 
-| **dec**          | decimal format     | dec = ","         | 
-| **comment.char** | comment line start | comment.char = "" | 
-| **na.strings**   | NA value           | na.strings = "-"  | 
-| **as.is**        | load as character  | as.is = c(1,4)    | 
-| **stringsAsFactors** | load strings as factors | stringsAsFactors = F |
-
-
-#### The data reading workflow {-}
-
-Always apply this sequence of steps and repeat until you are satisfied with the result:
-
-1. `read.table()` with arguments that seem OK
-2. Check the result at least with `str()` and `head()` and verify that the columns have the correct data type.
-    - Factors where numeric expected indicate missed "NA" values!
-3. Adjust the read.table parameters
-4. Rinse and repeat
-
-
-### Simple dataframe manipulations
-
-There are various other helper methods the you can use to inspect the contents and nature of your dataframe columns and rows:
-
-- `dim()` gives the rows and columns
-- `ncol()` gives the number of columns
-- `nrow()` gives the number of rows
-- `names()` gives the column names (synonym to `colnames()`)
-- `rownames()` gives the row names
-
-But visualizing your data speaks more than a thousand words of course.
-
-
-```{r data-frame-io3, out.width='80%', fig.asp=.75, fig.align='center'}
-ggplot(data = whale_selenium,
-       mapping = aes(x = liver.Se, y = tooth.Se)) +
-  geom_point() +
-  geom_smooth(method = "lm", formula = "y~x", se = F) +
-  xlab("Liver Selenium") +
-  ylab("Tooth Selenium")
-  
+```{r drop-false}
+genes[, 3, drop = FALSE]
 ```
 
+### Selecting rows with a condition {#conditional-rows}
 
-#### Changing column names {-}
+The most common selection is: _all rows that meet a condition_. Just like with vectors (section \@ref(logical-indexing)),
+you put a logical vector in the row position:
 
-Sometimes the existing column names are not convenient to work with (unclear, too long etc.). In that case it may be a good idea to change the column names. To do this you can use either `names()` or `colnames()`.
+```{r conditional-rows}
+genes[genes$expression > 5, ]
+genes[genes$significant & genes$expression > 5, "name"]
+```
+
+`genes$expression > 5` gives one `TRUE` or `FALSE` per row; only the `TRUE` rows are kept.
+Don't forget the comma: without it, R would select _columns_.
+
+With missing values, the condition is `NA` for some rows, and those rows show up as rows full of `NA`s.
+Exclude them explicitly:
+
+```{r conditional-rows-na}
+hot_days <- airquality[airquality$Temp > 90 & !is.na(airquality$Ozone), ]
+nrow(hot_days)
+head(hot_days, n = 3)
+```
+
+In chapter \@ref(dplyr), you will learn `dplyr::filter()` and `dplyr::select()`, which make these selections
+easier to write and read.
+
+### Adding, changing and removing columns {#changing-columns}
+
+Assign a vector to a new column name to add a column; assign to an existing name to change it.
+Assigning `NULL` removes a column:
+
+```{r add-columns}
+genes$expression_log2 <- log2(genes$expression)   # add a column
+genes$name <- tolower(genes$name)                 # change a column
+genes$significant <- NULL                         # remove a column
+genes
+```
+
+The new column must have one value per row, or a single value that is recycled.
+
+To rename columns, assign new names to `names()`; to rename a single column, combine it with a selection:
 
 ```{r rename-columns}
-names(whale_selenium) <- c("liver", "tooth")
-head(whale_selenium, n=2)
-##or
-colnames(whale_selenium) <- c("pancreas", "colon")
-head(whale_selenium, n=2)
+names(genes)[names(genes) == "expression_log2"] <- "log2_expr"
+names(genes)
 ```
 
-```{r rename-cols, echo = FALSE, results = "hide"}
-colnames(whale_selenium) <- c("liver", "tooth")
+### Combining data frames {#combining-data-frames}
+
+`rbind()` adds rows; the column names of both data frames must be the same.
+`cbind()` puts columns side by side; the number of rows must be the same.
+
+```{r add-rows1}
+batch_1 <- data.frame(sample = c("S1", "S2"), od = c(0.31, 0.45))
+batch_2 <- data.frame(sample = c("S3", "S4", "S5"), od = c(0.29, 0.52, 0.48))
+all_samples <- rbind(batch_1, batch_2)
+all_samples
+cbind(all_samples, batch = c(1, 1, 2, 2, 2))
 ```
 
+Combining data frames on a shared key column (a "join") is covered in chapter \@ref(dplyr).
 
-#### Adding columns {-}
+## Sorting {#sorting}
 
-You can add a single column by simply specifying its name and the value(s) to be attached.
+`sort()` returns the values of a vector in sorted order; `decreasing = TRUE` sorts from high to low.
+`rev()` reverses a vector.
 
-```{r add_columns}
-## add simulated stomach data
-whale_selenium$stomach <- rnorm(nrow(whale_selenium), 42, 6) 
-head(whale_selenium, n=2)
+```{r sort-demo}
+x <- c(4, 9, 1, 7)
+sort(x)
+sort(x, decreasing = TRUE)
 ```
 
-Alternatively, use `cbind`. It is a bit more versatile because you can add multiple columns at once.
+To sort a data frame, you need `order()`. It does not return the sorted values, but the **positions** of the values in
+sorted order. Use that as the row selection:
 
-```{r add-columns2}
-cbind(whale_selenium, "brain" = c(1, 0)) #cycled values!
+```{r order-demo}
+order(x)                 # position of the smallest value first
+x[order(x)]              # the same as sort(x)
+airquality_sorted <- airquality[order(airquality$Temp, decreasing = TRUE), ]
+head(airquality_sorted, n = 3)
 ```
 
+Give `order()` more than one column to break ties: `airquality[order(airquality$Month, -airquality$Temp), ]` sorts
+by month, and within each month from hot to cold (the minus reverses a numeric column).
+Missing values are put last.
 
-#### Adding rows: `rbind()` {-}
+## Key points {#complex-datatypes-key-points}
 
-Adding rows to a dataframe is similar. There is however a constraint: the column names of both dataframes need to match for this operation to succeed.
-
-```{r add_rows1}
-my_data1 <- data.frame(colA = 1:3, colB = c("a", "b", "c"))
-my_data2 <- data.frame(colA = 4:5, colB = c("d", "e"))
-my_data_complete <- rbind(my_data1, my_data2)
-my_data_complete
-```
-
-
-### Selections on dataframes
-
-Making selections on dataframes is not very surprising when you already know how to do it with vectors and lists. There is only one extension. The fact that it is a square grid-like structure makes it possible to add an extra way of making selections: combining rows and column selections as subgrids. This section extensively reviews all means of making selections.
-
-This is a summary:  
-
-- Select a single column using `$` will return a vector
-- Selecting with double brackets `[[<name>]]` or `[[<index>]]` will return a vector
-- Selecting with single brackets `[<name>]` or `[<index>]` will return a dataframe
-- Selecting with row-and-column coordinates `[row_selection, col_selection]` returns either a vector or a dataframe, depending on the selection made. Here, `row_selection` and `col_selection` can be 
-    - a numerical vector of length 1 or more
-    - a logical vector of length 1 or more
-    - empty (to select all rows/columns)
-    
-Here follow a few examples.
-
-```{r data-frame2, prompt = TRUE}
-genes[2,1] 		    #row 2, column 1
-genes[2, 1:2]     #row 2, columns 1 and 2
-genes[2, c(1, 3)] #row 2, column 1 and 3
-genes$name 	      #column "name"
-genes[, c("name", "expression")]	#columns "name" and "expression", all rows
-genes[, 1:2] 	    #columns 1 and 2, all rows
-genes[1:2, ]      #row 1 and 2, all columns
-```
-
-As with vectors and lists, R will cycle selectors, and you can select an element as often as you want.
-
-```{r data_frame4}
-genes[c(T, F), 1]	#every uneven row, column 1
-genes[c(1, 1, 1, 2), ]	#three times row 1 and row 2
-```
-
-A dataframe is much like a list, but not entirely equal:
-
-```{r data-frame5}
-genes[["name"]] ## select column w. double brackets
-class(genes) ## it is NOT a list though
-str(genes)
-```
-
-:::attention
-A dataframe can usually be treated as if it was a list, but a list can rarely be treated as a dataframe.
+::: definitions
+- A **factor** stores categories; set the order with `levels =`, rename with `labels =`, and make an ordinal scale with
+  `ordered = TRUE`. Count with `table()`. Convert numeric factors back with `as.numeric(as.character(x))`.
+- A **list** holds elements of any type and length. `[[ ]]` and `$` return an element; `[ ]` returns a list.
+- A **data frame** is a list of equal-length columns; a **tibble** is the tidyverse version.
+  Inspect it with `head()`, `str()`/`glimpse()`, `summary()`, `dim()` and `names()`.
+- Select with `df[rows, columns]`; rows with a condition: `df[df$x > 5, ]` (mind the comma and `NA`s).
+  `drop = FALSE` keeps a one-column result a data frame.
+- Add or change a column with `df$new <- ...`, remove it with `df$col <- NULL`; combine data frames with `rbind()`/`cbind()`.
+- `sort()` sorts a vector; `df[order(df$x), ]` sorts a data frame.
 :::
 
+### Function reference {#complex-datatypes-reference}
 
-#### Selections with `subset()` {-}
-
-:::info
-This section is optional; we are going to proceed with the `dplyr` package that makes these operations easier.
-:::
-
-Function `subset()` can serve as alternative to "bracket-based" selections (`[ , ]`).
-You can use `subset()` to make both **column** and **row selections**. Here, using `subset = `, the rows are selected for which Solar.R is available using the `is.na()` function.
-
-```{r subset-demo-1}
-head(subset(airquality, subset = !is.na(Solar.R)))
-```
-
-Note that you don't even need to use quotes for column names.
-
-Select columns only with the `select = ` argument.
-
-```{r subset-demo-2}
-head(subset(airquality, select = c(Ozone, Solar.R)))
-```
-
-Of course, you can combine row and colum selection:
-
-```{r subset-demo-3}
-head(subset(airquality, 
-            subset = !is.na(Solar.R), 
-            select = c(Ozone, Solar.R)))
-# shorthand notation
-#subset(airquality, Day == 1, select = -Temp)
-```
-
-`subset()` can be used more sophisticated; however we are going to see `subset()` on steroids in the next course: the functions in package `dplyr`.
-
-
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `factor()` | create a factor | `factor(x, levels = c("low", "high"))` |
+| `levels()`, `nlevels()` | the levels, the number of levels | `levels(f)` |
+| `table()` | count per level (or per combination) | `table(f)` |
+| `droplevels()` | remove unused levels | `droplevels(f)` |
+| `list()` | create a list | `list(a = 1:3, b = "x")` |
+| `str()` | structure of any object | `str(df)` |
+| `data.frame()`, `tibble::tibble()` | create a data frame / tibble | `data.frame(x = 1:3, y = c("a", "b", "c"))` |
+| `head()`, `tail()`, `summary()`, `dplyr::glimpse()` | inspect | `head(df, n = 10)` |
+| `nrow()`, `ncol()`, `dim()`, `names()` | size and column names | `nrow(df)` |
+| `df$col`, `df[["col"]]` | a column as a vector | `df$age` |
+| `df[rows, cols]` | select rows and columns | `df[df$age > 50, c("id", "age")]` |
+| `rbind()`, `cbind()` | add rows / columns | `rbind(df1, df2)` |
+| `sort()`, `order()`, `rev()` | sort | `df[order(df$age, decreasing = TRUE), ]` |

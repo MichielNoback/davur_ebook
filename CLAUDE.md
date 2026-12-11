@@ -17,8 +17,9 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Resume here (last session 2026-12-11)
-Steps "Data", "index + ch. 2" and "ch. 3" are done (REVISION_PLAN Log, 2026-12-11; shot list for new screenshots is there).
-**Next:** review of ch. 4 (Complex datatypes & file reading), step 1 of the chapter workflow.
+Steps "Data", "index + ch. 2", "ch. 3" and "ch. 4 + new I/O chapter 04b" are done (REVISION_PLAN Log, 2026-12-11;
+shot list for new screenshots is there).
+**Next:** review of ch. 5 (ggplot2 basics), step 1 of the chapter workflow.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -48,6 +49,8 @@ Decided 2026-12-11:
 - **Code style**: tidyverse style guide (`1:5`, `TRUE`/`FALSE` never `T`/`F`, `<-`, snake_case, no `prompt = TRUE`),
   applied per chapter when it is revised.
 - **Pipe**: first introduced at the end of ch. 3 (section `#pipe-intro`); later chapters may use it freely.
+- **File I/O**: one chapter, `04b-reading-writing-data.Rmd` (`#data-io`): readr first, base R alongside, readxl, write,
+  saveRDS, ggsave, project-relative paths. Ch. 6 no longer has I/O sections.
 - **Base R graphics**: appendix `92-appendix-base-graphics.Rmd` (`#base-graphics`), a trimmed reference.
 
 ## Chapter status
@@ -58,7 +61,8 @@ Decided 2026-12-11:
 | index.Rmd | Getting started | **done 2026-12-11** (screenshots pending, see shot list) |
 | 02-toolbox.Rmd | The toolbox | **done 2026-12-11** (screenshots pending, see shot list) |
 | 03-R-basics.Rmd | Basic R | **done 2026-12-11** |
-| 04-complex-datatypes.Rmd | Complex datatypes & file reading | not started |
+| 04-complex-datatypes.Rmd | Factors, lists & data frames | **done 2026-12-11** |
+| 04b-reading-writing-data.Rmd | Reading and writing data (new) | **done 2026-12-11** |
 | 05-ggplot-first.Rmd | ggplot2 basics | not started |
 | 06-build-in-functions.Rmd | Built-in functions | not started |
 | 07-flow-control-scripting.Rmd | Flow control & scripting | not started |

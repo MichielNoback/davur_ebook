@@ -1,6 +1,6 @@
 file,folder,title,description,kind,source,used_in
-whale_selenium.txt,book,Whale selenium,Selenium concentration in liver and teeth of 20 whales (space-separated).,real,Classic teaching dataset,Complex datatypes; exercise Whale selenium
-dose_response.txt,book,Dose-response,"Response of 40 patients to three doses (10, 50, 100 mg) of a drug, with sex and age; one column per dose.",fictitious,data-raw/generate_book_data.R,ggplot2 basics; tidyr; dplyr
+whale_selenium.txt,book,Whale selenium,Selenium concentration in liver and teeth of 20 whales (space-separated).,real,Classic teaching dataset,Reading and writing data; exercise Whale selenium
+dose_response.txt,book,Dose-response,"Response of 40 patients to three doses (10, 50, 100 mg) of a drug, with sex and age; one column per dose.",fictitious,data-raw/generate_book_data.R,Reading and writing data; ggplot2 basics; tidyr; dplyr; exercise Round trip
 measles_cases_by_month.csv,book,Measles cases,"Monthly measles cases per country, 2012-2025; one row per country and year, one column per month.",real,"WHO Immunization Data portal, provisional data (downloaded 2026-12); data-raw/measles_rubella.R",tidyr
 rubella_cases_by_month.csv,book,Rubella cases,"Monthly rubella cases per country, 2012-2025; same layout as the measles file.",real,"WHO Immunization Data portal, provisional data (downloaded 2026-12); data-raw/measles_rubella.R",tidyr
 time_series_drug_test.txt,book,Drug test time series,Response of 12 subjects (4 controls) measured 4 times a day for 4 days around the end of summer time (Oct 2025); one missing value.,fictitious,data-raw/generate_book_data.R,Date-time
@@ -25,8 +25,8 @@ untidy1.csv,book,Untidy 1,Creatine and calcium values of 4 patients in one value
 untidy2.csv,book,Untidy 2,Creatine at two time points in separate columns.,fictitious,,Exercise Small examples (tidyr)
 untidy3.csv,book,Untidy 3,Well-being scores of three ape species under four conditions; two variables in the column names; a comment line.,fictitious,,Exercise Small examples (tidyr)
 untidy4.csv,book,Untidy 4,"Lab values of 6 patients: sex and age in one column, units inside the values.",fictitious,data-raw/generate_book_data.R,Exercise Small examples (tidyr)
-untidy5.csv,book,Untidy 5,Plant heights per treatment and week in column names; decimal commas.,fictitious,data-raw/generate_book_data.R,Exercise Small examples (tidyr)
-file_reading/file01.txt,book,File reading practice (15 files),Simulated gene-array data in 15 differently formatted files: file01.txt to file15.txt in folder file_reading.,fictitious,,Exercise File reading practice
+untidy5.csv,book,Untidy 5,Plant heights per treatment and week in column names; decimal commas.,fictitious,data-raw/generate_book_data.R,Reading and writing data; exercise Small examples (tidyr)
+file_reading/file01.txt,book,File reading practice (15 files),Simulated gene-array data in 15 differently formatted files: file01.txt to file15.txt in folder file_reading.,fictitious,,Exercise File reading practice (Reading and writing data)
 operators.txt,book,R operators,Table of R operators and their purpose (used to print a table).,reference,,Basic R
 geom_functions.txt,book,ggplot2 geoms,Table of some geom functions (used to print a table).,reference,,ggplot2 basics
 ggplot2_elements.txt,book,ggplot2 elements,Table of the building blocks of a ggplot (used to print a table).,reference,,ggplot2 basics

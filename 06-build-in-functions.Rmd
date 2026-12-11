@@ -255,16 +255,6 @@ Note that in the first example the last value (10) becomes NA because 10 is excl
 When working with large datasets it may be useful to free some memory once in a while (i.e. intermediate results). Use `ls()` to see what is in memory; use `rm()` to delete single or several items: `rm(genes)`, `rm(x, y, z)` and clear all by typing `rm(list = ls())`
 
 
-### File system operations {-}
-
-Several functions exist for working with the file system:  
-
-- `getwd()` returns the current working directory.
-- `setwd(</path/to/folder>)` sets the current working directory.
-- `dir()`, `dir(path)` lists the contents of the current directory, or of `path`.
-- A `path` can be defined as `"E:\\emile\\datasets"` (Windows) or, on Linux/Mac using relative paths `"~/datasets"` or absolute paths `"/home/emile/datasets"`. 
-
-
 ### Glueing character elements: `paste()` {-}
 
 Use `paste()` to combine elements into a string
@@ -292,47 +282,7 @@ with(airquality, {
 Local variables such as `mdl` will not end up in the global environment. 
 
 
-### Writing data to file {-}
+### Files: reading, writing and saving {-}
 
-To write a data frame, matrix or vector to file, use `write.table(myData, file="file.csv")`. Standard is a comma-separated file with both column- and row names, unless otherwise specified:  
-
-- `col.names = F`
-- `row.names = F`
-- `sep = ";"`
-- `sep = "\t" # tab-separated`
-
-### Saving R objects to file {-}
-
-Use the `save()` function to write R objects to file for later use.
-This is especially handy with intermediate results in long-running analysis workflows.
-
-```{r save-obejcts-to-file, eval = FALSE}
-x <- stats::runif(20)
-y <- list(a = 1, b = TRUE, c = "oops")
-save(x, y, file = "xy.RData")
-```
-
-
-### Writing a plot to file {-}
-
-Use one of the functions `png()`, `jpeg()`, `tiff()`, or `bmp()` for these specific file types. They have widely differing properties, especially with respect to file size.  
-Use `width` and `height` to specify size. Default unit is pixels. Use other unit: `units = "mm"`
-
-```{r writing-plot-to-file, eval = FALSE}
-png("/path/to/your/file.png",
-    width = 700, height = 350, units = "mm")
-plot(cars)
-dev.off() # don't forget this one!
-```
-
-A ggplot figure can be written to file like this:
-
-```{r writing-ggplot-to-file, eval = FALSE}
-png("myplot.png")
-myplot <- ggplot(mtcars, aes(wt, mpg)) + 
-  geom_point()
-print(myplot)
-dev.off()
-```
-
-
+Working with files and folders, reading and writing data files, saving R objects and saving plots
+are all covered in chapter \@ref(data-io).

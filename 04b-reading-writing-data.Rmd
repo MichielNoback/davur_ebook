@@ -1,0 +1,336 @@
+# Reading and Writing Data {#data-io}
+
+::: info
+**In this chapter you will learn**
+
+- how R finds files: the working directory, RStudio projects and relative paths;
+- which questions to answer before you read a data file;
+- how to read text files with the `readr` functions `read_csv()`, `read_delim()` and friends, and how to control
+  separators, decimal marks, missing values, comment lines and column types;
+- the base R equivalents: `read.table()`, `read.csv()` and `read.delim()`;
+- how to read Excel files with `readxl`;
+- how to write data frames to file, save R objects, and save plots.
+:::
+
+```{r data-io-setup, include = FALSE}
+library(readr)
+library(readxl)
+library(ggplot2)
+```
+
+## Files and paths {#files-paths}
+
+### The working directory {#working-directory}
+
+When you give R a file name, it looks for it in the **_working directory_**, unless you give a full path.
+
+- `getwd()` shows the current working directory.
+- `list.files()` (or `dir()`) lists the files in the working directory; `list.files("data")` those in the folder `data`.
+- `file.exists("data/whale_selenium.txt")` checks whether a file is there.
+
+A path to a file is either
+
+- **absolute**: from the root of the file system, like `"C:/Users/emile/davur/data/whales.txt"` (Windows) or
+  `"/Users/emile/davur/data/whales.txt"` (Mac). It only works on that one computer.
+- **relative**: from the working directory, like `"data/whales.txt"`. Works on every computer with the same folder
+  layout.
+
+Always use relative paths, with forward slashes `/` (they also work on Windows).
+
+### Work in an RStudio project {#rstudio-projects}
+
+The easiest way to get the working directory right is an **_RStudio project_**: a folder with a `.Rproj` file
+(create one with File → New Project...). When you open the project, the working directory is set to the project folder.
+Put your data in a subfolder `data/`, and read it with paths like `"data/whales.txt"`.
+
+When you knit an R Markdown document, the working directory is the folder _of the document_.
+So keep your `.Rmd` files in the project folder, next to the `data/` folder.
+
+::: attention
+Don't use `setwd("C:/Users/...")` in scripts or R Markdown documents: the path only exists on your own computer,
+so your code breaks for anyone else (including your teacher). Use an RStudio project and relative paths instead.
+:::
+
+## Before you read a data file {#before-reading}
+
+Most data you will work with is stored in text files, with one row per line and the columns separated by a
+**_delimiter_**: a comma, semicolon, tab or space. Before you read such a file, open it in RStudio
+(click it in the Files pane, then "View File") or look at the first lines with `readLines()`:
+
+```{r readlines-demo}
+readLines("data/whale_selenium.txt", n = 4)
+```
+
+Then answer these questions:
+
+| Question | Examples | readr argument |
+|----------|----------|----------------|
+| What is the column separator? | `,` `;` tab, space | `delim =`, or choose the function |
+| Is there a header line with column names? | | `col_names =` |
+| Are there comment or other lines to skip at the top? | `# exported by ...` | `comment =`, `skip =` |
+| What is the decimal mark? | `3.14` or `3,14` | `locale = locale(decimal_mark = ",")` |
+| How are missing values written? | empty, `NA`, `-`, `ND`, `-99` | `na =` |
+| Are text values between quotes? | `"brown, light"` | `quote =` |
+| What type should each column have? | IDs like `001` must stay text | `col_types =` |
+
+## Reading text files with readr {#readr}
+
+The `readr` package (part of the tidyverse) has one function per common file format.
+They all return a tibble (section \@ref(data-frame-creation)).
+
+| Function | Separator | Decimal mark |
+|----------|-----------|--------------|
+| `read_csv()` | comma `,` | `.` |
+| `read_csv2()` | semicolon `;` | `,` (the European csv format) |
+| `read_tsv()` | tab | `.` |
+| `read_delim(delim = ...)` | anything you specify | `.`, unless set with `locale =` |
+
+### A first file {#readr-first}
+
+The file `data/whale_selenium.txt` holds the selenium concentrations in the liver and teeth of 20 whales,
+separated by spaces:
+
+```{r read-whales}
+whales <- read_delim("data/whale_selenium.txt", delim = " ")
+whales
+```
+
+readr reports the separator it used and the type it guessed for each column (`dbl` is a double, numeric; `chr` is
+character). Check them: are numbers numbers, and is text text? Add `show_col_types = FALSE` to hide this report once you
+are satisfied.
+
+### Specifying column types {#col-types}
+
+readr guesses the type of each column from its first 1000 rows. In `data/dose_response.txt`, the patient IDs are
+written as `001`, `002`, ...:
+
+```{r read-dose-guess}
+dose_response <- read_delim("data/dose_response.txt", delim = ";", show_col_types = FALSE)
+head(dose_response, n = 3)
+```
+
+readr recognizes that values with leading zeros are codes, not numbers, and keeps them as text.
+(Base R's `read.table()`, section \@ref(read-table), would read them as the numbers 1, 2, 3.)
+But `sex` is read as character, while it is a categorical variable. Specify the type of a column with `col_types =`;
+the columns you don't mention are still guessed:
+
+```{r read-dose-types}
+dose_response <- read_delim("data/dose_response.txt", delim = ";",
+                            col_types = cols(patient = col_character(),
+                                             sex = col_factor(levels = c("f", "m"))))
+head(dose_response, n = 3)
+```
+
+Specifying the types is also a check: when a value doesn't fit the type, readr warns you (see `problems()`).
+
+The column functions are `col_character()`, `col_double()`, `col_integer()`, `col_logical()`, `col_factor()`,
+`col_date()` and `col_skip()` (leave the column out). As a short form, use one letter per column:
+`col_types = "cfiddd"` (character, factor, integer, double, double, double).
+
+### Decimal commas {#decimal-comma}
+
+Files from software with Dutch, German or French settings often use a semicolon as separator and a comma as decimal
+mark. `read_csv2()` reads them:
+
+```{r read-csv2}
+plants <- read_csv2("data/untidy5.csv", show_col_types = FALSE)
+plants
+```
+
+For other combinations, set the decimal mark explicitly, for example a tab-separated file with decimal commas:
+`read_tsv(file, locale = locale(decimal_mark = ","))`.
+
+::: attention
+`read_csv2()` assumes a decimal _comma_. When a semicolon-separated file uses decimal _points_, use
+`read_delim(file, delim = ";")` instead: `read_csv2()` would turn `75.1` into `751`!
+:::
+
+### Missing values, comments and headers {#readr-na}
+
+By default, readr treats empty fields and `NA` as missing. Other codes must be given with `na =`.
+The next examples read literal text instead of a file (wrapped in `I()`), so you can see the file contents and the
+result together:
+
+```{r readr-na}
+read_csv(I("sample,od\nS1,0.31\nS2,-\nS3,ND\nS4,0.52"),
+         na = c("", "NA", "-", "ND"), show_col_types = FALSE)
+```
+
+Lines starting with a comment character are skipped with `comment =`; any fixed number of lines at the top with
+`skip =`. When the file has no header line, give the column names yourself:
+
+```{r readr-comment}
+read_csv(I("# plate reader export, 2026-11-04\nS1,0.31\nS2,0.45"),
+         comment = "#", col_names = c("sample", "od"), show_col_types = FALSE)
+```
+
+Some more useful arguments: `n_max =` reads only the first rows (for a quick look at a big file);
+`trim_ws = TRUE` removes spaces around values (the default in `read_csv()`, but not in `read_delim()`).
+
+### Check the result {#check-import}
+
+After reading a file, always check the result:
+
+1. Are the number of rows and columns what you expected (`dim()`)?
+2. Does every column have the right type (`glimpse()`, `str()`)? A numeric column read as character usually means an
+   unrecognized missing-value code or a wrong decimal mark. `problems()` lists values readr could not parse.
+3. Do the values make sense (`summary()`), and are the missing values recognized?
+4. A quick plot often reveals problems at once.
+
+Adjust the arguments and read again until everything is right.
+
+```{r check-import}
+dplyr::glimpse(whales)
+summary(whales)
+```
+
+```{r whales-plot, out.width = '70%', fig.asp = 0.6, fig.align = 'center'}
+ggplot(data = whales, mapping = aes(x = liver.Se, y = tooth.Se)) +
+  geom_point() +
+  labs(x = "Selenium in liver (µg/g)", y = "Selenium in teeth (µg/g)")
+```
+
+### Column names with spaces {#nonsyntactic-names}
+
+readr keeps column names exactly as they are in the file, even with spaces or other special characters
+(`fold induction`, `%GC`). Such names must be written between backticks in R code: `` df$`fold induction` ``.
+Rename them right after reading, for instance with `names(df) <- c(...)` (or `dplyr::rename()`, chapter \@ref(dplyr)).
+
+## Reading text files with base R {#read-table}
+
+Base R has its own family of reading functions, which return a plain data frame. You will see them in a lot of
+existing code. `read.table()` is the general function; the others are `read.table()` with different defaults:
+
+| Function | Separator | Decimal | Header |
+|----------|-----------|---------|--------|
+| `read.table()` | any white space | `.` | `header = FALSE` |
+| `read.csv()` | `,` | `.` | `header = TRUE` |
+| `read.csv2()` | `;` | `,` | `header = TRUE` |
+| `read.delim()` | tab | `.` | `header = TRUE` |
+
+```{r read-table-whales}
+whales_df <- read.table("data/whale_selenium.txt", header = TRUE)
+head(whales_df, n = 3)
+```
+
+The arguments have different names than in readr:
+
+| What | readr | base R |
+|------|-------|--------|
+| separator | `delim = ";"` | `sep = ";"` |
+| header line | `col_names = TRUE` (default) | `header = TRUE` |
+| decimal mark | `locale = locale(decimal_mark = ",")` | `dec = ","` |
+| missing values | `na = c("", "NA", "-")` | `na.strings = c("NA", "-")` |
+| comment lines | `comment = "#"` | `comment.char = "#"` |
+| lines to skip | `skip = 3` | `skip = 3` |
+| column types | `col_types = cols(id = col_character())` | `colClasses = c(id = "character")` |
+| result | tibble | data frame |
+
+Two differences to be aware of:
+
+- base R makes column names "syntactic": `fold induction` becomes `fold.induction`;
+- `read.table()` uses `#` as comment character by default, which cuts off any value that contains a `#`.
+
+::: info
+In R versions before 4.0, the base functions converted all text columns to factors (`stringsAsFactors = TRUE`).
+In older code you will often see `stringsAsFactors = FALSE` to prevent that; it is the default now.
+:::
+
+## Reading Excel files {#readxl}
+
+The `readxl` package (installed with the tidyverse, but loaded separately with `library(readxl)`) reads `.xlsx` and
+`.xls` files. `excel_sheets()` lists the sheets in a workbook, and `read_excel()` reads one of them.
+readxl comes with some example files; `readxl_example()` gives their location:
+
+```{r readxl-demo}
+xl_file <- readxl_example("datasets.xlsx")
+excel_sheets(xl_file)
+quakes_xl <- read_excel(xl_file, sheet = "quakes")
+head(quakes_xl, n = 3)
+```
+
+Useful arguments of `read_excel()`: `sheet =` (name or number), `range = "B3:F40"` (only part of the sheet),
+`skip =`, `na =` and `col_types =`.
+
+::: attention
+Excel sheets made by people often contain merged cells, several tables on one sheet, colors that carry meaning,
+or notes in the cells next to the data. Check the imported data even more carefully than with text files,
+and use `range =` to read only the table you need.
+:::
+
+## Writing data to file {#write-data}
+
+To write a data frame to a text file, use `write_csv()` or `write_tsv()` from readr:
+
+```{r write-csv-demo, eval = FALSE}
+write_csv(whales, "results/whales_clean.csv")
+write_tsv(whales, "results/whales_clean.txt")
+```
+
+Missing values are written as `NA`; change that with `na = ""`. The folder (`results/` here) must exist;
+create it with `dir.create("results")`.
+
+The base R equivalents are `write.csv()` and `write.table()`. They also write the row names as an extra,
+nameless first column; you almost never want that, so add `row.names = FALSE`:
+
+```{r write-csv-base-demo, eval = FALSE}
+write.csv(whales, "results/whales_clean.csv", row.names = FALSE)
+write.table(whales, "results/whales_clean.txt", sep = "\t", row.names = FALSE, quote = FALSE)
+```
+
+Note that `write.table()` separates columns by a _space_ unless you specify `sep =`.
+
+## Saving R objects {#save-objects}
+
+Text files are the best format for sharing data. For your own intermediate results, for instance after a long
+calculation, you can also save the R object itself. It is restored exactly, including column types and factor levels.
+
+`saveRDS()` saves a single object; `readRDS()` reads it back under any name you like:
+
+```{r save-rds-demo}
+rds_file <- tempfile(fileext = ".rds") # in a real project: "results/whales.rds"
+saveRDS(whales, rds_file)
+whales_copy <- readRDS(rds_file)
+identical(whales, whales_copy)
+```
+
+`save()` writes several objects to an `.RData` file, and `load()` restores them under their original names:
+`save(whales, dose_response, file = "results/data.RData")`. Because `load()` silently overwrites existing variables
+with the same names, `saveRDS()` is usually the better choice.
+
+## Saving plots {#save-plots}
+
+In R Markdown, plots end up in the output document. To save a plot as a separate file, use `ggsave()`.
+Without a plot argument, it saves the last plot you made; the file type follows from the extension
+(`.png`, `.pdf`, `.svg`, `.jpg`, `.tiff`):
+
+```{r ggsave-demo, eval = FALSE}
+whale_plot <- ggplot(data = whales, mapping = aes(x = liver.Se, y = tooth.Se)) +
+  geom_point()
+ggsave("results/whales.png", plot = whale_plot, width = 15, height = 10, units = "cm", dpi = 300)
+```
+
+Specify the size (`width`, `height` and `units`) explicitly, so the text in the plot has the same size every time.
+Use `dpi = 300` or higher for print, or a vector format (`.pdf`, `.svg`) that stays sharp at any size.
+
+Base R plots are saved by opening a file "device", drawing the plot and closing the device again:
+
+```{r save-base-plot-demo, eval = FALSE}
+png("results/whales_base.png", width = 15, height = 10, units = "cm", res = 300)
+plot(whales$liver.Se, whales$tooth.Se)
+dev.off() # closes the file; don't forget it
+```
+
+## Key points {#data-io-key-points}
+
+::: definitions
+- Work in an RStudio project and use relative paths like `"data/file.csv"`; never use `setwd()` in your code.
+- Look at a file before reading it: separator, header, comment lines, decimal mark, missing-value codes, column types.
+- readr: `read_csv()` (`,`), `read_csv2()` (`;` and decimal comma), `read_tsv()` (tab), `read_delim(delim = )`.
+  Key arguments: `na =`, `comment =`, `skip =`, `col_names =`, `col_types =`, `locale = locale(decimal_mark = ",")`.
+- Base R: `read.table()`, `read.csv()`, `read.csv2()`, `read.delim()` with `sep =`, `header =`, `dec =`, `na.strings =`.
+- Excel: `readxl::read_excel(file, sheet = , range = )`; list the sheets with `excel_sheets()`.
+- Always check the result with `glimpse()`/`str()`, `summary()` and a plot.
+- Write with `write_csv()` (base: `write.csv(..., row.names = FALSE)`); save objects with `saveRDS()`/`readRDS()`;
+  save plots with `ggsave(file, width = , height = , units = )`.
+:::

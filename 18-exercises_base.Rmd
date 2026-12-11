@@ -309,7 +309,7 @@ Use the pipe to calculate the mean of the squares of the numbers 1 to 10.
 
 
 
-## Complex datatypes
+## Factors, lists and data frames
 
 
 ### Creating factors
@@ -330,7 +330,7 @@ and these possible levels:
 Create a factor from this data where the levels have order.
 
 **B** [&#10059;&#10059;]  
-Given this simulated data set of wealth distribution. The letters represent the following labels: "a" = "poor", "b" = "middle class", "c" = "wealthy" and "c" = "rich":
+Given this simulated data set of wealth distribution. The letters represent the following labels: "a" = "poor", "b" = "middle class", "c" = "wealthy" and "d" = "rich":
 
 ```{r wealth-sim-q, eval = FALSE}
 set.seed(1234)
@@ -341,7 +341,7 @@ wealth_male <- sample(x = letters[1:4],
 wealth_female <- sample(x = letters[1:4], 
                  size = 1000,
                  replace= TRUE, 
-                 prob = c(0.8, 0.15, 0.497, 0.003))
+                 prob = c(0.8, 0.15, 0.047, 0.003))
 ```
 
 First study the code that generates this data. You are allowed to modify it to your world view :-).  
@@ -440,7 +440,7 @@ $Rose$rent
 
 Almost all programming languages know the (hash)map / dictionary data structure storing so-called "key-and-value" pairs. They make it possible to "look up" the value belonging to a "key". That is where the term dictionary comes from. A dictionary holds keys (the words) and their meaning (values). R does not have a dictionary type but you could make a dict-like structure using a **_vector with named elements_**. Here follows an example.
 
-If I wanted to create and use a DNA codon translation table, and use it to translate a piece of DNA, I could do something like what is shown below (there are only 4 of the 64 codons included to keep it simple). See if you can figure out what is going on there
+If I wanted to create and use a DNA codon translation table, and use it to translate a piece of DNA, I could do something like what is shown below (there are only 4 of the 64 codons included to keep it simple). See if you can figure out what is going on there. The `for` loop repeats the code between the curly braces for every value of `i`; loops are explained in chapter \@ref(flow-control). `substr(x, start, stop)` takes a part of a text.
 
 
 ```{r named-vector-q1}
@@ -540,7 +540,7 @@ The build in dataset named `islands` is a named numeric vector holding the areas
 
 **A** [&#10059;&#10059;]  
 
-Convert it into a dataframe named `islands_df` with two columns: `Island` and `Surface`. If the resulting dataframe has rownames you should remove these. So this is not correct:
+Convert it into a dataframe named `islands_df` with two columns: `Island` and `Area`. If the resulting dataframe has rownames you should remove these. So this is not correct:
 ```
 > islands_df
                            Island  Area
@@ -562,7 +562,7 @@ but this is:
 
 **B** [&#10059;&#10059;]  
 
-Use the function `order()` to select the top 3 landmasses.
+Use the function `order()` to select the 3 largest landmasses (section \@ref(sorting)).
 
 
 ### USArrests 
@@ -587,17 +587,13 @@ Select the row with the highest Rape rate.
 **C** [&#10059;&#10059;]  
 Select the row(s) where the Assault rate is less than ten times the Murder rate.
 
-**D** [&#10059;&#10059;]  
-Convert the `UrbanPop` column into a factor, `UrbanPop_f` and attach it to the dataframe. 
-Use these cutoffs: "low": < 60; "mid": 60 <= 80; "high": >= 80.
-
-Next, tabulate this split.
-
+## Reading and writing data
 
 ### File reading practice
 **Level: &#10059;&#10059;**  
 
-The files in folder `data/file_reading` (see the Datasets appendix for download links) contain some (simulated) gene-array data. The dataset contains a selection of induced transcripts after some stimulus. The columns represent:  
+The 15 files `file01.txt` to `file15.txt` contain the same kind of (simulated) gene-array data, each in a different format.
+The dataset contains a selection of induced transcripts after some stimulus. The columns represent:  
 
 - the mRNA entry  
 - fold induction after some stimulus  
@@ -606,29 +602,40 @@ The files in folder `data/file_reading` (see the Datasets appendix for download 
 - the protein family the protein belongs to  
 - the predicted cellular localization  
 
-Whatever the contents of a file, you always need to address (some of) these questions:
+Download the files and put them in a folder `data/file_reading` of your RStudio project:
+[file01](data/file_reading/file01.txt), [file02](data/file_reading/file02.txt), [file03](data/file_reading/file03.txt),
+[file04](data/file_reading/file04.txt), [file05](data/file_reading/file05.txt), [file06](data/file_reading/file06.txt),
+[file07](data/file_reading/file07.txt), [file08](data/file_reading/file08.txt), [file09](data/file_reading/file09.txt),
+[file10](data/file_reading/file10.txt), [file11](data/file_reading/file11.txt), [file12](data/file_reading/file12.txt),
+[file13](data/file_reading/file13.txt), [file14](data/file_reading/file14.txt), [file15](data/file_reading/file15.txt).
 
-- Are there comment lines at the top?  
-- Is there a header line with column names?  
-- What is the column separator?  
-- Are there quotes around character data?  
-- How are missing values encoded?  
-- How are numeric values encoded?  
-- What is the type in each column?  
+Read each file into a data frame with the readr functions of section \@ref(readr).
+First look at the file, and answer the questions of section \@ref(before-reading).
+A file is read correctly when the result has 50 rows and 6 columns, the fold induction and protein length are numeric,
+and all missing values are `NA`. Check this with `glimpse()` and `summary()`.
 
-Also: read the help for the `read.table` function carefully.
-
-
-Read the contents of each file in the `file_reading` directory into a dataframe object and assign it to the variable name `df`. There are 15 different files to practice your file loading skills.
-
-Put the files in a folder `data/file_reading` of your RStudio project and start like this:
+Start like this, and replace the file number and the function as needed:
 
 ```{r read-file-reading-practice, eval = FALSE}
-read.table(file = "data/file_reading/file01.txt",
-           #more arguments
-           )
+library(readr)
+df <- read_csv("data/file_reading/file01.txt",
+               #more arguments
+               )
 ```
-Replace the file number as needed.
+
+### Round trip
+**Level: &#10059;&#10059;**  
+
+**A**  
+Read `data/dose_response.txt` (section \@ref(col-types)) with the patient IDs as text and `sex` as a factor.
+
+**B**  
+Write the data frame to a csv file with `write_csv()`, and read that file back with `read_csv()`.
+Are the column types the same as in A? Explain.
+
+**C**  
+Now save the data frame of A with `saveRDS()` and read it back with `readRDS()`. Compare the column types again.
+What is the advantage of this format, and when would you use a csv file instead?
 
 
 ## Basics of the `ggplot2` package
