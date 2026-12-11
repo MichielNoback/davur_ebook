@@ -1198,218 +1198,310 @@ formatC(1234567.891, format = "f", digits = 2, big.mark = ",")
 
 ## Flow control and scripting
 
+### Conditions and loops
+
+#### Body temperature {-}
+
+```{r sol-fc-temperature}
+temp <- 37.5
+if (is.na(temp)) {
+  print("unknown")
+} else if (temp < 35) {
+  print("hypothermia")
+} else if (temp < 37.5) {
+  print("normal")
+} else if (temp < 40) {
+  print("fever")
+} else {
+  print("hyperpyrexia")
+}
+```
+
+Without the `is.na()` test, `temp <- NA` gives the error "missing value where TRUE/FALSE needed". The `NA` test must
+come first.
+
+#### Running total {-}
+
+```{r sol-fc-running-total}
+doses <- c(50, 50, 75, 0, 100, 50)
+total <- numeric(length(doses))
+running <- 0
+for (i in seq_along(doses)) {
+  running <- running + doses[i]
+  total[i] <- running
+}
+total
+cumsum(doses)
+```
+
+#### Skip and stop {-}
+
+```{r sol-fc-skip-stop}
+readings <- c(7.1, 7.3, NA, 7.0, 8.9, 7.2)
+for (i in seq_along(readings)) {
+  if (is.na(readings[i])) {
+    next
+  }
+  if (readings[i] > 8.5) {
+    print(paste("Reading above 8.5 at position", i))
+    break
+  }
+  print(readings[i])
+}
+```
+
+#### Drug elimination {-}
+
+```{r sol-fc-elimination}
+concentration <- 80
+hours <- 0
+while (concentration >= 2) {
+  concentration <- concentration * 0.85
+  hours <- hours + 1
+}
+hours
+concentration
+```
+
 ### Illegal reproductions
 
 #### The mean {-}
 
-```{r, eval = FALSE}
-my_mean <- function(x) {
-        sum(x, na.rm = T) / length(x)
+```{r sol-fc-mean}
+my_mean <- function(x, na.rm = FALSE) {
+  if (na.rm) {
+    x <- x[!is.na(x)]
+  }
+  sum(x) / length(x)
 }
-``` 
+my_mean(airquality$Ozone)
+my_mean(airquality$Ozone, na.rm = TRUE)
+mean(airquality$Ozone, na.rm = TRUE)
+```
+
+Note that the NA values must be removed *before* `length()` is used: `sum(x, na.rm = TRUE) / length(x)` divides by
+the wrong number.
 
 #### Standard deviation {-}
 
-```{r, eval = FALSE}
+```{r sol-fc-sd}
 my_sd <- function(x) {
-        sqrt(sum((x - mean(x))^2)/(length(x)-1))
+  deviations <- x - mean(x)
+  sqrt(sum(deviations^2) / (length(x) - 1))
 }
+my_sd(women$weight)
+sd(women$weight)
 ```
 
 #### Maximum {-}
 
-```{r, eval = FALSE}
-set.seed(123) 
-my_nums <- sample(10000, 1000)
+```{r sol-fc-max}
 my_max <- function(x) {
-    max_val <- 0
-    for (i in my_nums) {
-        if (i > max_val) {
-            max_val = i
-        }
+  max_value <- x[1] # start with the first element, not with 0
+  for (value in x) {
+    if (value > max_value) {
+      max_value <- value
     }
-    return(max_val)
+  }
+  max_value
 }
+set.seed(123)
+my_nums <- sample(10000, 1000)
+my_max(my_nums)
+max(my_nums)
+my_max(c(-5, -2, -9))
 ```
 
+Starting with `max_value <- 0` gives the wrong answer for a vector with only negative numbers.
+Also note that the loop uses the argument `x`, not the global variable `my_nums`.
 
-#### Median {-}     
+#### Median {-}
 
-```{r, eval = FALSE}
+```{r sol-fc-median}
 my_median <- function(x) {
-        sorted <- sort(x)
-        if(length(x) %% 2 == 1) {
-                #uneven length
-                my_median <- sorted[ceiling(length(x)/2)]
-        } else {
-                my_median <- (sorted[length(x)/2] + sorted[(length(x)/2)+1]) / 2
-        }
-        return(my_median)
+  sorted <- sort(x) # sort() also drops NA values
+  n <- length(sorted)
+  middle <- n %/% 2
+  if (n %% 2 == 1) {
+    sorted[middle + 1]
+  } else {
+    (sorted[middle] + sorted[middle + 1]) / 2
+  }
 }
+my_median(c(5, 1, 3))
+my_median(c(5, 1, 3, 8))
+median(c(5, 1, 3, 8))
 ```
 
-
-### Various other functions  
-
+### Various other functions
 
 #### Find match locations {-}
 
-```{r, eval = FALSE}
+```{r sol-fc-where-is-it}
 where_is_it <- function(x, look_for) {
-    found <- integer(0)
-    for (i in 1:length(x)) {
-        elmnt <- x[i]
-        if (elmnt == look_for) {
-            found <- c(found, i)
-        }
+  found <- integer(0)
+  for (i in seq_along(x)) {
+    if (x[i] == look_for) {
+      found <- c(found, i)
     }
-    return(found)
+  }
+  found
 }
 x <- c("Pro", "Glu", "Lys", "Pro", "Ser")
 where_is_it(x, "Pro")
-##expected:
-#[1] 1 4
+which(x == "Pro")
 ```
-
-
 
 #### Odd and even {-}
 
-```{r, eval = FALSE}
+```{r sol-fc-odd-even}
 count_odd_even <- function(x) {
-    evens <- sum(x %% 2 == 0)
-    odds <- sum(x %% 2 == 1)
-    #OR, more efficient
-    #odds <- length(x) - evens
-    tmp <- c(even = evens, odd = odds)
-    return(tmp)
+  evens <- sum(x %% 2 == 0)
+  c(even = evens, odd = length(x) - evens)
 }
-count_odd_even(c(1,2,3,4,5,5))
+count_odd_even(c(1, 2, 3, 4, 5, 5))
 ```
-
 
 #### Add column compared to mean {-}
 
-```{r, eval = FALSE}
-add_compared_to_mean <- function (df, name) {
-    if (! is.data.frame(df)) {
-        stop(paste0("'", df, "' is not a dataframe."))
-    }
-    if(! name %in% colnames(df)) {
-        stop(paste0("'", name, "' is not an existing column."))
-    }
-    if(! is.numeric(df[, name])) {
-        stop(paste0("'", name, " is not a numeric column."))
-    }
-    the_col <- df[, name]
-    tmp <- ifelse(the_col > mean(the_col), "greater", "less")
-    df$compared_to_mean <- tmp
-    return(df)
+```{r sol-fc-compared-to-mean, error = TRUE}
+add_compared_to_mean <- function(df, name) {
+  if (!is.data.frame(df)) {
+    stop("df is not a data frame")
+  }
+  if (!name %in% names(df)) {
+    stop("'", name, "' is not an existing column")
+  }
+  values <- df[[name]] # [[ ]] gives a vector, also for a tibble
+  if (!is.numeric(values)) {
+    stop("'", name, "' is not a numeric column")
+  }
+  df$compared_to_mean <- ifelse(values > mean(values, na.rm = TRUE), "greater", "less")
+  df
 }
 my_df <- data.frame(a = c(2, 4, 2, 3, 4, 3, 1, 5), b = rep(c("x", "y"), 4))
 add_compared_to_mean(my_df, "a")
+add_compared_to_mean(my_df, "b")
+add_compared_to_mean(my_df, "c")
 ```
 
-
+For a tibble, `df[, name]` gives a one-column tibble instead of a vector; `df[[name]]` works for both.
 
 #### Interquantile ranges {-}
 
-```{r, eval = FALSE}
+```{r sol-fc-interquantile, error = TRUE}
 interquantile_range <- function(x, lower = 0, upper = 1) {
-  if (! is.numeric(x) | 
-      ! is.numeric(lower) |
-      ! is.numeric(upper)) {
+  if (!is.numeric(x) || !is.numeric(lower) || !is.numeric(upper)) {
     stop("all three arguments should be numeric")
   }
-  lower_val <- quantile(x, probs = lower)
-  upper_val <- quantile(x, probs = upper)
-  tmp <- upper_val - lower_val
-  #a named vector is always nice, for acces but also for display purposes
-  names(tmp) <- paste0(lower*100, "-", upper*100, "%")
-  tmp
+  if (lower < 0 || upper > 1 || lower > upper) {
+    stop("lower and upper should lie between 0 and 1, with lower <= upper")
+  }
+  quantiles <- quantile(x, probs = c(lower, upper), na.rm = TRUE)
+  result <- quantiles[2] - quantiles[1]
+  # a named result is nice for display
+  names(result) <- paste0(lower * 100, "-", upper * 100, "%")
+  result
 }
+set.seed(42)
 tst <- rnorm(1000)
-interquantile_range(tst) # 0 to 1
+interquantile_range(tst)             # 0 to 1
 interquantile_range(tst, 0.25, 0.75) # custom
-#interquantile_range("foo") # error!
+IQR(tst)
+interquantile_range("foo")
 ```
-
 
 #### Vector distance {-}
 
-```{r vector-distance, eval = FALSE}
+```{r sol-fc-distance, error = TRUE}
 distance <- function(p, q) {
-    if (! is.numeric(p) | ! is.numeric(q)) {
-        stop("non-numeric vectors passed")
-    }
-    if (length(p) != length(q)) {
-        stop("vectors have unequal length")
-    }
-    sqrt(sum((p - q)^2))
+  if (!is.numeric(p) || !is.numeric(q)) {
+    stop("non-numeric vectors passed")
+  }
+  if (length(p) != length(q)) {
+    stop("vectors have unequal length")
+  }
+  sqrt(sum((p - q)^2))
 }
+distance(c(0, 0), c(3, 4))
+distance(c(0, 0), c(3, 4, 5))
 ```
-
 
 #### Other distance measures {-}
 
-
-```{r other-distance-measures, eval = FALSE}
-my_distance <- function(p, q, method = "euclidean") {
-  if (! (is.numeric(p) & is.numeric(q))) {
-    stop("One or both of the vectors is not numeric")
+```{r sol-fc-other-distance, error = TRUE}
+distance <- function(p, q, method = "euclidean") {
+  if (!is.numeric(p) || !is.numeric(q)) {
+    stop("one or both of the vectors is not numeric")
   }
   if (length(p) != length(q)) {
-    stop("Vectors are not of equal length")
+    stop("vectors are not of equal length")
   }
-  if (method == "euclidean") {
-    return(sqrt(sum((p - q)^2)))
-  }
-  else if (method == "manhattan") {
-    return(sum(abs(p-q)))
-  }
-  else {
-    stop(paste0("Method not found: ", method))
-  }
+  switch(method,
+    euclidean = sqrt(sum((p - q)^2)),
+    manhattan = sum(abs(p - q)),
+    pearson = 1 - cor(p, q),
+    stop("unknown method: ", method)
+  )
 }
-my_distance(c(0,0,0), c(1, 1, 1))
+distance(c(1, 2, 3), c(2, 4, 7))
+distance(c(1, 2, 3), c(2, 4, 7), method = "manhattan")
+distance(c(1, 2, 3), c(2, 4, 7), method = "pearson")
+distance(c(1, 2, 3), c(2, 4, 7), method = "cosine")
 ```
-
 
 #### G/C percentage {-}
 
-```{r gc-percenatge-a, eval = FALSE}
-GC_perc <- function(seq, strict = TRUE) {
-  if (is.na(seq)) {
+```{r sol-fc-gc-percentage, error = TRUE}
+gc_percentage <- function(sequence, strict = TRUE) {
+  stopifnot("sequence must be a single text" = is.character(sequence) && length(sequence) == 1)
+  nucleotides <- toupper(strsplit(sequence, "")[[1]])
+  if (length(nucleotides) == 0) {
     return(NA)
   }
-  if (length(seq) == 0) {
-    return(0)
-  }
-  seq.split <- strsplit(seq, "")[[1]]
-  gc.count <- 0
-  anom.count <- 0
-  for (n in seq.split) {
-    if (length(grep("[GATUCgatuc]", n)) > 0) {
-      if (n == "G" || n == "C") {
-        gc.count <- gc.count + 1
-      }
-    } else {
-      if (strict) {
-        stop(paste("Illegal character", n))
-      } else {
-        anom.count <- anom.count + 1     
-      }
+  other <- !nucleotides %in% c("G", "A", "T", "U", "C")
+  if (any(other)) {
+    if (strict) {
+      stop("illegal characters in sequence: ", paste(unique(nucleotides[other]), collapse = ", "))
     }
+    warning("non-DNA/RNA characters: ", round(mean(other) * 100, 1), "% of the sequence")
   }
-  ##return perc
-  ##print(gc.count)
-  if (anom.count > 0) {
-    anom.perc <- anom.count / nchar(seq) * 100
-    warning(paste("Non-DNA characters have percentage of", anom.perc))
-  }
-  return(gc.count / nchar(seq) * 100)
+  mean(nucleotides %in% c("G", "C")) * 100
 }
+gc_percentage("GACTTCGA")
+gc_percentage("gacuucga")
+gc_percentage("GACTXXGA")
+gc_percentage("GACTXXGA", strict = FALSE)
 ```
+
+`mean()` of a logical vector gives the proportion of `TRUE` values (section \@ref(logical-math)).
+
+### Scripts
+
+#### A script of your own {-}
+
+The script, saved as `conversions.R` (the book's copy is `data/conversions.R`):
+
+```{r sol-fc-script-content, echo = FALSE, comment = ""}
+cat(readLines("data/conversions.R"), sep = "\n")
+```
+
+In the setup chunk of the R Markdown document, with the script in the same folder:
+
+```{r sol-fc-source-own, eval = FALSE}
+source("conversions.R")
+```
+
+And then, for example:
+
+```{r sol-fc-script-use}
+source("data/conversions.R") # the book's copy
+celsius_to_fahrenheit(c(36.6, 37, 40))
+glucose_to_mmol(c(90, 126))
+```
+
+The inline R code `` `r knitr::inline_expr("celsius_to_fahrenheit(37)")` `` in the sentence "37 °C is ... °F" gives:
+"37 °C is `r celsius_to_fahrenheit(37)` °F".
 
 
 ## Tidying dataframes using Package tidyr

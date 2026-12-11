@@ -1,405 +1,554 @@
 # Flow control and scripting {#flow-control}
 
-So far you have only used the functions that are build in R, or in some installed packages such as ggplot2. Moreover, the only R code you have seen was written in the console or in the code chunks of an RMarkdown document.  
+```{r flow-control-setup, include = FALSE}
+library(ggplot2)
+```
 
-This code consisted of (series of) R statements with one or more function calls.  
-There has been no conditional code, no repeated operations and no extraction of blocks of code into something reusable, a custom function let alone a standalone executable script. 
+::: info
+**In this chapter you will learn**
 
-This chapter deals with that. It introduces conditional execution, custom functions and scripts.
-
-
-## Flow control 
-
-:::definitions
-Flow control constitutes a series of code elements used to control whether some code blocks are executed or not, and how many times
+- how to run code only when a condition is met, with `if`, `else`, `switch()` and `ifelse()`;
+- how to repeat code with `for` and `while` loops, and how to leave or skip a round with `break` and `next`;
+- why vectorised code is usually better than a loop;
+- how to write your own functions: arguments, default values, return values, local variables and `...`;
+- how to write anonymous functions with `function(x)` and `\(x)`;
+- how to check the input of a function and report problems with `message()`, `warning()` and `stop()`;
+- how to put code in a script, load it with `source()`, and keep it readable with a consistent style.
 :::
 
-These programming concepts and structures are used for flow control:
+So far, your code has been a series of statements that run from top to bottom, exactly once, using functions that
+come with R or with a package such as ggplot2. This chapter adds three things: code that runs only under a certain
+condition, code that is repeated, and code that you package as your own reusable function or script.
 
-- Conditional execution: `if(){} else if(){} else{}` 
-- Repeated execution: `for() {}`
-- Repeated conditional execution: `while(){}`
+## Conditional execution {#conditionals}
 
-For those of you with experience in other programming languages: there is no switch expression. There is a `switch()` function however, but it is not dealt with in this eBook.
+::: definitions
+**Flow control** is the set of language elements that decide *whether* a block of code is executed, and *how many
+times*.
+:::
 
-### Conditional execution with `if/else`
+R has these elements for flow control:
 
-There are several applications for conditionals, with differing language constructs:  
+| Element | Use |
+|---------|-----|
+| `if () {} else if () {} else {}` | run a block only when a condition is `TRUE` |
+| `switch()` | choose one of several values or actions by name |
+| `ifelse()` | choose a value per element of a vector |
+| `for () {}` | repeat a block for every value in a vector |
+| `while () {}` | repeat a block as long as a condition is `TRUE` |
+| `break`, `next` | leave a loop, or skip to its next round |
 
-- the `if(COND) {<TRUE>} else {<FALSE>}` code block for controlling program flow
-- the `if (COND) <TRUE> else <FALSE>` expression as a shorthand for the code block
-- the `ifelse(COND, <TRUE>, <FALSE>)` function for use on dataframes
+### `if` and `else` {#if-else}
 
-As you can see there is always a **_condition_** to be tested. This expression should return a logical value: TRUE or FALSE.
+The simplest form is `if (condition) { ... }`. The condition is an expression that gives a single `TRUE` or
+`FALSE`; the code between the curly braces runs only when it is `TRUE`.
 
-All three are discussed in the following slides.
-
-
-#### The `if() {} else {}` code block {-}
-
-The `if(COND) {<TRUE>} else {<FALSE>}` code block knows several required and several optional elements.  
-At the minimum there is an `if(COND) {}` element where `COND` is an expression evaluating to a Logical.
-
-```{r ifelse_demo1}
+```{r fc-if-1}
 age <- 43
 if (age >= 18) {
-    print("Adult")
+  print("Adult")
 }
 ```
 
-#### `if()` shorthand {-}
+When there is an alternative for the `FALSE` case, add an `else` block:
 
-If there is only one statement within a block you can omit the curly braces:
-
-```{r ifelse_demo2}
-age <- 43
-if (age >= 18) print("Adult")
-```
-
-Remember that the semicolon at the end of a statement is optional in R and is usually omitted.
-
-#### `if()` can have an `else {}` {-}
-
-When there is an alternative course of action when the test evaluates to `FALSE` you use the `else{}` element of this structure.
-
-```{r ifelse_demo3}
-age <- 43
+```{r fc-if-2}
+age <- 15
 if (age >= 18) {
-    print("Adult")
+  print("Adult")
 } else {
-    print("Junior")
+  print("Junior")
 }
 ```
 
-Here the curly braces are required:
+With more than two possibilities, add `else if ()` blocks, each with its own condition. R tests the conditions from
+top to bottom and runs only the first block whose condition is `TRUE`:
 
-```{r ifelse_demo4, error = TRUE}
+```{r fc-if-3}
+age <- 25
+if (age < 18) {
+  print("Minor")
+} else if (age >= 65) {
+  print("Senior")
+} else if (age <= 30) {
+  print("Young adult")
+} else {
+  print("Adult")
+}
+```
+
+To combine conditions, use `&&` (and) and `||` (or); `!` negates a condition. These double operators work on single
+values, which is exactly what `if ()` needs (see section \@ref(boolean-operators)).
+
+```{r fc-if-4}
+temperature <- 37.9
+heart_rate <- 105
+if (temperature > 37.5 && heart_rate > 100) {
+  print("Check this patient")
+}
+```
+
+**Curly braces and `else`.** When a block has only one statement you may leave out the curly braces:
+`if (age >= 18) print("Adult")`. Be careful with `else`, though. In the console (and in a chunk) R runs a statement
+as soon as it is complete, so an `else` at the start of a new line comes as a surprise:
+
+```{r fc-if-5, error = TRUE}
 age <- 43
 if (age >= 18) print("Adult")
 else print("Junior")
 ```
 
-#### `if()` can have `else if()` blocks {-}
+The first line is already a complete `if` statement. Keep `else` on the same line as the closing `}` of the `if`
+block, as in the examples above, and this cannot happen.
 
-If there are more than two courses of action, you must reside to `else if()` blocks. 
-Each of them should have its own CONDition to test on.
+### The condition must be a single `TRUE` or `FALSE` {#if-condition}
 
-```{r ifelse_demo5}
-age <- 43
-if (age < 18) {
-    print("Minor")
-} else if (age >= 65){
-    print("Senior")
-} else if(age >= 18 && age <= 30){
-    print("Young Adult")
-} else {
-    print("Adult")
-}
+The two most common errors with `if` both have to do with the condition. A missing value is neither `TRUE` nor
+`FALSE`:
+
+```{r fc-if-na, error = TRUE}
+weight <- NA
+if (weight > 80) print("heavy")
 ```
 
+Use `is.na()` to handle missing values first, e.g. `if (!is.na(weight) && weight > 80)`.
+The second error is a condition with more than one value:
 
-#### if/else real life example {-}
-
-This code chunk checks if a file exists and only downloads it if it is not present
-
-```{r ifelse-demo-6, eval=FALSE}
-my_data_file <- "/some/file/on/disk"
-## fetch file
-if (!file.exists(my_data_file)) {
-    print(paste("downloading", my_data_file))
-    download.file(url = remote_url, destfile = my_data_file)
-} else {
-    print(paste("reading cached copy of", my_data_file))
-}
+```{r fc-if-vector, error = TRUE}
+weights <- c(65, 92, 78)
+if (weights > 80) print("heavy")
 ```
 
+`if` decides about *one* thing. To test every element of a vector, use `ifelse()` (below), or summarise the vector
+into one value first with `any()` or `all()`:
 
-#### if/else shorthand {-}
-
-There is also a shorthand for `if(){} else{}`. It is also called a **_ternary_**.  
-It has the form  
-`if (COND) <EXPRESSION_FOR_TRUE> else <EXPRESSION_FOR_FALSE>`
-
-```{r ternary_op}
-a <- 3
-x <- if (a %% 2 == 0) "EVEN" else "UNEVEN"
-x
+```{r fc-if-any}
+if (any(weights > 80)) print("at least one heavy subject")
 ```
 
+### `if` gives a value {#if-value}
 
-#### if/else on dataframes: `ifelse()` {-}
+`if ... else` is an expression: it returns the value of the block that was run. So you can assign its result
+directly. This short form is often used for simple choices:
 
-When you want to assign values to a vector based on some condition, you need to use the third form, the `ifelse()` function.
-
-When you use the regular if/else structures on dataframes you don't get what you want:
-```{r ifelse-function}
-# In newer versions of R this yields an error; in older versions
-# only first value (row) is evaluated and this value is cycled.
-# The whole column gets value 1
-
-#airquality$foo <- if (airquality$Ozone < 30) 0 else 1 
-
-# This works
-airquality$bar <- ifelse(airquality$Ozone < 30, 0, 1)
-head(airquality)
+```{r fc-if-value}
+n <- 7
+parity <- if (n %% 2 == 0) "even" else "odd"
+parity
 ```
 
-### Executing alternatives with lists
+### Choosing by name: `switch()` {#switch}
 
-Besides decision making with if/else, you can also make use of the list type in combination with the fact that function can be passed around like any other object.
+When you choose between several options based on one value, a long chain of `else if` blocks is hard to read.
+`switch()` takes a value and returns the argument whose name matches it. An unnamed last argument is the default,
+used when nothing matches:
 
-
-```{r ifelse-alternative}
-
-message_maker <- list(
-    silent = function(message){
-        print("...")
-    },
-    normal = function(message){
-        print(paste0("Your message '", message, "' was recorded on ", Sys.Date()))
-    },
-    verbose = function(message) {
-        print(paste0("Your message '", message, "' was recorded on ", Sys.Date(), 
-                     " with system details [", paste(Sys.info()[1:4], collapse =";"), "]"))
-    }
+```{r fc-switch}
+dose_level <- "medium"
+dose_mg <- switch(dose_level,
+  low = 10,
+  medium = 50,
+  high = 100,
+  stop("Unknown dose level: ", dose_level)
 )
-
-message_maker[['verbose']]("I need coffee")
+dose_mg
 ```
 
-Of course, it would have been even better when this was wrapped inside a function, but that has not been discussed yet.
+Here the default stops with an error (more on `stop()` in section \@ref(checks-messages)). Without a default,
+`switch()` returns `NULL` (invisibly) when nothing matches.
 
+### A value per element: `ifelse()` {#ifelse}
 
-### Iteration with `for(){}`
+`ifelse(test, yes, no)` works on a whole vector: for every element it takes the `yes` value where `test` is `TRUE`
+and the `no` value where it is `FALSE`. Use it to create a new column from an existing one:
 
-- Iteration with `for` is used for looping a series of values from a vector.
-_ You should not use it to iterate columns or rows of a dataframe: the preferred way to do that is with `apply()` and its relatives (next presentation)
+```{r fc-ifelse}
+aq <- airquality
+aq$ozone_level <- ifelse(aq$Ozone < 30, "low", "high")
+head(aq)
+```
 
-```{r for-loop1}
+Where the test is `NA` the result is `NA` as well (row 5). An `if` statement cannot do this; it would give the error
+shown in section \@ref(if-condition). The dplyr package has a stricter `if_else()`, and `case_when()` for more than
+two outcomes (chapter \@ref(dplyr)).
+
+## Loops {#loops}
+
+### Repeating with `for` {#for-loop}
+
+A `for` loop runs a block of code once for every element of a vector. In every round, the loop variable
+(`greeting` below) holds the next element:
+
+```{r fc-for-1}
 for (greeting in c("Hello", "'Allo", "Moi")) {
-    print(greeting)
+  print(greeting)
 }
 ```
 
-Sometimes you need a counter or index when iterating:
+Often you need the position (index) as well. Use `seq_along()` to create the indices:
 
-```{r for-loop2}
-greetings <- c("Hello", "'Allo", "Moi")
-for (i in 1 : length(greetings)) {
-    print(paste(i, greetings[i]))
-}
-```
-
-But this causes strange results with empty vectors, as in the chunk below.
-
-```{r for-loop3}
-greetings <- character(0)
-for (i in 1 : length(greetings)) {
-    print(paste(i, greetings[i]))
-}
-```
-
-Therefore, it is advised to use `seq_along()` when looping iterables with indexes:
-
-```{r for-with-seq0-along}
+```{r fc-for-2}
 greetings <- c("Hello", "'Allo", "Moi")
 for (i in seq_along(greetings)) {
-    print(paste(i, greetings[i]))
+  print(paste(i, greetings[i]))
 }
+```
 
-## Does not do anything, as it should!
+You will often see `1:length(greetings)` instead. That goes wrong when the vector is empty: `1:0` is the vector
+`c(1, 0)`, so the loop runs twice when it should not run at all. `seq_along()` gives an empty vector, and the loop
+is skipped:
+
+```{r fc-for-3}
 greetings <- character(0)
+1:length(greetings)
+seq_along(greetings)
 for (i in seq_along(greetings)) {
-    print(paste(i, greetings[i]))
+  print(paste(i, greetings[i])) # never runs
 }
 ```
 
+### Leaving or skipping a round: `break` and `next` {#break-next}
 
-### Conditional iteration with `while(){}`
+`next` skips the rest of the current round and continues with the next element. `break` stops the loop completely.
 
-This is the last flow control structure. It is used to execute a block **_as long as a certain condition is met_**. They are not used very much in R.
-
-```{r while-loop1}
-counter <- 1
-while (counter %% 5 != 0) {
-    print(counter)
-    counter = counter + 1
+```{r fc-break-next}
+measurements <- c(4.2, NA, 5.1, -1, 6.3)
+for (m in measurements) {
+  if (is.na(m)) {
+    next # skip missing values
+  }
+  if (m < 0) {
+    print("Negative value found; stopping")
+    break
+  }
+  print(m)
 }
 ```
 
+### Repeating while a condition holds: `while` {#while-loop}
 
-## Creating functions
+A `while` loop repeats its block as long as its condition is `TRUE`. Use it when you do not know in advance how many
+rounds are needed. How many hours does a culture of 100 bacteria, dividing once per hour, need to pass one million
+cells?
 
-Here is the definition again.
-
-:::definitions
-A function is a piece of functionality that you can execute by typing its name, followed by a pair of parentheses. Within these parentheses, you can pass data for the function to work on. Functions often, but not always, return a value.
-:::
-
-Thus, functions are named blocks of code with a **_single well-defined purpose_** which make them reusable. 
-You have already used many **_predefined_** or build in functions of R: `str`, `max`, `read.table` etc. If you type the name of a function without parenthesis you get its definition.
-
-```{r get-function-definition}
-sum
+```{r fc-while}
+cells <- 100
+hours <- 0
+while (cells < 1e6) {
+  cells <- cells * 2
+  hours <- hours + 1
+}
+hours
+cells
 ```
 
-### Anatomy of a function {-}
+Make sure the code in the block eventually makes the condition `FALSE`; otherwise the loop never ends. In RStudio,
+press Esc (or the red stop sign in the console) to interrupt it.
 
-A function  
+### Loops versus vectorised code {#vectorised}
 
-- usually, but not always, has a name. in the next chapter you will see examples of _anonymous_ functions that are defined in the location where they are needed.  
-- has a **_parameter list_** (sometimes of size zero) between parentheses. These parameters constitute the required input variables on which the function will operate.  
-- has a **_method body_**. This is a block of one or more lines of code in which the actual work is performed.  
-- may have a **_return value_**. Ther result of a function is usually, but not always returned. The print function, for instance, does not return a value but only outputs to the console. Functions can only retun one single value  (vector). If more return values are needed, you need to wrap them in a complex datatype such as a list.  
-- is defined using the _**function keyword_** 
+In many languages, loops are the standard way to process data. In R they are needed much less, because most
+functions and operators already work on whole vectors (section \@ref(recycling)). Compare three ways to compute
+the squares of 1 to 5:
 
-Here is a function prototype. It shows all characteristics of the above list of properties.
+```{r fc-vectorised}
+# 1. growing a vector inside a loop: slow for long vectors
+squares <- numeric(0)
+for (x in 1:5) {
+  squares <- c(squares, x^2)
+}
+squares
 
+# 2. creating the result vector first, then filling it: fine
+squares <- numeric(5)
+for (i in 1:5) {
+  squares[i] <- i^2
+}
+squares
+
+# 3. vectorised: short, clear and fast
+(1:5)^2
 ```
-method_name <- function(arg, arg, ...) {
-    <function body>
-    return(return_value)
+
+Version 1 copies the whole vector in every round, which becomes very slow for long vectors. If you need a loop,
+create the result vector first with the right length (version 2). But first ask yourself whether you need a loop at
+all: vectorised code (version 3) and functions such as `sum()`, `ifelse()` and `cumsum()` are almost always shorter
+and faster. To apply a function to every column of a data frame, you will use `across()` in dplyr
+(chapter \@ref(dplyr)), or the `apply()` family of base R (chapter \@ref(mangling)).
+
+## Writing functions {#writing-functions}
+
+You have used many functions already (section \@ref(functions-intro)). Writing your own is the next step.
+A function packs a piece of code with **one well-defined purpose** under a name, so you can reuse it, test it,
+and keep the rest of your code short and readable. If you find yourself copying a block of code and changing only a
+few values, that block should probably be a function.
+
+### Anatomy of a function {#function-anatomy}
+
+A function is created with the keyword `function` and assigned to a name, just like any other object:
+
+```{r fc-function-template, eval = FALSE}
+function_name <- function(arg1, arg2 = default_value) {
+  # the function body: the code that does the work
+  result <- ...
+  result # the last value is returned
 }
 ```
 
-### A first function {-}
+- The **arguments** (between the parentheses) are the input. There may be none, or many. An argument can have a
+  **default value**.
+- The **body** (between the curly braces) is the code that runs every time the function is called.
+- The **return value** is the value of the last expression in the body, or the value given to `return()`.
 
-Here is a simple function determining whether some number is even
+To see the code of an existing function, type its name without parentheses:
 
-```{r first_function1}
+```{r fc-sd-code}
+sd
+```
+
+(Some basic functions such as `sum()` are written in C; for them you see only `.Primitive("sum")`.)
+
+### A first function {#first-function}
+
+This function tests which numbers are even:
+
+```{r fc-first-function}
 is_even <- function(x) {
-    evens <- x %% 2 == 0
-    return(evens) 
+  x %% 2 == 0
 }
 is_even(1:5)
 ```
 
-Note that `return()` is a **_method call_** which is very unlike other programming languages.
+Because `%%` and `==` are vectorised, so is `is_even()`. The value of the last expression, `x %% 2 == 0`, is the
+return value. You may write `return(x %% 2 == 0)` instead, but the tidyverse style guide keeps `return()` for
+returning *early*, for instance in an `if` block:
 
-The **_return statement is optional_**. 
-In R, the last statement of a method body is its **_implicit return value_**. Therefore, the previous example is equivalent to this:
-
-```{r first_function2}
-is_even <- function(x) {
-    x %% 2 == 0
+```{r fc-early-return}
+drink_advice <- function(age) {
+  if (age < 18) {
+    return("Have a lemonade!") # leave the function here
+  }
+  "Have a beer!" # the last value: returned in all other cases
 }
-is_even(1:5)
+drink_advice(15)
+drink_advice(20)
 ```
 
-Being explicit is always allowed when implicit return is possible, but using a `return()` for forcing return values at other points is required:
+A function returns one object. To return several results, put them in a (named) list or vector:
 
-```{r return_values}
-my_message <- function(age) {
-    if (age < 18) return("have a lemonade!") # explicit return
-    "have a beer!" # implicit return statement
+```{r fc-return-list}
+describe <- function(x) {
+  list(n = length(x), mean = mean(x), sd = sd(x))
 }
-my_message(20)
+result <- describe(c(4.1, 5.3, 4.8, 5.0))
+result$mean
 ```
 
+Not every function is called for its return value. Functions such as `print()`, `message()` and `ggsave()` are
+called for their *side effect*: output on screen or a file on disk.
 
-### Default argument values {-}
+### Default values and argument order {#default-args}
 
-It is possible to specify **_default values_** for function arguments. This is a value that is attached to a function parameter when the calling code does not provide one. A default value is specified in the parameter list, using this construct: `some_arg = <default-value>`. Almost all functions in R have (many) parameters with default values.
+A **default value** is used when the caller does not pass that argument. Most R functions have many arguments with
+defaults; it makes them easy to use. Give your own functions sensible defaults as well:
 
-You should use default values yourself for function parameters whenever possible. They make using the function so much easier. The following function calculates the exponent (power) of a number. When no `power =` value is provided, it defaults to two.
-
-```{r default_args}
-my_power <- function(x, power = 2) {
-    x ^ power
+```{r fc-default-args}
+raise_to <- function(x, power = 2) {
+  x^power
 }
-my_power(10, 3) ## custom power
-my_power(10) ## defaults to 2
+raise_to(10)    # power defaults to 2
+raise_to(10, 3) # custom power
 ```
 
+When calling a function:
 
-### Argument order when calling a function {-}
+- arguments without a default value are required;
+- unnamed arguments are matched by position, in the order in which they are declared;
+- named arguments may be given in any order: `raise_to(power = 4, x = 2)`.
 
-As we have seen many times before, you do not _need_ to pass arguments by name. In the above example, the names were not used. When you do not use the names of arguments, the order in which you pass them is important; they must match the order in which they are declared in the function. If you use their names, their order is not important:
+A common style is to pass the first one or two (data) arguments by position, and the rest by name:
+`mean(x, na.rm = TRUE)`.
 
-```{r argument-order-matters}
-my_power(power = 4, x = 2)
-```
+### Variables inside a function are local {#scope}
 
+Arguments and variables created inside a function exist only while the function runs. They do not change, or
+even see, variables with the same name outside it:
 
-To summarize: When calling a function,   
-
-- the parameters without default value are mandatory
-- the unnamed arguments should come first and should be passed in the order in which they are declared
-- passing named arguments may be done in any order
-
-
-### Errors and warnings
-
-When someting is not right, but not enought to quit execution, use a warning to let the user (or yourself) know that there is something wrong:  
-
-`warning("I am not happy")`
-
-When something is terribly wrong, and you cannot continue, you should stop execution with an error message:
-
-`stop("I can't go on")`
-
-Here is a small errors demo:
-
-```{r errors, error = TRUE}
-demo_inverse <- function(x) {
-    if (!is.numeric(x)) {
-        stop("non-numeric vector")
-    }
-    return(x / 3)
+```{r fc-scope}
+x <- 100
+add_tax <- function(x) {
+  tax_rate <- 0.21
+  x <- x * (1 + tax_rate) # changes the local x only
+  x
 }
-result1 <- demo_inverse(c("a", "b")) #result1 not created!
-result2 <- demo_inverse(1:4)
+add_tax(10)
+x                    # unchanged
+exists("tax_rate")   # only existed inside the function
 ```
 
-## Scripting
+The opposite direction does work: a function *can* read a variable from the global environment when it has no local
+variable with that name. Do not rely on this. A function that uses a global variable gives different results
+depending on what happens to be in your environment. Pass everything a function needs as an argument.
 
-An R script is a text file with the extension `.R` that contains R code. When it is loaded, it is immediately evaluated. **_Functions are loaded/evaluated, but not executed_**. Declared variables are stored in main memory - the Global Environment to be precise.
+### Passing on extra arguments with `...` {#dots}
 
-Here is the contents of a very simple R script called `source_demo.R`
+You have seen `...` in the help of many functions, e.g. `paste(..., sep = " ")`. It catches any number of extra
+arguments. In your own function you can pass them on to another function:
 
-```{r script-demo-1, eval = FALSE}
-x <- 42
-x # echo to console
-print(paste0("x = ", x)) #explicit print
-
-# function defined but not called
-demo_function <- function(message) {
-    print(paste("you said", message))
+```{r fc-dots}
+mean_sd <- function(x, ...) {
+  c(mean = mean(x, ...), sd = sd(x, ...))
 }
+mean_sd(airquality$Ozone, na.rm = TRUE) # na.rm = TRUE is passed to mean() and sd()
 ```
 
-You can load this script int your R session by _sourcing_ it; just call `source(path/to/source_demo.R)`. Alternatively, when you have it open in the RStudio editor, you can click the "source" button at the top right of the editor panel. After that, you can use the functions and variables defined within the script:
+### Anonymous functions {#anonymous-functions}
 
-```{r script-demo-2}
+A function does not need a name. When you need a small function only once, as argument of another function, you
+can write it where it is used. Such an **anonymous function** can be written in two ways:
+
+```{r fc-anonymous-1, eval = FALSE}
+function(x) x^2 + 1 # the full form
+\(x) x^2 + 1         # shorthand, R >= 4.1
+```
+
+For example, `geom_function()` draws any function of `x` (you used it with `dnorm` in
+chapter \@ref(builtin-functions)). Here it draws the growth curve of the bacteria from the `while` example:
+
+```{r fc-anonymous-2, fig.asp = 0.5, out.width = '70%', fig.align = 'center'}
+ggplot() +
+  geom_function(fun = \(t) 100 * 2^t, xlim = c(0, 14)) +
+  labs(x = "Time (h)", y = "Number of cells")
+```
+
+You will see anonymous functions often in the coming chapters, for instance with `across()` in dplyr. In older
+tidyverse code you may also meet the formula form `~ .x^2 + 1`, which means the same as `\(x) x^2 + 1`.
+
+## Checks, messages and errors {#checks-messages}
+
+A function that gets the wrong input should say so clearly, instead of returning nonsense or failing with a cryptic
+error. R has four ways to communicate:
+
+| Function | Use | Effect |
+|----------|-----|--------|
+| `print()` | show a value (the result) | output |
+| `message()` | inform the user (progress, what was done) | output marked as a message; code continues |
+| `warning()` | something is suspicious, but the result can still be used | a warning; code continues |
+| `stop()` | something is wrong; continuing makes no sense | an error; the code stops |
+
+```{r fc-messages, error = TRUE}
+convert_temp <- function(celsius) {
+  if (!is.numeric(celsius)) {
+    stop("celsius must be numeric, not ", class(celsius))
+  }
+  if (any(celsius < -273.15, na.rm = TRUE)) {
+    warning("Values below absolute zero found")
+  }
+  message("Converting ", length(celsius), " values")
+  celsius * 9 / 5 + 32
+}
+convert_temp(c(20, 37))
+convert_temp(-300)
+fahrenheit <- convert_temp("37")
+```
+
+After the error, `fahrenheit` has not been created: `stop()` ends the function immediately, without a return value.
+
+For simple input checks, `stopifnot()` is shorter. It stops with an error when one of its conditions is not `TRUE`;
+you can name each condition with the error message to show:
+
+```{r fc-stopifnot, error = TRUE}
+bmi <- function(weight_kg, height_m) {
+  stopifnot(
+    "weight must be numeric" = is.numeric(weight_kg),
+    "height must be in meters, not centimeters" = all(height_m < 3, na.rm = TRUE)
+  )
+  weight_kg / height_m^2
+}
+bmi(70, 1.80)
+bmi(70, 180)
+```
+
+Use `message()` rather than `print()` for information about what your function is doing: messages can be switched
+off with `suppressMessages()`, and in R Markdown with the chunk option `message = FALSE`.
+
+## Scripts {#scripts}
+
+An R **script** is a text file with the extension `.R` that contains R code. In RStudio you create one with
+File > New File > R Script. You can run lines from it with Ctrl+Enter (Cmd+Enter on a Mac), or the whole file at
+once by **sourcing** it: `source("path/to/script.R")`, or the "Source" button at the top right of the editor.
+
+Sourcing runs all the code in the file. Variables it creates end up in your global environment; functions are
+*defined*, but not *called*. Here is the content of `data/source_demo.R`:
+
+```{r fc-script-content, echo = FALSE, comment = ""}
+cat(readLines("data/source_demo.R"), sep = "\n")
+```
+
+```{r fc-source}
 source("data/source_demo.R")
 x
 demo_function("hi!")
 ```
 
+Note that the line `x` in the script printed nothing: when sourcing, values are only shown when you `print()` them
+(or use `source(..., echo = TRUE)`).
 
-#### Why scripts? {-}
+**Why scripts?**
 
-- To store pieces of functionality you want to reuse (e.g. in different RMarkdown documents)
-- To store entire workflows outside RMarkdown
-- To run R code from the commandline (terminal)
-- To call from other scripts and build **_applications_** or **_packages_**
+- To keep functions you want to reuse, e.g. in several R Markdown documents: `source()` the script in a setup chunk.
+- To store a complete analysis workflow outside R Markdown.
+- To run R code without RStudio, from the terminal: `Rscript my_script.R`.
+- As the first step towards a package (chapter \@ref(packages)).
 
-### Some coding style rules rules for writing code {#coding_style}
+### Coding style {#coding-style}
 
+Code is read much more often than it is written, also by yourself. This book follows the
+[tidyverse style guide](https://style.tidyverse.org). The main rules:
 
-- Names of variables start with a lower-case letter
-- Words are separated using underscores
-- Be descriptive with names
-- Function names are verbs
-- Write all code and comments in English
-- Preferentially use one statement per line
-- Use spaces on both sides of ALL operators
-- Use a space after a comma
-- Indent code blocks -with {}- with 4 or 2 spaces, but be consistent
+- Names in `snake_case`: lower case, words separated by underscores (`max_weight`, `read_samples`).
+- Descriptive names; functions are verbs (`convert_temp()`), variables are nouns (`patient_ages`).
+- Assign with `<-`, not `=`. Write `TRUE` and `FALSE` in full, never `T` and `F`.
+- Spaces around operators (`x <- y * 2`, `a == b`) and after commas (`df[1, 2]`); none inside parentheses.
+  Exceptions: no spaces around `:`, `^`, `$` and `[` (`1:10`, `x^2`, `df$col`).
+- Indent blocks between `{}` with 2 spaces; `}` on its own line, `else` on the same line as `}`.
+- One statement per line; keep lines shorter than about 80 characters.
+- Code and comments in English. Comments explain *why*, the code shows *what*.
 
-Follow Hadleys' style guide [http://adv-r.had.co.nz/Style.html](http://adv-r.had.co.nz/Style.html)
+RStudio can fix most of the layout for you: select the code and choose Code > Reformat Code (Ctrl+Shift+A).
 
+## Key points {#flow-control-key-points}
 
+::: definitions
+- `if (cond) {} else if (cond) {} else {}`: the condition must be a single `TRUE` or `FALSE` (not `NA`, not a
+  vector); combine conditions with `&&`, `||`, `!`; put `else` on the line of the closing `}`.
+- `if` returns a value: `x <- if (cond) "a" else "b"`. `switch(value, name1 = ..., name2 = ..., default)` chooses by
+  name. `ifelse(test, yes, no)` works per element of a vector.
+- `for (x in vector) {}` repeats for every element; use `seq_along(v)` for indices, not `1:length(v)`.
+  `while (cond) {}` repeats while a condition holds. `next` skips a round, `break` leaves the loop.
+- Prefer vectorised code to loops; in a loop, create the result vector first instead of growing it.
+- `name <- function(arg, arg2 = default) { body }`; the last value is returned, `return()` returns early.
+  Return several results in a list.
+- Variables inside a function are local. Pass everything a function needs as an argument. `...` passes extra
+  arguments on.
+- Anonymous functions: `function(x) x + 1` or `\(x) x + 1`.
+- `message()` informs, `warning()` warns, `stop()` and `stopifnot()` stop with an error.
+- A script is a `.R` file; `source()` runs it. Follow the tidyverse style guide.
+:::
 
+### Function reference {#flow-control-reference}
 
-
+| Function / keyword | Purpose | Example |
+|--------------------|---------|---------|
+| `if`, `else` | conditional execution | `if (x > 0) { ... } else { ... }` |
+| `switch()` | choose by name | `switch(level, low = 10, high = 100)` |
+| `ifelse()` | choose per element | `ifelse(x < 30, "low", "high")` |
+| `any()`, `all()` | is any / are all `TRUE`? | `if (any(is.na(x))) ...` |
+| `for`, `seq_along()` | repeat for every element | `for (i in seq_along(v)) ...` |
+| `while` | repeat while a condition holds | `while (n < 100) n <- n * 2` |
+| `break`, `next` | leave the loop / skip a round | `if (is.na(x)) next` |
+| `function`, `\(x)` | create a function | `square <- function(x) x^2` |
+| `return()` | return early from a function | `if (n == 0) return(NA)` |
+| `message()`, `warning()`, `stop()` | inform, warn, stop with an error | `stop("x must be numeric")` |
+| `stopifnot()` | check conditions | `stopifnot(is.numeric(x))` |
+| `source()` | run an R script | `source("scripts/utils.R")` |

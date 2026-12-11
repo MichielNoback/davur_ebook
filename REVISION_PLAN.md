@@ -775,3 +775,65 @@ Optional (new; I add them to the text when they exist):
 - Dropped: memory management, `with()`, the repeated NA basics and `paste()` (now in ch. 3).
 - Exercises: section renamed; quantile B made precise (inclusive, with count); new: normal distribution, sampling,
   counting, missing values per column, formatting numbers. All solutions evaluated (cut solution too).
+
+### 2026-12-11 — Review of ch. 7 (Flow control & scripting) — review done, decisions pending
+(~400 lines; no learning goals / key points yet; 4-space indents, the revised chapters use 2.)
+
+**Correctness**
+- "Here the curly braces are required" (`if … print() \n else …`): wrong cause. The error comes from `else` starting a
+  new line at top level; braces are not needed (`if (c) a else b` on one line works, and inside `{}` too).
+- "The print function does not return a value": `print()` returns its argument invisibly.
+- "`return()` is a method call", "method body", "method_name": Java terms; in R it is a function body.
+- "Functions can only return one value (vector)": rephrase as "one object; use a list for several results".
+- `sum` is shown as "the definition of a function", but it is a primitive (`.Primitive("sum")`): pick e.g. `sd`.
+- `demo_inverse()` divides by 3; name and message do not match. The `ifelse()` example overwrites the built-in
+  `airquality` with a `bar` column (NAs not mentioned); the commented-out `if` on a vector now errors (R >= 4.2).
+- "Ternary" is not an R term (fine as an aside); `if (NA)` errors — not mentioned; `while` uses `=`.
+- `for` text: a bullet starting with `_`, "(next presentation)", "iterables" (Python term).
+
+**Didactics / overlap**
+- `&&`/`||` are explained in ch. 3 (§ logical operators, which links here) — just link back.
+- "Executing alternatives with lists" stores functions in a list *before* functions are taught.
+- Missing: `break`/`next`; growing a vector in a loop vs vectorised code; function scope (local variables);
+  `...`; anonymous functions — ch. 9 uses `function(x)` and ch. 10 uses `\(x)`/`~ .x` without an introduction here;
+  `stopifnot()`, `message()`; running a script with `Rscript` from the terminal. `ifelse()` should point ahead to
+  dplyr's `if_else()`/`case_when()`.
+- Style section: old link (adv-r.had.co.nz), "4 or 2 spaces"; the book decided on the tidyverse style guide.
+
+**Exercises / solutions** (all `eval = FALSE`)
+- Known bugs: `my_max` loops over the global `my_nums` and starts at 0; `my_mean` divides by `length(x)` including NAs.
+- `add_compared_to_mean`: pastes the whole data frame into the error message; `df[, name]` fails on tibbles (use `[[`).
+- Interquantile: text says quantiles 0 and 1, signature says `higher = 100`, solution `upper = 1`; uses `|` in `if`.
+- `GC_perc`: `is.na(seq)` before the length check (errors on `character(0)`), regex (`grep`) before ch. 11, dotted names, `T`.
+- `where_is_it` uses `1:length(x)`, contradicting the `seq_along()` lesson. "Do not use R base functions" is vague.
+- No exercises on plain `if/else`, `for`, `while` or scripts/`source()`.
+
+**Decisions (2026-12-11)**
+- Iteration: a section on vectorised code vs loops and anonymous functions (`function(x)`, `\(x)`); no
+  lapply/sapply/purrr here (they stay in ch. 9 / ch. 10).
+- "Executing alternatives with lists" replaced by `switch()` (after `else if`).
+- Added: `break`/`next`; scope (local variables) and `...`; checks and messages (`stopifnot()`, `message()` vs
+  `print()` vs `warning()` vs `stop()`). Not: `Rscript`/`commandArgs()`.
+- Exercises: fix all solution bugs, tidyverse style, evaluate all solutions, GC_perc without regex; new basic
+  exercises on if/else, for/while and writing + sourcing a script.
+
+### 2026-12-11 — Step "ch. 7" done
+- **Ch. 7 rewritten** (`#flow-control`, file name unchanged): learning goals; overview table of flow-control elements;
+  `if`/`else`/`else if` with `&&`/`||` (links to ch. 3), the real cause of the "unexpected else" error, conditions
+  that are `NA` or longer than 1 (with `any()`/`all()`), `if` as an expression, **`switch()`** (replaces the
+  list-of-functions section), `ifelse()` on a copy of airquality (NA behaviour, pointer to dplyr `if_else`/`case_when`);
+  `for` with `seq_along()`, **`break`/`next`**, `while` (bacterial doubling), **loops vs vectorised code**
+  (growing vs pre-allocating vs vectorised); writing functions in R terms (arguments, body, return value; `sd` as
+  example of function code), early `return()`, several results in a list, side effects, defaults and argument
+  matching, **scope** (local variables; do not use globals), **`...`**, **anonymous functions** (`function(x)`,
+  `\(x)`, `~ .x` mentioned) with `geom_function()`; **checks and messages** (table print/message/warning/stop,
+  `stopifnot()` with named messages); scripts and `source()` (demo script shown from file; `Rscript` one line);
+  coding style per the tidyverse style guide (link updated, anchor renamed `#coding_style` → `#coding-style`, no
+  incoming links); key points + function reference.
+- `data/source_demo.R` restyled; new `data/conversions.R` (solution script, catalog row added).
+- Ch. 17 heading got the ID `{#packages}` (linked from ch. 7).
+- Exercises: new "Conditions and loops" (body temperature, running total, skip and stop, drug elimination) and
+  "Scripts" (a script of your own); existing ones clarified (`na.rm` for my_mean, negative numbers for my_max,
+  tibbles, interquantile signature `upper = 1`, distance methods lower case + `switch()` + pearson as 1 - r,
+  `gc_percentage()` without regex). **All solutions evaluated** (error demos with `error = TRUE`); known bugs fixed.
+- Build: gitbook OK (724/725 chunks), no warnings, all new cross-references resolve.

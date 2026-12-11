@@ -53,3 +53,4 @@ smoking_and_happiness.csv,lectures,Smoking and happiness,"Age, sex, weight, leng
 whale_selenium.csv,lectures,"Whale selenium, variant 1",Whale selenium data with a comment line starting with @.,real,,Lectures: file reading
 whale_selenium_2.csv,lectures,"Whale selenium, variant 2",Whale selenium data with semicolons and decimal commas.,real,,Lectures: file reading
 whale_selenium_3.csv,lectures,"Whale selenium, variant 3","Whale selenium data, tab-separated, with missing values written as -, -9999 and empty.",real,,Lectures: file reading
+conversions.R,book,Conversion functions,"Small R script with two conversion functions (temperature, blood glucose); solution of a script exercise.",reference,,Solution of exercise A script of your own

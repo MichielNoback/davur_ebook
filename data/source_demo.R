@@ -1,8 +1,10 @@
-x <- 42
-x # echo to console
-print(paste0("x = ", x)) #explicit print
+# A small script to demonstrate source()
 
-# function defined but not called
+x <- 42
+x                      # not shown when the script is sourced
+print(paste0("x = ", x)) # shown: explicit print()
+
+# a function: defined when the script is sourced, but not called
 demo_function <- function(message) {
-    print(paste("you said", message))
+  print(paste("you said", message))
 }

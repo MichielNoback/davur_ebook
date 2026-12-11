@@ -929,20 +929,64 @@ Format the number 1234567.891 as `"1,234,567.89"`.
 
 ## Flow control and scripting
 
-This section serves you some exercises that will help you improve your function-writing skills.
+These exercises practise conditions, loops and, most of all, writing your own functions.
 
-### Illegal reproductions  
+### Conditions and loops
+
+#### Body temperature {-}
+**Level: &#10059;**  
+
+Create a variable `temp` with a body temperature in °C. Write an `if`/`else if`/`else` block that prints
+"hypothermia" (below 35), "normal" (35 up to 37.5), "fever" (37.5 up to 40) or "hyperpyrexia" (40 or higher).
+Test it with several values, including 37.5 and 40. What happens when `temp` is `NA`? Adjust your code so that it
+prints "unknown" in that case.
+
+#### Running total {-}
+**Level: &#10059;&#10059;**  
+
+A patient receives these daily doses of a drug (mg):
+
+```{r eval = FALSE}
+doses <- c(50, 50, 75, 0, 100, 50)
+```
+
+Use a `for` loop to calculate the cumulative dose after every day, as a vector of the same length as `doses`.
+Create the result vector before the loop. Check your answer with the vectorised function `cumsum()`.
+
+#### Skip and stop {-}
+**Level: &#10059;&#10059;**  
+
+A pH meter gave these readings:
+
+```{r eval = FALSE}
+readings <- c(7.1, 7.3, NA, 7.0, 8.9, 7.2)
+```
+
+Write a `for` loop that prints every reading, but skips missing values (`next`) and stops at the first reading above
+8.5 (`break`), printing the position of that reading.
+
+#### Drug elimination {-}
+**Level: &#10059;&#10059;**  
+
+The plasma concentration of a drug is 80 mg/L and decreases by 15% every hour. Use a `while` loop to find out after
+how many whole hours the concentration is below 2 mg/L.
+
+### Illegal reproductions
 
 As an exercise, you will re-invent the wheel here for some statistical functions.
 
 #### The mean {-}   
 **Level: &#10059;&#10059;**  
-Create a function, `my_mean()`, that duplicates the R function `mean()`, i.e. calculates and returns the mean of a vector of numbers, without actually using `mean()`. 
+
+Create a function, `my_mean()`, that duplicates the R function `mean()`, i.e. calculates and returns the mean of a
+vector of numbers, without actually using `mean()`. Give it an argument `na.rm` with default value `FALSE`, that
+works like the one of `mean()`. Test it on `airquality$Ozone`.
 
 #### Standard deviation {-}
 **Level: &#10059;&#10059;&#10059;**  
 
-Create a function, `my_sd()`, that duplicates the R function `sd()`, i.e. calculates and returns the standard deviation of a vector of numbers, without actually using `sd()`. 
+Create a function, `my_sd()`, that duplicates the R function `sd()`, i.e. calculates and returns the standard
+deviation of a vector of numbers, without actually using `sd()`. 
 
 #### Maximum {-}
 **Level: &#10059;&#10059;&#10059;**  
@@ -954,95 +998,126 @@ set.seed(123)
 my_nums <- sample(10000, 1000)
 ```
 
-The use of `set.seed()` assures that the generated random numbers will always be the same, for everyone who runs it, every time.
-
-Use a `for` loop and `if/else` flow control to find the largest number in `my_nums`. 
-Do not use the build in `max()` or `sort()` functions. 
-Put this in a function with the name `my_max` and demonstrate its use.
-You may use the build-in `max()` function to verify your result.
-
+Use a `for` loop and `if`/`else` to find the largest number in a vector. Do not use the built-in `max()` or `sort()`
+functions. Put this in a function with the name `my_max()` and demonstrate its use on `my_nums`. Make sure it also
+works for a vector with only negative numbers. You may use `max()` to verify your result.
 
 #### Median {-}  
 **Level: &#10059;&#10059;&#10059;&#10059;**  
 
-Create a function, `my_median()`, that duplicates the R function `median()`, i.e. calculates and returns the median of a vector of numbers. This is actually a bit harder than you might expect. Hint: use the `sort()` function.
+Create a function, `my_median()`, that duplicates the R function `median()`, i.e. calculates and returns the median
+of a vector of numbers. This is actually a bit harder than you might expect: the median of a vector with an even
+number of elements is the mean of the middle two. Hint: use the `sort()` function.
 
 
 ### Various other functions  
 
-
-#### Find match locations
+#### Find match locations {-}
 **Level: &#10059;&#10059;&#10059;**  
 
-Create a function that will report the match locations some value in a given vector. Name it `where_is_it()`.
-Use only `for()` and `if/else` to get to your solution, no functions except `c()`.
+Create a function, `where_is_it()`, that reports the positions where a value occurs in a vector.
+Use only `for`, `if` and `c()` (and `seq_along()`) to get to your solution.
 
-So, this snippet should return the given expected reult
+So, this snippet should return the given expected result:
 
 ```{r, eval = FALSE}
 x <- c("Pro", "Glu", "Lys", "Pro", "Ser")
 where_is_it(x, "Pro")
-##expected:
-#[1] 1 4
+## expected:
+## [1] 1 4
 ```
 
+Which built-in function does the same thing (see section \@ref(which))?
+
 #### Odd and even {-}
-**Level: &#10059;&#10059;&#10059;**  
+**Level: &#10059;&#10059;**  
 
 Create a function, `count_odd_even()`, that counts the number of even and odd numbers in an input vector.
-It should return the result as a _named vector_.
-Do not make use of R base functions.
-
+It should return the result as a _named vector_. Use vectorised code, not a loop.
 
 #### Add column compared to mean {-}  
 **Level: &#10059;&#10059;&#10059;**  
 
 Create a function that accepts as input:  
 
-- a dataframe 
-- a column name. This column name should refer to a numeric column
+- a data frame;
+- a column name. This column name should refer to a numeric column.
 
-The function should return a copy of this dataframe with an extra column attached. The column with name 'compared_to_mean' should have values "greater" (greater than mean) or "less" (less than or equal to the mean) when compared to the indicated column. Apply a check to the users' input and stop with an appropriate error message if something is not right (not a dataframe, column does not exist, not a numeric column).
-
+The function should return a copy of this data frame with an extra column attached. The column with name
+`compared_to_mean` should have values "greater" (greater than the mean) or "less" (less than or equal to the mean)
+when compared to the indicated column. Check the input and stop with an appropriate error message if something is
+not right (not a data frame, column does not exist, not a numeric column). Make sure it works on tibbles too.
 
 #### Interquantile ranges {-}  
 **Level: &#10059;&#10059;&#10059;**  
 
-Create a function that will calculate a custom "interquantile range". The function should accept three arguments: a numeric vector, a lower quantile and an upper quantile. It should return the difference (range) between these two quantile values. The lower quantile should default to 0 and the higher to 1, thus returning `max(x)` minus `min(x)`. The function therefore has this "signature":
+Create a function that calculates a custom "interquantile range". The function should accept three arguments: a
+numeric vector, a lower quantile and an upper quantile (as probabilities between 0 and 1). It should return the
+difference (range) between these two quantile values. The lower quantile should default to 0 and the upper to 1,
+thus returning `max(x)` minus `min(x)`. The function therefore has this "signature":
 
 ```{r eval = FALSE}
-interquantile_range <- function(x, lower = 0, higher = 100) {}
+interquantile_range <- function(x, lower = 0, upper = 1) {}
 ```
 
-Perform some tests on the arguments to make a robust method: are all arguments numeric?
+Perform some tests on the arguments to make a robust function: are all arguments numeric, and do `lower` and
+`upper` lie between 0 and 1?
  
-To test you method, you can compare `interquantile_range(some_vector, 0.25, 0.75)` with `IQR(some_vector)` - they should be the same.
-
+To test your function, compare `interquantile_range(some_vector, 0.25, 0.75)` with `IQR(some_vector)`: they should
+be the same.
 
 #### Vector distance {-}  
 **Level: &#10059;&#10059;&#10059;**  
 
-Create a function, `distance(p, q)`, that will calculate and return the Euclidean distance between two vectors of equal length. A numeric vector can be seen as a point in multidimensional space. Euclidean distance is defined as
+Create a function, `distance(p, q)`, that calculates and returns the Euclidean distance between two vectors of equal
+length. A numeric vector can be seen as a point in multidimensional space. Euclidean distance is defined as
 
 $$d(p, q) = \sqrt{\sum_{i = 1}^{n}(q_i-p_i)^2}$$
-Where _p_ and _q_ are the two vectors and _n_ the length of the two vectors.  
-You should first perform a check whether the two vectors are of equal length and both of type `numeric` or `integer`. If not, the function  should abort with an appropriate error message.
 
+where _p_ and _q_ are the two vectors and _n_ the length of the two vectors.  
+First check whether the two vectors are numeric and of equal length. If not, the function should stop with an
+appropriate error message.
 
 #### Other distance measures {-}
-**Level:  [&#10059;&#10059;&#10059;]- &#10059;&#10059;&#10059;&#10059;**  
+**Level: &#10059;&#10059;&#10059; - &#10059;&#10059;&#10059;&#10059;**  
 
-Extend the function of the previous assignment in such a way that a third argument is accepted, `method = `, which defaults to "euclidean". Other possible distance measures are "Manhattan" (same as "city block" and "taxicab") and [**Challenge**] Pearson correlation. 
+Extend the function of the previous exercise with a third argument, `method`, which defaults to `"euclidean"`.
+Other possible values are `"manhattan"` (also known as "city block" or "taxicab" distance) and
+[**Challenge**] `"pearson"`: the correlation distance $1 - r$, where $r$ is the Pearson correlation coefficient
+(function `cor()`). Use `switch()` to choose the method, and stop with an error for an unknown method.
 
 Look up the equations for these in Wikipedia or some other place.
-
 
 #### G/C percentage {-}  
 **Level: &#10059;&#10059;&#10059;&#10059;**  
 
-Create a function, `GC_perc()`, that calculates and returns the GC percentage of a DNA or RNA sequence. Accept as input a sequence and a flag -`strict`- indicating whether other characters are accepted than core DNA/RNA (GATUC). If `strict = FALSE`, the percentage of other characters should be reported using a `warning()` call. If `strict = TRUE`, the function should terminate with an error message. Use `stop()` for this. `strict` should default to `TRUE`. NOTE, usage of `strict` can complicate things, so start with the core functionality!
-You can use `strsplit()` or `substr()` to get hold of individual sequence characters.
+Create a function, `gc_percentage()`, that calculates and returns the GC percentage of a DNA or RNA sequence: the
+percentage of G and C among all characters. Accept lower- and uppercase letters. Accept as input a sequence and a
+flag, `strict`, indicating whether characters other than the core DNA/RNA letters (G, A, T, U, C) are allowed.
+`strict` should default to `TRUE`:
 
+- If `strict = TRUE` and there are other characters, stop with an error message (`stop()`).
+- If `strict = FALSE`, report the percentage of other characters with a `warning()`.
+
+NOTE: `strict` complicates things, so start with the core functionality!
+`strsplit(sequence, "")[[1]]` splits a sequence into single characters; `toupper()` converts to uppercase.
+
+### Scripts
+
+#### A script of your own {-}
+**Level: &#10059;&#10059;**  
+
+Create an R script, `conversions.R`, with two functions:
+
+- `celsius_to_fahrenheit()`: converts degrees Celsius to Fahrenheit ($F = C \cdot 9/5 + 32$);
+- `glucose_to_mmol()`: converts a blood glucose concentration in mg/dL to mmol/L (divide by 18.016).
+
+Both functions should stop with an error when their input is not numeric (use `stopifnot()`). Follow the coding
+style of section \@ref(coding-style).
+
+Then create an R Markdown document in the same folder. `source()` the script in a setup chunk, and use both functions
+in the document, also in inline R code: a sentence such as "37 °C is 98.6 °F" where the number is
+calculated by the function.
 
 
 ## Tidying dataframes using package tidyr

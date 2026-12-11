@@ -17,9 +17,10 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Resume here (last session 2026-12-11)
-Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5" and "ch. 6" are done
+Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6" and "ch. 7" are done
 (REVISION_PLAN Log, 2026-12-11; shot list for new screenshots is there).
-**Next:** review of ch. 7 (Flow control & scripting), step 1 of the chapter workflow.
+**Next:** review of ch. 8 (tidyr), step 1 of the chapter workflow. Note: by the agreed order (dplyr → tidyr →
+base-R mangling) it may make sense to do ch. 10 (dplyr) first; ask the user.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -66,7 +67,7 @@ Decided 2026-12-11:
 | 04b-reading-writing-data.Rmd | Reading and writing data (new) | **done 2026-12-11** |
 | 05-ggplot-first.Rmd | ggplot2 basics | **done 2026-12-11** |
 | 06-build-in-functions.Rmd | Statistics, sampling & other functions | **done 2026-12-11** |
-| 07-flow-control-scripting.Rmd | Flow control & scripting | not started |
+| 07-flow-control-scripting.Rmd | Flow control & scripting | **done 2026-12-11** |
 | 08-tidyr.Rmd | tidyr | not started |
 | 09-data-mangling-base-r.Rmd | Base R data mangling | not started |
 | 10-data-mangling-dplyr.Rmd | dplyr | not started |

@@ -1,4 +1,4 @@
-# Packages
+# Packages {#packages}
 
 Until now, you have probably installed and imported many R packages, but one of them your own.  
 There are two main reasons why you would create your own packages:
