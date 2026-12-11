@@ -1,0 +1,2 @@
+# data files are stored byte-for-byte (line endings and encodings are part of the file-reading lessons)
+data/** -text

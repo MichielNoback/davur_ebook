@@ -453,3 +453,30 @@ ch. 14 downloads yeast.data when it is not present; it should just read the loca
 - Layout: `data/` = book data, `data/lectures/` = lecture-only, `data-raw/` = generator and download scripts.
   One appendix "Datasets": table with name, description, used in, download link (this repo's raw URL).
 - Order: **step "Data" first** (chapters touched only as far as needed to build), then index + ch. 2 + Quarto appendix.
+
+### 2026-12-11 — Step "Data" done
+- `data-raw/` scripts (hard-coded sources, years, seeds; each logs what it used): `global_temperature.R`, `measles_rubella.R`,
+  `wdi_population.R`, `fasta_headers.R`, `from_datasets_repo.R` (pinned commit 4c2260c), `generate_book_data.R`,
+  `generate_lecture_data.R`.
+- New/refreshed: global temperature 1880–2025 (renamed `global_temp_*.csv`), WHO measles/rubella 2012–2025 (renamed
+  `*_cases_by_month.csv`, same wide layout), WDI population 2000–2025 + countries, FASTA headers (UniProt + RefSeq),
+  dose_response.txt (40 patients, 3 doses, age), drug time series (12 × 4 days, DST, one NA), hit_proteins.txt, untidy4/5.
+  Copied: urine (with `ID` header), dietox, monod. 11 Desktop lecture files + 4 generated lecture sets in `data/lectures/`.
+- Deviation from the decision: WDI uses the broad age groups (0–14, 15–64, 65+) instead of 5-year groups (~0.75 MB instead of ~2 MB+).
+- Removed: Observations-Data-2014.csv, dose_response2.txt, dose_response_long.Rdata, old measles/rubella and annual.csv.
+- No chapter or exercise reads remote data any more. New appendix `90-appendix-datasets.Rmd`, built from
+  `data/datasets_catalog.csv` (build stops on a listed file that is missing, warns on an unlisted file).
+- `tidyverse` added to DESCRIPTION (renv.lock updated; readxl came with it).
+- Exercises rewritten: Population numbers (WDI), Fasta headers (two header styles), Small examples D/E (untidy4/5);
+  file reading, diauxic, temperature, whale, urine, pigs now read `data/…`; general data note at the top of ch. 18.
+- Build: gitbook OK, 647/649 chunks (2 ggbiplot chunks skipped as before).
+
+**Prose to adapt in the chapter steps (code already works):**
+- ch. 5: text still speaks of two dose columns (`dose10mg`, `dose100mg`); the age column is not mentioned.
+- ch. 8: dose-response text; measles text describes 2011–2019 data.
+- ch. 10: text says "the two doses"; examples use `Dose == "dose100mg"` only.
+- ch. 13: the missing value gives `NA` in the `mean()` summaries (teach `na.rm`), the DST switch is not discussed yet,
+  dates in the text refer to Dec 2019.
+- Catalog entries to complete by the user: kind/source of `distress_score_timeseries.txt`, `placebo_drug_test.csv`;
+  source of `food_constituents.txt`, `Broodbeleg.csv`, `happyscore_income.csv`.
+- Unused files kept for now: `food_constituents.txt`, `gene_expression_data.txt`, `ChickWeight_weight_gain.Rdata`.

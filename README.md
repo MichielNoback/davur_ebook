@@ -14,7 +14,11 @@ The book is written in R Markdown and built with [bookdown](https://bookdown.org
 | `02-toolbox.Rmd` … `17-packages.Rmd` | Course chapters |
 | `18-exercises_base.Rmd` | Exercises |
 | `19-exercises_base-solutions.Rmd` | Exercise solutions |
-| `data/`, `figures/`, `pics/`, `scripts/` | Datasets, images and helper scripts used by the chapters |
+| `90-appendix-datasets.Rmd` | Appendix: all datasets, with download links |
+| `data/` | Data read by the chapters and exercises; `data/lectures/` holds lecture-only datasets |
+| `data/datasets_catalog.csv` | Description of every data file; the Datasets appendix is built from it |
+| `data-raw/` | R scripts that download or generate the data files (fixed sources and seeds) |
+| `figures/`, `pics/`, `scripts/` | Images and helper scripts used by the chapters |
 
 A revision for the 2027 course round is in progress; see [REVISION_PLAN.md](REVISION_PLAN.md).
 
@@ -94,6 +98,26 @@ With Docker (renv-locked packages, not yet tested):
 ```sh
 docker build -t davur-ebook .
 docker run --rm -v "$PWD/_book:/book/_book" davur-ebook
+```
+
+## Data
+
+The book never reads data from the internet: every file is in `data/`, so the book also builds and works offline.
+A new or changed data file needs a row in `data/datasets_catalog.csv`; the build stops when the catalog names a
+file that does not exist, and warns about files that are missing from the catalog.
+
+Downloaded and generated files are made by the scripts in `data-raw/` (run them from the project root,
+e.g. `Rscript data-raw/global_temperature.R`). Their sources, year ranges and random seeds are constants at the
+top of each script; change them only deliberately, rerun the script and rebuild the book.
+
+```mermaid
+flowchart LR
+    W[public sources: NASA, NOAA, WHO, World Bank, UniProt, NCBI] --> R[data-raw/*.R]
+    G[seeded generators] --> R
+    R --> D[data/ and data/lectures/]
+    C[data/datasets_catalog.csv] --> A[Datasets appendix]
+    D --> B[book chapters and exercises]
+    D --> A
 ```
 
 ## License

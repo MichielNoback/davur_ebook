@@ -1,0 +1,15 @@
+"sample_id","donor","treatment","time_h"
+"S01","D1","control",2
+"S02","D1","control",6
+"S03","D1","LPS",2
+"S04","D1","LPS",6
+"S05","D2","control",2
+"S06","D2","control",6
+"S07","D2","LPS",2
+"S08","D2","LPS",6
+"S09","D3","control",2
+"S10","D3","control",6
+"S11","D3","LPS",2
+"S12","D3","LPS",6
+"NTC1",,"no template",
+"NTC2",,"no template",

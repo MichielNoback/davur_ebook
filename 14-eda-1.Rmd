@@ -38,7 +38,7 @@ It is outside the scope of this short analysis to delve too deeply in the attrib
 
 ### Introduction
 
-The data were collected from the [UCI Machine Learning website](https://archive.ics.uci.edu/ml/datasets/Yeast). To ensure their continued availability the files were copied to a personal [repository](https://github.com/MichielNoback/datasets/tree/master/UCI_yeast_protein_loc).
+The data were collected from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/110/yeast). A copy is in the `data/` folder of this book (see the Datasets appendix).
 
 The data were accompanied by a _very_ short abstract: **_"Predicting the Cellular Localization Sites of Proteins"_**. The data description states there are 1484 instances, each with 8 attributes (variables) and a class label. The class label is the variable we wish to build a model for so this is the dependent variable.
 
@@ -81,20 +81,10 @@ This tells me the different localizations are by no means equally distributed; t
 
 ### Data loading and prepping 
 
-Since I am going to rerun the code in this notebook often I am going to create a local copy, and load that one.
+The data file is in the `data/` folder of this book (originally from the UCI Machine Learning Repository; see the Datasets appendix).
 
 ```{r load-yeast-data}
-file_name <- "yeast.data"
-yeast_data_url <- paste0("https://raw.githubusercontent.com/MichielNoback/datasets/master/UCI_yeast_protein_loc/", file_name)
-yeast_local_location <- paste0("./data/", file_name)
-
-#only download if not present
-if (! file.exists(yeast_local_location)) {
-    download.file(url = yeast_data_url, 
-                  destfile = yeast_local_location)
-}
-
-yeast_data <- read.table(file = yeast_local_location,
+yeast_data <- read.table(file = "data/yeast.data",
                          sep = ",",
                          as.is = 1)
 str(yeast_data)

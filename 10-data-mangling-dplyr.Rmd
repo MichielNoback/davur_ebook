@@ -7,8 +7,12 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(stringr)
-load("data/dose_response_long.Rdata")
-dose_response_long <- as_tibble(dose_response_long)
+## the dose-response data of chapters 5 and 8, in long format
+dose_response_long <- read.table("data/dose_response.txt", header = TRUE, sep = ";",
+                                 colClasses = c("character", "factor", "integer", "integer", "integer", "integer")) |>
+    select(-age) |>
+    pivot_longer(cols = starts_with("dose"), names_to = "Dose", values_to = "Response") |>
+    as_tibble()
 ```
 
 
@@ -661,7 +665,7 @@ These two functions help you to quickly change the values of a variable. Here, t
 head(dose_response_long, 2)
 
 dose_response_long %>% 
-    mutate(Dose = recode(Dose, dose10mg = 10, dose100mg = 100)) %>%
+    mutate(Dose = recode(Dose, dose10mg = 10, dose50mg = 50, dose100mg = 100)) %>%
     head(2)
 ```
 

@@ -20,6 +20,7 @@ Imports:
     knitr,
     lubridate,
     plotly,
+    tidyverse,
     RColorBrewer,
     rmarkdown,
     scales,

@@ -1,0 +1,2423 @@
+Region;ISO3;Country;Year;January;February;March;April;May;June;July;August;September;October;November;December
+AFR;DZA;Algeria;2012;;;;1;3;8;;;;;;1
+AFR;DZA;Algeria;2013;22;7;;;;;;;;;;
+AFR;DZA;Algeria;2014;1;;;1;1;;;;;;;
+AFR;DZA;Algeria;2015;;;;;1;1;;;;;;
+AFR;DZA;Algeria;2016;;;;;3;;;;;1;6;1
+AFR;DZA;Algeria;2017;6;;;;;;;;;2;7;7
+AFR;DZA;Algeria;2018;14;18;;;;;;;;;;
+AFR;DZA;Algeria;2019;5;8;5;3;4;4;2;;;;;
+AFR;DZA;Algeria;2020;1;;;;1;;;;;;;
+AFR;DZA;Algeria;2021;;1;;;1;;;;;;;
+AFR;DZA;Algeria;2022;;;;;1;;;;;;;
+AFR;DZA;Algeria;2023;;;;;;;;;;;;
+AFR;DZA;Algeria;2024;;;;;;;;2;;1;;
+AFR;DZA;Algeria;2025;;;2;;2;;;;;;;1
+AFR;AGO;Angola;2012;4;1;1;4;2;5;3;8;13;15;5;
+AFR;AGO;Angola;2013;4;2;4;;2;2;3;1;4;9;;
+AFR;AGO;Angola;2014;8;1;4;5;3;2;8;22;33;9;8;
+AFR;AGO;Angola;2015;13;19;6;7;10;20;17;49;51;27;8;1
+AFR;AGO;Angola;2016;;2;;;;1;1;;3;3;2;
+AFR;AGO;Angola;2017;2;;1;;1;;;2;1;6;5;1
+AFR;AGO;Angola;2018;;2;;;;;;;;;;
+AFR;AGO;Angola;2019;6;5;4;7;20;7;3;2;6;1;1;
+AFR;AGO;Angola;2020;1;2;;3;;1;1;;2;;;
+AFR;AGO;Angola;2021;;;1;;;2;4;3;1;;1;
+AFR;AGO;Angola;2022;;;1;;;2;3;;2;;;
+AFR;AGO;Angola;2023;3;6;2;5;11;2;;1;;;;
+AFR;AGO;Angola;2024;;;;;;;;;;;;
+AFR;AGO;Angola;2025;4;3;;17;41;14;34;;3;111;83;69
+AFR;BEN;Benin;2012;12;21;3;1;;;;;;;;
+AFR;BEN;Benin;2013;;2;5;1;1;;1;;;;;
+AFR;BEN;Benin;2014;6;;;1;;;;;1;;;
+AFR;BEN;Benin;2015;2;9;9;4;5;4;;;;;1;
+AFR;BEN;Benin;2016;;;;;;1;1;1;;;;
+AFR;BEN;Benin;2017;;;;;;;;;;;;
+AFR;BEN;Benin;2018;1;6;1;1;;1;;;;;;
+AFR;BEN;Benin;2019;;;;;;;;;;;;
+AFR;BEN;Benin;2020;;4;2;1;;;;1;;;;
+AFR;BEN;Benin;2021;;;;1;;;;1;;;;
+AFR;BEN;Benin;2022;;3;2;2;2;2;;;;2;1;1
+AFR;BEN;Benin;2023;2;;;1;;;;1;1;;;7
+AFR;BEN;Benin;2024;;;;;;;;1;;;;
+AFR;BEN;Benin;2025;7;126;92;7;33;7;1;2;2;;2;3
+AFR;BWA;Botswana;2012;1;7;1;;11;11;6;13;35;7;;
+AFR;BWA;Botswana;2013;2;3;3;1;1;1;5;3;13;26;34;11
+AFR;BWA;Botswana;2014;9;4;13;29;38;106;101;55;63;23;;
+AFR;BWA;Botswana;2015;2;1;;;;;;;;1;1;
+AFR;BWA;Botswana;2016;1;2;;;1;;1;2;3;2;1;
+AFR;BWA;Botswana;2017;;;1;1;;;;;;1;;
+AFR;BWA;Botswana;2018;;;2;;;;1;;;;;
+AFR;BWA;Botswana;2019;;;;;;;;;2;1;1;
+AFR;BWA;Botswana;2020;1;1;;1;;;1;;;;;
+AFR;BWA;Botswana;2021;;;;;;;;;;;;
+AFR;BWA;Botswana;2022;;1;;;;;;;;;;
+AFR;BWA;Botswana;2023;2;;9;34;;2;;;;;6;1
+AFR;BWA;Botswana;2024;2;;;;;;;;;;;
+AFR;BWA;Botswana;2025;;;;1;;1;;;;;;
+AFR;BFA;Burkina Faso;2012;4;15;44;19;11;3;1;;;;1;
+AFR;BFA;Burkina Faso;2013;1;1;10;3;3;8;1;;;;;
+AFR;BFA;Burkina Faso;2014;5;5;22;14;8;1;;;;;;2
+AFR;BFA;Burkina Faso;2015;1;1;;;1;;;;1;;;
+AFR;BFA;Burkina Faso;2016;;;1;;;;;;;;;
+AFR;BFA;Burkina Faso;2017;;;;1;;;;;;;;
+AFR;BFA;Burkina Faso;2018;;1;1;;;;;1;;;;
+AFR;BFA;Burkina Faso;2019;;;;1;;;;;;;;
+AFR;BFA;Burkina Faso;2020;3;;3;;;;;;;;;1
+AFR;BFA;Burkina Faso;2021;;1;;;;;;;;;;
+AFR;BFA;Burkina Faso;2022;;;;;;;;;;;;
+AFR;BFA;Burkina Faso;2023;3;;;2;1;;;;;;;
+AFR;BFA;Burkina Faso;2024;;;;;;;;;1;;2;
+AFR;BFA;Burkina Faso;2025;75;71;350;454;347;187;81;72;63;60;74;34
+AFR;BDI;Burundi;2012;1;;;;;;3;1;5;;1;
+AFR;BDI;Burundi;2013;;;1;;;;1;;1;2;2;
+AFR;BDI;Burundi;2014;1;;1;;;;6;;7;9;33;13
+AFR;BDI;Burundi;2015;11;;6;6;2;;5;11;12;3;1;4
+AFR;BDI;Burundi;2016;;1;1;2;;2;;1;6;5;3;
+AFR;BDI;Burundi;2017;;;;;;1;;;;1;;3
+AFR;BDI;Burundi;2018;3;2;;;;;;;;;1;
+AFR;BDI;Burundi;2019;;;1;;;;1;;;;1;1
+AFR;BDI;Burundi;2020;2;1;;1;;1;;2;;2;1;
+AFR;BDI;Burundi;2021;;;;;1;;;1;2;1;4;3
+AFR;BDI;Burundi;2022;;1;1;;;1;;2;;2;2;3
+AFR;BDI;Burundi;2023;1;5;3;5;5;3;;1;2;1;13;9
+AFR;BDI;Burundi;2024;;3;1;;;1;;;;1;2;1
+AFR;BDI;Burundi;2025;4;2;;1;1;1;;;2;2;7;8
+AFR;CPV;Cabo Verde;2012;;;;;;;;;;;;
+AFR;CPV;Cabo Verde;2013;;;;;;;;;;;;
+AFR;CPV;Cabo Verde;2016;;;;;;;;;;;;
+AFR;CPV;Cabo Verde;2019;;;;;;;;;;;;
+AFR;CPV;Cabo Verde;2023;;;;;;;;;;;;
+AFR;CMR;Cameroon;2012;18;52;30;8;7;8;3;4;2;2;8;2
+AFR;CMR;Cameroon;2013;9;38;25;25;22;8;5;;2;4;4;6
+AFR;CMR;Cameroon;2014;2;29;30;18;15;7;2;5;2;6;16;15
+AFR;CMR;Cameroon;2015;58;64;70;27;18;21;3;;3;2;7;4
+AFR;CMR;Cameroon;2016;1;5;3;1;;;;;;;1;4
+AFR;CMR;Cameroon;2017;;;2;2;4;1;1;2;;;;
+AFR;CMR;Cameroon;2018;;;3;;;;2;;1;1;;
+AFR;CMR;Cameroon;2019;;1;5;3;4;5;3;7;5;8;6;2
+AFR;CMR;Cameroon;2020;5;3;1;2;;;;1;;3;;6
+AFR;CMR;Cameroon;2021;6;3;2;1;4;2;7;1;2;4;2;2
+AFR;CMR;Cameroon;2022;3;5;;;6;6;2;;;2;1;1
+AFR;CMR;Cameroon;2023;;1;1;;2;1;2;;2;;1;
+AFR;CMR;Cameroon;2024;3;1;;4;;1;;;1;3;;3
+AFR;CMR;Cameroon;2025;2;17;5;9;1;2;1;;2;2;;
+AFR;CAF;Central African Republic;2012;;;2;5;;;;;;;;
+AFR;CAF;Central African Republic;2013;1;10;14;2;1;;;;1;;1;
+AFR;CAF;Central African Republic;2014;3;4;1;5;2;20;27;35;14;;;13
+AFR;CAF;Central African Republic;2015;103;194;28;5;1;1;2;1;6;5;;
+AFR;CAF;Central African Republic;2016;5;14;4;11;;;;1;;;;
+AFR;CAF;Central African Republic;2017;3;3;10;1;1;;1;;;;;
+AFR;CAF;Central African Republic;2018;;;;1;;;1;;;;;
+AFR;CAF;Central African Republic;2019;2;23;48;38;32;14;8;3;4;3;5;5
+AFR;CAF;Central African Republic;2020;22;38;10;;1;;;;;1;1;
+AFR;CAF;Central African Republic;2021;1;2;2;2;4;7;2;;;1;1;2
+AFR;CAF;Central African Republic;2022;6;21;50;30;11;;1;;;1;1;
+AFR;CAF;Central African Republic;2023;25;57;18;8;4;4;;1;3;;;2
+AFR;CAF;Central African Republic;2024;;4;1;3;;;1;;;;2;
+AFR;CAF;Central African Republic;2025;1;9;5;3;2;1;;;;;;
+AFR;TCD;Chad;2012;;;;;;;;;;;;
+AFR;TCD;Chad;2013;;;3;6;;;;;;;;
+AFR;TCD;Chad;2014;;;;;;;;;;;;
+AFR;TCD;Chad;2015;;;13;8;7;1;1;;;;1;
+AFR;TCD;Chad;2016;4;5;1;4;2;1;;7;;;;
+AFR;TCD;Chad;2017;;;7;9;3;1;;1;;1;1;1
+AFR;TCD;Chad;2018;4;5;17;8;11;4;;;;;;
+AFR;TCD;Chad;2019;;4;7;1;1;;;1;;1;;1
+AFR;TCD;Chad;2020;;1;;;1;1;;;;;;
+AFR;TCD;Chad;2021;1;1;;1;1;;;;;;;
+AFR;TCD;Chad;2022;3;25;40;30;5;6;7;2;;3;5;2
+AFR;TCD;Chad;2023;19;46;71;22;3;;;;1;2;3;1
+AFR;TCD;Chad;2024;4;13;16;36;21;5;;;;1;;7
+AFR;TCD;Chad;2025;13;52;39;23;15;4;2;7;3;2;;1
+AFR;COM;Comoros;2012;;;;;;;;;;;;
+AFR;COM;Comoros;2013;;;;;;;;;;;;
+AFR;COM;Comoros;2015;;;;;;;;;;;;
+AFR;COM;Comoros;2016;;;;;;;;;;;;
+AFR;COM;Comoros;2017;;;;;;;;;;;;
+AFR;COM;Comoros;2018;;;;;;;;;;;;
+AFR;COM;Comoros;2019;;;;;;;;;;;;
+AFR;COM;Comoros;2020;;;1;;;;;;;;;
+AFR;COM;Comoros;2021;;;;;;;;;;;;1
+AFR;COM;Comoros;2022;;;;;;;;;;;1;
+AFR;COM;Comoros;2023;;;1;;1;;;;;;;
+AFR;COM;Comoros;2024;;;1;1;;;;;;;;
+AFR;COM;Comoros;2025;;;;1;;;;;;;;
+AFR;COG;Congo;2012;;5;5;;4;;1;;;;;
+AFR;COG;Congo;2013;6;14;15;6;4;2;7;17;18;6;8;4
+AFR;COG;Congo;2014;13;11;10;1;2;1;1;1;2;2;1;
+AFR;COG;Congo;2015;;;;1;;;;3;;;;
+AFR;COG;Congo;2016;;;;;;;;;;;;
+AFR;COG;Congo;2017;1;1;;;;1;1;;4;2;1;1
+AFR;COG;Congo;2018;1;5;11;7;22;5;11;18;12;13;11;3
+AFR;COG;Congo;2019;7;10;11;1;;;;;1;;1;
+AFR;COG;Congo;2020;;2;1;;;;;;;;;
+AFR;COG;Congo;2021;1;;3;1;;2;2;;1;;2;2
+AFR;COG;Congo;2022;;;1;;;;;;;;;
+AFR;COG;Congo;2023;;2;;1;;;;;2;;;
+AFR;COG;Congo;2024;;2;1;;;;;;;;;1
+AFR;COG;Congo;2025;;;1;;;;;;;;;
+AFR;CIV;Côte d'Ivoire;2012;21;61;34;20;35;27;19;;4;4;5;2
+AFR;CIV;Côte d'Ivoire;2013;3;14;27;16;9;5;4;1;1;;5;2
+AFR;CIV;Côte d'Ivoire;2014;20;4;13;6;3;2;1;1;;;4;
+AFR;CIV;Côte d'Ivoire;2015;2;10;11;5;3;2;3;4;2;2;4;2
+AFR;CIV;Côte d'Ivoire;2016;16;60;40;31;9;12;7;3;5;5;2;2
+AFR;CIV;Côte d'Ivoire;2017;14;52;102;13;53;37;21;17;9;6;5;
+AFR;CIV;Côte d'Ivoire;2018;62;28;44;11;18;;1;2;2;7;;2
+AFR;CIV;Côte d'Ivoire;2019;4;7;8;7;10;5;1;4;9;14;5;3
+AFR;CIV;Côte d'Ivoire;2020;2;4;6;2;3;3;3;4;4;5;7;7
+AFR;CIV;Côte d'Ivoire;2021;1;7;12;10;18;14;9;3;2;2;2;
+AFR;CIV;Côte d'Ivoire;2022;3;2;6;1;3;4;1;2;;5;;
+AFR;CIV;Côte d'Ivoire;2023;7;32;16;9;11;14;4;13;;1;3;4
+AFR;CIV;Côte d'Ivoire;2024;68;3;1;;;;;3;;4;4;3
+AFR;CIV;Côte d'Ivoire;2025;2;;1;8;2;8;2;1;5;6;3;1
+AFR;COD;Democratic Republic of the Congo;2012;8;15;1;3;27;45;33;75;60;118;48;8
+AFR;COD;Democratic Republic of the Congo;2013;46;84;109;68;62;56;11;;15;100;129;99
+AFR;COD;Democratic Republic of the Congo;2014;50;87;176;79;80;38;73;71;81;58;50;32
+AFR;COD;Democratic Republic of the Congo;2015;78;64;114;54;45;28;9;1;50;5;8;29
+AFR;COD;Democratic Republic of the Congo;2016;13;11;47;31;3;13;10;22;11;21;28;13
+AFR;COD;Democratic Republic of the Congo;2017;34;56;35;57;52;28;17;70;99;87;94;60
+AFR;COD;Democratic Republic of the Congo;2018;41;20;17;4;15;26;12;52;38;51;16;
+AFR;COD;Democratic Republic of the Congo;2019;3;22;79;40;24;31;45;25;20;33;39;26
+AFR;COD;Democratic Republic of the Congo;2020;30;93;195;90;33;14;14;27;29;22;11;23
+AFR;COD;Democratic Republic of the Congo;2021;42;10;16;22;51;48;51;46;30;34;37;42
+AFR;COD;Democratic Republic of the Congo;2022;76;115;214;124;112;78;133;112;76;60;112;27
+AFR;COD;Democratic Republic of the Congo;2023;107;73;100;94;44;25;65;33;6;3;12;32
+AFR;COD;Democratic Republic of the Congo;2024;13;44;25;29;16;23;23;46;17;32;10;22
+AFR;COD;Democratic Republic of the Congo;2025;8;15;29;58;31;49;51;36;73;308;136;68
+AFR;GNQ;Equatorial Guinea;2012;;;;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2013;;;;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2014;;;;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2015;;;4;1;;;;;4;;1;3
+AFR;GNQ;Equatorial Guinea;2016;1;1;;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2017;1;;;;1;1;1;;;;;
+AFR;GNQ;Equatorial Guinea;2018;1;;2;;1;1;;;;;;
+AFR;GNQ;Equatorial Guinea;2019;;;;;2;;1;;;;;
+AFR;GNQ;Equatorial Guinea;2020;;;;;;;;1;;;1;
+AFR;GNQ;Equatorial Guinea;2021;;;1;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2022;;;;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2023;;;;1;2;2;2;;;1;;4
+AFR;GNQ;Equatorial Guinea;2024;;;;;;;;;;;;
+AFR;GNQ;Equatorial Guinea;2025;;6;5;;;;1;3;;;;
+AFR;ERI;Eritrea;2012;1;;1;3;1;5;3;2;1;;;
+AFR;ERI;Eritrea;2013;;;3;3;4;1;1;;;;;
+AFR;ERI;Eritrea;2014;3;3;4;12;3;4;;;1;;1;
+AFR;ERI;Eritrea;2015;;1;;1;2;1;;;1;;3;1
+AFR;ERI;Eritrea;2016;4;1;6;12;8;6;4;1;1;;;
+AFR;ERI;Eritrea;2017;1;1;;;;;;;;;;
+AFR;ERI;Eritrea;2018;;;;5;;;;;;;;
+AFR;ERI;Eritrea;2019;;;2;1;1;4;;1;;;;
+AFR;ERI;Eritrea;2020;;;1;1;1;;2;1;2;10;1;
+AFR;ERI;Eritrea;2021;;3;3;2;;;;;;;;
+AFR;ERI;Eritrea;2022;;1;2;;2;1;;;2;;;
+AFR;ERI;Eritrea;2023;;;;;;;;;;;;
+AFR;ERI;Eritrea;2024;1;;1;;;;;;;;;
+AFR;ERI;Eritrea;2025;;;;;1;;;1;;;;
+AFR;SWZ;Eswatini;2012;1;1;;;;;;2;2;4;5;
+AFR;SWZ;Eswatini;2013;2;;;;;1;55;30;6;8;5;
+AFR;SWZ;Eswatini;2014;;;;;;;;1;;;;
+AFR;SWZ;Eswatini;2015;;;;1;;;;;;;1;
+AFR;SWZ;Eswatini;2016;;;;1;;;2;1;;;;
+AFR;SWZ;Eswatini;2017;;;;;;;;;;;;
+AFR;SWZ;Eswatini;2018;;;;;;;;;;;;
+AFR;SWZ;Eswatini;2019;;2;;;;;;;;1;1;
+AFR;SWZ;Eswatini;2020;1;1;;;;;;;;;;
+AFR;SWZ;Eswatini;2021;;;;;;;;;;;;
+AFR;SWZ;Eswatini;2022;;;;;;;;;;;;
+AFR;SWZ;Eswatini;2023;;;;;;;;;;;;
+AFR;SWZ;Eswatini;2024;;;;;1;;;;1;1;;1
+AFR;SWZ;Eswatini;2025;;;;;;;;;;;;
+AFR;ETH;Ethiopia;2012;31;43;100;102;121;115;64;16;28;17;54;2
+AFR;ETH;Ethiopia;2013;102;95;166;135;99;71;27;16;14;18;23;40
+AFR;ETH;Ethiopia;2014;30;21;49;30;20;34;8;13;8;;;
+AFR;ETH;Ethiopia;2015;23;47;54;46;54;53;16;6;1;4;8;11
+AFR;ETH;Ethiopia;2016;17;20;20;33;27;24;5;2;2;;13;18
+AFR;ETH;Ethiopia;2017;18;41;47;36;47;61;28;6;3;5;7;11
+AFR;ETH;Ethiopia;2018;60;75;132;118;157;98;30;7;;5;;
+AFR;ETH;Ethiopia;2019;23;21;11;31;32;45;19;10;25;16;17;15
+AFR;ETH;Ethiopia;2020;28;37;16;;4;;2;2;2;;;4
+AFR;ETH;Ethiopia;2021;1;4;4;3;6;10;10;8;5;7;13;12
+AFR;ETH;Ethiopia;2022;28;31;103;171;60;54;76;26;27;32;84;132
+AFR;ETH;Ethiopia;2023;127;121;222;190;118;73;36;5;6;18;14;
+AFR;ETH;Ethiopia;2024;54;29;36;13;24;24;11;2;1;6;21;21
+AFR;ETH;Ethiopia;2025;58;58;74;106;72;20;20;5;6;14;12;
+AFR;GAB;Gabon;2012;1;;1;;;;;;;;;
+AFR;GAB;Gabon;2013;1;1;;;;;;;;;3;
+AFR;GAB;Gabon;2014;3;13;15;39;18;14;15;2;6;5;5;
+AFR;GAB;Gabon;2015;1;20;13;4;3;7;5;1;2;2;1;
+AFR;GAB;Gabon;2016;;;3;;;;;;;;;
+AFR;GAB;Gabon;2017;;;;;;;;;;;;
+AFR;GAB;Gabon;2018;;;;1;;;;1;2;;;
+AFR;GAB;Gabon;2019;;;;;;;;;;;;
+AFR;GAB;Gabon;2020;;;;1;1;;;;1;;;
+AFR;GAB;Gabon;2021;;;;;1;1;;;;;;
+AFR;GAB;Gabon;2022;;;;;;;;;;;;
+AFR;GAB;Gabon;2023;1;1;;;;1;;1;;1;1;2
+AFR;GAB;Gabon;2024;2;9;10;8;10;5;;;;3;;3
+AFR;GAB;Gabon;2025;1;;1;2;1;1;;;;;;
+AFR;GMB;Gambia;2012;;2;5;9;10;6;3;1;;;1;
+AFR;GMB;Gambia;2013;2;1;14;13;20;8;1;;;;;
+AFR;GMB;Gambia;2014;1;1;4;13;6;3;;;;;;
+AFR;GMB;Gambia;2015;;;;;1;;;;;;;
+AFR;GMB;Gambia;2016;1;;;;;;;;;;;
+AFR;GMB;Gambia;2017;;;;;;;;;;;;
+AFR;GMB;Gambia;2018;;;;1;;;;;;;;
+AFR;GMB;Gambia;2019;;;;;;;;;;;;
+AFR;GMB;Gambia;2020;;1;;1;;;;;;;;
+AFR;GMB;Gambia;2021;;;;;;;;;;;;
+AFR;GMB;Gambia;2022;;4;;;;;;;;;;
+AFR;GMB;Gambia;2023;;2;;;;;;;;1;1;2
+AFR;GMB;Gambia;2024;;1;;;;1;;;;1;;
+AFR;GMB;Gambia;2025;1;1;;1;1;1;6;;;;;5
+AFR;GHA;Ghana;2012;22;147;54;17;23;19;24;13;5;15;20;8
+AFR;GHA;Ghana;2013;8;38;34;17;10;4;3;11;13;8;17;3
+AFR;GHA;Ghana;2014;6;5;10;;3;4;1;2;3;2;3;
+AFR;GHA;Ghana;2015;;2;;1;1;1;;;2;2;1;2
+AFR;GHA;Ghana;2016;2;3;1;;;;;;2;2;;
+AFR;GHA;Ghana;2017;1;;3;;;;1;;1;1;;
+AFR;GHA;Ghana;2018;;;7;1;3;3;3;1;2;;;
+AFR;GHA;Ghana;2019;1;1;;;;;5;3;1;2;1;
+AFR;GHA;Ghana;2020;3;5;4;3;2;3;5;6;2;3;1;1
+AFR;GHA;Ghana;2021;5;4;4;4;12;8;2;2;1;;;
+AFR;GHA;Ghana;2022;3;7;14;9;10;5;7;5;1;;;
+AFR;GHA;Ghana;2023;7;9;4;6;7;5;6;7;7;4;23;6
+AFR;GHA;Ghana;2024;;;;;;;;;;;;
+AFR;GHA;Ghana;2025;13;5;19;8;;;5;3;1;10;;
+AFR;GIN;Guinea;2012;4;9;13;12;;;1;;;;;
+AFR;GIN;Guinea;2013;;2;4;1;;1;;;;;1;
+AFR;GIN;Guinea;2014;;;;;;;;;;;;
+AFR;GIN;Guinea;2015;;;;;;;;;;;;
+AFR;GIN;Guinea;2016;4;14;;2;12;4;;;;;;
+AFR;GIN;Guinea;2017;32;78;23;6;10;16;2;;;;;
+AFR;GIN;Guinea;2018;3;7;4;1;;;;2;;;;
+AFR;GIN;Guinea;2019;1;11;1;23;13;14;11;1;3;;1;
+AFR;GIN;Guinea;2020;25;11;8;3;2;;;;;;;
+AFR;GIN;Guinea;2021;6;13;2;5;1;3;3;3;;;;4
+AFR;GIN;Guinea;2022;1;9;9;6;1;;;1;1;3;;
+AFR;GIN;Guinea;2023;8;21;21;7;1;1;;2;1;1;;
+AFR;GIN;Guinea;2024;1;;1;4;2;2;2;;;;;
+AFR;GIN;Guinea;2025;8;22;4;3;2;;3;2;6;3;2;5
+AFR;GNB;Guinea-Bissau;2012;2;3;;;;;;;;;;
+AFR;GNB;Guinea-Bissau;2014;;;;;;;;;;;;
+AFR;GNB;Guinea-Bissau;2022;;;2;;;;;;;;;
+AFR;GNB;Guinea-Bissau;2023;19;97;38;;;;;;;;;
+AFR;GNB;Guinea-Bissau;2024;;;;;;;;;;;;
+AFR;GNB;Guinea-Bissau;2025;3;6;17;8;;;;;1;;2;2
+AFR;KEN;Kenya;2012;6;14;25;4;13;38;47;23;25;55;51;1
+AFR;KEN;Kenya;2013;17;3;9;9;8;12;54;34;47;64;42;
+AFR;KEN;Kenya;2014;7;74;98;36;31;46;67;74;38;60;48;1
+AFR;KEN;Kenya;2015;6;24;64;38;15;31;56;38;34;57;43;15
+AFR;KEN;Kenya;2016;11;29;75;45;46;20;7;4;12;6;1;1
+AFR;KEN;Kenya;2017;2;3;3;1;1;2;;;;;;1
+AFR;KEN;Kenya;2018;;;1;1;;2;;3;6;7;2;1
+AFR;KEN;Kenya;2019;6;1;;1;2;11;8;8;;1;3;
+AFR;KEN;Kenya;2020;;;6;;;1;1;;;4;;
+AFR;KEN;Kenya;2021;;1;;1;2;2;1;1;3;;;
+AFR;KEN;Kenya;2022;3;3;1;;2;;1;1;1;;;
+AFR;KEN;Kenya;2023;2;;5;1;1;;4;5;7;;4;2
+AFR;KEN;Kenya;2024;;2;;1;;;1;;1;;1;
+AFR;KEN;Kenya;2025;5;;3;1;2;2;2;1;1;1;3;
+AFR;LSO;Lesotho;2012;;4;11;12;6;;5;1;1;8;18;2
+AFR;LSO;Lesotho;2013;;1;;;10;12;1;17;61;52;11;
+AFR;LSO;Lesotho;2014;13;30;43;58;65;29;9;3;11;27;3;3
+AFR;LSO;Lesotho;2015;3;6;9;1;12;5;3;17;43;14;16;
+AFR;LSO;Lesotho;2016;1;;;3;3;1;;;;2;1;
+AFR;LSO;Lesotho;2017;2;;5;1;;;;;;;;
+AFR;LSO;Lesotho;2018;;;;;;;;;;;;
+AFR;LSO;Lesotho;2019;;;;;1;;;1;;1;;
+AFR;LSO;Lesotho;2020;;;;;;;;;;;;
+AFR;LSO;Lesotho;2021;;;;;;;;;;;;
+AFR;LSO;Lesotho;2022;;3;1;;1;2;;;;1;;
+AFR;LSO;Lesotho;2023;;;4;;1;;;1;;;;
+AFR;LSO;Lesotho;2024;;1;;;;1;;;;;;
+AFR;LSO;Lesotho;2025;1;;;;;;;;;;;
+AFR;LBR;Liberia;2012;1;1;6;;;;;;;;;
+AFR;LBR;Liberia;2013;2;2;3;1;;;;;;;;
+AFR;LBR;Liberia;2014;;;;;;;;;;;;
+AFR;LBR;Liberia;2015;;;;;;;;;;;;
+AFR;LBR;Liberia;2016;;;;;;;;;;;;
+AFR;LBR;Liberia;2017;;;;;;;;;;;;
+AFR;LBR;Liberia;2018;3;36;16;;;2;2;;;;;
+AFR;LBR;Liberia;2019;26;13;;;;;;;;;;
+AFR;LBR;Liberia;2020;18;7;14;;;;;;;;;
+AFR;LBR;Liberia;2021;;;;;;1;;;9;1;;
+AFR;LBR;Liberia;2022;;;;;;;;;;;;
+AFR;LBR;Liberia;2023;;;;;;;;;;;;
+AFR;LBR;Liberia;2024;5;7;3;5;3;;;;;;;
+AFR;LBR;Liberia;2025;;;;;6;3;1;;;;;
+AFR;MDG;Madagascar;2012;7;11;4;4;1;2;1;9;12;17;24;14
+AFR;MDG;Madagascar;2013;14;7;15;5;6;6;27;12;6;15;12;5
+AFR;MDG;Madagascar;2014;5;7;6;5;4;13;14;4;9;31;18;2
+AFR;MDG;Madagascar;2015;5;4;5;6;2;9;6;9;5;15;14;9
+AFR;MDG;Madagascar;2016;10;12;4;2;6;10;16;16;13;45;59;11
+AFR;MDG;Madagascar;2017;17;14;18;14;8;8;6;17;21;24;8;
+AFR;MDG;Madagascar;2018;5;3;3;;;;;5;8;16;6;
+AFR;MDG;Madagascar;2019;1;;;6;4;1;2;8;17;6;22;23
+AFR;MDG;Madagascar;2020;24;4;15;2;2;1;1;2;4;3;;
+AFR;MDG;Madagascar;2021;8;4;;1;1;1;;6;11;15;17;3
+AFR;MDG;Madagascar;2022;3;2;4;4;15;19;18;20;34;219;201;83
+AFR;MDG;Madagascar;2023;43;26;16;20;21;33;32;11;30;77;31;8
+AFR;MDG;Madagascar;2024;3;5;7;4;8;6;13;9;15;20;11;2
+AFR;MDG;Madagascar;2025;9;4;1;2;6;2;5;7;6;9;13;1
+AFR;MWI;Malawi;2012;2;;2;;1;2;18;13;3;1;2;
+AFR;MWI;Malawi;2013;2;1;2;1;1;1;1;4;4;1;2;2
+AFR;MWI;Malawi;2014;7;;15;3;1;24;156;117;21;38;;
+AFR;MWI;Malawi;2015;5;11;2;5;4;7;6;23;6;12;7;11
+AFR;MWI;Malawi;2016;;;1;;;;1;;1;4;25;1
+AFR;MWI;Malawi;2017;2;;1;2;3;2;4;4;6;1;;
+AFR;MWI;Malawi;2018;;2;2;1;;;;;1;;;
+AFR;MWI;Malawi;2019;;;;;1;2;;;;1;;
+AFR;MWI;Malawi;2020;;;;;;;;;;;;
+AFR;MWI;Malawi;2021;;;;;;;;;;;;
+AFR;MWI;Malawi;2022;;;;;;;;;;;;
+AFR;MWI;Malawi;2023;3;;;;;1;;;;;;
+AFR;MWI;Malawi;2024;1;4;19;2;4;;2;;;;;
+AFR;MWI;Malawi;2025;24;8;11;8;14;29;1;3;2;12;2;
+AFR;MLI;Mali;2012;1;1;1;2;;1;1;;;;;
+AFR;MLI;Mali;2013;2;2;1;4;2;2;;;1;;2;
+AFR;MLI;Mali;2014;;2;3;3;4;2;;1;;1;1;2
+AFR;MLI;Mali;2015;3;18;95;13;15;9;4;1;1;;2;10
+AFR;MLI;Mali;2016;8;9;26;18;3;1;;;;;;
+AFR;MLI;Mali;2017;;3;1;1;6;5;;;;;1;1
+AFR;MLI;Mali;2018;3;25;56;7;1;;1;;;;;
+AFR;MLI;Mali;2019;1;8;6;;1;;;;1;2;;
+AFR;MLI;Mali;2020;1;9;6;4;2;1;;1;1;;;1
+AFR;MLI;Mali;2021;;;;;4;5;13;12;;;;
+AFR;MLI;Mali;2022;15;1;14;20;9;5;;;;1;;3
+AFR;MLI;Mali;2023;;2;6;1;3;2;;;1;;;
+AFR;MLI;Mali;2024;2;9;;3;1;;;2;;1;1;
+AFR;MLI;Mali;2025;6;3;3;1;4;1;4;;1;1;2;8
+AFR;MRT;Mauritania;2012;;;;1;4;2;;;;;;
+AFR;MRT;Mauritania;2013;;;3;;;;;;;;;
+AFR;MRT;Mauritania;2014;;18;12;6;10;2;;;;;;
+AFR;MRT;Mauritania;2015;2;1;;5;1;;;;;;;
+AFR;MRT;Mauritania;2016;;;;;;;;;;;;
+AFR;MRT;Mauritania;2017;;;;;;;;;;;;
+AFR;MRT;Mauritania;2018;;;;;1;;;;;;;
+AFR;MRT;Mauritania;2019;;;;;;;;;;;;
+AFR;MRT;Mauritania;2022;;;;;;;;;;;;
+AFR;MRT;Mauritania;2023;;;;;;;;;1;;;
+AFR;MRT;Mauritania;2024;1;1;;;;;;;;;;
+AFR;MRT;Mauritania;2025;;;;;;;;;;;;
+AFR;MOZ;Mozambique;2012;5;4;2;4;9;14;37;142;112;50;13;
+AFR;MOZ;Mozambique;2013;3;10;1;1;3;5;7;19;29;25;4;
+AFR;MOZ;Mozambique;2014;6;2;8;;;4;19;15;24;65;49;14
+AFR;MOZ;Mozambique;2015;6;7;5;30;34;33;132;77;4;1;16;18
+AFR;MOZ;Mozambique;2016;10;15;3;1;3;10;2;8;5;14;10;
+AFR;MOZ;Mozambique;2017;1;3;3;;3;4;6;12;15;;1;
+AFR;MOZ;Mozambique;2018;10;;;1;7;41;14;16;3;2;;
+AFR;MOZ;Mozambique;2019;;;4;1;5;11;22;20;4;;;
+AFR;MOZ;Mozambique;2020;6;6;3;1;2;2;7;4;2;5;4;3
+AFR;MOZ;Mozambique;2021;5;6;8;9;8;7;4;3;1;;4;2
+AFR;MOZ;Mozambique;2022;2;1;2;2;3;4;1;2;3;2;5;
+AFR;MOZ;Mozambique;2023;;;3;4;8;4;12;9;;4;1;3
+AFR;MOZ;Mozambique;2024;;;;;;1;3;1;1;1;;
+AFR;MOZ;Mozambique;2025;21;40;41;45;32;21;51;201;188;114;51;7
+AFR;NAM;Namibia;2012;1;2;2;3;;3;7;1;2;9;4;
+AFR;NAM;Namibia;2013;7;;4;1;;;;;;;;
+AFR;NAM;Namibia;2014;3;2;2;4;2;3;19;23;14;1;;
+AFR;NAM;Namibia;2015;17;27;63;26;17;24;86;100;40;14;;
+AFR;NAM;Namibia;2016;6;5;10;3;2;1;2;3;3;1;;1
+AFR;NAM;Namibia;2017;;1;8;6;2;;;;;;;
+AFR;NAM;Namibia;2018;1;;1;;;1;1;;1;;;
+AFR;NAM;Namibia;2019;;1;;1;1;1;1;;;;;
+AFR;NAM;Namibia;2020;1;3;;;;;;;;;;
+AFR;NAM;Namibia;2021;;;1;;;;;;1;;;
+AFR;NAM;Namibia;2022;;;;1;;3;1;;;;1;
+AFR;NAM;Namibia;2023;1;;;;3;4;;;1;;;
+AFR;NAM;Namibia;2024;1;;;;1;2;1;;;;;
+AFR;NAM;Namibia;2025;8;3;1;3;4;5;10;7;27;47;29;50
+AFR;NER;Niger;2012;2;22;72;54;;4;;;;;;
+AFR;NER;Niger;2013;;1;4;1;;;;;;;;
+AFR;NER;Niger;2014;2;;1;1;4;;;;;;;
+AFR;NER;Niger;2015;;1;1;16;5;1;;;;;;
+AFR;NER;Niger;2016;;10;2;11;1;;;;;;;
+AFR;NER;Niger;2017;;;;10;;;;;;;;
+AFR;NER;Niger;2018;1;3;15;;;;;;;;;
+AFR;NER;Niger;2019;2;;;1;3;;;;;;;
+AFR;NER;Niger;2020;15;3;6;2;;;;;;;;
+AFR;NER;Niger;2021;3;5;29;49;10;;;;;;;1
+AFR;NER;Niger;2022;36;139;77;57;10;;;;1;;3;1
+AFR;NER;Niger;2023;26;4;6;1;;;;;6;2;;
+AFR;NER;Niger;2024;2;;;;;;;;;;;
+AFR;NER;Niger;2025;50;232;250;151;45;1;3;19;14;23;25;64
+AFR;NGA;Nigeria;2012;27;58;70;35;12;6;9;6;3;;;
+AFR;NGA;Nigeria;2013;12;17;12;5;9;5;5;;2;;;
+AFR;NGA;Nigeria;2014;12;13;21;;2;3;5;12;17;3;;
+AFR;NGA;Nigeria;2015;23;87;116;85;56;47;33;2;1;;;
+AFR;NGA;Nigeria;2016;49;160;133;102;7;3;;;2;7;2;
+AFR;NGA;Nigeria;2017;18;36;74;43;20;20;23;11;4;12;14;15
+AFR;NGA;Nigeria;2018;18;41;83;103;57;26;61;43;31;20;20;17
+AFR;NGA;Nigeria;2019;118;175;411;308;151;90;117;86;35;38;51;44
+AFR;NGA;Nigeria;2020;78;289;293;68;23;14;8;6;7;4;3;2
+AFR;NGA;Nigeria;2021;17;14;32;39;25;18;22;25;13;13;10;1
+AFR;NGA;Nigeria;2022;108;241;264;98;42;21;15;29;18;21;22;16
+AFR;NGA;Nigeria;2023;65;77;186;136;72;51;36;33;30;18;24;12
+AFR;NGA;Nigeria;2024;46;91;220;88;40;38;33;20;16;17;31;11
+AFR;NGA;Nigeria;2025;248;324;256;182;104;70;71;171;211;265;445;132
+AFR;RWA;Rwanda;2012;1;9;10;2;17;8;25;9;10;29;44;5
+AFR;RWA;Rwanda;2013;1;7;6;4;18;5;3;3;2;1;;
+AFR;RWA;Rwanda;2014;1;1;3;2;2;;;;1;;;
+AFR;RWA;Rwanda;2015;;;;;;;1;;;;;
+AFR;RWA;Rwanda;2016;1;;;;;;1;;1;3;1;7
+AFR;RWA;Rwanda;2017;1;2;2;1;2;;;;;5;1;
+AFR;RWA;Rwanda;2018;;;;;;1;3;1;;;;
+AFR;RWA;Rwanda;2019;1;1;;;;;;1;;1;;
+AFR;RWA;Rwanda;2020;1;;2;1;;;1;;2;2;1;1
+AFR;RWA;Rwanda;2021;3;2;2;1;2;1;;1;1;1;2;2
+AFR;RWA;Rwanda;2022;;;;;;;;3;;1;;
+AFR;RWA;Rwanda;2023;;2;1;3;1;;1;;;;;
+AFR;RWA;Rwanda;2024;;4;2;4;1;3;1;4;2;;;
+AFR;RWA;Rwanda;2025;4;;2;;1;2;;1;5;5;6;
+AFR;STP;Sao Tome and Principe;2014;;;;;;;;;;;;
+AFR;STP;Sao Tome and Principe;2015;;;;1;2;;;;;;;
+AFR;STP;Sao Tome and Principe;2017;;;;;;;;;;;;
+AFR;STP;Sao Tome and Principe;2019;;;;;;;;;;;;
+AFR;STP;Sao Tome and Principe;2022;;;;;;;;;;;;
+AFR;SEN;Senegal;2012;;1;3;4;25;8;2;1;;;;
+AFR;SEN;Senegal;2013;;3;3;6;5;;1;;3;;;5
+AFR;SEN;Senegal;2014;20;21;18;22;9;4;1;1;1;1;;
+AFR;SEN;Senegal;2015;;3;1;3;5;;2;1;;;;
+AFR;SEN;Senegal;2016;2;5;1;;1;1;;;;1;;1
+AFR;SEN;Senegal;2017;;1;;2;1;1;1;;1;;;
+AFR;SEN;Senegal;2018;2;2;;2;;;1;;;;1;
+AFR;SEN;Senegal;2019;2;3;2;2;4;3;2;;1;1;;
+AFR;SEN;Senegal;2020;1;3;1;;;;;;;;;
+AFR;SEN;Senegal;2021;1;2;5;;3;4;1;2;1;;1;1
+AFR;SEN;Senegal;2022;1;1;;;3;4;;1;;1;;
+AFR;SEN;Senegal;2023;2;1;1;2;1;4;2;1;3;3;1;2
+AFR;SEN;Senegal;2024;6;10;2;1;2;1;2;;1;1;;
+AFR;SEN;Senegal;2025;2;2;3;2;1;;1;;;;;
+AFR;SYC;Seychelles;2017;;;;;;;;;;;;
+AFR;SYC;Seychelles;2018;;;;;;;;;;;;
+AFR;SYC;Seychelles;2019;;;;;;;;;;;;
+AFR;SYC;Seychelles;2020;2;2;;;;;;;;;;
+AFR;SLE;Sierra Leone;2012;1;3;4;5;2;5;;;;;1;
+AFR;SLE;Sierra Leone;2013;1;3;;;;;;;;;;
+AFR;SLE;Sierra Leone;2014;;;;;;;;;;;;
+AFR;SLE;Sierra Leone;2015;;;6;;;;;;;1;2;
+AFR;SLE;Sierra Leone;2016;1;10;;;3;2;6;2;12;24;35;2
+AFR;SLE;Sierra Leone;2017;48;174;87;37;1;;;;;;;
+AFR;SLE;Sierra Leone;2018;1;2;2;;;1;;;;;;
+AFR;SLE;Sierra Leone;2019;;;;;;;;;;;;
+AFR;SLE;Sierra Leone;2020;;;;;;;;;;;;
+AFR;SLE;Sierra Leone;2021;1;;;;1;;;;;;2;1
+AFR;SLE;Sierra Leone;2022;;;;;1;;;;;;;
+AFR;SLE;Sierra Leone;2023;1;2;;;;;;;1;1;;
+AFR;SLE;Sierra Leone;2024;;;;;;;;;;;;
+AFR;SLE;Sierra Leone;2025;;;2;;;;;;;;;
+AFR;ZAF;South Africa;2012;65;86;144;88;114;185;155;159;431;365;206;7
+AFR;ZAF;South Africa;2013;42;24;14;;;1;;2;2;3;2;
+AFR;ZAF;South Africa;2014;;;;;;;;;;1;2;
+AFR;ZAF;South Africa;2015;51;;;1;;;4;1;14;10;;
+AFR;ZAF;South Africa;2016;10;18;14;21;20;38;27;51;149;164;106;24
+AFR;ZAF;South Africa;2017;29;32;73;30;91;166;76;128;191;470;311;
+AFR;ZAF;South Africa;2018;49;38;42;37;50;37;52;;;;;
+AFR;ZAF;South Africa;2019;21;19;38;34;45;60;52;87;225;373;306;73
+AFR;ZAF;South Africa;2020;37;33;39;8;6;3;;;2;;2;
+AFR;ZAF;South Africa;2021;1;1;1;1;1;;;;2;5;10;
+AFR;ZAF;South Africa;2022;;1;2;1;2;1;4;58;;2;;
+AFR;ZAF;South Africa;2023;2;1;4;3;;3;;8;32;34;;
+AFR;ZAF;South Africa;2024;121;71;245;329;664;447;265;1776;4207;2943;1718;774
+AFR;ZAF;South Africa;2025;112;60;53;38;54;60;89;134;460;361;174;
+AFR;SSD;South Sudan;2012;;;;;;;;;;;3;1
+AFR;SSD;South Sudan;2013;6;2;11;3;3;;;;;;;
+AFR;SSD;South Sudan;2014;;;;;;;;1;;;;
+AFR;SSD;South Sudan;2015;6;4;;22;2;3;4;;;5;1;
+AFR;SSD;South Sudan;2016;3;7;6;4;2;3;;;2;;4;
+AFR;SSD;South Sudan;2017;25;5;19;8;;;1;2;6;3;;2
+AFR;SSD;South Sudan;2018;8;13;23;;;;;;;;;
+AFR;SSD;South Sudan;2019;14;14;;1;;;;;;;;
+AFR;SSD;South Sudan;2020;14;11;7;11;2;;;;;;;
+AFR;SSD;South Sudan;2021;7;5;1;1;1;;3;2;;;;
+AFR;SSD;South Sudan;2022;6;53;61;10;13;;7;2;5;2;;
+AFR;SSD;South Sudan;2023;;8;1;13;3;4;2;7;4;;;
+AFR;SSD;South Sudan;2024;6;6;12;6;3;;;;1;;;
+AFR;SSD;South Sudan;2025;;1;;1;;;;;;;;
+AFR;TGO;Togo;2012;1;19;2;1;2;2;3;;;;1;2
+AFR;TGO;Togo;2013;3;11;11;1;1;3;2;3;2;;1;
+AFR;TGO;Togo;2014;;;8;;1;;5;1;;1;;1
+AFR;TGO;Togo;2015;4;9;8;6;3;8;1;3;5;3;3;4
+AFR;TGO;Togo;2016;40;181;49;3;;;;1;;;;
+AFR;TGO;Togo;2017;;4;21;1;2;4;;1;;;2;2
+AFR;TGO;Togo;2018;3;9;10;4;2;1;3;2;2;1;1;
+AFR;TGO;Togo;2019;;;;;;1;;1;;;;
+AFR;TGO;Togo;2020;;;;;;;;1;;;;1
+AFR;TGO;Togo;2021;;2;;;1;;;;;2;1;
+AFR;TGO;Togo;2022;1;1;;;;;;1;;;;
+AFR;TGO;Togo;2023;1;3;3;1;4;1;;;;;;
+AFR;TGO;Togo;2024;;3;16;3;;1;;1;;;;8
+AFR;TGO;Togo;2025;;3;4;2;;1;1;;;;1;3
+AFR;UGA;Uganda;2012;16;26;131;62;17;9;42;45;28;29;35;10
+AFR;UGA;Uganda;2013;8;20;11;32;7;7;15;17;16;11;9;7
+AFR;UGA;Uganda;2014;5;4;31;29;8;26;29;17;21;34;65;22
+AFR;UGA;Uganda;2015;26;33;127;223;74;66;102;114;98;87;58;28
+AFR;UGA;Uganda;2016;18;10;23;61;31;17;21;31;7;21;27;16
+AFR;UGA;Uganda;2017;19;7;34;42;21;6;16;58;27;13;;5
+AFR;UGA;Uganda;2018;42;23;71;37;4;2;38;53;30;32;47;46
+AFR;UGA;Uganda;2019;19;16;55;75;24;14;18;20;9;19;6;1
+AFR;UGA;Uganda;2020;5;;;;;;;;2;2;2;
+AFR;UGA;Uganda;2021;3;;1;5;7;7;4;3;2;1;3;1
+AFR;UGA;Uganda;2022;;;1;2;;;5;1;3;1;4;11
+AFR;UGA;Uganda;2023;10;3;2;5;2;6;8;2;4;2;4;3
+AFR;UGA;Uganda;2024;2;2;1;3;;1;1;1;1;1;7;5
+AFR;UGA;Uganda;2025;6;14;12;2;1;3;4;;2;;;
+AFR;TZA;United Republic of Tanzania;2012;;8;5;9;4;1;2;1;;;;
+AFR;TZA;United Republic of Tanzania;2013;;1;1;4;16;13;20;11;17;33;;
+AFR;TZA;United Republic of Tanzania;2014;9;15;31;19;31;10;21;52;75;33;4;
+AFR;TZA;United Republic of Tanzania;2015;7;4;4;1;2;4;3;5;;1;;
+AFR;TZA;United Republic of Tanzania;2016;1;2;2;1;2;1;2;4;2;5;;1
+AFR;TZA;United Republic of Tanzania;2017;;2;3;3;9;7;4;;;;;
+AFR;TZA;United Republic of Tanzania;2018;2;;2;3;2;4;1;1;1;4;3;
+AFR;TZA;United Republic of Tanzania;2019;3;6;9;3;4;4;5;6;3;;5;3
+AFR;TZA;United Republic of Tanzania;2020;1;5;;2;3;3;1;5;4;;1;1
+AFR;TZA;United Republic of Tanzania;2021;1;1;1;2;2;3;1;;;5;4;
+AFR;TZA;United Republic of Tanzania;2022;1;2;2;;1;8;20;24;12;62;12;4
+AFR;TZA;United Republic of Tanzania;2023;10;41;14;28;45;43;20;20;24;2;2;1
+AFR;TZA;United Republic of Tanzania;2024;13;20;23;20;31;11;34;28;9;24;63;42
+AFR;TZA;United Republic of Tanzania;2025;12;10;1;3;1;4;8;10;14;8;5;
+AFR;ZMB;Zambia;2012;1;3;11;1;2;9;19;23;31;25;7;3
+AFR;ZMB;Zambia;2013;2;6;9;4;3;1;34;;;;;
+AFR;ZMB;Zambia;2014;9;9;12;7;1;1;3;3;4;21;11;9
+AFR;ZMB;Zambia;2015;2;4;3;2;5;5;10;9;12;28;8;3
+AFR;ZMB;Zambia;2016;1;5;1;;1;1;2;4;13;4;1;1
+AFR;ZMB;Zambia;2017;;;1;;3;;2;;;7;1;
+AFR;ZMB;Zambia;2018;;;1;;1;3;1;;1;;;
+AFR;ZMB;Zambia;2019;;;;;;;;;;;;
+AFR;ZMB;Zambia;2020;1;;;;;1;;;;;;3
+AFR;ZMB;Zambia;2021;;;1;;;;2;;;;;
+AFR;ZMB;Zambia;2022;2;;;;1;1;1;3;2;;;
+AFR;ZMB;Zambia;2023;1;1;3;;;1;;1;;2;;
+AFR;ZMB;Zambia;2024;;;1;;;;2;1;1;1;;
+AFR;ZMB;Zambia;2025;6;3;9;8;7;23;6;2;20;;;
+AFR;ZWE;Zimbabwe;2012;5;6;1;;;;;1;;;3;
+AFR;ZWE;Zimbabwe;2013;;1;3;;;;18;9;13;33;11;
+AFR;ZWE;Zimbabwe;2014;18;24;70;54;9;134;260;177;67;200;5;10
+AFR;ZWE;Zimbabwe;2015;2;1;5;4;;2;;;1;3;2;
+AFR;ZWE;Zimbabwe;2016;1;1;;;;;;;;;;
+AFR;ZWE;Zimbabwe;2017;1;;3;;;;;;;;;
+AFR;ZWE;Zimbabwe;2018;;1;;;;;;;;;;
+AFR;ZWE;Zimbabwe;2019;2;2;4;6;;;;;;2;;
+AFR;ZWE;Zimbabwe;2020;1;4;7;;;;;;;2;;
+AFR;ZWE;Zimbabwe;2021;1;;;;1;;;;;;;
+AFR;ZWE;Zimbabwe;2022;;;;;35;5;1;;;;;
+AFR;ZWE;Zimbabwe;2023;;2;6;4;35;21;14;14;13;14;7;
+AFR;ZWE;Zimbabwe;2024;;;;;;;1;;2;1;7;
+AFR;ZWE;Zimbabwe;2025;3;2;;;;;;;;;;
+AMR;ATG;Antigua and Barbuda;2016;;;;;;;;;;;;
+AMR;ATG;Antigua and Barbuda;2018;;;;;;;;;;;;
+AMR;ATG;Antigua and Barbuda;2019;;;;;;;;;;;;
+AMR;ATG;Antigua and Barbuda;2025;;;;;;;;;;;;
+AMR;ARG;Argentina;2015;;;;;;;;;;;;
+AMR;ARG;Argentina;2016;;;;;;;;;;;;
+AMR;ARG;Argentina;2017;;;;;;;;;;;;
+AMR;ARG;Argentina;2018;;;;;;;;;;;;
+AMR;ARG;Argentina;2019;;;;1;2;;;;;;;
+AMR;ARG;Argentina;2020;;;;;;;;;;;;
+AMR;ARG;Argentina;2021;;;;;;;;;;;;
+AMR;ARG;Argentina;2022;;;;;;;;;;;;
+AMR;ARG;Argentina;2023;;;;;;;;;;;;
+AMR;ARG;Argentina;2024;;;;;;;;;;;;
+AMR;ARG;Argentina;2025;;;;;;;;;;;;
+AMR;BHS;Bahamas;2016;;;;;;;;;;;;
+AMR;BHS;Bahamas;2018;;;;;;;;;;;;
+AMR;BHS;Bahamas;2019;;;;;;;;;;;;
+AMR;BHS;Bahamas;2022;;;;;;;;;;;;
+AMR;BHS;Bahamas;2023;;;;;;;;;;;;
+AMR;BHS;Bahamas;2024;;;;;;;;;;;;
+AMR;BHS;Bahamas;2025;;;;;;;;;;;;
+AMR;BRB;Barbados;2015;;;;;;;;;;;;
+AMR;BRB;Barbados;2016;;;;;;;;;;;;
+AMR;BRB;Barbados;2017;;;;;;;;;;;;
+AMR;BRB;Barbados;2018;;;;;;;;;;;;
+AMR;BRB;Barbados;2019;;;;;;;;;;;;
+AMR;BRB;Barbados;2020;;;;;;;;;;;;
+AMR;BRB;Barbados;2021;;;;;;;;;;;;
+AMR;BRB;Barbados;2022;;;;;;;;;;;;
+AMR;BRB;Barbados;2023;;;;;;;;;;;;
+AMR;BRB;Barbados;2024;;;;;;;;;;;;
+AMR;BRB;Barbados;2025;;;;;;;;;;;;
+AMR;BLZ;Belize;2015;;;;;;;;;;;;
+AMR;BLZ;Belize;2016;;;;;;;;;;;;
+AMR;BLZ;Belize;2017;;;;;;;;;;;;
+AMR;BLZ;Belize;2018;;;;;;;;;;;;
+AMR;BLZ;Belize;2019;;;;;;;;;;;;
+AMR;BLZ;Belize;2020;;;;;;;;;;;;
+AMR;BLZ;Belize;2021;;;;;;;;;;;;
+AMR;BLZ;Belize;2022;;;;;;;;;;;;
+AMR;BLZ;Belize;2023;;;;;;;;;;;;
+AMR;BLZ;Belize;2024;;;;;;;;;;;;
+AMR;BLZ;Belize;2025;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2015;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2016;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2017;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2018;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2019;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2020;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2021;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2022;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2023;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2024;;;;;;;;;;;;
+AMR;BOL;Bolivia (Plurinational State of);2025;;;;;;;;;;;;
+AMR;BRA;Brazil;2014;;;;;;;;;;;;
+AMR;BRA;Brazil;2015;;;;;;;;;;;;
+AMR;BRA;Brazil;2016;;;;;;;;;;;;
+AMR;BRA;Brazil;2017;;;;;;;;;;;;
+AMR;BRA;Brazil;2018;;;;;;;;;;;;
+AMR;BRA;Brazil;2019;;;;;;;;;;;;
+AMR;BRA;Brazil;2020;;;;;;;;;;;;
+AMR;BRA;Brazil;2021;;;;;;;;;;;;
+AMR;BRA;Brazil;2022;;;;;;;;;;;;
+AMR;BRA;Brazil;2023;;;;;;;;;;;;
+AMR;BRA;Brazil;2024;;;;;;;;;;;;
+AMR;BRA;Brazil;2025;;;;;;;;;;;;
+AMR;CAN;Canada;2014;;;;;;;;;;;;
+AMR;CAN;Canada;2015;;;;;;;;;;;;
+AMR;CAN;Canada;2016;;;;;;;;;;;;
+AMR;CAN;Canada;2017;;;;;;;;;;;;
+AMR;CAN;Canada;2018;;;;;;;;;;;;
+AMR;CAN;Canada;2019;;;;;;;;;;;1;
+AMR;CAN;Canada;2020;;;;;;;;;;;;
+AMR;CAN;Canada;2022;;;;;;;;;;;;
+AMR;CAN;Canada;2023;;;;;;;;;;;;
+AMR;CAN;Canada;2024;;;;;;;;;;;;
+AMR;CAN;Canada;2025;;;;;;;;;;;;
+AMR;CHL;Chile;2015;;;;;;;;;;;;
+AMR;CHL;Chile;2016;;;;;;;;;;;;
+AMR;CHL;Chile;2017;;;;;;;;;;;;
+AMR;CHL;Chile;2018;;;;;;;;;;;;
+AMR;CHL;Chile;2019;;;;1;;;;;;;;
+AMR;CHL;Chile;2020;;;;;;;;;;;;
+AMR;CHL;Chile;2021;;;;;;;;;;;;
+AMR;CHL;Chile;2022;;;;;;;;;;;;
+AMR;CHL;Chile;2023;;;;;;;;;;;;
+AMR;CHL;Chile;2024;;;;;;;;;;;;
+AMR;CHL;Chile;2025;;;;;;;;;;;;
+AMR;COL;Colombia;2015;;;;;;;;;;;;
+AMR;COL;Colombia;2016;;;;;;;;;;;;
+AMR;COL;Colombia;2017;;;;;;;;;;;;
+AMR;COL;Colombia;2018;;;;;;;;;;;;
+AMR;COL;Colombia;2019;;;;;;;;;;;;
+AMR;COL;Colombia;2020;;;;;;;;;;;;
+AMR;COL;Colombia;2021;;;;;;;;;;;;
+AMR;COL;Colombia;2022;;;;;;;;;;;;
+AMR;COL;Colombia;2023;;;;;;;;;;;;
+AMR;COL;Colombia;2024;;;;;;;;;;;;
+AMR;COL;Colombia;2025;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2015;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2016;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2017;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2018;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2019;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2020;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2021;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2022;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2023;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2024;;;;;;;;;;;;
+AMR;CRI;Costa Rica;2025;;;;;;;;;;;;
+AMR;CUB;Cuba;2014;;;;;;;;;;;;
+AMR;CUB;Cuba;2015;;;;;;;;;;;;
+AMR;CUB;Cuba;2016;;;;;;;;;;;;
+AMR;CUB;Cuba;2017;;;;;;;;;;;;
+AMR;CUB;Cuba;2018;;;;;;;;;;;;
+AMR;CUB;Cuba;2019;;;;;;;;;;;;
+AMR;CUB;Cuba;2020;;;;;;;;;;;;
+AMR;CUB;Cuba;2021;;;;;;;;;;;;
+AMR;CUB;Cuba;2022;;;;;;;;;;;;
+AMR;CUB;Cuba;2023;;;;;;;;;;;;
+AMR;CUB;Cuba;2024;;;;;;;;;;;;
+AMR;CUB;Cuba;2025;;;;;;;;;;;;
+AMR;DMA;Dominica;2016;;;;;;;;;;;;
+AMR;DMA;Dominica;2019;;;;;;;;;;;;
+AMR;DMA;Dominica;2023;;;;;;;;;;;;
+AMR;DMA;Dominica;2024;;;;;;;;;;;;
+AMR;DMA;Dominica;2025;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2015;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2016;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2017;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2018;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2019;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2020;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2021;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2022;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2023;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2024;;;;;;;;;;;;
+AMR;DOM;Dominican Republic;2025;;;;;;;;;;;;
+AMR;ECU;Ecuador;2015;;;;;;;;;;;;
+AMR;ECU;Ecuador;2016;;;;;;;;;;;;
+AMR;ECU;Ecuador;2017;;;;;;;;;;;;
+AMR;ECU;Ecuador;2023;;;;;;;;;;;;
+AMR;ECU;Ecuador;2024;;;;;;;;;;;;
+AMR;ECU;Ecuador;2025;;;;;;;;;;;;
+AMR;SLV;El Salvador;2015;;;;;;;;;;;;
+AMR;SLV;El Salvador;2016;;;;;;;;;;;;
+AMR;SLV;El Salvador;2017;;;;;;;;;;;;
+AMR;SLV;El Salvador;2018;;;;;;;;;;;;
+AMR;SLV;El Salvador;2019;;;;;;;;;;;;
+AMR;SLV;El Salvador;2020;;;;;;;;;;;;
+AMR;SLV;El Salvador;2021;;;;;;;;;;;;
+AMR;SLV;El Salvador;2022;;;;;;;;;;;;
+AMR;SLV;El Salvador;2023;;;;;;;;;;;;
+AMR;SLV;El Salvador;2024;;;;;;;;;;;;
+AMR;SLV;El Salvador;2025;;;;;;;;;;;;
+AMR;GRD;Grenada;2015;;;;;;;;;;;;
+AMR;GRD;Grenada;2016;;;;;;;;;;;;
+AMR;GRD;Grenada;2017;;;;;;;;;;;;
+AMR;GRD;Grenada;2018;;;;;;;;;;;;
+AMR;GRD;Grenada;2019;;;;;;;;;;;;
+AMR;GRD;Grenada;2020;;;;;;;;;;;;
+AMR;GRD;Grenada;2022;;;;;;;;;;;;
+AMR;GRD;Grenada;2023;;;;;;;;;;;;
+AMR;GRD;Grenada;2024;;;;;;;;;;;;
+AMR;GRD;Grenada;2025;;;;;;;;;;;;
+AMR;GTM;Guatemala;2015;;;;;;;;;;;;
+AMR;GTM;Guatemala;2016;;;;;;;;;;;;
+AMR;GTM;Guatemala;2017;;;;;;;;;;;;
+AMR;GTM;Guatemala;2018;;;;;;;;;;;;
+AMR;GTM;Guatemala;2019;;;;;;;;;;;;
+AMR;GTM;Guatemala;2020;;;;;;;;;;;;
+AMR;GTM;Guatemala;2021;;;;;;;;;;;;
+AMR;GTM;Guatemala;2022;;;;;;;;;;;;
+AMR;GTM;Guatemala;2023;;;;;;;;;;;;
+AMR;GTM;Guatemala;2024;;;;;;;;;;;;
+AMR;GTM;Guatemala;2025;;;;;;;;;;;;
+AMR;GUY;Guyana;2015;;;;;;;;;;;;
+AMR;GUY;Guyana;2016;;;;;;;;;;;;
+AMR;GUY;Guyana;2017;;;;;;;;;;;;
+AMR;GUY;Guyana;2018;;;;;;;;;;;;
+AMR;GUY;Guyana;2019;;;;;;;;;;;;
+AMR;GUY;Guyana;2020;;;;;;;;;;;;
+AMR;GUY;Guyana;2022;;;;;;;;;;;;
+AMR;GUY;Guyana;2023;;;;;;;;;;;;
+AMR;GUY;Guyana;2024;;;;;;;;;;;;
+AMR;GUY;Guyana;2025;;;;;;;;;;;;
+AMR;HTI;Haiti;2015;;;;;;;;;;;;
+AMR;HTI;Haiti;2016;;;;;;;;;;;;
+AMR;HTI;Haiti;2017;;;;;;;;;;;;
+AMR;HTI;Haiti;2018;;;;;;;;;;;;
+AMR;HTI;Haiti;2019;;;;;;;;;;;;
+AMR;HTI;Haiti;2020;;;;;;;;;;;;
+AMR;HTI;Haiti;2021;;;;;;;;;;;;
+AMR;HTI;Haiti;2022;;;;;;;;;;;;
+AMR;HTI;Haiti;2023;;;;;;;;;;;;
+AMR;HTI;Haiti;2024;;;;;;;;;;;;
+AMR;HTI;Haiti;2025;;;;;;;;;;;;
+AMR;HND;Honduras;2015;;;;;;;;;;;;
+AMR;HND;Honduras;2016;;;;;;;;;;;;
+AMR;HND;Honduras;2017;;;;;;;;;;;;
+AMR;HND;Honduras;2018;;;;;;;;;;;;
+AMR;HND;Honduras;2019;;;;;;;;;;;;
+AMR;HND;Honduras;2020;;;;;;;;;;;;
+AMR;HND;Honduras;2021;;;;;;;;;;;;
+AMR;HND;Honduras;2022;;;;;;;;;;;;
+AMR;HND;Honduras;2023;;;;;;;;;;;;
+AMR;HND;Honduras;2024;;;;;;;;;;;;
+AMR;HND;Honduras;2025;;;;;;;;;;;;
+AMR;JAM;Jamaica;2015;;;;;;;;;;;;
+AMR;JAM;Jamaica;2016;;;;;;;;;;;;
+AMR;JAM;Jamaica;2017;;;;;;;;;;;;
+AMR;JAM;Jamaica;2018;;;;;;;;;;;;
+AMR;JAM;Jamaica;2019;;;;;;;;;;;;
+AMR;JAM;Jamaica;2020;;;;;;;;;;;;
+AMR;JAM;Jamaica;2021;;;;;;;;;;;;
+AMR;JAM;Jamaica;2022;;;;;;;;;;;;
+AMR;JAM;Jamaica;2023;;;;;;;;;;;;
+AMR;JAM;Jamaica;2024;;;;;;;;;;;;
+AMR;JAM;Jamaica;2025;;;;;;;;;;;;
+AMR;MEX;Mexico;2014;;;;;;;;;;;;
+AMR;MEX;Mexico;2015;;;;;;;;;;;;
+AMR;MEX;Mexico;2016;;;;;;;;;;;;
+AMR;MEX;Mexico;2017;;;;;;;;;;;;
+AMR;MEX;Mexico;2019;;;;;;;;;;;;
+AMR;MEX;Mexico;2020;;;;;;;;;;;;
+AMR;MEX;Mexico;2021;;;;;;;;;;;;
+AMR;MEX;Mexico;2022;;;;;;;;;;;;
+AMR;MEX;Mexico;2023;;;;;;;;;;;;
+AMR;MEX;Mexico;2024;;;;;;;;;;;;
+AMR;MEX;Mexico;2025;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2015;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2016;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2017;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2018;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2019;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2020;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2021;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2022;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2023;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2024;;;;;;;;;;;;
+AMR;NIC;Nicaragua;2025;;;;;;;;;;;;
+AMR;PAN;Panama;2015;;;;;;;;;;;;
+AMR;PAN;Panama;2016;;;;;;;;;;;;
+AMR;PAN;Panama;2017;;;;;;;;;;;;
+AMR;PAN;Panama;2018;;;;;;;;;;;;
+AMR;PAN;Panama;2019;;;;;;;;;;;;
+AMR;PAN;Panama;2020;;;;;;;;;;;;
+AMR;PAN;Panama;2021;;;;;;;;;;;;
+AMR;PAN;Panama;2022;;;;;;;;;;;;
+AMR;PAN;Panama;2023;;;;;;;;;;;;
+AMR;PAN;Panama;2024;;;;;;;;;;;;
+AMR;PAN;Panama;2025;;;;;;;;;;;;
+AMR;PRY;Paraguay;2015;;;;;;;;;;;;
+AMR;PRY;Paraguay;2016;;;;;;;;;;;;
+AMR;PRY;Paraguay;2017;;;;;;;;;;;;
+AMR;PRY;Paraguay;2018;;;;;;;;;;;;
+AMR;PRY;Paraguay;2019;;;;;;;;;;;;
+AMR;PRY;Paraguay;2020;;;;;;;;;;;;
+AMR;PRY;Paraguay;2021;;;;;;;;;;;;
+AMR;PRY;Paraguay;2022;;;;;;;;;;;;
+AMR;PRY;Paraguay;2023;;;;;;;;;;;;
+AMR;PRY;Paraguay;2024;;;;;;;;;;;;
+AMR;PRY;Paraguay;2025;;;;;;;;;;;;
+AMR;PER;Peru;2015;;;;;;;;;;;;
+AMR;PER;Peru;2016;;;;;;;;;;;;
+AMR;PER;Peru;2017;;;;;;;;;;;;
+AMR;PER;Peru;2018;;;;;;;;;;;;
+AMR;PER;Peru;2019;;;;;;;;;;;;
+AMR;PER;Peru;2020;;;;;;;;;;;;
+AMR;PER;Peru;2021;;;;;;;;;;;;
+AMR;PER;Peru;2022;;;;;;;;;;;;
+AMR;PER;Peru;2023;;;;;;;;;;;;
+AMR;PER;Peru;2024;;;;;;;;;;;;
+AMR;PER;Peru;2025;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2016;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2017;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2018;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2019;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2023;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2024;;;;;;;;;;;;
+AMR;KNA;Saint Kitts and Nevis;2025;;;;;;;;;;;;
+AMR;LCA;Saint Lucia;2019;;;;;;;;;;;;
+AMR;LCA;Saint Lucia;2024;;;;;;;;;;;;
+AMR;LCA;Saint Lucia;2025;;;;;;;;;;;;
+AMR;VCT;Saint Vincent and the Grenadines;2017;;;;;;;;;;;;
+AMR;VCT;Saint Vincent and the Grenadines;2018;;;;;;;;;;;;
+AMR;VCT;Saint Vincent and the Grenadines;2024;;;;;;;;;;;;
+AMR;VCT;Saint Vincent and the Grenadines;2025;;;;;;;;;;;;
+AMR;SUR;Suriname;2015;;;;;;;;;;;;
+AMR;SUR;Suriname;2016;;;;;;;;;;;;
+AMR;SUR;Suriname;2017;;;;;;;;;;;;
+AMR;SUR;Suriname;2018;;;;;;;;;;;;
+AMR;SUR;Suriname;2019;;;;;;;;;;;;
+AMR;SUR;Suriname;2023;;;;;;;;;;;;
+AMR;SUR;Suriname;2025;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2015;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2016;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2017;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2018;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2019;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2024;;;;;;;;;;;;
+AMR;TTO;Trinidad and Tobago;2025;;;;;;;;;;;;
+AMR;USA;United States of America;2014;;;;;;;;;;;;
+AMR;USA;United States of America;2016;;;;;;;;;;;;
+AMR;USA;United States of America;2017;;;;;;;;;;;;
+AMR;USA;United States of America;2018;;;;;;;;;;;;
+AMR;USA;United States of America;2019;;;;;;;;;;;;
+AMR;USA;United States of America;2020;;;;;;;;;;;;
+AMR;USA;United States of America;2021;;;;;;;;;;;;
+AMR;USA;United States of America;2022;;;;;;;;;;;;
+AMR;USA;United States of America;2023;;;;;;;;;;;;
+AMR;USA;United States of America;2024;;;;;;;;;;;;
+AMR;USA;United States of America;2025;;;;;;;;;;;;
+AMR;URY;Uruguay;2015;;;;;;;;;;;;
+AMR;URY;Uruguay;2017;;;;;;;;;;;;
+AMR;URY;Uruguay;2018;;;;;;;;;;;;
+AMR;URY;Uruguay;2019;;;;;;;;;;;;
+AMR;URY;Uruguay;2020;;;;;;;;;;;;
+AMR;URY;Uruguay;2022;;;;;;;;;;;;
+AMR;URY;Uruguay;2023;;;;;;;;;;;;
+AMR;URY;Uruguay;2024;;;;;;;;;;;;
+AMR;URY;Uruguay;2025;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2015;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2016;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2017;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2018;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2019;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2020;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2021;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2022;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2023;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2024;;;;;;;;;;;;
+AMR;VEN;Venezuela (Bolivarian Republic of);2025;;;;;;;;;;;;
+EMR;AFG;Afghanistan;2012;16;21;18;9;11;4;6;;;1;1;1
+EMR;AFG;Afghanistan;2013;;1;2;;3;2;2;1;3;2;1;3
+EMR;AFG;Afghanistan;2014;2;2;1;4;8;9;7;1;2;5;2;3
+EMR;AFG;Afghanistan;2015;6;12;8;2;8;4;2;1;1;3;1;6
+EMR;AFG;Afghanistan;2016;1;6;5;7;6;7;1;;1;2;1;5
+EMR;AFG;Afghanistan;2017;8;7;13;8;3;3;3;;;1;4;3
+EMR;AFG;Afghanistan;2018;4;5;9;6;4;4;1;2;2;;;
+EMR;AFG;Afghanistan;2019;10;2;8;9;18;8;2;;;1;1;
+EMR;AFG;Afghanistan;2020;6;2;;;;1;1;;;;1;1
+EMR;AFG;Afghanistan;2021;2;3;7;9;14;;;2;;2;4;4
+EMR;AFG;Afghanistan;2022;19;29;25;26;25;23;13;3;9;6;10;9
+EMR;AFG;Afghanistan;2023;11;29;40;31;34;38;7;6;7;7;9;10
+EMR;AFG;Afghanistan;2024;16;23;36;22;12;8;5;6;;2;13;9
+EMR;AFG;Afghanistan;2025;11;12;11;22;5;3;15;3;6;6;8;12
+EMR;BHR;Bahrain;2012;;1;;1;;1;1;;;;;
+EMR;BHR;Bahrain;2013;;1;;;;;;;;;;1
+EMR;BHR;Bahrain;2014;;2;;3;1;;;;1;;;1
+EMR;BHR;Bahrain;2015;;;;;;;;;;;;
+EMR;BHR;Bahrain;2016;;;;;1;;;;;;;
+EMR;BHR;Bahrain;2017;;;;1;;;;1;;;;
+EMR;BHR;Bahrain;2018;;;;;;;;;;;;
+EMR;BHR;Bahrain;2019;;;;;;;;;;;;
+EMR;BHR;Bahrain;2020;;;;;;;;;;;;
+EMR;BHR;Bahrain;2021;;;;;;;;;;;;
+EMR;BHR;Bahrain;2022;;;;;;;;;;;;
+EMR;BHR;Bahrain;2023;;;;;;;;;;;;
+EMR;BHR;Bahrain;2024;;;;;;;;;;;;
+EMR;BHR;Bahrain;2025;;;;;;;;;;;;
+EMR;DJI;Djibouti;2012;;;;;;;;;;;;
+EMR;DJI;Djibouti;2014;;;;;;;;;;;;
+EMR;DJI;Djibouti;2015;;;;;;;;;;;;
+EMR;DJI;Djibouti;2022;;4;3;5;;3;1;2;3;;;
+EMR;DJI;Djibouti;2023;;;;;;4;;;;;;
+EMR;DJI;Djibouti;2024;1;;;;;;;;;;2;
+EMR;DJI;Djibouti;2025;;;;;;;1;;2;1;1;
+EMR;EGY;Egypt;2012;2;1;3;3;6;1;5;1;5;3;1;2
+EMR;EGY;Egypt;2013;1;2;3;3;6;8;2;2;5;2;;
+EMR;EGY;Egypt;2014;1;1;2;;;;2;2;;1;3;9
+EMR;EGY;Egypt;2015;6;3;3;;1;2;;;;1;2;2
+EMR;EGY;Egypt;2016;3;;1;3;;;2;3;1;4;2;1
+EMR;EGY;Egypt;2017;;5;7;3;2;1;1;2;3;3;3;3
+EMR;EGY;Egypt;2018;;;;1;;;;;;2;1;3
+EMR;EGY;Egypt;2019;;;;;;;1;;1;1;;
+EMR;EGY;Egypt;2020;;;;;;;;;;;;
+EMR;EGY;Egypt;2021;;;;;;;;;;;;
+EMR;EGY;Egypt;2022;;2;1;1;;;;1;;;;
+EMR;EGY;Egypt;2023;;;;;;;1;2;;1;;
+EMR;EGY;Egypt;2024;4;2;2;;2;2;;4;9;3;8;1
+EMR;EGY;Egypt;2025;;;;;;;;1;;;1;
+EMR;IRN;Iran (Islamic Republic of);2012;2;2;1;1;4;6;3;2;1;3;3;1
+EMR;IRN;Iran (Islamic Republic of);2013;5;1;6;1;4;1;1;;;;1;
+EMR;IRN;Iran (Islamic Republic of);2014;1;4;1;5;;2;;1;;;;
+EMR;IRN;Iran (Islamic Republic of);2015;1;7;1;5;8;4;3;1;1;2;2;1
+EMR;IRN;Iran (Islamic Republic of);2016;3;1;3;2;;1;;1;1;1;2;2
+EMR;IRN;Iran (Islamic Republic of);2017;;1;2;2;3;;;2;1;2;4;3
+EMR;IRN;Iran (Islamic Republic of);2018;2;1;9;5;4;1;5;;;1;;1
+EMR;IRN;Iran (Islamic Republic of);2019;;2;1;7;2;1;;;1;1;1;
+EMR;IRN;Iran (Islamic Republic of);2020;;1;;;1;;;;;;;
+EMR;IRN;Iran (Islamic Republic of);2021;;;;2;7;7;4;;1;2;;5
+EMR;IRN;Iran (Islamic Republic of);2022;3;2;2;48;19;8;1;1;1;1;1;3
+EMR;IRN;Iran (Islamic Republic of);2023;2;;3;;2;2;2;;;1;;1
+EMR;IRN;Iran (Islamic Republic of);2024;;;;2;3;8;2;2;2;1;;
+EMR;IRN;Iran (Islamic Republic of);2025;1;;1;;1;;1;2;1;2;2;4
+EMR;IRQ;Iraq;2012;;1;;3;2;1;1;;;3;1;1
+EMR;IRQ;Iraq;2013;2;2;1;1;1;3;1;1;1;;1;
+EMR;IRQ;Iraq;2014;;3;3;1;2;;;;;;;
+EMR;IRQ;Iraq;2015;;;;;1;;;;;;;
+EMR;IRQ;Iraq;2016;;;;;;;;;;;;1
+EMR;IRQ;Iraq;2017;1;;;1;1;1;1;;;;;1
+EMR;IRQ;Iraq;2018;16;;;;;;;;;;;
+EMR;IRQ;Iraq;2019;;;3;6;3;;1;2;;2;1;3
+EMR;IRQ;Iraq;2020;;;;;;;;;;;;
+EMR;IRQ;Iraq;2021;;;;;;;;;1;;1;1
+EMR;IRQ;Iraq;2022;1;;1;4;1;2;;;;1;11;6
+EMR;IRQ;Iraq;2023;;1;3;8;8;2;6;15;;2;1;1
+EMR;IRQ;Iraq;2024;1;1;1;;;1;;1;;;1;
+EMR;IRQ;Iraq;2025;1;2;6;1;1;2;2;3;1;1;1;
+EMR;JOR;Jordan;2012;;;;;;;;;;;;
+EMR;JOR;Jordan;2013;;;;;;2;;1;1;;;
+EMR;JOR;Jordan;2014;;;;;;;;;1;;;
+EMR;JOR;Jordan;2015;;;;;;;;;;;;
+EMR;JOR;Jordan;2016;;;;;;;;;;;;
+EMR;JOR;Jordan;2017;;;;;;;;;;;;
+EMR;JOR;Jordan;2018;;;;;;;;;;;;
+EMR;JOR;Jordan;2019;;;;;;2;1;;;1;;
+EMR;JOR;Jordan;2020;;;;;;;;;;;;
+EMR;JOR;Jordan;2021;;;;;;;;;;;;
+EMR;JOR;Jordan;2022;;;;;;;1;;;;;
+EMR;JOR;Jordan;2023;;;;;;;;2;1;1;1;
+EMR;JOR;Jordan;2024;;;;;1;2;;2;;;;
+EMR;JOR;Jordan;2025;;;;;;;;;;;;
+EMR;KWT;Kuwait;2012;;4;1;2;1;1;1;;1;;2;
+EMR;KWT;Kuwait;2013;1;;;;1;;;1;1;;;1
+EMR;KWT;Kuwait;2015;;;;;;;;;;;;
+EMR;KWT;Kuwait;2016;;;;;1;;;;;2;;
+EMR;KWT;Kuwait;2017;;;;1;;;;;;;;
+EMR;KWT;Kuwait;2018;;1;1;1;;;;;;;;
+EMR;KWT;Kuwait;2019;;;;1;1;;;;;;;
+EMR;KWT;Kuwait;2020;;;;;;;;;;;;
+EMR;KWT;Kuwait;2021;;;;;1;;;;;;;
+EMR;KWT;Kuwait;2022;;;;;;;;;;;;
+EMR;KWT;Kuwait;2023;;;;;;;;;;;;
+EMR;KWT;Kuwait;2024;1;;;;;;;;;;;
+EMR;KWT;Kuwait;2025;1;;;;;;;;;;;
+EMR;LBN;Lebanon;2012;;1;1;;1;;;;;;;
+EMR;LBN;Lebanon;2013;1;2;3;8;6;3;3;1;;;;
+EMR;LBN;Lebanon;2014;1;1;3;4;1;1;3;3;;;;
+EMR;LBN;Lebanon;2015;1;;3;1;;1;1;1;;;1;
+EMR;LBN;Lebanon;2016;1;1;;;1;;2;;;1;4;
+EMR;LBN;Lebanon;2017;;1;;;4;1;2;1;1;;;
+EMR;LBN;Lebanon;2018;3;2;1;2;4;;;;1;;;
+EMR;LBN;Lebanon;2019;2;8;5;7;1;2;1;;2;;1;
+EMR;LBN;Lebanon;2020;;;;;;;;;;;;
+EMR;LBN;Lebanon;2021;;;;;;;;;;;;
+EMR;LBN;Lebanon;2022;;;;;;;;;;2;;
+EMR;LBN;Lebanon;2023;;;1;1;1;2;;;1;;1;
+EMR;LBN;Lebanon;2024;1;2;1;;;;;;1;;;
+EMR;LBN;Lebanon;2025;;;;;;1;;1;1;2;;1
+EMR;LBY;Libya;2012;;;;;;1;;;;;;
+EMR;LBY;Libya;2013;;;1;;;;1;;;;;
+EMR;LBY;Libya;2014;;;1;;;;;;;;;
+EMR;LBY;Libya;2015;;;;;;;;;;;;
+EMR;LBY;Libya;2016;;;;;;;;;;;;
+EMR;LBY;Libya;2017;;;;;;;;;2;;;
+EMR;LBY;Libya;2018;;;;1;4;2;;1;;2;2;2
+EMR;LBY;Libya;2019;;2;;2;4;1;3;6;4;3;1;5
+EMR;LBY;Libya;2020;;1;;;1;;1;;;;;
+EMR;LBY;Libya;2021;1;1;1;2;;1;1;;;1;1;
+EMR;LBY;Libya;2022;;2;;;7;7;8;5;1;;2;
+EMR;LBY;Libya;2023;1;3;3;10;33;28;26;5;14;4;1;12
+EMR;LBY;Libya;2024;7;9;2;3;1;1;3;4;5;;5;
+EMR;LBY;Libya;2025;1;1;3;;2;2;1;2;1;1;;6
+EMR;MAR;Morocco;2012;;;;1;;;;;;;;1
+EMR;MAR;Morocco;2013;2;1;18;10;17;9;;;;;;1
+EMR;MAR;Morocco;2014;;;;;;1;;;1;;;
+EMR;MAR;Morocco;2015;;;1;;;2;;;;;;1
+EMR;MAR;Morocco;2016;;;;;;;;;;;;
+EMR;MAR;Morocco;2017;;;;1;1;1;;;;2;1;
+EMR;MAR;Morocco;2018;;;1;;2;2;;;;3;;1
+EMR;MAR;Morocco;2019;;2;2;;1;;;;2;1;;
+EMR;MAR;Morocco;2020;1;;;;;1;1;;;;;
+EMR;MAR;Morocco;2021;;;;1;;;;;;;;
+EMR;MAR;Morocco;2022;;2;;;5;3;2;1;3;;2;
+EMR;MAR;Morocco;2023;1;5;1;3;4;9;5;1;1;3;2;1
+EMR;MAR;Morocco;2024;1;2;12;9;3;;;2;1;;;
+EMR;MAR;Morocco;2025;1;;2;;1;;;;;;;
+EMR;OMN;Oman;2012;;;;;;;;;2;;;
+EMR;OMN;Oman;2013;;;;;;;;;;;;
+EMR;OMN;Oman;2014;;;;1;;;;1;;;;
+EMR;OMN;Oman;2015;;;;;;;;;;;;
+EMR;OMN;Oman;2016;1;;;1;1;;1;;;;;3
+EMR;OMN;Oman;2017;;;;;;1;;2;;;;
+EMR;OMN;Oman;2018;;;;;;;;;;;;
+EMR;OMN;Oman;2019;;;;;;1;;;;;;
+EMR;OMN;Oman;2020;;;;;;;;;;;;
+EMR;OMN;Oman;2021;;;;;;;;;;;;
+EMR;OMN;Oman;2022;;;;;;;;;;;;
+EMR;OMN;Oman;2023;;;;;;;;;;;;
+EMR;OMN;Oman;2024;;;;;;;;;;;;
+EMR;OMN;Oman;2025;;;;;;;;;;;;
+EMR;PAK;Pakistan;2012;16;31;71;63;86;52;25;25;28;19;15;28
+EMR;PAK;Pakistan;2013;141;306;148;104;77;34;13;7;3;;2;1
+EMR;PAK;Pakistan;2014;3;35;51;53;88;60;4;;;1;6;2
+EMR;PAK;Pakistan;2015;2;10;20;31;18;92;29;2;;5;4;8
+EMR;PAK;Pakistan;2016;8;67;136;174;180;33;8;1;3;;1;5
+EMR;PAK;Pakistan;2017;7;10;23;51;115;88;34;9;8;18;15;10
+EMR;PAK;Pakistan;2018;44;64;112;99;125;38;15;8;12;19;15;8
+EMR;PAK;Pakistan;2019;29;57;185;344;378;214;77;24;23;15;13;11
+EMR;PAK;Pakistan;2020;10;27;33;6;;1;1;1;6;7;2;5
+EMR;PAK;Pakistan;2021;;;;18;7;6;3;3;7;;6;48
+EMR;PAK;Pakistan;2022;55;30;55;45;34;25;11;14;16;5;10;9
+EMR;PAK;Pakistan;2023;13;15;33;23;26;30;22;12;13;18;20;11
+EMR;PAK;Pakistan;2024;36;44;35;22;49;55;23;13;11;24;12;6
+EMR;PAK;Pakistan;2025;27;25;26;33;30;15;11;20;17;29;12;7
+EMR;QAT;Qatar;2012;2;1;2;2;5;6;2;3;;3;;2
+EMR;QAT;Qatar;2013;1;;;11;12;22;7;1;2;1;1;1
+EMR;QAT;Qatar;2014;;1;;1;4;8;2;;1;3;2;4
+EMR;QAT;Qatar;2015;2;5;7;6;1;6;4;2;;1;;
+EMR;QAT;Qatar;2016;;1;;3;8;3;2;2;1;;;
+EMR;QAT;Qatar;2017;2;;;;;1;;;;;1;
+EMR;QAT;Qatar;2018;5;1;5;6;5;2;4;7;2;;2;1
+EMR;QAT;Qatar;2019;;1;;1;3;;1;;;;;
+EMR;QAT;Qatar;2020;;1;;;;;;;;;;
+EMR;QAT;Qatar;2021;;;;;;1;;;;;;
+EMR;QAT;Qatar;2022;;;;;;;;;;;;
+EMR;QAT;Qatar;2023;;1;1;;;1;;;;;;
+EMR;QAT;Qatar;2024;;1;;;;;;;1;;;
+EMR;QAT;Qatar;2025;;;;;;;;;;;;
+EMR;SAU;Saudi Arabia;2012;1;3;2;1;2;;2;1;1;3;1;
+EMR;SAU;Saudi Arabia;2013;5;8;2;8;14;4;4;1;3;8;2;
+EMR;SAU;Saudi Arabia;2014;1;1;6;5;3;;;;;;;
+EMR;SAU;Saudi Arabia;2015;;;1;;1;2;;;;;;
+EMR;SAU;Saudi Arabia;2016;;;;;2;;5;5;4;;1;4
+EMR;SAU;Saudi Arabia;2017;3;2;2;1;2;;1;3;4;10;4;6
+EMR;SAU;Saudi Arabia;2018;2;3;3;7;3;4;1;4;7;5;3;3
+EMR;SAU;Saudi Arabia;2019;7;4;3;10;3;3;2;8;3;1;3;5
+EMR;SAU;Saudi Arabia;2020;5;4;2;1;;1;1;1;4;2;2;1
+EMR;SAU;Saudi Arabia;2021;2;;;1;1;2;2;2;4;;;
+EMR;SAU;Saudi Arabia;2022;7;5;1;1;5;1;1;8;2;5;;4
+EMR;SAU;Saudi Arabia;2023;2;21;10;12;15;17;13;5;5;5;2;6
+EMR;SAU;Saudi Arabia;2024;5;6;4;8;9;5;5;8;7;5;11;3
+EMR;SAU;Saudi Arabia;2025;11;2;6;4;8;4;2;3;;4;3;1
+EMR;SOM;Somalia;2012;;;;;;;;;;;;
+EMR;SOM;Somalia;2013;;;;;;;;;;;;
+EMR;SOM;Somalia;2014;;;;1;1;;;;;;;
+EMR;SOM;Somalia;2015;;;1;;;;;;;;;
+EMR;SOM;Somalia;2016;;;;;;;;;;;;
+EMR;SOM;Somalia;2017;;;;;;;;;;;;
+EMR;SOM;Somalia;2018;;;;;;;;;;;;
+EMR;SOM;Somalia;2019;;;;;;;;;;;;
+EMR;SOM;Somalia;2020;;;;;;;;;;;;
+EMR;SOM;Somalia;2021;;;;;;;;;;;;
+EMR;SOM;Somalia;2022;;;;;;;;;;;;
+EMR;SOM;Somalia;2023;;;1;9;;6;;;;;;
+EMR;SOM;Somalia;2024;;;;;;;;;;;;
+EMR;SOM;Somalia;2025;;;;;;;;;;;;
+EMR;SDN;Sudan;2012;58;36;36;12;13;11;2;4;10;4;7;5
+EMR;SDN;Sudan;2013;14;68;86;37;12;14;8;3;7;11;21;12
+EMR;SDN;Sudan;2014;76;191;227;112;37;28;15;10;14;27;28;52
+EMR;SDN;Sudan;2015;179;272;179;111;42;30;20;48;45;42;35;49
+EMR;SDN;Sudan;2016;163;348;173;93;68;46;17;8;8;24;22;26
+EMR;SDN;Sudan;2017;43;70;62;26;16;6;1;2;2;7;13;11
+EMR;SDN;Sudan;2018;40;71;73;54;20;13;16;14;15;8;12;13
+EMR;SDN;Sudan;2019;21;48;64;29;12;5;17;4;8;19;24;30
+EMR;SDN;Sudan;2020;24;66;96;17;6;5;8;5;9;2;5;
+EMR;SDN;Sudan;2021;7;8;18;65;73;48;5;11;9;7;;
+EMR;SDN;Sudan;2022;49;55;150;106;83;65;22;29;56;35;21;23
+EMR;SDN;Sudan;2023;116;165;98;45;24;6;9;9;9;6;4;
+EMR;SDN;Sudan;2024;6;4;9;7;4;2;3;3;3;16;10;3
+EMR;SDN;Sudan;2025;5;3;2;2;3;1;7;3;3;4;4;4
+EMR;SYR;Syrian Arab Republic;2012;;;;;;;;;;;;
+EMR;SYR;Syrian Arab Republic;2013;;;;1;;;;;;;;
+EMR;SYR;Syrian Arab Republic;2014;;1;;2;;1;;;1;;;
+EMR;SYR;Syrian Arab Republic;2015;;;;;;;;;;;;
+EMR;SYR;Syrian Arab Republic;2016;;;;1;;;;;;;;
+EMR;SYR;Syrian Arab Republic;2017;;;;;;;;;1;;;
+EMR;SYR;Syrian Arab Republic;2018;;2;;;2;;1;;1;;;
+EMR;SYR;Syrian Arab Republic;2019;;1;;1;;1;;;1;;;
+EMR;SYR;Syrian Arab Republic;2020;;;;;1;2;;;1;;;
+EMR;SYR;Syrian Arab Republic;2021;;;;1;1;1;1;2;1;;;
+EMR;SYR;Syrian Arab Republic;2022;;;2;;1;3;;2;10;2;3;
+EMR;SYR;Syrian Arab Republic;2023;;1;;;3;4;2;1;1;2;4;
+EMR;SYR;Syrian Arab Republic;2024;1;3;3;1;1;3;2;5;1;2;1;1
+EMR;SYR;Syrian Arab Republic;2025;;2;1;;3;1;2;;1;2;1;3
+EMR;TUN;Tunisia;2012;38;86;118;104;64;45;38;12;17;15;18;20
+EMR;TUN;Tunisia;2013;;3;2;1;2;1;1;1;2;;3;
+EMR;TUN;Tunisia;2014;;;;3;;3;;2;4;3;2;
+EMR;TUN;Tunisia;2015;;;1;4;2;4;2;3;;3;1;5
+EMR;TUN;Tunisia;2016;1;3;1;2;2;2;1;;1;4;2;
+EMR;TUN;Tunisia;2017;1;1;1;2;2;1;;;;1;1;1
+EMR;TUN;Tunisia;2018;1;;1;3;2;2;4;4;;1;1;2
+EMR;TUN;Tunisia;2019;;3;7;60;28;29;11;4;10;6;13;6
+EMR;TUN;Tunisia;2020;8;6;1;;1;4;3;1;1;;1;
+EMR;TUN;Tunisia;2021;2;;;;;;;;;1;1;
+EMR;TUN;Tunisia;2022;;;;2;2;3;;1;1;2;2;3
+EMR;TUN;Tunisia;2023;1;1;;1;3;5;5;2;1;5;3;1
+EMR;TUN;Tunisia;2024;3;5;2;1;8;6;3;;1;3;2;2
+EMR;TUN;Tunisia;2025;1;1;1;;1;1;1;;1;;1;1
+EMR;ARE;United Arab Emirates;2012;;;;2;3;;8;4;;1;1;1
+EMR;ARE;United Arab Emirates;2013;;;;;2;2;2;;;;1;1
+EMR;ARE;United Arab Emirates;2014;1;1;2;;3;;;2;;;;
+EMR;ARE;United Arab Emirates;2015;8;8;17;28;23;14;15;3;;3;36;23
+EMR;ARE;United Arab Emirates;2016;1;10;12;29;28;23;8;4;8;4;4;4
+EMR;ARE;United Arab Emirates;2017;2;3;5;2;4;5;6;1;3;2;1;1
+EMR;ARE;United Arab Emirates;2018;;2;;1;3;1;2;;;1;;2
+EMR;ARE;United Arab Emirates;2019;5;7;19;24;20;11;7;4;5;5;2;3
+EMR;ARE;United Arab Emirates;2020;3;7;2;1;1;;1;;;;;
+EMR;ARE;United Arab Emirates;2021;;;;;;;;;;2;;
+EMR;ARE;United Arab Emirates;2022;;;;;;;1;;;2;1;
+EMR;ARE;United Arab Emirates;2023;2;;1;;1;;3;2;1;1;;3
+EMR;ARE;United Arab Emirates;2024;2;3;3;2;1;1;1;;1;2;2;1
+EMR;ARE;United Arab Emirates;2025;1;;;1;2;2;;3;3;;1;
+EMR;YEM;Yemen;2012;8;8;31;28;35;12;5;1;3;3;9;31
+EMR;YEM;Yemen;2013;123;86;158;189;189;86;22;34;21;9;37;113
+EMR;YEM;Yemen;2014;233;181;285;310;186;90;34;52;24;25;32;60
+EMR;YEM;Yemen;2015;30;30;18;12;13;12;9;10;4;11;6;4
+EMR;YEM;Yemen;2016;8;19;8;5;;2;11;3;;;;
+EMR;YEM;Yemen;2017;11;11;5;8;3;3;;;;;;
+EMR;YEM;Yemen;2018;39;23;32;26;33;48;69;50;33;38;12;
+EMR;YEM;Yemen;2019;39;77;35;6;1;10;53;35;25;6;;
+EMR;YEM;Yemen;2020;16;15;15;4;;1;2;9;38;14;27;
+EMR;YEM;Yemen;2021;335;419;331;129;107;159;94;150;99;106;134;117
+EMR;YEM;Yemen;2022;117;144;162;102;173;154;76;59;71;203;213;180
+EMR;YEM;Yemen;2023;57;10;9;7;11;10;9;3;21;17;20;12
+EMR;YEM;Yemen;2024;254;258;257;211;259;193;188;218;342;303;129;53
+EMR;YEM;Yemen;2025;315;445;324;340;201;134;116;101;82;142;184;86
+EUR;ALB;Albania;2012;;;;;;;;;;;;
+EUR;ALB;Albania;2013;;;;;;;;;;;;
+EUR;ALB;Albania;2014;;;;;;;;;;;;
+EUR;ALB;Albania;2015;;;;;;;;;;;;
+EUR;ALB;Albania;2016;;;;;;;;;;;;
+EUR;ALB;Albania;2017;;;;;;;;;;;;
+EUR;ALB;Albania;2018;;;;;;;;;;;;
+EUR;ALB;Albania;2019;;;;;;;;;;;;
+EUR;ALB;Albania;2020;;;;;;;;;;;;
+EUR;ALB;Albania;2021;;;;;;;;;;;;
+EUR;ALB;Albania;2022;;;;;;;;;;;;
+EUR;ALB;Albania;2023;1;;;;;;;;;;;
+EUR;ALB;Albania;2024;;;;;;;;;;;;
+EUR;ALB;Albania;2025;;;;;;;;;;;;
+EUR;AND;Andorra;2012;;;;;;;;;;;;
+EUR;AND;Andorra;2013;;;;;;;;;;;;
+EUR;AND;Andorra;2014;;;;;;;;;;;;
+EUR;AND;Andorra;2015;;;;;;;;;;;;
+EUR;AND;Andorra;2016;;;;;;;;;;;;
+EUR;AND;Andorra;2017;;;;;;;;;;;;
+EUR;AND;Andorra;2018;;;;;;;;;;;;
+EUR;AND;Andorra;2019;;;;;;;;;;;;
+EUR;AND;Andorra;2020;;;;;;;;;;;;
+EUR;AND;Andorra;2021;;;;;;;;;;;;
+EUR;ARM;Armenia;2012;;;;;;;;;;;;
+EUR;ARM;Armenia;2013;;;;;;;;;;;;
+EUR;ARM;Armenia;2014;;;;;;;;;;;;
+EUR;ARM;Armenia;2015;;;;;;;;;;;;
+EUR;ARM;Armenia;2016;;;;;;;;;;;;
+EUR;ARM;Armenia;2017;;;;;;;;;;;;
+EUR;ARM;Armenia;2018;;;;;;;;;;;;
+EUR;ARM;Armenia;2019;;;;;;;;;;;;
+EUR;ARM;Armenia;2020;;;;;;;;;;;;
+EUR;ARM;Armenia;2021;;;;;;;;;;;;
+EUR;ARM;Armenia;2022;;;;;;;;;;;;
+EUR;ARM;Armenia;2023;;;;;;;;;;;;
+EUR;ARM;Armenia;2024;;;;;;;;;;;;
+EUR;ARM;Armenia;2025;;;;;;;;;;;;
+EUR;AUT;Austria;2012;;;;;;;;;;;;
+EUR;AUT;Austria;2013;;;;;;;;;;;;
+EUR;AUT;Austria;2014;;;;;;;;;;;;
+EUR;AUT;Austria;2015;;;;;;;;;;;;
+EUR;AUT;Austria;2016;;;;;;;;;;;;
+EUR;AUT;Austria;2017;;;;;;;;;;;;
+EUR;AUT;Austria;2018;;;;;;;;;;;;
+EUR;AUT;Austria;2019;;;;;;;;;;;;
+EUR;AUT;Austria;2020;;;;;;1;;;;;;
+EUR;AUT;Austria;2021;;;;;;;;;;;;
+EUR;AUT;Austria;2022;;;;;;;;;;;;
+EUR;AUT;Austria;2023;;;;;;;;;;;;
+EUR;AUT;Austria;2024;;;;;;;;;;;;
+EUR;AUT;Austria;2025;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2012;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2013;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2014;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2015;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2016;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2017;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2018;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2019;;;;;;;;;;;2;
+EUR;AZE;Azerbaijan;2020;2;;1;;;;;;;;;
+EUR;AZE;Azerbaijan;2021;;;;;;;;;2;;;
+EUR;AZE;Azerbaijan;2022;;;;2;;;1;;1;;;
+EUR;AZE;Azerbaijan;2023;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2024;;;;;;;;;;;;
+EUR;AZE;Azerbaijan;2025;;;;;;;;;;;;1
+EUR;BLR;Belarus;2012;;;;;;;;;;;;
+EUR;BLR;Belarus;2013;;;1;;;;;;;;;
+EUR;BLR;Belarus;2014;;;;;;;;1;;;;
+EUR;BLR;Belarus;2015;;1;;;;;;;;;;
+EUR;BLR;Belarus;2016;;;;;;;;;;;;
+EUR;BLR;Belarus;2017;;;;;;;;;;1;;
+EUR;BLR;Belarus;2018;1;1;;;;;;;;;;
+EUR;BLR;Belarus;2019;;;;;;;;;;;;
+EUR;BLR;Belarus;2020;;;1;;;;;;;;;
+EUR;BLR;Belarus;2021;;;;;;;;;;;;
+EUR;BLR;Belarus;2022;;;;;;;;;;;;
+EUR;BLR;Belarus;2023;;;;;;;;;;;;
+EUR;BLR;Belarus;2024;;;;;;;1;;;;;
+EUR;BLR;Belarus;2025;;;;;;;;;;;;
+EUR;BEL;Belgium;2012;;;;;;;;;;;;
+EUR;BEL;Belgium;2013;;;;;;;;;;;;
+EUR;BEL;Belgium;2014;;;;;;;;;;;;
+EUR;BEL;Belgium;2015;;;;;;;;;;;;
+EUR;BEL;Belgium;2016;;;;;;;;;;;;
+EUR;BEL;Belgium;2017;;;;;;;;;;;;
+EUR;BEL;Belgium;2018;;;;;;;;;;;;
+EUR;BEL;Belgium;2019;;;;;;;;;;;;
+EUR;BEL;Belgium;2020;;;;;;;;;;;;
+EUR;BEL;Belgium;2021;;;;;;;;;;;;
+EUR;BEL;Belgium;2022;;;;;;;;;;;;
+EUR;BEL;Belgium;2023;;;;;;;;;;;;
+EUR;BEL;Belgium;2024;;;;;;;;;;;;
+EUR;BEL;Belgium;2025;;;;;;;;;;;;
+EUR;BIH;Bosnia and Herzegovina;2013;;;;;;;;;;;;
+EUR;BIH;Bosnia and Herzegovina;2014;;;;;;;;;;;;
+EUR;BIH;Bosnia and Herzegovina;2015;0;1;1;4;1;0;0;0;0;0;0;1
+EUR;BIH;Bosnia and Herzegovina;2016;0;0;;;;;;;;;;
+EUR;BIH;Bosnia and Herzegovina;2017;0;0;;0;;0;0;1;0;0;0;0
+EUR;BIH;Bosnia and Herzegovina;2018;1;0;0;0;1;;0;0;0;0;1;0
+EUR;BIH;Bosnia and Herzegovina;2019;0;0;1;0;1;0;0;1;0;0;0;0
+EUR;BIH;Bosnia and Herzegovina;2020;0;0;0;0;0;0;0;0;0;0;;
+EUR;BIH;Bosnia and Herzegovina;2021;0;0;0;1;0;0;0;0;0;0;0;0
+EUR;BIH;Bosnia and Herzegovina;2022;0;0;0;0;0;0;0;0;0;0;0;0
+EUR;BIH;Bosnia and Herzegovina;2023;0;1;0;0;0;0;1;;;;;
+EUR;BIH;Bosnia and Herzegovina;2024;;;1;;;;;;;;;
+EUR;BIH;Bosnia and Herzegovina;2025;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2012;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2013;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2014;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2015;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2016;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2017;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2018;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2019;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2020;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2021;;;;;;;;;;;1;
+EUR;BGR;Bulgaria;2022;;;;;;;;;;;;
+EUR;BGR;Bulgaria;2024;;;;;;;;;1;;;
+EUR;BGR;Bulgaria;2025;;;;;;;;;;;;
+EUR;HRV;Croatia;2012;;;;;;;;;;;;
+EUR;HRV;Croatia;2013;;;;;;;;;;;;
+EUR;HRV;Croatia;2014;;;;;;;;;;;;
+EUR;HRV;Croatia;2015;;;;;;;;;;;;
+EUR;HRV;Croatia;2016;;;;;;;;;;;;
+EUR;HRV;Croatia;2017;;;;;;;;;;;;
+EUR;HRV;Croatia;2018;;;;;;;;;;;;
+EUR;HRV;Croatia;2019;;;;;;;;;;;;
+EUR;HRV;Croatia;2020;;;;;;;;;;;;
+EUR;HRV;Croatia;2023;;;;;;;;;;;;
+EUR;HRV;Croatia;2024;;;;;;;;;;;;
+EUR;HRV;Croatia;2025;;;;;;;;;;;;
+EUR;CYP;Cyprus;2012;;;;;;;;;;;;
+EUR;CYP;Cyprus;2013;;;;;;;;;;;;
+EUR;CYP;Cyprus;2014;;;;;;;;;;;;
+EUR;CYP;Cyprus;2015;;;;;;;;;;;;
+EUR;CYP;Cyprus;2016;;;;;;;;;;;;
+EUR;CYP;Cyprus;2017;;;;;;;;;;;;
+EUR;CYP;Cyprus;2018;;;;;;;;;;;;
+EUR;CYP;Cyprus;2019;;;;;;;;;;;;
+EUR;CYP;Cyprus;2020;;1;;;;;;;;;;
+EUR;CYP;Cyprus;2021;;;;;;;;;;;;
+EUR;CYP;Cyprus;2024;;;;;;;;;;;;
+EUR;CYP;Cyprus;2025;;;;;;;;;;;;
+EUR;CZE;Czechia;2012;;;;;;;;;;;;
+EUR;CZE;Czechia;2013;;;;;;;;;;;;
+EUR;CZE;Czechia;2014;;;;;;;;;;;;
+EUR;CZE;Czechia;2015;;;;;;;;;;;;
+EUR;CZE;Czechia;2016;;;;;;;;;;;;
+EUR;CZE;Czechia;2017;;;;;;;;;;;;
+EUR;CZE;Czechia;2018;;;;;;;;;;;;
+EUR;CZE;Czechia;2019;;;;;;;;;;;;
+EUR;CZE;Czechia;2020;;;;;;;;;;;;
+EUR;CZE;Czechia;2023;;;;;;;;;;;;
+EUR;CZE;Czechia;2024;;;;;;;;;;;;
+EUR;CZE;Czechia;2025;;;;;;;;;;;;
+EUR;DNK;Denmark;2012;;;;;;;;;;;;
+EUR;DNK;Denmark;2013;;;;;;;;;;;;
+EUR;DNK;Denmark;2014;;;;;;0;;;;0;0;
+EUR;DNK;Denmark;2015;;;;;;;;;;;;
+EUR;DNK;Denmark;2016;;;;;;;;;;;;
+EUR;DNK;Denmark;2017;;;;;;;;;;;;
+EUR;DNK;Denmark;2018;;;;;;;;;;;;
+EUR;DNK;Denmark;2019;;;;;;;;;;;;
+EUR;DNK;Denmark;2020;;;;;;;;;;;;
+EUR;DNK;Denmark;2023;;;;;;;;;;;;
+EUR;DNK;Denmark;2024;;;;;;;;;;;;
+EUR;DNK;Denmark;2025;;;;;;;;;;;;
+EUR;EST;Estonia;2012;;;;;;;;;;;;
+EUR;EST;Estonia;2013;;;;;;;;;;;;
+EUR;EST;Estonia;2014;;;;;;;;;;;;
+EUR;EST;Estonia;2015;;;;;;;;;;;;
+EUR;EST;Estonia;2016;;;;;;;;;;;;
+EUR;EST;Estonia;2017;;;;;;;;;;;;
+EUR;EST;Estonia;2018;;;;;;;;;;;;
+EUR;EST;Estonia;2019;;;;;;;;;;;;
+EUR;EST;Estonia;2020;;;;;;;;;;;;
+EUR;EST;Estonia;2021;;;;;;;;;;;;
+EUR;EST;Estonia;2022;;;;;;;;;;;;
+EUR;EST;Estonia;2023;;;;;;;;;;;;
+EUR;EST;Estonia;2024;;;;;;;;;;;;
+EUR;EST;Estonia;2025;;;;;;;;;;;;
+EUR;FIN;Finland;2012;;;;;;;;;;;;
+EUR;FIN;Finland;2013;;;;;;;;;;;;
+EUR;FIN;Finland;2014;;;;;;;;;;;;
+EUR;FIN;Finland;2015;;;;;;;;;;;;
+EUR;FIN;Finland;2016;;;;;;;;;;;;
+EUR;FIN;Finland;2017;;;;;;;;;;;;
+EUR;FIN;Finland;2018;;;;;;;;;;;;
+EUR;FIN;Finland;2019;;;;;;;;;;;;
+EUR;FIN;Finland;2020;;;;;;;;;;;;
+EUR;FIN;Finland;2021;;;;;;1;;;;;;
+EUR;FIN;Finland;2022;;;;1;;;;;;;;
+EUR;FIN;Finland;2023;;;1;;;;;;;;;
+EUR;FIN;Finland;2024;;;;;;;;1;;;;
+EUR;FIN;Finland;2025;;;;;;;;1;;;;
+EUR;FRA;France;2012;;;;;;;;;;;;
+EUR;FRA;France;2013;;;;;;;;;;;;
+EUR;FRA;France;2014;;;;;;;;;;;;
+EUR;FRA;France;2015;;;;;;;;;;;;
+EUR;FRA;France;2016;;;;;;;;;;;;
+EUR;FRA;France;2017;;;;;;;;;;;;
+EUR;FRA;France;2018;;;;;;;;;;;;
+EUR;FRA;France;2019;;;;;;;;;;;;
+EUR;FRA;France;2020;;;;;;;;;;;;
+EUR;FRA;France;2021;;;;;;;;;;;;
+EUR;FRA;France;2022;;;;;;;;;;;;
+EUR;FRA;France;2023;;;;;;;;;;;;
+EUR;FRA;France;2024;;;;1;;;;;;;;
+EUR;FRA;France;2025;;1;;;;;;;;;;1
+EUR;GEO;Georgia;2012;;;;;;;;;;;;
+EUR;GEO;Georgia;2013;2;3;32;45;41;27;17;6;8;13;13;17
+EUR;GEO;Georgia;2014;6;19;11;24;29;15;6;8;;10;10;12
+EUR;GEO;Georgia;2015;8;10;11;11;16;20;7;5;1;1;4;6
+EUR;GEO;Georgia;2016;2;;;1;3;3;1;;;1;;1
+EUR;GEO;Georgia;2017;1;1;;;;1;1;;;;1;
+EUR;GEO;Georgia;2018;;;;;;;;;;;;
+EUR;GEO;Georgia;2019;3;1;;1;;1;1;;1;1;;
+EUR;GEO;Georgia;2020;;;;;;;;;;;;
+EUR;GEO;Georgia;2021;;;;;;;;;;;;
+EUR;GEO;Georgia;2022;;;;;;;;;;;;
+EUR;GEO;Georgia;2023;;;;;;;;;;;;
+EUR;GEO;Georgia;2024;;;;;;;;;;;;
+EUR;GEO;Georgia;2025;;;;;;;;;;;;
+EUR;DEU;Germany;2012;;;;;;;;;;;;
+EUR;DEU;Germany;2013;;;;;;;;;;;;
+EUR;DEU;Germany;2014;;;;;;;;;;;;
+EUR;DEU;Germany;2015;;;;;;;;;;;;
+EUR;DEU;Germany;2016;;;;;;;;;;;;
+EUR;DEU;Germany;2017;;;;;;;;;;;;
+EUR;DEU;Germany;2018;;;;;;;;;;;;
+EUR;DEU;Germany;2019;3;5;7;4;5;5;11;6;3;1;4;3
+EUR;DEU;Germany;2020;1;3;4;3;1;1;;2;1;;1;
+EUR;DEU;Germany;2021;1;1;1;;3;;;;;1;1;1
+EUR;DEU;Germany;2022;2;;;;;2;1;1;;;;1
+EUR;DEU;Germany;2023;;1;1;;;;;2;3;;;1
+EUR;DEU;Germany;2024;2;5;8;6;1;;1;3;2;;;
+EUR;DEU;Germany;2025;2;;;;1;1;;;3;;1;
+EUR;GRC;Greece;2012;;;;;;;;;;;;
+EUR;GRC;Greece;2013;;;;;;;;;;;;
+EUR;GRC;Greece;2014;;;;;;;;;;;;
+EUR;GRC;Greece;2015;;;;;;;;;;;;
+EUR;GRC;Greece;2016;;;;;;;;;;;;
+EUR;GRC;Greece;2017;;;;;;;;;;;;
+EUR;GRC;Greece;2018;;;;;;;;;;;;
+EUR;GRC;Greece;2019;;;;;;;;;;;;
+EUR;GRC;Greece;2020;;;;;;;;;;;;
+EUR;GRC;Greece;2022;;;;;;;;;;;;
+EUR;GRC;Greece;2024;;;;;;;;;;;;
+EUR;GRC;Greece;2025;;;;;;;;1;;;;
+EUR;HUN;Hungary;2012;;;;;;;;;;;;
+EUR;HUN;Hungary;2013;;;;;;;;;;;;
+EUR;HUN;Hungary;2014;;;;;;;;;;;;
+EUR;HUN;Hungary;2015;;;;;;;;;;;;
+EUR;HUN;Hungary;2016;;;;;;;;;;;;
+EUR;HUN;Hungary;2017;;;;;;;;;;;;
+EUR;HUN;Hungary;2018;;;;;;;;;;;;
+EUR;HUN;Hungary;2019;;;;;;;;;;;;
+EUR;HUN;Hungary;2020;;;;;;;;;;;;
+EUR;HUN;Hungary;2022;;;;;;;;;;;;
+EUR;HUN;Hungary;2023;;;;;;;;;;;;
+EUR;HUN;Hungary;2024;;;;;;;;;;;;
+EUR;HUN;Hungary;2025;;;;;;;;;;;;
+EUR;ISL;Iceland;2012;;;;;;;;;;;;
+EUR;ISL;Iceland;2013;;;;;;;;;;;;
+EUR;ISL;Iceland;2014;;;;;;;;;;;;
+EUR;ISL;Iceland;2015;;;;;;;;;;;;
+EUR;ISL;Iceland;2016;;;;;;;;;;;;
+EUR;ISL;Iceland;2017;;;;;;;;;;;;
+EUR;ISL;Iceland;2018;;;;;;;;;;;;
+EUR;ISL;Iceland;2019;;;;;;;;;;;;
+EUR;ISL;Iceland;2020;;;;;;;;;;;;
+EUR;ISL;Iceland;2024;;;;;;;;;;;;
+EUR;IRL;Ireland;2012;;;;;;;;;;;;
+EUR;IRL;Ireland;2013;;;;;;;;;;;;
+EUR;IRL;Ireland;2014;;;;;;;;;;;;
+EUR;IRL;Ireland;2015;;;;;;;;;;;;
+EUR;IRL;Ireland;2016;;;;;;;;;;;;
+EUR;IRL;Ireland;2017;;;;;;;;;;;;
+EUR;IRL;Ireland;2018;;;;;;;;;;;;
+EUR;IRL;Ireland;2019;;;;;;;;;;;;
+EUR;IRL;Ireland;2020;1;;;1;;;;;;;;
+EUR;IRL;Ireland;2021;;;;;;;;;;;;
+EUR;IRL;Ireland;2022;;;;;;;;;;;;
+EUR;IRL;Ireland;2023;;;;;;;;;;;;
+EUR;IRL;Ireland;2024;;;;;;;;;;;;
+EUR;IRL;Ireland;2025;;;;;;;;;;;;
+EUR;ISR;Israel;2012;;;;;;;;;;;;
+EUR;ISR;Israel;2013;;;;;;;;;;;;1
+EUR;ISR;Israel;2014;;;;;;;;;;;;
+EUR;ISR;Israel;2015;1;;;;;;;;;;;
+EUR;ISR;Israel;2016;;;;1;;;;;;;;
+EUR;ISR;Israel;2017;;;;;;;;;;;;
+EUR;ISR;Israel;2018;;;1;;;;;;;1;;
+EUR;ISR;Israel;2019;;;;;;;;;;;;
+EUR;ISR;Israel;2020;;;;;;;;;;;;
+EUR;ISR;Israel;2021;;;;;;;;;;;;1
+EUR;ISR;Israel;2023;;;;;;;;;;;1;
+EUR;ISR;Israel;2024;;2;;;1;;;;;;;
+EUR;ISR;Israel;2025;;;;;;;;;;;;
+EUR;ITA;Italy;2012;;;;;;;;;;;;
+EUR;ITA;Italy;2013;;;;;;;;;;;;
+EUR;ITA;Italy;2014;;;;;;;;;;;;
+EUR;ITA;Italy;2015;;;;;;;;;;;;
+EUR;ITA;Italy;2016;;;;;;;;;;;;
+EUR;ITA;Italy;2017;;;;;;;;;;;;
+EUR;ITA;Italy;2018;;;;;;;;;;;;
+EUR;ITA;Italy;2019;3;2;2;;4;5;;3;1;;1;4
+EUR;ITA;Italy;2020;9;4;;;;;;;;;;2
+EUR;ITA;Italy;2021;;;;;;;;;;;;
+EUR;ITA;Italy;2022;;1;;;;;1;1;1;;;
+EUR;ITA;Italy;2023;1;;1;;;;;;;;;
+EUR;ITA;Italy;2024;;;;2;;;;;;;;
+EUR;ITA;Italy;2025;;;;1;;;;1;;;;
+EUR;KAZ;Kazakhstan;2012;2;2;;2;2;2;1;1;0;;;13
+EUR;KAZ;Kazakhstan;2013;0;1;0;0;;20;9;6;0;0;0;0
+EUR;KAZ;Kazakhstan;2014;2;26;42;29;25;13;12;3;0;0;0;0
+EUR;KAZ;Kazakhstan;2015;0;0;0;1;0;0;0;0;0;1;0;0
+EUR;KAZ;Kazakhstan;2016;0;1;0;1;0;0;0;;1;0;1;0
+EUR;KAZ;Kazakhstan;2017;0;0;0;;0;0;0;0;0;0;0;0
+EUR;KAZ;Kazakhstan;2018;0;0;0;0;0;;;;0;1;0;0
+EUR;KAZ;Kazakhstan;2019;1;1;0;0;0;0;0;0;3;0;0;0
+EUR;KAZ;Kazakhstan;2020;0;0;0;0;0;0;1;0;0;0;0;0
+EUR;KAZ;Kazakhstan;2021;0;0;0;0;;0;0;0;0;0;0;0
+EUR;KAZ;Kazakhstan;2022;0;0;0;0;0;0;0;0;0;0;0;
+EUR;KAZ;Kazakhstan;2023;0;0;1;3;0;0;0;0;0;0;0;3
+EUR;KAZ;Kazakhstan;2024;5;3;1;0;0;1;0;0;0;0;0;0
+EUR;KAZ;Kazakhstan;2025;0;0;1;0;1;1;0;0;0;0;0;0
+EUR;KGZ;Kyrgyzstan;2012;;2;;1;1;;;;;;;
+EUR;KGZ;Kyrgyzstan;2013;1;;;1;2;6;1;;;;;1
+EUR;KGZ;Kyrgyzstan;2014;;1;;1;6;2;7;6;;;2;
+EUR;KGZ;Kyrgyzstan;2015;2;16;33;25;13;4;7;0;0;0;0;0
+EUR;KGZ;Kyrgyzstan;2016;;1;;;;1;;;;;;
+EUR;KGZ;Kyrgyzstan;2017;;1;1;;;;;;;;1;1
+EUR;KGZ;Kyrgyzstan;2018;4;;3;;;1;;;;;;
+EUR;KGZ;Kyrgyzstan;2019;;;2;1;;;;;;;1;
+EUR;KGZ;Kyrgyzstan;2020;;;;;;;;;;;;
+EUR;KGZ;Kyrgyzstan;2021;;;1;;;;;;;;;
+EUR;KGZ;Kyrgyzstan;2022;;;;;;;;;;1;;1
+EUR;KGZ;Kyrgyzstan;2023;2;3;2;3;;;;;;;;1
+EUR;KGZ;Kyrgyzstan;2024;1;1;;;;;;;;;1;
+EUR;KGZ;Kyrgyzstan;2025;1;2;;;;;;;;;;
+EUR;LVA;Latvia;2012;;;;;;;;;;;;
+EUR;LVA;Latvia;2013;;;;;;;;;;;;
+EUR;LVA;Latvia;2014;;;;;;;;;;;;
+EUR;LVA;Latvia;2015;;;;;;;;;;;;
+EUR;LVA;Latvia;2016;;;;;;;;;;;;
+EUR;LVA;Latvia;2017;;;;;;;;;;;;
+EUR;LVA;Latvia;2018;;;;;;;;;;;;
+EUR;LVA;Latvia;2019;1;;;1;;;;;;;;
+EUR;LVA;Latvia;2020;;;;;;;;;;;;
+EUR;LVA;Latvia;2022;;;;;;;;;;1;;
+EUR;LVA;Latvia;2023;;;;;;;;;;;;
+EUR;LVA;Latvia;2024;2;;;;;;;;;;;
+EUR;LVA;Latvia;2025;;;;;;;;;;;;
+EUR;LTU;Lithuania;2012;;;;;;;;;;;;
+EUR;LTU;Lithuania;2013;;;;;;;;;;;;
+EUR;LTU;Lithuania;2014;;;;;;;;;;;;
+EUR;LTU;Lithuania;2015;;;;;;;;;;;;
+EUR;LTU;Lithuania;2016;;;;;;;;;;;;
+EUR;LTU;Lithuania;2017;;;;;;;;;;;;
+EUR;LTU;Lithuania;2018;;;;;;;;;;;;
+EUR;LTU;Lithuania;2019;;;;;;;;;;;;
+EUR;LTU;Lithuania;2020;;;;;;;;;;;;
+EUR;LTU;Lithuania;2022;;;;;;;;;;;1;
+EUR;LTU;Lithuania;2023;;;;;;;1;;;;;
+EUR;LTU;Lithuania;2024;;;;;1;;;;;;;
+EUR;LTU;Lithuania;2025;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2012;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2013;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2014;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2015;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2016;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2017;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2018;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2019;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2020;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2024;;;;;;;;;;;;
+EUR;LUX;Luxembourg;2025;;;;;;;;;;;;
+EUR;MLT;Malta;2012;;;;;;;;;;;;
+EUR;MLT;Malta;2013;;;;;;;;;;;;
+EUR;MLT;Malta;2014;;;;;;;;;;;;
+EUR;MLT;Malta;2015;;;;;;;;;;;;
+EUR;MLT;Malta;2016;;;;;;;;;;;;
+EUR;MLT;Malta;2017;;;;;;;;;;;;
+EUR;MLT;Malta;2018;;;;;;;;;;;;
+EUR;MLT;Malta;2019;;;;;;;;;;;;
+EUR;MLT;Malta;2020;;;;;;;;;;;;
+EUR;MLT;Malta;2024;;;;;;;;;;;;
+EUR;MCO;Monaco;2012;;;;;;;;;;;;
+EUR;MCO;Monaco;2024;;;;;;;;;;;;
+EUR;MNE;Montenegro;2012;;;;;;;;;;;;
+EUR;MNE;Montenegro;2013;;;;;;;;;;;;
+EUR;MNE;Montenegro;2014;;;;;;;;;;;;
+EUR;MNE;Montenegro;2015;;;;;;;;;;;;
+EUR;MNE;Montenegro;2017;;;;;;;;;;;;
+EUR;MNE;Montenegro;2018;;;;;;;;;;;;
+EUR;MNE;Montenegro;2019;;;;;;;;;;;;
+EUR;MNE;Montenegro;2020;;;;;;;;;;;;
+EUR;MNE;Montenegro;2021;;;;;;;;;;;;
+EUR;MNE;Montenegro;2022;;;;;;;;;;;;
+EUR;MNE;Montenegro;2023;;;;;;;;;;;;
+EUR;MNE;Montenegro;2024;;;;;;;;;;;;
+EUR;MNE;Montenegro;2025;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2012;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2013;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2014;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2015;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2016;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2017;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2018;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2019;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2020;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2022;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2023;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2024;;;;;;;;;;;;
+EUR;NLD;Netherlands (Kingdom of the);2025;;;;;;;;;;;;
+EUR;MKD;North Macedonia;2012;1;0;0;0;1;0;0;0;0;0;0;0
+EUR;MKD;North Macedonia;2013;0;0;0;0;0;0;;0;0;0;0;0
+EUR;MKD;North Macedonia;2014;0;;0;;;0;;;0;0;0;0
+EUR;MKD;North Macedonia;2015;0;0;0;0;0;0;1;0;0;0;0;0
+EUR;MKD;North Macedonia;2016;;;0;0;;0;0;0;0;0;0;
+EUR;MKD;North Macedonia;2017;0;0;0;0;;0;0;;0;0;0;0
+EUR;MKD;North Macedonia;2018;0;0;0;0;0;0;0;0;0;0;0;0
+EUR;MKD;North Macedonia;2019;0;0;0;0;0;0;0;;;;0;0
+EUR;MKD;North Macedonia;2020;0;0;0;0;0;0;0;0;0;0;0;0
+EUR;MKD;North Macedonia;2021;0;0;0;0;0;0;0;0;0;0;0;0
+EUR;MKD;North Macedonia;2022;0;0;0;0;0;0;0;0;;;;
+EUR;MKD;North Macedonia;2023;;;;;;;;;;;;
+EUR;MKD;North Macedonia;2024;;;;;;;;;;;;
+EUR;NOR;Norway;2012;;;;;;;;;;;;
+EUR;NOR;Norway;2013;;;;;;;;;;;;
+EUR;NOR;Norway;2014;;;;;;;;;;;;
+EUR;NOR;Norway;2015;;;;;;;;;;;;
+EUR;NOR;Norway;2016;;;;;;;;;;;;
+EUR;NOR;Norway;2017;;;;;;;;;;;;
+EUR;NOR;Norway;2018;;;;;;;;;;;;
+EUR;NOR;Norway;2019;;;;;;;;;;;;
+EUR;NOR;Norway;2020;;1;;;;;;;;;;
+EUR;NOR;Norway;2022;;;;;;;;;;;;
+EUR;NOR;Norway;2023;;;;;;;;;;;;
+EUR;NOR;Norway;2024;;;;;;;;;;;;
+EUR;NOR;Norway;2025;;;;;;;;;;;;
+EUR;POL;Poland;2012;174;279;695;1076;1032;732;407;214;178;239;402;831
+EUR;POL;Poland;2013;1833;2690;5918;10856;8466;4114;1877;690;569;606;481;485
+EUR;POL;Poland;2014;770;672;913;837;822;493;410;157;159;201;226;239
+EUR;POL;Poland;2015;216;199;256;231;183;165;142;114;92;149;140;142
+EUR;POL;Poland;2016;141;137;111;150;103;113;52;47;46;78;57;70
+EUR;POL;Poland;2017;44;38;44;41;57;44;43;37;30;34;31;33
+EUR;POL;Poland;2018;35;43;42;47;57;50;38;34;20;25;24;22
+EUR;POL;Poland;2019;43;23;33;29;36;21;26;15;8;24;20;7
+EUR;POL;Poland;2020;30;19;11;6;3;5;6;3;3;2;3;5
+EUR;POL;Poland;2021;2;4;4;3;8;2;8;1;4;6;4;4
+EUR;POL;Poland;2022;7;3;14;15;7;12;10;12;11;21;13;22
+EUR;POL;Poland;2023;;;;;;;;;;;;
+EUR;POL;Poland;2024;;;;;;;;;;;;
+EUR;POL;Poland;2025;;;;;;;;;;;;
+EUR;PRT;Portugal;2012;;;;;;;;;;;;
+EUR;PRT;Portugal;2013;;;;;;;;;;;;
+EUR;PRT;Portugal;2014;;;;;;;;;;;;
+EUR;PRT;Portugal;2015;;;;;;;;;;;;
+EUR;PRT;Portugal;2016;;;;;;;;;;;;
+EUR;PRT;Portugal;2017;;;;;;;;;;;;
+EUR;PRT;Portugal;2018;;;;;;;;;;;;
+EUR;PRT;Portugal;2019;1;;;;;;;;;1;;
+EUR;PRT;Portugal;2020;;2;;;;;;;;;;
+EUR;PRT;Portugal;2021;;;;;;;;;;;;
+EUR;PRT;Portugal;2022;;;;;;;;;;;;
+EUR;PRT;Portugal;2023;;;;;;;;;;;;
+EUR;PRT;Portugal;2024;;;;;;;;;;;;
+EUR;PRT;Portugal;2025;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2012;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2013;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2014;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2015;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2016;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2017;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2018;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2019;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2020;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2021;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2022;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2023;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2024;;;;;;;;;;;;
+EUR;MDA;Republic of Moldova;2025;;;;;;;;;;;;
+EUR;ROU;Romania;2012;;;;;;;;;;;;
+EUR;ROU;Romania;2013;;;;;;;;;;;;
+EUR;ROU;Romania;2014;;;;;;;;;;;;
+EUR;ROU;Romania;2015;;;;;;;;;;;;
+EUR;ROU;Romania;2016;;;;;;;;;;;;
+EUR;ROU;Romania;2017;;;;;;;;;;;;
+EUR;ROU;Romania;2018;;;;;;;;;;;;
+EUR;ROU;Romania;2019;;;;1;;;1;;2;;;
+EUR;ROU;Romania;2020;;4;;;;;1;;;;;
+EUR;ROU;Romania;2021;;;;;;;;;;1;;
+EUR;ROU;Romania;2022;;;;;;;;;;;;
+EUR;ROU;Romania;2023;;;;;;;1;;;;;
+EUR;ROU;Romania;2024;;;;;;;;;;;;
+EUR;ROU;Romania;2025;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2012;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2013;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2014;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2015;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2016;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2017;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2018;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2019;1;9;2;3;13;3;3;;;;;
+EUR;RUS;Russian Federation;2020;1;2;;;;;;;;;;
+EUR;RUS;Russian Federation;2021;;;;;;1;;;;;;
+EUR;RUS;Russian Federation;2022;;;;;;;;;;;;
+EUR;RUS;Russian Federation;2023;;;;;;;;;1;2;;
+EUR;RUS;Russian Federation;2024;;2;3;26;43;31;29;38;21;18;14;10
+EUR;RUS;Russian Federation;2025;93;72;67;61;42;28;23;2;2;5;2;1
+EUR;SMR;San Marino;2017;;;;;;;;;;;;
+EUR;SMR;San Marino;2018;;;;;;;;;;;;
+EUR;SMR;San Marino;2019;;;;;;;;;;;;
+EUR;SMR;San Marino;2020;;;;;;;;;;;;
+EUR;SMR;San Marino;2024;;;;;;;;;;;;
+EUR;SRB;Serbia;2012;;;;;;;;;;;;
+EUR;SRB;Serbia;2013;;;;;;;;;;;;
+EUR;SRB;Serbia;2014;;;;;;;;;;;;
+EUR;SRB;Serbia;2015;;;;;;;;;;;;
+EUR;SRB;Serbia;2016;;;;;;;;;;;;
+EUR;SRB;Serbia;2017;;;;;;;;;;;;
+EUR;SRB;Serbia;2018;;;;;;;;;;;;
+EUR;SRB;Serbia;2019;;;;;;;;;;;;
+EUR;SRB;Serbia;2020;;;;;;;;;;;;
+EUR;SRB;Serbia;2021;;;;;;;;;;;;
+EUR;SRB;Serbia;2022;;;;;;;;;;;;
+EUR;SRB;Serbia;2023;;;;;;;;;;;;
+EUR;SRB;Serbia;2024;;;;;;;;;;;;
+EUR;SRB;Serbia;2025;;;;;;;;;;;;
+EUR;SVK;Slovakia;2012;;;;;;;;;;;;
+EUR;SVK;Slovakia;2013;;;;;;;;;;;;
+EUR;SVK;Slovakia;2014;;;;;;;;;;;;
+EUR;SVK;Slovakia;2015;;;;;;;;;;;;
+EUR;SVK;Slovakia;2016;;;;;;;;;;;;
+EUR;SVK;Slovakia;2017;;;;;;;;;;;;
+EUR;SVK;Slovakia;2018;;;;;;;;;;;;
+EUR;SVK;Slovakia;2019;;;;;;;;;;;;
+EUR;SVK;Slovakia;2020;;;;;;;;;;;;
+EUR;SVK;Slovakia;2021;;;;;;;;;;;;
+EUR;SVK;Slovakia;2022;;;;;;;;;;;;
+EUR;SVK;Slovakia;2023;;;;;;;;;;;;
+EUR;SVK;Slovakia;2024;;;;;;;;;;;;
+EUR;SVK;Slovakia;2025;;;;;;;;;;;;
+EUR;SVN;Slovenia;2012;;;;;;;;;;;;
+EUR;SVN;Slovenia;2013;;;;;;;;;;;;
+EUR;SVN;Slovenia;2014;;;;;;;;;;;;
+EUR;SVN;Slovenia;2015;;;;;;;;;;;;
+EUR;SVN;Slovenia;2016;;;;;;;;;;;;
+EUR;SVN;Slovenia;2017;;;;;;;;;;;;
+EUR;SVN;Slovenia;2018;;;;;;;;;;;;
+EUR;SVN;Slovenia;2019;;;;;;;;;;;;
+EUR;SVN;Slovenia;2020;;;;;;;;;;;;
+EUR;SVN;Slovenia;2023;;;;;;;;;;;;
+EUR;SVN;Slovenia;2024;;;;;;;;;;;;
+EUR;SVN;Slovenia;2025;;;;;;;;;;;;
+EUR;ESP;Spain;2012;;;;;;;;;;;;
+EUR;ESP;Spain;2013;;;;;;;;;;;;
+EUR;ESP;Spain;2014;;;;;;;;;;;;
+EUR;ESP;Spain;2015;;;;;;;;;;;;
+EUR;ESP;Spain;2016;;;;;;;;;;;;
+EUR;ESP;Spain;2017;;;;;;;;;;;;
+EUR;ESP;Spain;2018;;;;;;;;;;;;
+EUR;ESP;Spain;2019;3;;;;;;;;;;;1
+EUR;ESP;Spain;2020;;;;;;;;;;;;
+EUR;ESP;Spain;2021;;;;;;;;;;;;
+EUR;ESP;Spain;2022;;;;;;;;;;;;
+EUR;ESP;Spain;2023;;;;;;;;;;;;
+EUR;ESP;Spain;2024;;;;;;;;;;;;
+EUR;ESP;Spain;2025;;;;;;;;;;;;
+EUR;SWE;Sweden;2012;;;;;;;;;;;;
+EUR;SWE;Sweden;2013;;;;;;;;;;;;
+EUR;SWE;Sweden;2014;;;;;;;;;;;;
+EUR;SWE;Sweden;2015;;;;;;;;;;;;
+EUR;SWE;Sweden;2016;;;;;;;;;;;;
+EUR;SWE;Sweden;2017;;;;;;;;;;;;
+EUR;SWE;Sweden;2018;;;;;;;;;;;;
+EUR;SWE;Sweden;2019;;;;;;;;;;;;
+EUR;SWE;Sweden;2020;;;;;;;;;;;;
+EUR;SWE;Sweden;2022;;;;;;;;;;;;
+EUR;SWE;Sweden;2023;;;;;;;;;;;;
+EUR;SWE;Sweden;2024;;;;;;;;;;;;
+EUR;SWE;Sweden;2025;4;;;;;;;;;;;
+EUR;CHE;Switzerland;2012;;;;;;;;;;;;
+EUR;CHE;Switzerland;2013;;;;;;;;;;;;
+EUR;CHE;Switzerland;2014;;;;;;;;;;;;
+EUR;CHE;Switzerland;2015;;;;;;;;;;;;
+EUR;CHE;Switzerland;2016;;;;;;;;;;;;
+EUR;CHE;Switzerland;2017;;;;;;;;;;;;
+EUR;CHE;Switzerland;2018;;;;;;;;;;;;
+EUR;CHE;Switzerland;2019;;;;;;1;;;;;;
+EUR;CHE;Switzerland;2020;;;;;;;;;;;;
+EUR;CHE;Switzerland;2021;;;;;;;;;;;;
+EUR;CHE;Switzerland;2022;;;;;;;;;;;;
+EUR;CHE;Switzerland;2023;;;;;;;;;;;;
+EUR;CHE;Switzerland;2024;;;;;;;;;;;;
+EUR;CHE;Switzerland;2025;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2012;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2013;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2014;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2015;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2016;;1;;;;;;;;;;
+EUR;TJK;Tajikistan;2017;1;;;;;;;;;;;
+EUR;TJK;Tajikistan;2018;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2019;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2020;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2021;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2022;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2023;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2024;;;;;;;;;;;;
+EUR;TJK;Tajikistan;2025;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2012;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2013;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2017;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2018;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2019;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2020;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2021;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2022;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2023;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2024;;;;;;;;;;;;
+EUR;TKM;Turkmenistan;2025;;;;;;;;;;;;
+EUR;TUR;Türkiye;2012;;;;;;;;;;;;
+EUR;TUR;Türkiye;2013;;;;;;;;;;;;
+EUR;TUR;Türkiye;2014;;;;;;;;;;;;
+EUR;TUR;Türkiye;2015;;;;;;;;;;;;
+EUR;TUR;Türkiye;2016;;;;;;;;;;;;
+EUR;TUR;Türkiye;2017;;;;;;;;;;;;
+EUR;TUR;Türkiye;2018;;;;;;;;;;;;
+EUR;TUR;Türkiye;2019;;3;3;9;9;4;2;5;3;2;4;4
+EUR;TUR;Türkiye;2020;4;2;3;1;;2;;;;1;;2
+EUR;TUR;Türkiye;2021;;;2;;;;3;2;2;2;1;3
+EUR;TUR;Türkiye;2022;;3;7;3;2;6;5;;1;3;5;5
+EUR;TUR;Türkiye;2023;1;;1;;1;5;6;1;;3;2;
+EUR;TUR;Türkiye;2024;2;3;1;2;2;2;;1;1;1;;2
+EUR;TUR;Türkiye;2025;1;2;2;1;1;8;;2;2;3;;1
+EUR;UKR;Ukraine;2012;;207;303;432;;;;;;;;
+EUR;UKR;Ukraine;2013;;0;;;;;9;;;;;
+EUR;UKR;Ukraine;2014;;;;;;;;;;;;
+EUR;UKR;Ukraine;2015;;;;;;;;;;;;
+EUR;UKR;Ukraine;2016;0;;0;0;;;;;;;;
+EUR;UKR;Ukraine;2017;;;;;;;;;;;;
+EUR;UKR;Ukraine;2018;24;42;17;32;20;12;11;28;15;9;12;13
+EUR;UKR;Ukraine;2019;17;32;14;17;12;2;6;15;12;7;0;8
+EUR;UKR;Ukraine;2020;6;11;1;3;1;2;2;;;;;1
+EUR;UKR;Ukraine;2021;8;;;1;;;;6;1;1;1;1
+EUR;UKR;Ukraine;2022;3;;;;1;2;;1;;1;1;
+EUR;UKR;Ukraine;2023;;1;;1;;2;;1;2;1;2;1
+EUR;UKR;Ukraine;2024;;1;1;1;3;;1;2;1;;;3
+EUR;UKR;Ukraine;2025;;;1;2;1;;1;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2012;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2013;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2014;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2015;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2016;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2017;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2018;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2019;;1;;;;;;1;1;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2020;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2021;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2022;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2023;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2024;;;;;;;;;;;;
+EUR;GBR;United Kingdom of Great Britain and Northern Ireland;2025;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2012;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2013;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2014;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2015;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2016;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2017;;;;;1;;;;;;;
+EUR;UZB;Uzbekistan;2018;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2019;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2020;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2022;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2023;;;;;2;;;;;;;
+EUR;UZB;Uzbekistan;2024;;;;;;;;;;;;
+EUR;UZB;Uzbekistan;2025;1;1;1;;;;;;;;;
+SEAR;BGD;Bangladesh;2012;93;227;166;1363;518;231;109;5;2;119;4;7
+SEAR;BGD;Bangladesh;2013;14;208;412;1230;675;323;72;8;11;6;6;52
+SEAR;BGD;Bangladesh;2014;51;20;25;44;40;20;24;17;19;29;48;5
+SEAR;BGD;Bangladesh;2015;6;32;26;16;31;15;1;15;13;19;8;7
+SEAR;BGD;Bangladesh;2016;6;18;12;15;14;9;18;21;20;12;15;5
+SEAR;BGD;Bangladesh;2017;5;30;34;34;40;22;20;43;21;23;8;19
+SEAR;BGD;Bangladesh;2018;12;19;53;57;59;18;9;6;26;23;20;6
+SEAR;BGD;Bangladesh;2019;9;12;19;16;11;8;11;10;20;22;22;10
+SEAR;BGD;Bangladesh;2020;6;19;1;;;2;2;4;6;10;11;5
+SEAR;BGD;Bangladesh;2021;8;7;7;5;6;7;2;14;26;19;12;16
+SEAR;BGD;Bangladesh;2022;12;9;9;14;16;19;10;19;15;19;15;14
+SEAR;BGD;Bangladesh;2023;63;14;12;10;15;8;8;12;11;14;10;5
+SEAR;BGD;Bangladesh;2024;7;5;10;6;6;18;7;8;10;9;7;11
+SEAR;BGD;Bangladesh;2025;6;8;7;6;17;18;15;7;8;6;7;5
+SEAR;BTN;Bhutan;2012;0;0;0;1;0;0;0;0;0;0;1;
+SEAR;BTN;Bhutan;2013;0;0;1;0;3;1;1;0;0;1;0;1
+SEAR;BTN;Bhutan;2014;1;0;1;0;0;0;0;0;1;1;0;0
+SEAR;BTN;Bhutan;2016;;;;;;;;;;;;
+SEAR;BTN;Bhutan;2017;;;2;3;;1;;1;;;;1
+SEAR;BTN;Bhutan;2018;;1;;;;;;;;;;
+SEAR;BTN;Bhutan;2019;;;;;;;;;;;;
+SEAR;BTN;Bhutan;2020;;;;;;;;;;;;
+SEAR;BTN;Bhutan;2021;;;;;;;;;;;;
+SEAR;BTN;Bhutan;2022;1;;;;;;;1;;;;
+SEAR;BTN;Bhutan;2023;;;2;;;1;1;1;;;;
+SEAR;BTN;Bhutan;2024;;;;;;;;;;;;
+SEAR;BTN;Bhutan;2025;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2012;0;0;0;0;0;1;0;0;0;0;0;0
+SEAR;PRK;Democratic People's Republic of Korea;2013;0;0;0;0;0;0;0;0;0;0;0;
+SEAR;PRK;Democratic People's Republic of Korea;2014;0;0;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2015;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2016;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2017;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2018;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2019;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2020;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2021;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2022;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2023;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2024;;;;;;;;;;;;
+SEAR;PRK;Democratic People's Republic of Korea;2025;;;;;;;;;;;;
+SEAR;IND;India;2014;1962;762;1042;233;149;;11;57;59;127;267;324
+SEAR;IND;India;2015;793;759;459;245;78;;;36;;;;
+SEAR;IND;India;2016;2476;2150;1227;117;192;25;;13;;23;77;106
+SEAR;IND;India;2017;0;;707;223;253;21;41;42;25;0;122;120
+SEAR;IND;India;2018;68;279;570;698;369;109;50;24;18;32;33;51
+SEAR;IND;India;2019;160;538;1096;548;211;100;74;103;126;159;182;147
+SEAR;IND;India;2020;169;268;208;70;32;50;47;36;58;107;112;156
+SEAR;IND;India;2021;99;101;110;41;32;73;137;225;235;207;233;187
+SEAR;IND;India;2022;135;131;212;203;183;148;204;213;201;196;332;401
+SEAR;IND;India;2023;303;260;285;312;254;194;167;220;217;212;251;255
+SEAR;IND;India;2024;234;262;249;232;202;147;221;169;179;227;229;189
+SEAR;IND;India;2025;249;259;251;264;249;235;209;183;187;192;198;177
+SEAR;MDV;Maldives;2012;0;0;0;0;0;0;0;0;0;0;0;0
+SEAR;MDV;Maldives;2013;0;0;0;0;0;0;0;0;0;0;0;0
+SEAR;MDV;Maldives;2014;0;0;0;0;0;0;0;0;0;0;0;0
+SEAR;MDV;Maldives;2015;;;;;2;;;;;1;;
+SEAR;MDV;Maldives;2016;;;;;;;;;;;;
+SEAR;MDV;Maldives;2017;;1;;;;;;;;;;
+SEAR;MDV;Maldives;2018;;;;;;;;;;;;
+SEAR;MDV;Maldives;2019;;;;;;;;;;;;
+SEAR;MDV;Maldives;2020;;1;;;;;;;;;;
+SEAR;MDV;Maldives;2021;;;;;;;;;;;;
+SEAR;MDV;Maldives;2022;;;;;;;;;;;;
+SEAR;MDV;Maldives;2023;;;;;;;;;;;;
+SEAR;MDV;Maldives;2024;;;;;;;;;;;;
+SEAR;MDV;Maldives;2025;;;;;;;;;;;;
+SEAR;MMR;Myanmar;2012;2;0;0;0;0;0;0;0;0;2;0;0
+SEAR;MMR;Myanmar;2013;2;13;2;1;0;0;1;0;0;1;0;0
+SEAR;MMR;Myanmar;2014;3;6;7;8;1;0;0;2;0;1;1;0
+SEAR;MMR;Myanmar;2017;;3;;;;;;;1;1;;1
+SEAR;MMR;Myanmar;2018;;;;3;;1;3;1;2;;2;1
+SEAR;MMR;Myanmar;2019;4;2;3;2;3;6;2;1;;3;2;
+SEAR;MMR;Myanmar;2020;;;;;1;1;;;1;;;
+SEAR;MMR;Myanmar;2021;1;;;;;1;;;;;1;
+SEAR;MMR;Myanmar;2022;;;;;;;;;;;;
+SEAR;MMR;Myanmar;2023;;;;;;;;;2;;;
+SEAR;MMR;Myanmar;2024;1;1;2;2;;;1;;;;;
+SEAR;MMR;Myanmar;2025;1;;;2;;;1;1;1;;;
+SEAR;NPL;Nepal;2012;12;118;224;106;56;63;62;11;13;4;3;3
+SEAR;NPL;Nepal;2013;0;4;1;3;1;2;2;4;3;0;0;0
+SEAR;NPL;Nepal;2014;0;1;0;1;4;0;1;2;3;0;0;2
+SEAR;NPL;Nepal;2015;1;;2;1;;;2;;1;2;;
+SEAR;NPL;Nepal;2016;1;2;1;3;6;1;4;1;2;;1;
+SEAR;NPL;Nepal;2017;2;;1;2;1;6;3;1;1;1;2;2
+SEAR;NPL;Nepal;2018;2;4;;3;8;5;5;3;3;1;;
+SEAR;NPL;Nepal;2019;1;2;6;4;2;10;2;2;2;1;4;8
+SEAR;NPL;Nepal;2020;2;7;4;;2;2;3;2;6;2;3;4
+SEAR;NPL;Nepal;2021;5;4;4;4;2;3;7;3;3;4;3;2
+SEAR;NPL;Nepal;2022;2;2;4;2;2;1;2;4;1;1;1;2
+SEAR;NPL;Nepal;2023;4;4;5;2;4;2;3;2;2;2;1;3
+SEAR;NPL;Nepal;2024;;;;1;;;;;;1;;
+SEAR;NPL;Nepal;2025;;;;1;;;;;;;;
+SEAR;LKA;Sri Lanka;2012;43;1;2;2;0;1;0;2;0;2;0;0
+SEAR;LKA;Sri Lanka;2013;2;1;4;1;4;5;0;0;0;1;1;1
+SEAR;LKA;Sri Lanka;2014;0;0;20;0;0;0;0;0;0;0;0;0
+SEAR;LKA;Sri Lanka;2015;0;0;0;0;0;0;1;6;0;0;0;1
+SEAR;LKA;Sri Lanka;2016;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2017;;;1;;;;;;;;;
+SEAR;LKA;Sri Lanka;2018;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2019;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2020;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2021;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2022;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2023;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2024;;;;;;;;;;;;
+SEAR;LKA;Sri Lanka;2025;;;;;;;;;;;;
+SEAR;THA;Thailand;2012;4;2;3;4;3;12;12;8;6;5;4;6
+SEAR;THA;Thailand;2013;11;9;1;4;7;1;3;0;1;2;0;3
+SEAR;THA;Thailand;2014;5;3;2;1;1;1;1;1;2;1;0;2
+SEAR;THA;Thailand;2015;1;15;1;;2;7;2;;2;5;1;
+SEAR;THA;Thailand;2016;1;;;;1;1;;;;1;2;1
+SEAR;THA;Thailand;2017;3;9;3;1;1;1;1;1;2;1;;1
+SEAR;THA;Thailand;2018;1;5;1;2;2;1;1;4;6;7;13;7
+SEAR;THA;Thailand;2019;8;11;25;12;19;14;4;7;14;9;4;3
+SEAR;THA;Thailand;2020;8;25;2;2;3;;5;;2;3;2;
+SEAR;THA;Thailand;2021;;;2;1;1;2;;;;1;;
+SEAR;THA;Thailand;2022;;;;;;;1;1;2;;;
+SEAR;THA;Thailand;2023;;;;;1;;2;2;1;3;;1
+SEAR;THA;Thailand;2024;1;2;1;2;1;2;3;5;2;2;3;5
+SEAR;THA;Thailand;2025;1;1;;1;1;;;2;1;;;
+SEAR;TLS;Timor-Leste;2012;;;;;;;;;;;;
+SEAR;TLS;Timor-Leste;2013;;;;;;;;;;;;
+SEAR;TLS;Timor-Leste;2014;0;0;0;0;0;0;0;0;1;0;0;0
+SEAR;TLS;Timor-Leste;2015;;;;;;;3;1;;1;;
+SEAR;TLS;Timor-Leste;2016;;;;2;1;;;1;4;;;1
+SEAR;TLS;Timor-Leste;2017;1;;;;;;2;;;;;2
+SEAR;TLS;Timor-Leste;2018;1;;2;1;;;;1;1;;;
+SEAR;TLS;Timor-Leste;2019;;;;1;;;2;;7;5;3;1
+SEAR;TLS;Timor-Leste;2020;;;;;;;1;1;2;1;1;
+SEAR;TLS;Timor-Leste;2021;;2;;;;;;;;;;
+SEAR;TLS;Timor-Leste;2022;;;;;1;1;;;2;;;
+SEAR;TLS;Timor-Leste;2023;2;;;;;;1;;1;1;1;
+SEAR;TLS;Timor-Leste;2024;2;1;;;1;;;;;;;
+SEAR;TLS;Timor-Leste;2025;;;;;;;;;;;;
+WPR;AUS;Australia;2012;;;;;;;;;;;;
+WPR;AUS;Australia;2013;;;;;;;;;;;;
+WPR;AUS;Australia;2014;;;;;;;;;;;;
+WPR;AUS;Australia;2015;;;;;;;;;;;;
+WPR;AUS;Australia;2016;;;;;;;;;;;;
+WPR;AUS;Australia;2017;;;;;;;;;;;;
+WPR;AUS;Australia;2018;;;;;;;;;;;;
+WPR;AUS;Australia;2019;;;;;;;;;;;;
+WPR;AUS;Australia;2020;;;;;;;;;;;;
+WPR;AUS;Australia;2022;;;;;;;;;;;;
+WPR;AUS;Australia;2023;;;;;;;;;;;;
+WPR;AUS;Australia;2024;;;;;;;;;;;;
+WPR;AUS;Australia;2025;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2012;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2013;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2014;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2015;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2016;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2017;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2018;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2019;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2020;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2021;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2022;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2023;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2024;;;;;;;;;;;;
+WPR;BRN;Brunei Darussalam;2025;;;;;;;;;;;;
+WPR;KHM;Cambodia;2012;;;;;;;;;;;;
+WPR;KHM;Cambodia;2013;1;26;22;4;7;10;22;8;2;1;1;
+WPR;KHM;Cambodia;2014;3;10;3;2;;5;1;1;2;1;3;
+WPR;KHM;Cambodia;2015;1;;1;;1;;;3;4;8;;
+WPR;KHM;Cambodia;2016;;;;;;1;1;2;;;;
+WPR;KHM;Cambodia;2017;1;;3;1;;;;;;2;;
+WPR;KHM;Cambodia;2018;;;;;;;;;3;;;
+WPR;KHM;Cambodia;2019;6;;3;2;1;1;5;5;3;1;;3
+WPR;KHM;Cambodia;2020;10;5;1;5;;2;2;3;3;6;4;
+WPR;KHM;Cambodia;2021;;2;1;;1;3;3;;;;;
+WPR;KHM;Cambodia;2022;1;;2;;1;2;;3;5;3;;1
+WPR;KHM;Cambodia;2023;;2;4;;2;;;;3;2;7;1
+WPR;KHM;Cambodia;2024;3;3;1;1;2;1;1;7;5;6;7;5
+WPR;KHM;Cambodia;2025;2;6;2;;;;;;;;4;2
+WPR;CHN;China;2012;0;0;7336;9333;9921;6195;2456;1000;893;871;1116;1241
+WPR;CHN;China;2013;1354;993;2006;2979;3663;2262;1215;665;599;609;572;829
+WPR;CHN;China;2014;758;795;1803;2295;2301;1449;733;499;251;303;311;389
+WPR;CHN;China;2015;785;683;1160;1976;1712;787;445;209;86;145;149;108
+WPR;CHN;China;2016;288;191;670;0;2066;632;209;50;112;109;149;0
+WPR;CHN;China;2017;99;103;263;238;241;131;95;62;66;65;86;152
+WPR;CHN;China;2018;65;65;234;450;713;313;223;172;245;286;379;790
+WPR;CHN;China;2019;757;803;3721;7341;8862;5504;1649;546;369;492;890;1634
+WPR;CHN;China;2020;1052;252;63;53;62;85;53;58;105;57;256;106
+WPR;CHN;China;2021;37;30;62;91;168;90;66;38;79;81;96;95
+WPR;CHN;China;2022;45;48;62;55;132;101;66;70;56;66;54;29
+WPR;CHN;China;2023;16;27;49;51;57;52;62;50;39;62;53;38
+WPR;CHN;China;2024;23;19;46;40;45;35;39;42;25;39;34;40
+WPR;CHN;China;2025;20;27;36;45;36;36;29;23;31;30;32;22
+WPR;COK;Cook Islands;2012;;;;;;;;;;;;
+WPR;COK;Cook Islands;2013;;;;;;;;;;;;
+WPR;COK;Cook Islands;2014;;;;;;;;;;;;
+WPR;COK;Cook Islands;2015;;;;;;;;;;;;
+WPR;COK;Cook Islands;2016;;;;;;;;;;;;
+WPR;COK;Cook Islands;2017;;;;;;;;;;;;
+WPR;COK;Cook Islands;2018;;;;;;;;;;;;
+WPR;COK;Cook Islands;2019;;;;;;;;;;;;
+WPR;COK;Cook Islands;2020;;;;;;;;;;;;
+WPR;COK;Cook Islands;2021;;;;;;;;;;;;
+WPR;COK;Cook Islands;2022;;;;;;;;;;;;
+WPR;COK;Cook Islands;2023;;;;;;;;;;;;
+WPR;COK;Cook Islands;2024;;;;;;;;;;;;
+WPR;COK;Cook Islands;2025;;;;;;;;;;;;
+WPR;FJI;Fiji;2012;;;;;;;;;;;;
+WPR;FJI;Fiji;2013;;;;;;;;;;;;
+WPR;FJI;Fiji;2014;;;2;;;;;;;;;1
+WPR;FJI;Fiji;2015;;;1;;;;;;;;1;
+WPR;FJI;Fiji;2016;;;;;1;;;;;;;
+WPR;FJI;Fiji;2017;;1;;;;1;;;1;;;
+WPR;FJI;Fiji;2018;;;;;;;;;;;;
+WPR;FJI;Fiji;2019;;;;;;;;1;;;1;3
+WPR;FJI;Fiji;2020;;;;;;;;;;;;
+WPR;FJI;Fiji;2021;;1;;;;;;;;1;1;
+WPR;FJI;Fiji;2022;;;;;;;2;6;;;;1
+WPR;FJI;Fiji;2023;;;;;;;;;;;;
+WPR;FJI;Fiji;2024;;;;;;;;;;;;
+WPR;FJI;Fiji;2025;;;;;;;;;;;;
+WPR;IDN;Indonesia;2012;150;291;328;184;208;115;83;56;144;159;117;65
+WPR;IDN;Indonesia;2013;114;135;182;103;94;46;36;18;77;82;39;34
+WPR;IDN;Indonesia;2014;85;97;100;117;90;36;12;12;8;16;13;7
+WPR;IDN;Indonesia;2015;156;98;213;112;78;60;32;18;31;37;56;43
+WPR;IDN;Indonesia;2016;172;138;78;44;11;12;4;4;4;0;0;0
+WPR;IDN;Indonesia;2017;12;2;0;111;27;23;44;85;67;97;22;0
+WPR;IDN;Indonesia;2018;136;75;135;51;12;11;13;69;20;182;85;38
+WPR;IDN;Indonesia;2019;111;93;108;83;62;28;28;66;52;17;1;6
+WPR;IDN;Indonesia;2020;23;35;23;10;2;1;2;4;1;0;13;0
+WPR;IDN;Indonesia;2021;5;2;7;8;10;9;6;10;20;62;44;62
+WPR;IDN;Indonesia;2022;118;129;123;83;11;9;49;30;62;56;47;38
+WPR;IDN;Indonesia;2023;54;70;71;36;75;30;21;19;22;17;50;12
+WPR;IDN;Indonesia;2024;31;45;55;27;53;49;12;33;54;55;32;11
+WPR;IDN;Indonesia;2025;81;75;57;47;61;87;77;77;81;56;29;20
+WPR;JPN;Japan;2012;;;;;;;;;;;;
+WPR;JPN;Japan;2013;;;;;;;;;;;;
+WPR;JPN;Japan;2014;;;;;;;;;;;;
+WPR;JPN;Japan;2015;;;;2;;;;;;;;
+WPR;JPN;Japan;2016;;;1;1;;1;;;;;;
+WPR;JPN;Japan;2017;2;;1;;;;;1;;1;;
+WPR;JPN;Japan;2018;2;1;5;13;20;16;61;340;687;855;585;488
+WPR;JPN;Japan;2019;348;449;401;275;259;229;144;110;44;36;18;32
+WPR;JPN;Japan;2020;41;22;9;2;3;4;2;3;3;3;2;2
+WPR;JPN;Japan;2021;2;2;1;;1;;;1;1;;2;
+WPR;JPN;Japan;2022;;;1;1;;3;3;3;;2;1;1
+WPR;JPN;Japan;2023;;;3;1;2;1;3;;1;;;1
+WPR;JPN;Japan;2024;;;3;;;1;;1;;;2;1
+WPR;JPN;Japan;2025;;2;3;1;;2;;3;;;1;
+WPR;KIR;Kiribati;2012;;;;;;;;;;;;
+WPR;KIR;Kiribati;2013;;;;;;;;;;;;
+WPR;KIR;Kiribati;2014;;;;;;;;;;;;
+WPR;KIR;Kiribati;2015;;;;;;;;;;;;
+WPR;KIR;Kiribati;2016;;;;;;;;;;;;
+WPR;KIR;Kiribati;2017;;;;;;;;;;;;
+WPR;KIR;Kiribati;2018;;;;;;;;;;;;
+WPR;KIR;Kiribati;2019;;;;;;;;;;;;
+WPR;KIR;Kiribati;2020;;;;;;;;;;;;
+WPR;KIR;Kiribati;2021;;;;;;;;;;;;
+WPR;KIR;Kiribati;2022;;;;;;;;;;;;
+WPR;KIR;Kiribati;2023;;;;;;;;;;;;
+WPR;KIR;Kiribati;2024;;;;;;;;;;;;
+WPR;KIR;Kiribati;2025;;;;;;;;;;;;
+WPR;LAO;Lao People's Democratic Republic;2012;;;;;;;;;;;;
+WPR;LAO;Lao People's Democratic Republic;2013;28;2;25;21;1;;;;1;;1;
+WPR;LAO;Lao People's Democratic Republic;2014;6;;4;1;;;3;22;;1;;5
+WPR;LAO;Lao People's Democratic Republic;2015;;7;6;;;1;;;;;;8
+WPR;LAO;Lao People's Democratic Republic;2016;31;;;;;;;1;;;;2
+WPR;LAO;Lao People's Democratic Republic;2017;4;5;;;2;;;1;;;;
+WPR;LAO;Lao People's Democratic Republic;2018;1;2;2;1;2;3;;2;;3;;
+WPR;LAO;Lao People's Democratic Republic;2019;2;;4;6;4;2;3;1;1;;1;
+WPR;LAO;Lao People's Democratic Republic;2020;1;3;6;;2;;;1;1;1;;
+WPR;LAO;Lao People's Democratic Republic;2021;;1;1;;;;;;;;;
+WPR;LAO;Lao People's Democratic Republic;2022;;;;;;;;;;;;
+WPR;LAO;Lao People's Democratic Republic;2023;;;;;;;1;;;;;
+WPR;LAO;Lao People's Democratic Republic;2024;;;1;;;;;;;;;
+WPR;LAO;Lao People's Democratic Republic;2025;;;;;;;1;;;1;;
+WPR;MYS;Malaysia;2012;;;;;;;;;;;;
+WPR;MYS;Malaysia;2013;;;;;;;;;;;;
+WPR;MYS;Malaysia;2014;9;33;70;23;29;27;1;2;12;12;6;6
+WPR;MYS;Malaysia;2015;7;6;2;7;1;;3;1;2;;3;2
+WPR;MYS;Malaysia;2016;4;3;5;2;12;8;12;12;3;2;3;4
+WPR;MYS;Malaysia;2017;3;8;12;11;12;13;14;14;9;8;2;9
+WPR;MYS;Malaysia;2018;15;5;10;20;16;12;18;21;19;16;7;16
+WPR;MYS;Malaysia;2019;9;9;11;17;10;5;12;5;10;9;12;2
+WPR;MYS;Malaysia;2020;16;15;4;4;1;6;17;9;11;7;8;5
+WPR;MYS;Malaysia;2021;7;15;18;16;5;4;5;2;7;4;2;12
+WPR;MYS;Malaysia;2022;6;8;3;8;13;13;3;4;10;8;5;8
+WPR;MYS;Malaysia;2023;4;5;6;6;7;7;2;7;6;11;10;6
+WPR;MYS;Malaysia;2024;8;6;8;7;7;4;4;11;9;8;5;10
+WPR;MYS;Malaysia;2025;10;10;11;9;5;4;6;8;10;9;3;3
+WPR;MHL;Marshall Islands;2012;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2013;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2014;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2015;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2016;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2017;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2018;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2019;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2020;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2021;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2022;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2023;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2024;;;;;;;;;;;;
+WPR;MHL;Marshall Islands;2025;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2012;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2013;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2014;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2015;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2016;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2017;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2018;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2019;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2020;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2021;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2022;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2023;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2024;;;;;;;;;;;;
+WPR;FSM;Micronesia (Federated States of);2025;;;;;;;;;;;;
+WPR;MNG;Mongolia;2012;;;;;;;;;;;;
+WPR;MNG;Mongolia;2013;;;;;;;;;;;;
+WPR;MNG;Mongolia;2014;;;;;;;;;;;;
+WPR;MNG;Mongolia;2015;;;5;11;;;;;3;6;4;15
+WPR;MNG;Mongolia;2016;9;1;1;1;;6;;;1;4;1;2
+WPR;MNG;Mongolia;2017;;2;1;2;5;;;;;;;1
+WPR;MNG;Mongolia;2018;;;1;;;;;;;;;
+WPR;MNG;Mongolia;2019;1;;;;1;;;;;;;
+WPR;MNG;Mongolia;2020;;;;;;;;;;;;
+WPR;MNG;Mongolia;2021;;;;;;;;;;;;
+WPR;MNG;Mongolia;2022;;;;;;;;;;;1;
+WPR;MNG;Mongolia;2023;;;;1;;;;;;;;
+WPR;MNG;Mongolia;2024;;;;;;;;;;;;
+WPR;MNG;Mongolia;2025;;;;;;;;;;;;
+WPR;NRU;Naoero;2012;;;;;;;;;;;;
+WPR;NRU;Naoero;2013;;;;;;;;;;;;
+WPR;NRU;Naoero;2014;;;;;;;;;;;;
+WPR;NRU;Naoero;2015;;;;;;;;;;;;
+WPR;NRU;Naoero;2016;;;;;;;;;;;;
+WPR;NRU;Naoero;2017;;;;;;;;;;;;
+WPR;NRU;Naoero;2018;;;;;;;;;;;;
+WPR;NRU;Naoero;2019;;;;;;;;;;;;
+WPR;NRU;Naoero;2020;;;;;;;;;;;;
+WPR;NRU;Naoero;2021;;;;;;;;;;;;
+WPR;NRU;Naoero;2022;;;;;;;;;;;;
+WPR;NRU;Naoero;2023;;;;;;;;;;;;
+WPR;NRU;Naoero;2024;;;;;;;;;;;;
+WPR;NRU;Naoero;2025;;;;;;;;;;;;
+WPR;NZL;New Zealand;2012;;;;;;;;;;;;
+WPR;NZL;New Zealand;2013;;;;;;;;;;;;
+WPR;NZL;New Zealand;2014;;;;;;1;;;;;;
+WPR;NZL;New Zealand;2015;;;;;;;;;;;;
+WPR;NZL;New Zealand;2016;;;;;;;;;;;;
+WPR;NZL;New Zealand;2017;1;;;;;;;;;;;
+WPR;NZL;New Zealand;2018;;;;;;;;;;;;
+WPR;NZL;New Zealand;2019;;;;;;;;;;;;
+WPR;NZL;New Zealand;2020;;;;;;;;;;;;
+WPR;NZL;New Zealand;2021;;;;;;;;;;;;
+WPR;NZL;New Zealand;2022;;;;;;;;;;;;
+WPR;NZL;New Zealand;2023;;;;;;;;;;;;
+WPR;NZL;New Zealand;2024;;;;;;;;;;;;
+WPR;NZL;New Zealand;2025;;;;;;;;;;;;
+WPR;NIU;Niue;2012;;;;;;;;;;;;
+WPR;NIU;Niue;2013;;;;;;;;;;;;
+WPR;NIU;Niue;2014;;;;;;;;;;;;
+WPR;NIU;Niue;2015;;;;;;;;;;;;
+WPR;NIU;Niue;2016;;;;;;;;;;;;
+WPR;NIU;Niue;2017;;;;;;;;;;;;
+WPR;NIU;Niue;2018;;;;;;;;;;;;
+WPR;NIU;Niue;2019;;;;;;;;;;;;
+WPR;NIU;Niue;2020;;;;;;;;;;;;
+WPR;NIU;Niue;2021;;;;;;;;;;;;
+WPR;NIU;Niue;2022;;;;;;;;;;;;
+WPR;NIU;Niue;2023;;;;;;;;;;;;
+WPR;NIU;Niue;2024;;;;;;;;;;;;
+WPR;NIU;Niue;2025;;;;;;;;;;;;
+WPR;PLW;Palau;2012;;;;;;;;;;;;
+WPR;PLW;Palau;2013;;;;;;;;;;;;
+WPR;PLW;Palau;2014;;;;;;;;;;;;
+WPR;PLW;Palau;2015;;;;;;;;;;;;
+WPR;PLW;Palau;2016;;;;;;;;;;;;
+WPR;PLW;Palau;2017;;;;;;;;;;;;
+WPR;PLW;Palau;2018;;;;;;;;;;;;
+WPR;PLW;Palau;2019;;;;;;;;;;;;
+WPR;PLW;Palau;2020;;;;;;;;;;;;
+WPR;PLW;Palau;2021;;;;;;;;;;;;
+WPR;PLW;Palau;2022;;;;;;;;;;;;
+WPR;PLW;Palau;2023;;;;;;;;;;;;
+WPR;PLW;Palau;2024;;;;;;;;;;;;
+WPR;PLW;Palau;2025;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2012;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2013;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2014;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2015;;;;1;1;;;;;1;1;
+WPR;PNG;Papua New Guinea;2016;;;;;;;;;;1;;
+WPR;PNG;Papua New Guinea;2017;;;;;;;;;1;;;
+WPR;PNG;Papua New Guinea;2018;;1;;;;;;;2;1;7;
+WPR;PNG;Papua New Guinea;2019;;;;;1;1;1;;;1;;1
+WPR;PNG;Papua New Guinea;2020;;;;;;;;;2;;;
+WPR;PNG;Papua New Guinea;2021;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2022;;1;;1;;;1;;;;;
+WPR;PNG;Papua New Guinea;2023;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2024;;;;;;;;;;;;
+WPR;PNG;Papua New Guinea;2025;;;;;;;;;;;;
+WPR;PHL;Philippines;2012;;;;;;;;;;;;
+WPR;PHL;Philippines;2013;;;;;;;;;;;;
+WPR;PHL;Philippines;2014;88;56;40;12;20;26;19;16;19;29;16;2
+WPR;PHL;Philippines;2015;19;26;30;18;7;12;15;8;10;8;1;
+WPR;PHL;Philippines;2016;26;10;18;13;9;4;7;17;12;16;23;10
+WPR;PHL;Philippines;2017;42;79;56;48;31;40;81;39;35;14;5;4
+WPR;PHL;Philippines;2018;19;23;32;17;13;8;12;5;5;13;4;
+WPR;PHL;Philippines;2019;14;25;31;19;6;11;12;5;19;12;24;20
+WPR;PHL;Philippines;2020;139;198;39;7;4;3;1;2;3;3;;3
+WPR;PHL;Philippines;2021;4;6;;2;4;3;9;2;2;3;1;
+WPR;PHL;Philippines;2022;1;2;3;3;7;5;6;9;6;4;8;1
+WPR;PHL;Philippines;2023;4;8;16;11;17;10;12;10;5;4;6;4
+WPR;PHL;Philippines;2024;7;3;6;12;6;1;3;1;6;7;1;1
+WPR;PHL;Philippines;2025;10;15;19;13;13;10;7;11;13;6;;
+WPR;KOR;Republic of Korea;2012;;;;;;;;;;;;
+WPR;KOR;Republic of Korea;2013;;;;;1;;;;;;;
+WPR;KOR;Republic of Korea;2014;;;;1;;;1;;;;;2
+WPR;KOR;Republic of Korea;2015;1;;1;;;;;;;;;
+WPR;KOR;Republic of Korea;2016;;;1;1;;;1;;;;;
+WPR;KOR;Republic of Korea;2017;;;;;;;;;;;2;
+WPR;KOR;Republic of Korea;2018;;;;;;;;;;;;
+WPR;KOR;Republic of Korea;2019;1;;;3;;1;1;;;2;;
+WPR;KOR;Republic of Korea;2020;1;;1;;;;;;;;;
+WPR;KOR;Republic of Korea;2021;;;;;;;;;;;;
+WPR;KOR;Republic of Korea;2022;;;;;;;;;;;;
+WPR;KOR;Republic of Korea;2023;;;;;;;;;;;;
+WPR;KOR;Republic of Korea;2024;;;;;;;;;;;;
+WPR;KOR;Republic of Korea;2025;;;;;;;;;;;;
+WPR;WSM;Samoa;2012;;;;;;;;;;;;
+WPR;WSM;Samoa;2013;;;;;;;;;;;;
+WPR;WSM;Samoa;2014;;;;;;;;;;;;
+WPR;WSM;Samoa;2015;;;;;;;;;;;;
+WPR;WSM;Samoa;2016;;;;;;;;;;;;
+WPR;WSM;Samoa;2017;;;;;;;;;;;;
+WPR;WSM;Samoa;2018;;;;;;;;;;;;
+WPR;WSM;Samoa;2019;;;;;;;;;;;;
+WPR;WSM;Samoa;2021;;;;;;;;;;;;
+WPR;WSM;Samoa;2022;;;;;;;;;;;;
+WPR;WSM;Samoa;2023;;;;;;;;;;;;
+WPR;WSM;Samoa;2024;;;;;;;;;;;;
+WPR;WSM;Samoa;2025;;;;;;;;;;;;
+WPR;SGP;Singapore;2012;;;;;;;;;;;;
+WPR;SGP;Singapore;2013;1;;;;;;;;;;;
+WPR;SGP;Singapore;2014;;;;;;;;;;;;
+WPR;SGP;Singapore;2015;;;;1;;;;;;;;
+WPR;SGP;Singapore;2016;;;;;;;;;;;;
+WPR;SGP;Singapore;2017;;;;1;;;;1;1;;;
+WPR;SGP;Singapore;2018;;;1;1;1;1;3;4;2;;3;
+WPR;SGP;Singapore;2019;1;;;;;;1;2;;1;;2
+WPR;SGP;Singapore;2020;1;1;;2;1;;2;1;1;1;;
+WPR;SGP;Singapore;2021;;;;;;;;;;;;
+WPR;SGP;Singapore;2022;1;;;3;1;;;1;;1;;
+WPR;SGP;Singapore;2023;1;1;;;;;;;;;;1
+WPR;SGP;Singapore;2024;;;;;;;;1;;;;
+WPR;SGP;Singapore;2025;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2012;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2013;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2014;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2015;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2016;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2017;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2018;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2019;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2020;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2021;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2022;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2023;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2024;;;;;;;;;;;;
+WPR;SLB;Solomon Islands;2025;;;;;;;;;;;;
+WPR;TON;Tonga;2012;;;;;;;;;;;;
+WPR;TON;Tonga;2013;;;;;;;;;;;;
+WPR;TON;Tonga;2014;;;;;;;;;;;;
+WPR;TON;Tonga;2015;;;;;;;;;;;;
+WPR;TON;Tonga;2016;;;;;;;;;;;;
+WPR;TON;Tonga;2017;;;;;;;;;;;;
+WPR;TON;Tonga;2018;;;;;;;;;;;;
+WPR;TON;Tonga;2019;;;;;;;;;;;;
+WPR;TON;Tonga;2020;;;;;;;;;;;;
+WPR;TON;Tonga;2021;;;;;;;;;;;;
+WPR;TON;Tonga;2022;;;;;;;;;;;;
+WPR;TON;Tonga;2023;;;;;;;;;;;;
+WPR;TON;Tonga;2024;;;;;;;;;;;;
+WPR;TON;Tonga;2025;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2012;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2013;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2014;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2015;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2016;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2017;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2018;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2019;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2020;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2021;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2022;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2023;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2024;;;;;;;;;;;;
+WPR;TUV;Tuvalu;2025;;;;;;;;;;;;
+WPR;VUT;Vanuatu;2012;;;;;;;;;;;;
+WPR;VUT;Vanuatu;2013;;;;;;;;;;;;
+WPR;VUT;Vanuatu;2014;;;;;;;;;1;;;
+WPR;VUT;Vanuatu;2015;;;;;;;;;;;;
+WPR;VUT;Vanuatu;2016;;;;;;;1;;;;;
+WPR;VUT;Vanuatu;2024;;;;;;;;;;;;
+WPR;VUT;Vanuatu;2025;;;;;;;;;;;;
+WPR;VNM;Viet Nam;2012;;;;;;;;;;;;
+WPR;VNM;Viet Nam;2013;;;;;;;;;;;;
+WPR;VNM;Viet Nam;2014;32;127;358;475;426;53;31;10;15;24;12;3
+WPR;VNM;Viet Nam;2015;94;46;27;14;44;7;6;3;9;51;395;93
+WPR;VNM;Viet Nam;2016;7;15;32;66;61;63;33;15;10;6;2;
+WPR;VNM;Viet Nam;2017;2;3;7;6;4;9;8;9;9;8;21;3
+WPR;VNM;Viet Nam;2018;20;21;30;36;48;95;75;31;145;95;113;
+WPR;VNM;Viet Nam;2019;6;10;1;1;;1;;5;1;;;
+WPR;VNM;Viet Nam;2020;9;7;3;2;3;3;;;1;1;3;
+WPR;VNM;Viet Nam;2021;;;;3;1;1;;;;1;;
+WPR;VNM;Viet Nam;2022;;;1;3;3;4;4;4;4;1;1;
+WPR;VNM;Viet Nam;2023;1;;5;8;4;9;2;5;4;2;1;1
+WPR;VNM;Viet Nam;2024;3;2;10;8;3;2;;1;;10;1;1
+WPR;VNM;Viet Nam;2025;;;;;;;;;;;;

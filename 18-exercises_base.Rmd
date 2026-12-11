@@ -1,9 +1,12 @@
 # Exercises
 
 This chapter only contains exercises, where subsections correspond to the previous chapters. 
-The solutions of tehse exercises are in the next chapter, which also has a numbering parallel to this one.
+The solutions of these exercises are in the next chapter, which also has a numbering parallel to this one.
 
-To work on the exercises it is best to download this chapter as separate RMarkdown file and work on that. You can download it [here](https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/17-exercises_base.Rmd). Before commencing you should put in a new Markdown YAML header at the top of the file, with at least these contents:
+**Data files.** All data files used in these exercises are listed, with download links, in the Datasets appendix (\@ref(datasets)).
+Download the ones you need into a folder `data/` of your RStudio project: the code in the exercises and solutions reads them from there, e.g. `read.table("data/whale_selenium.txt")`.
+
+To work on the exercises it is best to download this chapter as separate RMarkdown file and work on that. You can download it [here](https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/18-exercises_base.Rmd). Before commencing you should put in a new Markdown YAML header at the top of the file, with at least these contents:
 
 ```
 ---
@@ -487,7 +490,7 @@ Next, tabulate this split.
 ### File reading practice
 **Level: &#10059;&#10059;**  
 
-The files in this online folder on  [github](https://github.com/MichielNoback/davur_ebook/tree/main/data/file_reading) directory contain some (simulated) gene-array data. The dataset contains a selection of induced transcripts after some stimulus. The columns represent:  
+The files in folder `data/file_reading` (see the Datasets appendix for download links) contain some (simulated) gene-array data. The dataset contains a selection of induced transcripts after some stimulus. The columns represent:  
 
 - the mRNA entry  
 - fold induction after some stimulus  
@@ -511,10 +514,10 @@ Also: read the help for the `read.table` function carefully.
 
 Read the contents of each file in the `file_reading` directory into a dataframe object and assign it to the variable name `df`. There are 15 different files to practice your file loading skills.
 
-You don't need to download them manually; simply use this:
+Put the files in a folder `data/file_reading` of your RStudio project and start like this:
 
-```{r download-file-from-url, eval = FALSE}
-read.table(file = "https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/file_reading/file01.txt",
+```{r read-file-reading-practice, eval = FALSE}
+read.table(file = "data/file_reading/file01.txt",
            #more arguments
            )
 ```
@@ -603,11 +606,11 @@ In 1941, Jacques Monod discovered the phenomenon of **_diauxic growth_** in bact
 
 ![Diauxic growth (figure from wikipedia)](figures/Monods_Diauxic_growth.gif)
 
-Some of the data used to generate the figure in that original publication are in this course's data repository (https://github.com/MichielNoback/datasets/diauxic_growth). A direct link to the data file is [https://raw.githubusercontent.com/MichielNoback/datasets/master/diauxic_growth/monod_diauxic_growth.csv](https://raw.githubusercontent.com/MichielNoback/datasets/master/diauxic_growth/monod_diauxic_growth.csv). 
+Some of the data used to generate the figure in that original publication are in file `data/monod_diauxic_growth.csv` (see the Datasets appendix). 
 
 **A [&#10059;&#10059;]**  
 
-Download the file, load it and attach to variable `diauxic`. Next, tidy this data into long format so you have three columns left: `Time`, `Substrate` and `OD`.
+Load the file and attach it to variable `diauxic`. Next, tidy this data into long format so you have three columns left: `Time`, `Substrate` and `OD`.
 
 **B [&#10059;]**  
 
@@ -650,9 +653,9 @@ Maybe you have seen this picture of the world temperature over the past 120 year
 ![global_heatmap_s.png](figures/global_heatmap_s.png)
 
 We are going to work with this data as well.  
-The global temperature data are located in folder `global_temperature` (see the [Data Repo](https://github.com/MichielNoback/datasets/tree/master/global_temperature)).
-There are two data series in file [https://raw.githubusercontent.com/MichielNoback/datasets/master/global_temperature/annual.csv](https://raw.githubusercontent.com/MichielNoback/datasets/master/global_temperature/annual.csv). 
-Study the readme file in the same folder to find out more about these datasets.  
+There are two data series in file `data/global_temp_annual.csv`: the yearly mean temperature anomaly (in °C) according to NASA (GISTEMP) and to NOAA (GCAG), from 1880 to 2025.
+The two sources compare with different reference periods (GISTEMP: 1951-1980, NOAA: 1901-2000), so the NOAA series lies a bit higher.
+See the Datasets appendix for the sources.  
 
 #### Create a scatter-and-line-plot  
 **Level: [&#10059;&#10059;]**  
@@ -676,7 +679,7 @@ As extra practice, you could try to answer these questions as well:
 - which was the coldest decade?
 - what is the 30-year moving average of the temperature?
 
-The is also a monthly temperature file. Many explorations can be carried out on that one as well.
+There is also a monthly temperature file, `data/global_temp_monthly.csv`. Many explorations can be carried out on that one as well.
 
 
 
@@ -840,7 +843,7 @@ You can use `strsplit()` or `substr()` to get hold of individual sequence charac
 
 ### Small examples
 
-The [`data`](data/) folder of this eBook contains three small csv files that need tidying. Read them from file and convert them into tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
+The `data` folder of this eBook contains five small csv files that need tidying (see the Datasets appendix). Read them from file and convert them into tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
 
 **A** [&#10059;]  
 
@@ -853,6 +856,14 @@ Tidy file [`untidy2.csv`](data/untidy2.csv).
 **C** [&#10059;&#10059;]  
 
 Tidy file [`untidy3.csv`](data/untidy3.csv).
+
+**D** [&#10059;&#10059;&#10059;]  
+
+Tidy file [`untidy4.csv`](data/untidy4.csv). Each column should hold one variable, and numbers should be numbers (put the unit in the column name). Hint: have a look at `separate_wider_delim()` and `readr::parse_number()`.
+
+**E** [&#10059;&#10059;&#10059;]  
+
+Tidy file [`untidy5.csv`](data/untidy5.csv): the heights (in cm) of five plants, in week 1 and week 4, grown with normal watering (control) or with little water (drought). Mind the decimal separator.
 
 
 ### Lung cancer
@@ -893,16 +904,16 @@ In this section you will encounter some exercises revolving around the different
 
 ### Whale selenium 
 
-On the course website under [Resources](https://michielnoback.github.io/bincourses/course_contents/davur/resources.html) you will find a link to file `whale_selenium.txt`. You could download it into your working directory manually or use `download.file()` to obtain it. However, there is a third way to get its contents without actually downloading it as a local copy. You can read it directly using `read.table()` as shown here.
+File `whale_selenium.txt` is in the data folder (see the Datasets appendix). Load it like this:
 
-```{r read-remote-file, eval = FALSE}
-whale_sel_url <- "https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/whale_selenium.txt"
-whale_selenium <- read.table(whale_sel_url,
-    header = T,
+```{r read-whale-file, eval = FALSE}
+whale_selenium <- read.table("data/whale_selenium.txt",
+    header = TRUE,
     row.names = 1)
 ```
 
-Note: when you are going to load a file many times it is probably better to store a local copy.
+Note: `read.table()` also accepts a URL instead of a file name, so you can read a file directly from the internet.
+When you are going to load a file many times, or need it offline, a local copy is better.
 
 **A** [&#10059;]  
 Report the means of both columns using `apply()`.
@@ -923,14 +934,16 @@ Using `print()` and `paste()`, report the mean and the standard deviation of the
 
 ### Urine properties
 
-The [urine specimens dataset](https://github.com/MichielNoback/datasets/tree/master/urine) contains a `readme.txt` file and a data file (`urine.csv`; direct link: "https://raw.githubusercontent.com/MichielNoback/datasets/master/urine/urine.csv"). Study the readme to get an idea of the data. Download the file like this:
+File `data/urine.csv` contains physical characteristics of 79 urine specimens, collected to find out whether these are related to the formation of calcium oxalate crystals (Andrews & Herzberg, 1985). The columns are:
 
-```{r download-urine-data-1, eval = FALSE}
-urine_file_name <- "urine.csv"
-url <- paste0("https://raw.githubusercontent.com/MichielNoback/datasets/master/urine/", urine_file_name)
-local_name <- paste0("../", urine_file_name) #specifiy your own folder!
-download.file(url = url, destfile = local_name)
-```
+- `ID`: specimen number
+- `r`: presence (1) or absence (0) of calcium oxalate crystals
+- `gravity`: the specific gravity of the urine
+- `ph`: the pH of the urine
+- `osmo`: the osmolarity (proportional to the concentration of molecules in solution)
+- `cond`: the conductivity (proportional to the concentration of charged ions in solution)
+- `urea`: the urea concentration in millimoles per litre
+- `calc`: the calcium concentration in millimoles per litre
 
 **A** [&#10059;&#10059;]  
 Load the data into a dataframe with name `urine`.
@@ -956,10 +969,10 @@ Using `aggregate`, report the mean of the numeric columns, but split over the `o
 
 ### Global temperature revisited
 
-We're going to look at another version of the data. The file can be found [here](https://raw.githubusercontent.com/MichielNoback/datasets/master/global_temperature/GLB.Ts%2BdSST.csv). This is some info on the data:
+We're going to look at another version of the data: file `data/global_temp_gistemp.csv`. This is some info on the data:
 
-Global-mean monthly, seasonal, and annual means, 1880-present.
-This dataset was downlaoded on june 15, 2023 from https://data.giss.nasa.gov/gistemp/
+Global-mean monthly, seasonal, and annual means, 1880-2025, as published by NASA (GISTEMP v4, downloaded December 2026; see the Datasets appendix).
+Values are deviations from the 1951-1980 means; missing values are written as `***`.
 
 The file contains monthly Global and Hemispheric Monthly Means and Zonal Annual Means.
 
@@ -974,7 +987,6 @@ MAM - spring
 JJA - summer
 SON - fall
 ```
-(see [Readme](https://github.com/MichielNoback/datasets/tree/master/global_temperature) in the repo)
 
 
 **A** [&#10059;]    
@@ -1008,8 +1020,9 @@ This one is surprisingly difficult. Use `filter(if_any())`.
 
 ### Pigs
 
-Have a look at the [readme](https://raw.githubusercontent.com/MichielNoback/datasets/master/pigs/readme.md) of this dataset.  
-The datafile is located [here](https://raw.githubusercontent.com/MichielNoback/datasets/master/pigs/dietox.csv).  
+File `data/dietox.csv` contains the weights of slaughter pigs, measured weekly for 12 weeks, in a 3x3 factorial experiment (Lauridsen et al., 1999).
+The treatments are three doses of vitamin E (`Evit`: 0, 100 or 200 mg dl-alpha-tocopheryl acetate per kg feed) combined with three doses of copper (`Cu`: 0, 35 or 175 mg/kg feed).
+The other columns are `Weight` (kg), `Feed` (cumulative feed intake, kg), `Time` (week), `Pig` (pig id) and `Litter` (litter id); the pigs are littermates.  
 You should try some visualizations as well!  
 
 **A** [&#10059;]    
@@ -1036,36 +1049,37 @@ Create a wide data representation, with the time points as columns, one row per 
 
 ### Population numbers
 
-The `population` folder of the `datasets` repo contains two files. One of them, `EDU_DEM.....csv` contains population data for all countries of the world (where data is available). We're going to mangle and explore this data a bit.  
-Besides the following exercises there are many, _many_ other questions you could ask yourself about this dataset, and visualizations to be created. For insyance, how about countries and age groups, years with maximum growth, etc. Explore and practice!
-Again, You should try some more visualizations as well.  
+File `data/wdi_population.csv` is an export from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) database: population numbers for all countries of the world, from 2000 to 2025, split by sex and age group.
+It is exactly what you get when you download data from the World Bank website, so it is not tidy at all.
+File `data/wdi_countries.csv` describes the countries: region and income group.
+Besides the following exercises there are many, _many_ other questions you could ask yourself about this dataset, and visualizations to be created.
+For instance, how about countries and age groups, years with maximum growth, etc. Explore and practice!  
 
 **A** [&#10059;]  
-Load the data.  
+Load the data into a dataframe called `population`. Look at the end of the file as well: what is there, and how are missing values written?
 
-Start by loading the data into a dataframe called `population`.
-Since it is a bit large, I suggest you first download it to a local location.
+**B** [&#10059;&#10059;&#10059;]  
+Clean up:
 
-**B** [&#10059;&#10059;]  
-Clean up. There are quite some uninformative variables - variables with only one value or with only NA.
-Find out which variables are uninformative and remove these from the dataframe.
+- remove the rows that do not contain data
+- give the year columns plain names: `2000` instead of `X2000..YR2000.`
+- pivot the data into long format, with columns `Year` and `Population`
+- the series codes (e.g. `SP.POP.0014.FE.IN`) hold two variables: sex (total, female, male) and age group (all, 0-14, 15-64, 65+). Create columns `Sex` and `Age` from them and remove the series columns.
 
 **C** [&#10059;&#10059;&#10059;]  
-With the dataframe you now have, create a report in wide format for the total population numbers over the available years. So, the years now get their own column and each country has a single row.  
+The data contains not only countries, but also regions and groups of countries such as "Euro area" and "High income".
+Use `data/wdi_countries.csv` to keep only the countries, and add their region and income group (watch out for trailing spaces in the region names).
+Then create a wide table of the total population of the Netherlands, Belgium, Germany, France and the United Kingdom, with the years 2000, 2010, 2020 and 2025 as columns.
 
 **D** [&#10059;&#10059;&#10059;&#10059;]  
-Next, present the same format (wide), but now with the "population change" instead of the total population.
+For the same countries, report the yearly change in total population (the difference with the previous year) from 2020 onwards, in wide format.
 
 **E** [&#10059;&#10059;&#10059;]  
-Create a bar plot of the population numbers of the countries of Western Europe across the available years, split by gender.
+Create a bar plot of the population in 2025 per age group, with male and female side by side, for Belgium, Germany, France, Ireland, Luxembourg and the Netherlands (one panel per country).
 
 **F** [&#10059;&#10059;&#10059;&#10059;]  
-Which three countries have shown the fastest relative growth rate, measured as percentage change over the the whole of the available time period (2005-2017) relative to its start, over the entire population, for both sexes combined?
-
-Extra practice: Do the same for the different age groups.
-
-
-
+Which three countries had the highest population growth rate (in percent) between 2000 and 2025?
+And how does the growth rate compare between regions?
 
 
 ## Text processing with regex
@@ -1100,15 +1114,15 @@ The fasta sequence format is a very common sequence file format used in molecula
 It looks like this (I omitted most of the actual protein sequences for better representation):
 
 ```
->gi|21595364|gb|AAH32336.1| FHIT protein [Homo sapiens]
+>sp|P49789|FHIT_HUMAN Bis(5'-adenosyl)-triphosphatase OS=Homo sapiens OX=9606 GN=FHIT PE=1 SV=3
 MSFRFGQHLIK...ALRVYFQ
->gi|15215093|gb|AAH12662.1| Fhit protein [Mus musculus]
-MSFRFGQHLIK...RVYFQA
->gi|151554847|gb|AAI47994.1| FHIT protein [Bos taurus]
+>NP_001135729.1 bis(5'-adenosyl)-triphosphatase [Canis lupus familiaris]
 MSFRFGQHLIK...LRVYFQ
 ```
 
-As you can see there are several distinct elements within the Fasta **_header_** which is the description line above the actual sequence: one or more database identification strings, a protein description or name and an organism name. Study the format - we are going to extract some elements from these fasta headers using the `stringr` package. Install it if you don't have it yet.
+As you can see there are several distinct elements within the Fasta **_header_** which is the description line above the actual sequence: database identifiers, a protein description or name and an organism name.
+The two major protein databases use different header styles. UniProt headers (first example) start with the database (`sp` for Swiss-Prot or `tr` for TrEMBL), the accession and the entry name, followed by the protein name and `key=value` fields; `OS=` holds the organism.
+NCBI RefSeq headers (second example) start with the accession, followed by the protein name and the organism between square brackets. Study the format - we are going to extract some elements from these fasta headers using the `stringr` package. Install it if you don't have it yet.
 
 Here is a small example:
 
@@ -1138,12 +1152,14 @@ matches[, 2] ##the country codes
 Now, given the fasta headers in [./data/fasta_headers.txt](./data/fasta_headers.txt)
 which you can simply load into a character vector using `readLines()`, extract the following.
 
+The file contains headers of both styles.
+
 **A** [&#10059;&#10059;&#10059;]  
-- Extract all complete organism names.
-- Extract all species-level organism names (omitting subspecies and strains etc).
+- Extract all complete organism names, from both header styles.
+- Extract all species-level organism names (genus and species only, omitting subspecies, strains etc).
 
 **B** [&#10059;&#10059;&#10059;]  
-Extract all **_first_** database identifiers. So in this header element `>gi|224017144|gb|EEF75156.1|` you should extract only `gi|224017144`
+Extract all accessions: `P49789` from the UniProt header and `NP_001135729.1` from the RefSeq header above.
 
 **C** [&#10059;&#10059;&#10059;]  
 Extract all protein names/descriptions.

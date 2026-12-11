@@ -1,0 +1,69 @@
+# (APPENDIX) Appendix {-}
+
+# Datasets {#datasets}
+
+All data files used in this book, in its exercises and in the lectures are in the folder `data/` of the
+[book's repository](https://github.com/MichielNoback/davur_ebook); the lecture-only files are in `data/lectures/`.
+The chapters read them from there, e.g. `read.table("data/whale_selenium.txt")`, so the code also works without an internet connection.
+
+**To use a file in your own project**, create a folder `data/` in your RStudio project and download the file into it:
+click the file name in the tables below and save the page (right-click → "Save Link As..." also works).
+In R you can also download it with `download.file(url, destfile = "data/<file name>")`.
+
+The column _Kind_ says whether the data are real measurements, fictitious (made up for teaching), or a reference table used to print a table in the book.
+
+```{r datasets-catalog, include = FALSE}
+catalog <- read.csv("data/datasets_catalog.csv", na.strings = "")
+raw_base <- "https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/"
+
+## Build hygiene: the catalog and the data folder must agree.
+catalog_paths <- ifelse(catalog$folder == "lectures", file.path("lectures", catalog$file), catalog$file)
+missing_files <- catalog_paths[!file.exists(file.path("data", catalog_paths))]
+if (length(missing_files) > 0) stop("Datasets catalog lists files that do not exist: ", paste(missing_files, collapse = ", "))
+on_disk <- list.files("data", recursive = TRUE)
+not_listed <- setdiff(on_disk, c(catalog_paths, "datasets_catalog.csv", "ambiguity-codes.Rmd",
+                                 sprintf("file_reading/file%02d.txt", 2:15)))
+not_listed <- not_listed[!grepl("(^|/)\\.DS_Store$", not_listed)]
+if (length(not_listed) > 0) warning("Data files missing from data/datasets_catalog.csv: ", paste(not_listed, collapse = ", "))
+
+dataset_table <- function(which) {
+    d <- catalog[catalog$folder == which, ]
+    path <- ifelse(d$folder == "lectures", paste0("lectures/", d$file), d$file)
+    data.frame(
+        File = sprintf("[%s](%s%s)", d$file, raw_base, path),
+        Description = paste0("**", d$title, ".** ", d$description,
+                             ifelse(is.na(d$source), "", paste0(" _Source:_ ", d$source))),
+        Kind = d$kind,
+        `Used in` = ifelse(is.na(d$used_in), "", d$used_in),
+        check.names = FALSE)
+}
+```
+
+## Data used in the book {#datasets-book}
+
+```{r datasets-book-table, echo = FALSE}
+knitr::kable(dataset_table("book"), caption = "Data files used in the chapters and exercises (folder data/)")
+```
+
+## Data for the lectures {#datasets-lectures}
+
+These files are not used in the book chapters; they are used in the lectures and are available for extra practice.
+
+```{r datasets-lectures-table, echo = FALSE}
+knitr::kable(dataset_table("lectures"), caption = "Data files for the lectures (folder data/lectures/)")
+```
+
+## Where the data come from {#datasets-scripts}
+
+Files that were downloaded from public sources or generated for this book are made by the R scripts in
+folder `data-raw/` of the repository. Each script states its source and the settings it used, so any file can be rebuilt:
+
+| Script | Makes |
+|--------|-------|
+| `global_temperature.R` | `global_temp_annual.csv`, `global_temp_monthly.csv`, `global_temp_gistemp.csv` |
+| `measles_rubella.R` | `measles_cases_by_month.csv`, `rubella_cases_by_month.csv` |
+| `wdi_population.R` | `wdi_population.csv`, `wdi_countries.csv` |
+| `fasta_headers.R` | `fasta_headers.txt` |
+| `from_datasets_repo.R` | `urine.csv`, `dietox.csv`, `monod_diauxic_growth.csv`, `yeast.data` |
+| `generate_book_data.R` | `dose_response.txt`, `time_series_drug_test.txt`, `hit_proteins.txt`, `untidy4.csv`, `untidy5.csv` |
+| `generate_lecture_data.R` | the plate reader, growth curve, qPCR and clinical trial files in `data/lectures/` |

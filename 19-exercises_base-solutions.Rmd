@@ -702,10 +702,7 @@ ggplot(data = OrchardSprays,
 **A [&#10059;&#10059;]**  
 
 ```{r diauxic-growth-A}
-remote <- "https://raw.githubusercontent.com/MichielNoback/datasets/master/diauxic_growth/monod_diauxic_growth.csv"
-#local <- "../diauxic.csv"
-#download.file(url = remote, destfile = local)
-diauxic <- read.table(remote, sep = ";", header = T)
+diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
 diauxic <- pivot_longer(data = diauxic,
                         cols = -1,
                         names_to = "Substrate",
@@ -780,8 +777,7 @@ ggplot(data = virginia_death_rates, aes(Gender)) +
 Load the data.
 
 ```{r global-temp-load-a}
-remote_file <- "https://raw.githubusercontent.com/MichielNoback/datasets/master/global_temperature/annual.csv"
-global_temp <- read.table(remote_file,
+global_temp <- read.table("data/global_temp_annual.csv",
                           header = TRUE,
                           sep = ",")
 ```
@@ -1070,7 +1066,7 @@ GC_perc <- function(seq, strict = TRUE) {
 
 ### Small examples
 
-The [`data`](data/) folder of this eBook contains three small csv files that need tidying. Read them from file and convert them into tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
+The `data` folder of this eBook contains five small csv files that need tidying. Read them from file and convert them into tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
 
 **A**  
 
@@ -1117,6 +1113,34 @@ pivot_longer(data = untidy3,
              #names_pattern = "(leashed|unleashed)_(caged|free)",
              names_to = c("leashed", "caged"),
              values_to = "wellbeing")
+```
+
+**D**  
+
+Tidy file [`untidy4.csv`](data/untidy4.csv).
+
+```{r untidy-4-a, eval = FALSE}
+untidy4 <- read.csv("data/untidy4.csv", colClasses = c(patient = "character"))
+untidy4 |>
+    separate_wider_delim(cols = sex_age, delim = "_", names = c("sex", "age")) |>
+    mutate(age = as.integer(age),
+           creatinine_umol_l = readr::parse_number(creatinine),
+           calcium_mmol_l = readr::parse_number(calcium),
+           .keep = "unused")
+```
+
+**E**  
+
+Tidy file [`untidy5.csv`](data/untidy5.csv).
+
+```{r untidy-5-a, eval = FALSE}
+untidy5 <- read.table("data/untidy5.csv", sep = ";", dec = ",", header = TRUE)
+untidy5 |>
+    pivot_longer(cols = -plant,
+                 names_to = c("treatment", "week"),
+                 names_sep = "_week",
+                 names_transform = list(week = as.integer),
+                 values_to = "height_cm")
 ```
 
 
@@ -1187,9 +1211,8 @@ As you may know, (lung) cancer patients are especially vulnerable for influenza 
 ### Whale selenium 
 
 ```{r read-remote-file-1}
-## the book reads its local copy; online: https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/whale_selenium.txt
 whale_selenium <- read.table("data/whale_selenium.txt",
-        header = T,
+        header = TRUE,
         row.names = 1)
 ```
 
@@ -1233,16 +1256,9 @@ Inline expressions are like this: `r mean(cars$speed)` MpH.
 ### Urine properties
 
 
-```{r download-urine-data-2}
-urine_file_name <- "urine.csv"
-url <- paste0("https://raw.githubusercontent.com/MichielNoback/datasets/master/urine/", urine_file_name)
-local_name <- paste0("../", urine_file_name) #specifiy your own folder!
-download.file(url = url, destfile = local_name)
-```
-
 **A**  
 ```{r load-urine-data}
-urine <- read.table(local_name, 
+urine <- read.table("data/urine.csv", 
                      sep = ",",
                      header = TRUE)
 ```
@@ -1280,9 +1296,7 @@ aggregate(cbind(gravity, ph, osmo, cond, urea, calc) ~ ox_crystals,
 **A** [&#10059;]    
 
 ```{r glob-temp-new, eval = FALSE}
-f <- "https://raw.githubusercontent.com/MichielNoback/datasets/master/global_temperature/GLB.Ts%2BdSST.csv"
-#temp_dat <- readr::read_csv(f)
-temp_dat <- read.table(f, sep = ",", header=TRUE, na.strings = "***")
+temp_dat <- read.table("data/global_temp_gistemp.csv", sep = ",", header = TRUE, na.strings = "***")
 temp_dat <- as_tibble(temp_dat)
 ```
 
@@ -1363,7 +1377,7 @@ temp_dat %>%
 **A** [&#10059;]    
 
 ```{r pigs-load-a, eval = FALSE}
-pigs <- read.table("https://raw.githubusercontent.com/MichielNoback/datasets/master/pigs/dietox.csv", 
+pigs <- read.table("data/dietox.csv", 
                    header = TRUE, 
                    sep = ",")
 
@@ -1430,83 +1444,101 @@ pigs %>%
 **A** [&#10059;]
 
 ```{r population-1, eval = FALSE}
-pop_data_file <- "https://raw.githubusercontent.com/MichielNoback/datasets/master/population/EDU_DEM_05022020113225751.csv"
-population <- read.table(pop_data_file,
-                         header = TRUE, 
-                         sep=",")
+population <- read.csv("data/wdi_population.csv", na.strings = "..")
+str(population[, 1:6])
+tail(population[, 1:5], 3)
 ```
 
-**B** [&#10059;&#10059;]  
-**Which?**
-`str(population)` tells me that `Unit.Code`, `Unit` and `PowerCode` are factors with one level. Using `table(population$PowerCode.Code, useNA = "always")` tells me that there are only zeros there. Same for `Reference.Period.Code` and `Reference.Period`. The variables `Flags` and `Flag.Codes` refer to the same, so one of them can be removed (I choose to remove `Flag.Codes`). The same counts for `SEX`/`Sex`, `AGE`/`Age` and `YEAR`/`Year`.
+The last two rows are not data but the footer of the export ("Data from database: ...", "Last Updated: ...").
+Missing values are written as `..` (there happen to be none in this selection of the data).
 
-**Select**
-This is my selection:
+**B** [&#10059;&#10059;&#10059;]  
 
 ```{r population-2, eval = FALSE}
-keep <- names(population)[c(1, 2, 4, 6, 8, 15, 16)]
-keep
-population <- as_tibble(population[, keep]) #tibble is nicer!
-head(population)
+population <- population |>
+    filter(Series.Code != "") |>                     # the footer rows
+    select(-Series.Name) |>                          # same information as Series.Code
+    rename_with(\(x) str_extract(x, "\\d{4}"), starts_with("X")) |>
+    pivot_longer(cols = matches("^\\d{4}$"),
+                 names_to = "Year",
+                 values_to = "Population",
+                 names_transform = as.integer) |>
+    mutate(Sex = case_when(str_detect(Series.Code, "FE") ~ "female",
+                           str_detect(Series.Code, "MA") ~ "male",
+                           .default = "total"),
+           Age = case_when(str_detect(Series.Code, "0014") ~ "0-14",
+                           str_detect(Series.Code, "1564") ~ "15-64",
+                           str_detect(Series.Code, "65UP") ~ "65+",
+                           .default = "all")) |>
+    select(Country = Country.Name, Code = Country.Code, Sex, Age, Year, Population)
+population
 ```
 
 **C** [&#10059;&#10059;&#10059;] 
 
-```{r wide-population-repost, eval = FALSE}
-pop_totals <- dplyr::filter(population, Sex == "Total" & Age == "Total: All age groups")
-##or, using base R
-#population[population$Sex == "Total" & population$Age == "Total: All age groups", ]
-pivot_wider(
-    data = pop_totals[, c(1, 2, 5, 6)],
-    names_from = Year,
-    values_from = Value)
+```{r population-3, eval = FALSE}
+countries <- read.csv("data/wdi_countries.csv") |>
+    filter(Region != "Aggregates") |>
+    mutate(Region = str_trim(Region)) |>
+    select(Country.Code, Region, Income.Group)
+population <- population |>
+    inner_join(countries, by = join_by(Code == Country.Code))
 
+pop_totals <- population |> filter(Sex == "total", Age == "all")
+pop_totals |>
+    filter(Code %in% c("NLD", "BEL", "DEU", "FRA", "GBR")) |>
+    select(Country, Year, Population) |>
+    pivot_wider(names_from = Year, values_from = Population) |>
+    select(Country, `2000`, `2010`, `2020`, `2025`)
+## backticks are required because these names start with a number
 ```
 
 **D** [&#10059;&#10059;&#10059;&#10059;]  
-You could do this on the `pop_totals` dataset using the `lag()` function, after using `group_by()`, but since we have the wide format, you could also use a simple `for` loop, iterating the columns by index and subtracting the first from the second. I will demonstrate the only the first.
+Use `lag()` after grouping per country; the data must be sorted by year for this.
 
-```{r pop-change-wide-report, eval = FALSE}
-pop_totals %>% 
-    group_by(Country) %>%
-    mutate(Pop_change = as.integer(Value - lag(Value))) %>%
-    ungroup() %>%
-    select(-Value) %>%
-    pivot_wider(names_from = Year,
-        values_from = Pop_change) %>%
-    select(-`2005`, -`2010`, -Flag.Codes) 
-## backticks in above selection are required 
-## because we are selecting names that are numbers!
+```{r population-4, eval = FALSE}
+pop_totals |>
+    filter(Code %in% c("NLD", "BEL", "DEU", "FRA", "GBR")) |>
+    arrange(Country, Year) |>
+    group_by(Country) |>
+    mutate(Change = Population - lag(Population)) |>
+    ungroup() |>
+    filter(Year >= 2020) |>
+    select(Country, Year, Change) |>
+    pivot_wider(names_from = Year, values_from = Change)
 ```
 
 **E** [&#10059;&#10059;&#10059;]  
-```{r pop-barplot, eval=FALSE}
-sel <- population %>%
-    filter(Sex == "Women" | Sex == "Men") %>%
-    filter(COUNTRY %in% c("BEL", "CHE", "DNK", "FRA", "IRL", "DEU", "LUX", "NLD", "GBR")) %>%
-    drop_na()
 
-ggplot(sel, mapping = aes(Year)) +
-    geom_bar(aes(weight = Value, fill = Sex))  + 
-    facet_wrap(. ~ COUNTRY)
-
+```{r population-5, eval = FALSE}
+population |>
+    filter(Sex != "total", Age != "all", Year == 2025,
+           Code %in% c("BEL", "DEU", "FRA", "IRL", "LUX", "NLD")) |>
+    ggplot(aes(x = Age, y = Population / 1e6, fill = Sex)) +
+    geom_col(position = "dodge") +
+    facet_wrap(~ Country, scales = "free_y") +
+    labs(y = "Population (millions)", title = "Population by age group and sex, 2025")
 ```
 
 **F** [&#10059;&#10059;&#10059;&#10059;]  
-```{r pop-fastest-growth-rate, eval = FALSE}
-population %>%
-    filter(Sex == "Total" & Age == "Total: All age groups" & (Year == 2005 | Year == 2017)) %>%
-    group_by(Country) %>%
-    mutate(Change = Value - lag(Value), 
-           Previous = lag(Value)) %>%
-    mutate(GrowthRate = Change / Previous * 100) %>%
-    ungroup() %>%
-    select(COUNTRY, Country, GrowthRate ) %>%
-    arrange(desc(GrowthRate)) %>%
-    head(3)
+
+```{r population-6, eval = FALSE}
+growth <- pop_totals |>
+    filter(Year %in% c(2000, 2025)) |>
+    select(Country, Region, Year, Population) |>
+    pivot_wider(names_from = Year, names_prefix = "Y", values_from = Population) |>
+    mutate(Growth_pct = (Y2025 - Y2000) / Y2000 * 100)
+growth |> arrange(desc(Growth_pct)) |> head(3)
+
+## per region: add up the populations first, then calculate the growth
+pop_totals |>
+    filter(Year %in% c(2000, 2025)) |>
+    group_by(Region, Year) |>
+    summarise(Population = sum(Population, na.rm = TRUE), .groups = "drop") |>
+    pivot_wider(names_from = Year, names_prefix = "Y", values_from = Population) |>
+    mutate(Growth_pct = round((Y2025 - Y2000) / Y2000 * 100, 1)) |>
+    arrange(desc(Growth_pct))
 ```
-
-
 
 
 ## Text processing with regex
@@ -1563,19 +1595,29 @@ fasta_headers <- readLines("./data/fasta_headers.txt")
 ```
 
 **A** [&#10059;&#10059;&#10059;]  
+The organism is behind `OS=` (up to ` OX=`) in UniProt headers, and between square brackets in RefSeq headers.
+
 ```{r stringr-fasta-2, eval = FALSE}
-str_match(fasta_headers, "\\[(.+)\\]")[, 2]
-str_match(fasta_headers, "\\[([[:alpha:]]+ [[:alpha:]]+) ?(.+)?\\]")[, 2]
+organism <- if_else(str_detect(fasta_headers, "OS="),
+                    str_match(fasta_headers, "OS=(.+?) OX=")[, 2],
+                    str_match(fasta_headers, "\\[(.+)\\]$")[, 2])
+organism
+## species level: the first two words
+str_extract(organism, "^[A-Z][a-z]+ [a-z]+")
 ```
 
 **B** [&#10059;&#10059;&#10059;]  
 ```{r stringr-fasta-3, eval = FALSE}
-str_match(fasta_headers, ">([[:alpha:]]{2,3}\\|\\w+)\\|")[, 2]
+if_else(str_detect(fasta_headers, "^>(sp|tr)\\|"),
+        str_match(fasta_headers, "^>(?:sp|tr)\\|(\\w+)\\|")[, 2],
+        str_match(fasta_headers, "^>(\\S+)")[, 2])
 ```
 
 **C** [&#10059;&#10059;&#10059;]  
 ```{r stringr-fasta-4, eval = FALSE}
-str_match(fasta_headers, ">.+\\| (.+?) \\[")[, 2]
+if_else(str_detect(fasta_headers, "OS="),
+        str_match(fasta_headers, "^>\\S+ (.+?) OS=")[, 2],
+        str_match(fasta_headers, "^>\\S+ (.+?) \\[")[, 2])
 ```
 
 ## Package ggplot2 revisited

@@ -184,10 +184,10 @@ Want to know more about tidy data? Read the paper by Hadley Wickham: [@tidy-data
 Here is an example dataset that requires some mangling, or **_tidying_**, to adhere to these rules.
 
 ```{r read-dose-response, echo=FALSE}
-dose_response <- read.table("data/dose_response2.txt",
-                            header = T,
-                            sep=";",
-                            colClasses=c("character", "factor", "integer", "integer"))
+dose_response <- read.table("data/dose_response.txt",
+                            header = TRUE,
+                            sep = ";",
+                            colClasses = c("character", "factor", "integer", "integer", "integer", "integer"))
 dose_response
 ```
 
@@ -206,7 +206,7 @@ The problem is you cannot **_specify the mapping in a straightforward manner_**.
 Note that in base R you would probably do this:
 
 ```{r plot-with-untidy-data, fig.asp=.75, out.width='50%', fig.align='center', fig.cap='Selecting untidy data'}
-boxplot(dose_response$dose10mg, dose_response$dose100mg)
+boxplot(dose_response$dose10mg, dose_response$dose50mg, dose_response$dose100mg)
 ```
 
 So, we need to tidy this dataframe since the `dose_10_response` and `dose_100_response` columns actually describe the same variable (measurement) but with different _conditions_. 
@@ -217,10 +217,12 @@ Luckily, there is a very nice package that makes this quite easy: `tidyr`.
 ```{r tidy-it1}
 ## tidy
 dose_response_tidy <- pivot_longer(data = dose_response,
-                                   cols = c("dose10mg", "dose100mg"),
+                                   cols = c("dose10mg", "dose50mg", "dose100mg"),
                                    names_pattern = "dose(\\d+)mg",
                                    names_to = "dose",
                                    values_to = "response")
+## keep the doses in their natural order (as text, "100" would sort before "50")
+dose_response_tidy$dose <- factor(dose_response_tidy$dose, levels = c("10", "50", "100"))
 
 ## interactive table in HTML, plain table in epub (helper from scripts/utils.R)
 show_table(dose_response_tidy, 

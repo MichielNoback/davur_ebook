@@ -17,8 +17,8 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Resume here (last session 2026-12-11)
-The 4 questions for index + ch. 2 are answered, and the data audit is decided (REVISION_PLAN Log, 2026-12-11).
-**Next:** step "Data" (data overhaul + Datasets appendix), then the index + ch. 2 redesign + Quarto appendix.
+Step "Data" is done (REVISION_PLAN Log, 2026-12-11, incl. the list of prose to adapt per chapter).
+**Next:** index + ch. 2 redesign + appendix "Migrating to Quarto" + shot list for new screenshots (decisions in REVISION_PLAN Log).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -48,6 +48,7 @@ Decided 2026-12-11:
 | File | Chapter | Status |
 |------|---------|--------|
 | _(global)_ | Global setup (knitr setup, formats, cleanup) | **done 2026-12-10** |
+| _(global)_ | Data step: local data, data-raw/ scripts, Datasets appendix | **done 2026-12-11** |
 | index.Rmd | Getting started | review done, 4 questions pending (REVISION_PLAN Log) |
 | 02-toolbox.Rmd | The toolbox | review done, 4 questions pending (REVISION_PLAN Log) |
 | 03-R-basics.Rmd | Basic R | not started |
@@ -69,11 +70,13 @@ Decided 2026-12-11:
 | 19-exercises_base-solutions.Rmd | Solutions | revised per chapter |
 
 ## Environment and tooling
-- `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports),
+- `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports, incl. the `tidyverse` meta-package),
   snapshot type "explicit". Add a package: add it to DESCRIPTION, `renv::install()`, `renv::snapshot()`.
 - Long jobs (builds, installs) run detached: `tools/launch.sh [--stall-min N] [--slow-min N] <name> <cmd>`;
   watcher log in `logs/<name>.watch.log` (OK/SLOW/STALLED/FINISHED/ENDED). `logs/` is not committed.
 - Build script `tools/build_book.R [format ...]` writes a per-chunk heartbeat and a per-format summary.
+- Data: chapters read only `data/…`. New data file → row in `data/datasets_catalog.csv` (the appendix build checks it);
+  downloaded/generated files come from `data-raw/*.R` (constants at the top; rerun deliberately).
 
 ## To revisit later
 - **gfortran (noted 2026-12-10):** Fortran source builds will fail on this Mac. `~/.R/Makevars` sets

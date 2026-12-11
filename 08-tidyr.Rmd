@@ -26,8 +26,8 @@ Why do we want tidy data?
 - Finally: we often receive "dirty" data that needs to be processed in order to be able to carry out our analyses.
 :::
 
-Here is an example dataset, downloaded from the WHO website [here](https://www.who.int/immunization/monitoring_surveillance/burden/vpd/surveillance_type/active/measles_monthlydata/en/)
-Note: the original data was exported from Excel to csv, and a text editor was used to replace single quote occurrences ("'") with an underscore. Otherwise, data will be corrupted.
+Here is an example dataset: provisional monthly measles and rubella case counts per country, from the WHO Immunization Data portal (downloaded December 2026; see the Datasets appendix).
+Note: some country names contain a single quote (e.g. "Côte d'Ivoire"), so the file is read with `quote = ""`; otherwise `read.table()` treats the quote as the start of a quoted text and the data get corrupted.
 
 
 The data concerns disease occurrences for two diseases: measles and rubella ("rode hond" in Dutch).
@@ -40,9 +40,10 @@ Let's start with the first: measles.
 Here is part of the measles data. It is not tidy. Why not?
 
 ```{r load-measles, echo=F}
-measles <- read.table("data/measlescasesbycountrybymonth.csv", 
-                      sep=";", 
-                      header = T)
+measles <- read.table("data/measles_cases_by_month.csv", 
+                      sep = ";", 
+                      header = TRUE,
+                      quote = "")
 knitr::kable(measles[1:15, 1:7], caption = "Why is this not a tidy dataset?")
 ```
 
@@ -77,7 +78,7 @@ Here you can see the numbers as verification of the process:
 dim(measles)
 ## The tidied data
 dim(measles_tidy)
-## 12 times 1746 is 20952 rows
+## 12 rows (months) for every original row
 nrow(measles_tidy) / 12
 ```
 
@@ -99,10 +100,10 @@ Later on, we'll encounter some more means to select columns using the _**tidysel
 As an extra example, here is the dose_response data again.
 
 ```{r read-dose-response-1}
-dose_response <- read.table("data/dose_response2.txt",
-                            header = T,
-                            sep=";",
-                            colClasses=c("character", "factor", "integer", "integer"))
+dose_response <- read.table("data/dose_response.txt",
+                            header = TRUE,
+                            sep = ";",
+                            colClasses = c("character", "factor", "integer", "integer", "integer", "integer"))
 names(dose_response)
 ```
 
@@ -110,14 +111,14 @@ It is processed by pivot_longer as well. This time, a Regular Expression is used
 
 ```{r pivot-longer-demo}
 tmp <- pivot_longer(data = dose_response,
-             cols = -c("patient", "sex"),
+             cols = -c("patient", "sex", "age"),
              names_to = "dose",
-             names_pattern = "dose(10|100)mg",
+             names_pattern = "dose(10|50|100)mg",
              values_to = "response")
 knitr::kable(tmp[1:10, ])
 ```
 
-The argument `names_pattern = "dose(10|100)mg"` specifies, using parentheses and the "or" symbol `|` that we want to extract only the numbers 10 or 100 from the column names. Regular expressions are discussed in another chapter (\@ref(regex))
+The argument `names_pattern = "dose(10|50|100)mg"` specifies, using parentheses and the "or" symbol `|` that we want to extract only the numbers 10, 50 or 100 from the column names. Regular expressions are discussed in another chapter (\@ref(regex))
 
 Note however they are still character values so this requires a conversion:
 
