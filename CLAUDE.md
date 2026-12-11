@@ -17,16 +17,16 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Resume here (last session 2026-12-11)
-Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6" and "ch. 7" are done
+Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7" and "ch. 10 + new 10b (dplyr)" are done
 (REVISION_PLAN Log, 2026-12-11; shot list for new screenshots is there).
-**Next:** review of ch. 10 (dplyr), step 1 of the chapter workflow; then ch. 8 (tidyr), then ch. 9 (base R).
+**Next:** review of ch. 8 (tidyr), step 1 of the chapter workflow; then ch. 9 (base R → appendix).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
 - **R version**: the current R release (user upgrades R on this Mac, then re-run `tools/setup_renv.sh` to relock).
   renv.lock relocked on R 4.6.2 (2026-12-10). Current CRAN tidyverse.
 - **Pipe**: native `|>` everywhere; one short note on `%>%` so students recognise it.
-- **Chapter order** of the wrangling block: dplyr → tidyr → base-R mangling (last chapter of the block, or appendix).
+- **Chapter order** of the wrangling block: dplyr → tidyr; base-R mangling (ch. 9) becomes an appendix (decided 2026-12-11).
   Re-confirmed 2026-12-11: tidy data + a first `pivot_longer()` are taught in ch. 5, so dplyr can come first;
   the tidyr chapter may use dplyr. Chapters are revised in this order (10, 8, 9).
 - **EDA**: merge ch. 14 + 15 into one finished tidyverse EDA chapter.
@@ -55,6 +55,14 @@ Decided 2026-12-11:
   saveRDS, ggsave, project-relative paths. Ch. 6 no longer has I/O sections.
 - **Plot panels**: patchwork (not gridExtra). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
 - **Base R graphics**: appendix `92-appendix-base-graphics.Rmd` (`#base-graphics`), a trimmed reference.
+- **Base R data wrangling**: ch. 9 becomes an appendix (apply family, split, aggregate, merge, subset) with a
+  "dplyr ↔ base R" table. Only ch. 9 moves: base R needed by the main text stays (`[ ]`, `$`, `[[ ]]`,
+  `read.table` next to readr, statistics functions).
+- **Tidyverse currency**: use what modern workflows use (R4DS 2nd ed., current tidyverse docs), not the newest additions:
+  no superseded/deprecated functions (`top_n`, `sample_n`, `*_if/_at/_all`, `transmute`, `recode`, `~ .x` lambdas,
+  `...` in `across()`, `%>%` except one note); newest additions (e.g. dplyr 1.2 `recode_values()`) at most as a note.
+  Check the build log for lifecycle warnings.
+- **dplyr split**: ch. 10 "dplyr basics" + new `10b-…` "Combining and advanced dplyr" (decided 2026-12-11).
 
 ## Chapter status
 | File | Chapter | Status |
@@ -70,8 +78,9 @@ Decided 2026-12-11:
 | 06-build-in-functions.Rmd | Statistics, sampling & other functions | **done 2026-12-11** |
 | 07-flow-control-scripting.Rmd | Flow control & scripting | **done 2026-12-11** |
 | 08-tidyr.Rmd | tidyr | not started |
-| 09-data-mangling-base-r.Rmd | Base R data mangling | not started |
-| 10-data-mangling-dplyr.Rmd | dplyr | not started |
+| 09-data-mangling-base-r.Rmd | Base R data mangling (→ appendix) | not started |
+| 10-data-mangling-dplyr.Rmd | dplyr basics | **done 2026-12-11** |
+| 10b-dplyr-advanced.Rmd | Combining data and advanced dplyr (new) | **done 2026-12-11** |
 | 11-regex-text-processing.Rmd | Regex & stringr | not started |
 | 12-advanced-ggplot.Rmd | ggplot2 revisited | not started |
 | 13-date-time.Rmd | Date-time | not started |

@@ -1,0 +1,343 @@
+# Combining data and advanced dplyr {#dplyr-advanced}
+
+```{r dplyr-advanced-setup, include = FALSE}
+library(dplyr)
+library(tidyr)
+library(readr)
+options(tibble.print_min = 6, tibble.print_max = 10)
+```
+
+::: info
+**In this chapter you will learn**
+
+- how to create values that depend on conditions, with `if_else()` and `case_when()`;
+- how to apply the same function to many columns at once with `across()`, and filter on many columns with
+  `if_any()` and `if_all()`;
+- how to calculate per row over several columns;
+- how to create several summary rows per group with `reframe()`;
+- how to combine tables with joins (`left_join()`, `inner_join()`, `full_join()`, `semi_join()`, `anti_join()`) and
+  `bind_rows()`.
+:::
+
+This chapter builds on chapter \@ref(dplyr) and uses the same data: `penguins_tbl` (the built-in `penguins` as a
+tibble) and the dose-response data.
+
+```{r dplyr-adv-data}
+penguins_tbl <- as_tibble(penguins)
+```
+
+## Conditional values {#conditional-values}
+
+### Two options: `if_else()` {#if-else-dplyr}
+
+`if_else(condition, true, false)` gives, for every element, the `true` value where the condition is `TRUE` and the
+`false` value where it is `FALSE`. Use it in `mutate()` to create a column from a condition:
+
+```{r dplyr-if-else}
+penguins_tbl |>
+  mutate(size = if_else(body_mass >= 4500, "large", "small", missing = "unknown")) |>
+  count(species, size)
+```
+
+Where the condition is `NA` the result is `NA`, unless you give a `missing =` value, as here.
+`if_else()` is the tidyverse version of base R's `ifelse()` (section \@ref(ifelse)). It is stricter: `true` and
+`false` must be of the same type, so you cannot accidentally mix numbers and text, and it keeps factors and dates
+intact.
+
+### More options: `case_when()` {#case-when}
+
+For more than two outcomes, use `case_when()`. Each argument has the form `condition ~ value`. The conditions are
+tested from top to bottom, and each row gets the value of the *first* condition that is `TRUE`; `.default` is used
+when none is `TRUE` (including when the conditions are `NA`):
+
+```{r dplyr-case-when-1}
+penguins_tbl |>
+  mutate(size_class = case_when(
+    body_mass < 3500 ~ "small",
+    body_mass < 4500 ~ "medium",
+    body_mass >= 4500 ~ "large",
+    .default = "unknown"
+  )) |>
+  count(species, size_class)
+```
+
+Because the first match wins, `body_mass < 4500` only gets the rows that were not already "small": you don't have to
+write `body_mass >= 3500 & body_mass < 4500`. So put the most specific conditions first. Conditions may use several
+columns:
+
+```{r dplyr-case-when-2}
+penguins_tbl |>
+  mutate(group = case_when(
+    is.na(sex) ~ "sex unknown",
+    species == "Gentoo" & sex == "male" ~ "large species, male",
+    species == "Gentoo" ~ "large species, female",
+    .default = "other"
+  )) |>
+  count(group)
+```
+
+To replace specific values by others (e.g. the codes `"f"` and `"m"` by `"female"` and `"male"`), you can use
+`case_when(sex == "f" ~ "female", sex == "m" ~ "male")`. In dplyr 1.2 and later, the functions `recode_values()` and
+`replace_values()` do this more compactly. In older code you will see `recode()` for this; it is superseded.
+
+## Many columns at once: `across()` {#across}
+
+Calculating the mean of four columns per species would take four almost identical lines in `summarise()`.
+`across()` applies a function to a selection of columns. It has two main arguments:
+
+```{r dplyr-across-signature, eval = FALSE}
+across(.cols, .fns, .names = NULL)
+```
+
+- `.cols`: the columns, selected as in `select()`, so also with the tidyselect helpers (section \@ref(select));
+- `.fns`: a function, an anonymous function (section \@ref(anonymous-functions)), or a named list of functions;
+- `.names`: how to name the new columns (optional).
+
+```{r dplyr-across-1}
+penguins_tbl |>
+  summarise(across(bill_len:body_mass, \(x) mean(x, na.rm = TRUE)),
+            .by = species)
+```
+
+The anonymous function `\(x) mean(x, na.rm = TRUE)` is needed to pass the extra argument `na.rm = TRUE`.
+Without extra arguments, the function name is enough, e.g. `across(where(is.factor), as.character)`.
+
+::: attention
+In older code you will see `across(cols, mean, na.rm = TRUE)` (deprecated: extra arguments must now go in an anonymous
+function) and the formula form `~ mean(.x, na.rm = TRUE)` (works, but `\(x)` is now preferred). The functions
+`summarise_if()`, `summarise_at()`, `summarise_all()` and `mutate_if()` etc. are superseded by `across()`.
+:::
+
+With a **named list** of functions you get one column per combination of column and function. The names are
+`{column}_{function}` by default; change them with `.names`:
+
+```{r dplyr-across-2}
+penguins_tbl |>
+  summarise(across(c(bill_len, body_mass),
+                   list(mean = \(x) mean(x, na.rm = TRUE),
+                        sd = \(x) sd(x, na.rm = TRUE))),
+            .by = species)
+```
+
+In `mutate()`, `across()` changes the selected columns in place (or creates new ones when you use `.names`).
+For example, to convert the lengths from mm to cm:
+
+```{r dplyr-across-3}
+penguins_tbl |>
+  mutate(across(c(bill_len, bill_dep, flipper_len), \(x) x / 10))
+```
+
+### Filtering on many columns: `if_any()` and `if_all()` {#if-any}
+
+In `filter()`, use `if_any()` (at least one column meets the condition) or `if_all()` (all columns do). They take the
+same arguments as `across()`. Which penguins have at least one missing measurement?
+
+```{r dplyr-if-any}
+penguins_tbl |>
+  filter(if_any(bill_len:body_mass, is.na))
+```
+
+And which penguins are in the top 25% for both bill length and flipper length?
+
+```{r dplyr-if-all}
+penguins_tbl |>
+  filter(if_all(c(bill_len, flipper_len), \(x) x > quantile(x, 0.75, na.rm = TRUE)),
+         .by = species) |>
+  count(species)
+```
+
+(With `.by = species`, the quantiles are those of the penguin's own species.)
+
+## Calculations per row {#rowwise}
+
+dplyr works column by column: `mean(x)` in `mutate()` is the mean of a whole column. Sometimes you need a calculation
+per row over several columns, e.g. the mean response of every patient over the three doses in the *wide* version
+of the dose-response data (one row per patient):
+
+```{r dplyr-rowwise-data}
+dose_response <- read_delim("data/dose_response.txt", delim = ";", col_types = "cfiiii")
+dose_response
+```
+
+For a few columns, simply write the calculation; it is vectorised:
+
+```{r dplyr-rowwise-1}
+dose_response |>
+  mutate(mean_response = (dose10mg + dose50mg + dose100mg) / 3)
+```
+
+For many columns, use `rowMeans()` or `rowSums()` on a selection of columns made with `pick()`. `pick()` selects
+columns like `select()`, but inside another verb:
+
+```{r dplyr-rowwise-2}
+dose_response |>
+  mutate(mean_response = rowMeans(pick(starts_with("dose"))),
+         max_response = pmax(dose10mg, dose50mg, dose100mg))
+```
+
+For other functions there is `rowwise()`, which makes every row a group of its own, with `c_across()` to collect the
+values of a row. It is much slower on large data, so use it only when there is no vectorised alternative:
+
+```{r dplyr-rowwise-3}
+dose_response |>
+  rowwise() |>
+  mutate(sd_response = sd(c_across(starts_with("dose")))) |>
+  ungroup()
+```
+
+Often the better solution is to make the data tidy first (one row per patient per dose, section
+\@ref(ggplot-tidy-data)) and then summarise with `.by = patient`.
+
+## Several rows per group: `reframe()` {#reframe}
+
+`summarise()` must return exactly one row per group. When a function returns several values, such as `quantile()`
+or `range()`, use `reframe()`:
+
+```{r dplyr-reframe}
+penguins_tbl |>
+  reframe(probability = c(0.25, 0.5, 0.75),
+          body_mass = quantile(body_mass, probability, na.rm = TRUE),
+          .by = species)
+```
+
+## Combining tables {#joins}
+
+Data often come in several tables: measurements in one, patient information in another. A **join** combines two
+tables on a **key**: one or more columns that identify which rows belong together.
+
+As an example, here is a small table with information on penguin species. It has no row for Chinstrap penguins, but
+it does have one for Emperor penguins, which are not in `penguins`:
+
+```{r dplyr-join-data}
+species_info <- tribble(
+  ~species,  ~scientific_name,
+  "Adelie",  "Pygoscelis adeliae",
+  "Gentoo",  "Pygoscelis papua",
+  "Emperor", "Aptenodytes forsteri"
+)
+species_counts <- penguins_tbl |>
+  count(species) |>
+  mutate(species = as.character(species))
+species_counts
+```
+
+(`tribble()` creates a small tibble row by row, which is easy to read in code. The species are converted from factor
+to text, so both key columns are of the same type.)
+
+### Mutating joins: adding columns {#mutating-joins}
+
+The four **mutating joins** add the columns of table `y` to table `x`. They differ in which rows they keep when a key
+is present in only one of the tables:
+
+| Join | Keeps | Example result |
+|------|-------|----------------|
+| `left_join(x, y)` | all rows of `x`; `NA` where `y` has no match | Adelie, Chinstrap (`NA`), Gentoo |
+| `inner_join(x, y)` | only rows with a match in both | Adelie, Gentoo |
+| `full_join(x, y)` | all rows of both | Adelie, Chinstrap, Gentoo, Emperor |
+| `right_join(x, y)` | all rows of `y` | Adelie, Gentoo, Emperor |
+
+```{r dplyr-joins-1}
+species_counts |>
+  left_join(species_info, by = join_by(species))
+species_counts |>
+  inner_join(species_info, by = join_by(species))
+species_counts |>
+  full_join(species_info, by = join_by(species))
+```
+
+`left_join()` is used most: you have a main table and look up extra information for its rows. Always give the key
+with `by = join_by(...)`. Without `by`, dplyr joins on all columns with the same name and tells you so in a message;
+that is fine for exploring, but not in a script.
+
+When the key columns have different names in the two tables, write `join_by(name_in_x == name_in_y)`. A key can
+also consist of several columns: `join_by(patient, visit)`.
+
+```{r dplyr-joins-2}
+patients <- tribble(
+  ~patient_id, ~sex, ~age,
+  "P1",        "f",  34,
+  "P2",        "m",  51,
+  "P3",        "f",  29
+)
+glucose <- tribble(
+  ~id,  ~visit, ~glucose,
+  "P1", 1,      5.1,
+  "P1", 2,      5.4,
+  "P2", 1,      7.2,
+  "P4", 1,      6.0
+)
+glucose |>
+  left_join(patients, by = join_by(id == patient_id))
+```
+
+Every glucose value gets the information of its patient. Patient P1 has two visits, so the information of P1
+appears twice; P4 is unknown in `patients` and gets `NA`.
+
+::: attention
+**Check your keys.** A join matches *every* row of `x` with *every* matching row of `y`. When a key occurs several
+times in both tables, the number of rows explodes. dplyr warns about such an "unexpected many-to-many relationship";
+it almost always means that the key is not what you think it is (for instance, `patient` where it should have been
+`patient` and `visit`). Check that a key identifies the rows uniquely with `count(df, key) |> filter(n > 1)`, and
+check the number of rows before and after a join.
+:::
+
+### Filtering joins: keeping rows {#filtering-joins}
+
+`semi_join(x, y)` keeps the rows of `x` that have a match in `y`, and `anti_join(x, y)` the rows that have *no*
+match. They add no columns. `anti_join()` is very useful for finding problems in your data:
+
+```{r dplyr-joins-3}
+# glucose values of unknown patients
+glucose |>
+  anti_join(patients, by = join_by(id == patient_id))
+# patients without any glucose value
+patients |>
+  anti_join(glucose, by = join_by(patient_id == id))
+```
+
+### Stacking tables: `bind_rows()` {#bind-rows}
+
+Tables with the same columns, e.g. the same measurements from two experiments, are stacked with `bind_rows()`.
+Columns are matched by name; a column that is missing in one table is filled with `NA`. With `.id` you add a column
+that tells where each row came from:
+
+```{r dplyr-bind-rows}
+batch_1 <- tibble(sample = c("S1", "S2"), od = c(0.41, 0.38))
+batch_2 <- tibble(sample = c("S3", "S4"), od = c(0.52, 0.47), remark = c("", "bubble"))
+bind_rows(first = batch_1, second = batch_2, .id = "batch")
+```
+
+`bind_cols()` puts tables side by side, but only by position: a join on a key is almost always safer.
+
+## Key points {#dplyr-advanced-key-points}
+
+::: definitions
+- `if_else(cond, true, false, missing = )` for two outcomes; `case_when(cond ~ value, ..., .default = )` for more:
+  the first `TRUE` condition wins.
+- `across(.cols, .fns, .names)` applies functions to many columns in `summarise()` and `mutate()`; pass extra arguments
+  with an anonymous function: `\(x) mean(x, na.rm = TRUE)`; several functions with a named list.
+- `filter(if_any(cols, fn))` / `filter(if_all(cols, fn))` filter on several columns.
+- Per row: write the calculation, or use `rowMeans(pick(...))`, `pmax()`; `rowwise()` + `c_across()` as a last resort.
+- `reframe()` when a summary gives several rows per group.
+- Joins combine tables on a key: `left_join(x, y, by = join_by(key))` (keep all of `x`), `inner_join()`,
+  `full_join()`; different names: `join_by(a == b)`. Check that keys are unique.
+- `anti_join()` finds rows without a match; `semi_join()` keeps rows with a match.
+- `bind_rows()` stacks tables with the same columns.
+:::
+
+### Function reference {#dplyr-advanced-reference}
+
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `if_else()` | value by a condition | `if_else(x > 0, "pos", "neg")` |
+| `case_when()` | value by several conditions | `case_when(x < 0 ~ "neg", x == 0 ~ "zero", .default = "pos")` |
+| `across()` | function(s) on many columns | `summarise(df, across(where(is.numeric), \(x) mean(x, na.rm = TRUE)))` |
+| `if_any()`, `if_all()` | condition on many columns | `filter(df, if_any(a:d, is.na))` |
+| `pick()` | select columns inside a verb | `mutate(df, total = rowSums(pick(starts_with("dose"))))` |
+| `rowwise()`, `c_across()` | calculations per row | `rowwise(df) |> mutate(s = sd(c_across(a:c)))` |
+| `reframe()` | several rows per group | `reframe(df, q = quantile(x, c(0.25, 0.75)), .by = g)` |
+| `left_join()`, `inner_join()`, `full_join()`, `right_join()` | add columns from another table | `left_join(x, y, by = join_by(id))` |
+| `join_by()` | specify the key | `join_by(id == patient_id)`, `join_by(patient, visit)` |
+| `semi_join()`, `anti_join()` | keep rows with / without a match | `anti_join(x, y, by = join_by(id))` |
+| `bind_rows()` | stack tables | `bind_rows(a = df1, b = df2, .id = "source")` |
+| `tribble()` | type a small table | `tribble(~x, ~y, 1, "a", 2, "b")` |

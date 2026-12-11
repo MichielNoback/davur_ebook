@@ -356,7 +356,7 @@ all_samples
 cbind(all_samples, batch = c(1, 1, 2, 2, 2))
 ```
 
-Combining data frames on a shared key column (a "join") is covered in chapter \@ref(dplyr).
+Combining data frames on a shared key column (a "join") is covered in chapter \@ref(dplyr-advanced).
 
 ## Sorting {#sorting}
 

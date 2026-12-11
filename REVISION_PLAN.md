@@ -845,3 +845,85 @@ chapter uses mostly built-in, already tidy datasets. The original arguments (tib
 solved by ch. 3/4. Remaining argument for dplyr first: realistic tidying uses dplyr (mutate/filter after a pivot;
 the measles + rubella example needs a join). **Decision: keep dplyr → tidyr.** To do in the dplyr revision: the
 hidden pivot of `dose_response` in the setup chunk of ch. 10 becomes visible code that refers back to ch. 5.
+
+### 2026-12-11 — Review of ch. 10 (dplyr) — review done, decisions pending
+(1,011 lines; installed dplyr 1.2.1, tidyr 1.3.2. Chapter now comes first in the wrangling block.)
+
+**Currency (dplyr 1.1/1.2)**
+- Superseded or deprecated: `top_n()` (→ `slice_max/min()`), `sample_n/frac()` (→ `slice_sample()`), `select_if()`,
+  `summarize_if()` (→ `across(where())`), `transmute()`, `one_of()`, `recode()`/`recode_factor()` (superseded by
+  `recode_values()`/`replace_values()` in 1.2; `case_match()` deprecated), passing `...` to `across()` (deprecated
+  in 1.1; used in a solution), `~ .x` lambdas (now `\(x)`, taught in ch. 7). Pipe `%>%` throughout (→ `|>`).
+- Missing: `.by =` (per-operation grouping), `summarise(.groups =)` and its message, `reframe()` (several rows per
+  group; replaces the `group_modify`/`group_map` quantile demos), `case_when()`/`if_else()`, all join types with
+  `join_by()` plus `semi_join()`/`anti_join()`, `relocate()`, `n_distinct()`, `rename_with()` (used in a solution),
+  `slice_head()`; new in 1.2: `filter_out()`, `when_any()/when_all()`.
+
+**Correctness**
+- `my_z()` uses `abs()` (not a z-score); `if_any` text says 60, code 62; `tibble::list()` does not exist (the chunk is
+  identical to the previous one); "Recycling" paragraph ends mid-sentence; rowwise `mean(a, b, c)` bug + "Lenght".
+- "`head()` does not work on grouped data" — it does work, it just ignores groups (takes the first rows overall).
+- "after `group_by()` you won't be able to change the factors of the grouping columns" — not true.
+- `group-by-demo-3`: sd of a per-dose `scale()`d column is always 1; `scale()` returns a matrix column.
+- `iris$mean_ratios <- ...` overwrites the built-in `iris` in the shared session (later chunks depend on it);
+  `(t <- tibble(...))` masks `t()`; `chicks` overwritten twice.
+- Text calls `between()` a window function; "`filter()` and `unique()`" (should be `distinct()`).
+
+**Structure / didactics**
+- `dose_response_long` is built in a hidden setup chunk (decided: make visible, refer to ch. 5); its names
+  (`Dose` = "dose10mg", `Response`) differ from ch. 5 (`dose` 10/50/100, `response`).
+- Tibble section repeats ch. 4; pipe section repeats ch. 3 (keep only the "why pipelines" comparison).
+- Comparisons with base R (`subset()`, `aggregate()`, `apply()`, `split()`, `merge()`) refer to ch. 9, which now
+  comes *after* this chapter.
+- Broken cheat-sheet link (`graphics/`); no learning goals / key points / reference table; "copied from the vignettes".
+- `group_map/modify/walk`, `group_split/keys` are advanced for this course; the rowwise section is long.
+
+**Exercises** (all solutions `eval = FALSE`)
+- Global temperature: OK for dplyr; E uses `across(-Year, mean, na.rm = T)` (deprecated) and a string-hack for decades.
+- Pigs: text gives doses 0/100/200 but the data codes them 1/2/3 (solution uses `Evit == 3`); F (`pivot_wider`) is tidyr.
+- Population numbers: B and C are mainly tidyr + regex (`pivot_longer`, `str_extract`, `case_when` + `str_detect`) —
+  with tidyr now after dplyr, they belong to the tidyr exercises (or an end-of-block exercise).
+- Nothing on joins, `case_when()`, `.by`, counting.
+
+**Decisions (2026-12-11)**
+- Split: ch. 10 "dplyr basics" (rows, columns, mutate, summarise, groups/`.by`, counting) and a new file `10b-…`
+  "Combining and advanced dplyr" (joins, `across()`, `case_when()`/`if_else()`, rowwise, `reframe()`).
+- Datasets: built-in `penguins` (R >= 4.5) as main example, plus `dose_response` long (built visibly, names as in
+  ch. 5) and ChickWeight for `lag()` per chick. iris/mtcars dropped from the dplyr chapters.
+- Recoding: `if_else()` and `case_when()`; one note on `recode_values()`/`replace_values()` (dplyr >= 1.2).
+- Exercises: Population numbers B/C and Pigs F move to the tidyr exercises; Pigs dose coding and deprecated code
+  fixed; all solutions evaluated; new exercises on joins, `case_when()`/`if_else()`, `.by` and counting.
+- Proposed (to be confirmed with the go-ahead): base-R comparisons move to ch. 9 as a "dplyr ↔ base R" table;
+  tibble/pipe parts shortened to a recap; `group_map/modify/walk` replaced by `reframe()`; rowwise section shortened.
+- Follow-up (same day): the four proposals above are taken as accepted (the user replied without objecting). **Currency rule** (user): use current mainstream
+  dplyr (R4DS 2nd ed.), no superseded functions, newest 1.2 additions at most as a note — list of what is used and
+  dropped is in the session answer and CLAUDE.md. **Ch. 9 becomes an appendix** (only ch. 9; base R needed by the
+  main text stays). The ch. 9 revision (after tidyr) turns it into `9x-appendix-…` with a "dplyr ↔ base R" table.
+
+### 2026-12-11 — Step "ch. 10 (dplyr) + new ch. 10b" done
+- **Ch. 10 rewritten** as "Data wrangling with dplyr" (`#dplyr`, file name unchanged, ~480 lines): learning goals;
+  verb overview table; data: built-in `penguins` (as `penguins_tbl`) and `dose_response_long`, now built visibly
+  with readr + `pivot_longer()` (names `dose` (integer) and `response`, as in ch. 5); pipelines (`|>`, one note on
+  `%>%`); rows: `filter()` (incl. the NA pitfall), `arrange()`, `distinct()`, `slice_*()`; columns: `select()` +
+  tidyselect table, `rename()`, `rename_with()`, `relocate()`, `mutate()` (`.keep`, `.before`; correct z-score;
+  table of helper functions with verified examples), `pull()`; groups: `summarise()`, `n()`, `n_distinct()`,
+  **`.by =`** (and `by =` in `slice_*()`), grouped mutate (ChickWeight `lag()` per chick), `group_by()` with the
+  regrouping message and `.groups = "drop"`; counting (`count()`, proportions, `sum()`/`mean()` of conditions,
+  `add_count()`); key points + reference table.
+- **New ch. 10b** `10b-dplyr-advanced.Rmd` "Combining data and advanced dplyr" (`#dplyr-advanced`): `if_else()`
+  (`missing =`), `case_when()` (`.default`, first match wins; note on `recode_values()` and superseded `recode()`);
+  `across()` with `\(x)`, named lists, `.names` (note on deprecated `...` and `*_if/_at/_all`); `if_any()`/`if_all()`;
+  per-row calculations (vectorised, `rowMeans(pick())`, `pmax()`, `rowwise()` + `c_across()` as last resort);
+  `reframe()`; joins with `join_by()` (left/inner/full/right, different key names, key check and many-to-many
+  warning), `semi_join()`/`anti_join()`, `bind_rows(.id =)`; key points + reference table.
+- Dropped: tibble details (ch. 4), `group_map/modify/walk`, `group_split/keys`, window-function list with chunks,
+  all superseded functions, base-R comparisons (`subset`, `aggregate`, `apply`, `merge`) — **to do in the ch. 9
+  appendix step: a "dplyr ↔ base R" table**.
+- Links: ch. 4 (joins) and ch. 7 (`if_else`/`case_when`, `across()`) now point to ch. 10b.
+- Exercises: ch. 10 = Global temperature A–D (read with `read_csv()`, backticks), Pigs A–E (dose coding 1/2/3
+  explained), new Penguins A–E (counting, `.by`, `slice_max` ties). Ch. 10b = new Size classes (`case_when`,
+  `if_else`), Many columns at once (`across`, `if_any/if_all`), Global temperature per decade (old E/F, decade via
+  `%/% 10 * 10`, no deprecated `across(..., na.rm)`), new Patients and lab results (joins, `anti_join`).
+  **Moved to the tidyr exercises:** Population numbers (whole exercise: D–F build on B/C; solutions still
+  `eval = FALSE`, to evaluate in the tidyr step) and Pigs (wide) (new evaluated solution). All dplyr solutions
+  evaluated; `library(readr)` added to the solutions setup. Catalog "used in" updated.
