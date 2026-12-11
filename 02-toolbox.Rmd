@@ -1,157 +1,260 @@
 # The toolbox {#toolbox}
 
-## Embarking on Data Science
+::: info
+**In this chapter you will learn**
 
-The picture below represents data science in 1918: it probably tool a clerk a day to generate the figure.
+- why you would analyse data with code instead of with a spreadsheet;
+- which tools you use in this course: R, RStudio and R Markdown;
+- how RStudio is organized, and its most useful keyboard shortcuts;
+- how to write and knit your first R Markdown document;
+- how R Markdown relates to its successor, Quarto.
+:::
 
-![](figures/influenza_1918_new_york.jpg)
+## Data science with code
 
-But disregarding the time investment: This is data science. You collect data (in this case, Influenza mortality), look for patterns and try to find underlying mechanisms that may explain the patterns (Age, Gender, Marital Status).
+The picture below represents data science in 1918: it probably took a clerk a day to create the figure.
 
-([source](https://www.nytimes.com/2020/04/02/nyregion/spanish-flu-nyc-virus.html))
+![Influenza mortality in New York, 1918 ([source](https://www.nytimes.com/2020/04/02/nyregion/spanish-flu-nyc-virus.html))](figures/influenza_1918_new_york.jpg)
 
-### Why do statistical programming? {-}
+Disregarding the time investment, this _is_ data science: you collect data (here, influenza mortality),
+look for patterns and try to find the mechanisms that explain them (age, sex, marital status).
 
-Since you're a life science student -that is my target audience at least-, you have probably worked with Excel or SPSS at some time. Have you ever wondered  
+### Why use a programming language? {-}
 
-- Why am I doing this exact same series of mouse clicks again and again? Is there not a more efficient way?
-- How can I describe my work reproducible as a series of mouse clicks?
+As a life science student you have probably worked with Excel or SPSS. Have you ever wondered
 
-If so, then R may be your next favorite data analysis tool.
-It takes a little effort at first, but once you get the hang of it you will never create a plot in Excel again. 
+- why you are doing the exact same series of mouse clicks again and again, and whether there is a more efficient way?
+- how you could describe your work, as a series of mouse clicks, so that someone else can repeat it?
 
-With R - as with any programming language, 
+If so, R may become your favourite data analysis tool.
+It takes some effort at first, but once you get the hang of it you will never create a plot in Excel again.
+With R, as with any programming language,
 
-- Redoing an analysis or generating a report with minor adjustments is a breeze
-- The analysis is central, not the output. This guarantees complete reproducibility
-
+- redoing an analysis, or generating a report with minor changes, is a breeze;
+- the analysis itself is stored, not only its output. This makes your work completely **reproducible**.
 
 ## Overview of the toolbox
 
-This chapter will introduce you to a toolbox that will serve you well during your data quests.  
-It consists of 
+This chapter introduces the toolbox that will serve you well during your data quests:
 
-- The R programming language and built-in functionality
-- The RStudio Integrated Development Environment (IDE)
-- R Markdown as documenting and reporting tool
+- **R**: the programming language and its packages;
+- **RStudio**: the program in which you write and run R code;
+- **R Markdown**: the format for documenting and reporting your analyses.
 
-
-### Tool 1: The R programming language {-}
+## Tool 1: The R programming language {#tool-r}
 
 ![](figures/Rlogo.png)
 
-Nobody likes to pay for computer tools. Fortunately, R is completely free. Moreover, it is completely open source. This is of course one of the main reasons for its popularity; other statistical tools are not free and sometimes downright expensive.  
-Besides this free nature, R is very popular because it has an interactive mode. We call this a read–evaluate–print loop: REPL. This means you don't need to write programs to run code. You simply type a command in the **_console_**, press enter and immediately get the result on the line below.  
+R is free and open source, which is one of the main reasons for its popularity: many other statistical tools are expensive.
+R is also **interactive**: you type a command in the **_console_**, press enter, and immediately get the result.
+This is called a read–evaluate–print loop (REPL). There is no need to write a complete program to run a piece of code.
 
-As stated above, because you store your analyses in code, repeating these analyses -possibly with with new data or changed settings- is very easy.  
-One of my personal favorite features is that R supports "literate programming" for creating presentations (such as this one!) and other publications (reports, papers etc). Pdf documents, Microsoft Word documents, web pages (html) and e-books are all possible outputs of a single R Markdown master document.  
+Because you store your analyses as code, repeating them, with new data or changed settings, is very easy.
+And with R Markdown (Tool 3) you can combine your code with text to create reports, presentations, websites and books
+in different formats (web pages, PDF, Word, ebooks) from a single source document. This book is an example.
 
-Finally, R has advanced embedded graphical support. This means that graphical output (a plot) is as easy to generate as textual output! That said, the base plotting system of R should be considered deprecated and only used for quick inspections. The de facto standard is the ggplot2 plotting library.
+Finally, R has excellent graphics: creating a plot is as easy as printing text.
+R has a built-in plotting system (_base graphics_), which is handy for a quick look at your data,
+but the standard for publication-quality figures is the `ggplot2` package, which you will learn in this course.
 
-Here are some figures to whet your appetite. You will probably be able to create all of these yourself at the end of this course.
+Here are some figures to whet your appetite. At the end of this course you will be able to create all of these yourself.
 
-```{r toolbox-facetting, fig.asp=.75, out.width='80%', fig.align='center', echo = FALSE, fig.cap='A facetplot - multiple similar plots split over a single nominal or ordinal variable'}
+```{r toolbox-facetting, fig.asp=.75, out.width='80%', fig.align='center', echo = FALSE, fig.cap='A facet plot: multiple similar plots, split over one categorical variable (here: month)'}
 library(ggplot2)
-airquality$Month <- factor(airquality$Month, levels = 5:9, labels = month.name[5:9])
+## a local copy, so the built-in airquality dataset is not changed for later chapters
+aq <- na.omit(airquality)
+aq$Month <- factor(aq$Month, levels = 5:9, labels = month.name[5:9])
 
-ggplot(data = na.omit(airquality), mapping = aes(x = Solar.R, y = Ozone)) +
-    geom_smooth(method="lm", formula = 'y ~ x') +
-    geom_point(aes(color = Month), alpha = 0.7) + facet_wrap(. ~ Month)
+ggplot(data = aq, mapping = aes(x = Solar.R, y = Ozone)) +
+    geom_smooth(method = "lm", formula = y ~ x) +
+    geom_point(aes(color = Month), alpha = 0.7) +
+    facet_wrap(~ Month) +
+    labs(x = "Solar radiation (Langley)", y = "Ozone (ppb)") +
+    theme(legend.position = "none")
 ```
 
-```{r toolbox-polarplot, fig.asp=0.6, out.width='80%', fig.align='center', echo = FALSE, fig.cap = 'A polar plot - the dimensions are not your normal 2d x and y'}
-# function to compute standard error of mean
-se <- function(x) sqrt(var(x)/length(x)) 
+```{r toolbox-heatmap, fig.asp=0.45, out.width='90%', fig.align='center', echo = FALSE, fig.cap='A heatmap: reported measles cases per month in a few European countries (WHO, provisional data)'}
+measles <- read.table("data/measles_cases_by_month.csv", sep = ";", header = TRUE, quote = "")
+measles <- measles[measles$Country %in% c("Netherlands (Kingdom of the)", "Belgium", "Germany", "France", "Romania", "Italy") &
+                   measles$Year >= 2016, ]
+measles_long <- tidyr::pivot_longer(measles, cols = January:December, names_to = "Month", values_to = "Cases")
+measles_long$Date <- as.Date(paste(measles_long$Year, match(measles_long$Month, month.name), 1, sep = "-"))
+measles_long$Country <- sub(" \\(Kingdom of the\\)", "", measles_long$Country)
 
-DF <- data.frame(variable = as.factor(1:10), value = log2(2:11))
-
-ggplot(DF, aes(variable, value, fill = variable)) +
-    geom_bar(width = 1, stat = "identity", color = "white") +
-    geom_errorbar(aes(ymin = value - se(value), 
-                      ymax = value + se(value), 
-                      color = variable), 
-                      width = .2) + 
-    scale_y_continuous(breaks = 0:nlevels(DF$variable)) +
-    coord_polar() 
+ggplot(measles_long, aes(x = Date, y = Country, fill = Cases + 1)) +
+    geom_tile(width = 31) +
+    scale_fill_viridis_c(trans = "log10", name = "Cases + 1", na.value = "grey92") +
+    labs(x = NULL, y = NULL, caption = "light grey: not reported") +
+    theme_minimal()
 ```
 
 ![A custom jitter visualization](figures/ptsd-jitter-5-1s.png)
 
+## Tool 2: RStudio {#tool-rstudio}
 
-### Tool 2: RStudio as development environment {-}
+![](figures/RStudioLogo.png)
 
-![RStudio logo](figures/RStudioLogo.png)
+RStudio is an _Integrated Development Environment_ (IDE): a "Swiss multitool" for programming.
+In it you write and run code, manage your files, read the documentation (help pages) and create reports in different formats.
+RStudio is made by the company Posit. When you start it, it looks like this:
 
-RStudio is a so-called Integrated Development Environment. This means it is a "Swiss Multitool" for programming. With it, you manage and run code, files, documentation on the language (help pages), building different output formats. 
-The workbench has several panels and looks like this when you run the application.
+![The four panes of RStudio](figures/RStudio_screen3.png)
 
-![](figures/RStudio_screen3.png)
+You work in four panes:
 
+1. **Source editor** (top left): where you write scripts and R Markdown documents, i.e. code you want to keep and run more than once.
+2. **Console** (bottom left): where R runs your code, line by line, and shows the results.
+3. **Environment and History** (top right): the data and other objects you have in memory, and the commands you ran so far.
+4. **Files, Plots, Packages, Help and Viewer** (bottom right).
 
-You primarily work with 4 panels of the workbench:
+Use the console for quick calculations, to try a piece of code or to look something up.
+Use the source editor for everything that lives longer than a few minutes: analyses you want to repeat, or develop further,
+as scripts and R Markdown documents.
 
-1. **Code editor** where you write your scripts and R Markdown documents: text files with code you want to execute more than once
-2. **R console** where you execute lines of code one by one
-3. **Environment and History** See what data you have in memory, and what you have done so far
-4. **Plots, Help & Files** 
+The source editor is much more than a plain text editor such as Notepad or TextEdit: it knows the structure of R code,
+and helps you read and write it with colours, auto-completion and error alerts.
+Here is the same piece of code in the macOS TextEdit app and in the RStudio editor:
 
-You use the console to do basic calculations, try pieces of code, develop a function, or load scripts (from the code editor) into memory. On the other hand, the code editor is used to work on code that has life span longer than a few minutes: analyses you may want to repeat, or develop further in the form of scripts and R Markdown documents. 
-The code editor supports many file types for viewing and editing: regular text, structured datafiles (text, csv, data files), scripts (programs), and analytical notebooks (R Markdown).  
+![Code in TextEdit](figures/R_code_plain.png)
 
-What is nice about the **_code editor_** above regular text editors such as Notepad, Wordpad, TextEdit, is that it knows about different file types and their constituting elements and helps your read, write (auto-complete, error alerts), scan and organize them by displaying these elements using coloring, font types and other visual aids.
+![The same file in the RStudio editor](figures/R_code_highlighted.png)
 
-Here is the same piece of code, which is a plain text file, in two different editors. First as plain text in the Mac TextEdit app and next in the RStudio code editor:
+In RStudio you can clearly see which parts are code, numbers and text.
 
-![code in TextEdit](figures/R_code_plain.png)
+### Setting up RStudio {#rstudio-setup}
 
-![exact same file in RStudio editor](figures/R_code_highlighted.png)
+Two settings in _Tools → Global Options_ make your work more reproducible and fit this book:
 
-It is clearly visible where the code elements, numeric data and character data are within the code. 
+- _General → Basic_: **uncheck** "Restore .RData into workspace at startup" and set "Save workspace to .RData on exit" to **Never**.
+  Your analysis should be reproducible from your code, not from objects left in memory by an earlier session.
+- _Code → Editing_: **check** "Use native pipe operator, |>". The pipe shortcut (see below) then inserts `|>`, the pipe used in this book.
 
+### Keyboard shortcuts {#shortcuts}
 
-### Tool 3: R Markdown {-}
+RStudio has keyboard shortcuts for almost everything. These are the most useful ones.
+_Help → Keyboard Shortcuts Help_ (or `Alt + Shift + K`) shows all of them.
+
+| Action | Windows & Linux | Mac |
+|--------|-----------------|-----|
+| Run current line or selection | `Ctrl + Enter` | `Cmd + Return` |
+| Run current code chunk | `Ctrl + Shift + Enter` | `Cmd + Shift + Return` |
+| Insert code chunk (R Markdown) | `Ctrl + Alt + I` | `Cmd + Option + I` |
+| Knit the current document | `Ctrl + Shift + K` | `Cmd + Shift + K` |
+| Source the current script | `Ctrl + Shift + S` | `Cmd + Shift + S` |
+| Insert the assignment operator `<-` | `Alt + -` | `Option + -` |
+| Insert the pipe operator `|>` | `Ctrl + Shift + M` | `Cmd + Shift + M` |
+| Comment / uncomment lines | `Ctrl + Shift + C` | `Cmd + Shift + C` |
+| Reformat selected code | `Ctrl + Shift + A` | `Cmd + Shift + A` |
+| Auto-complete a name | `Tab` | `Tab` |
+| Help for the function at the cursor | `F1` | `F1` |
+| Go to the source editor / the console | `Ctrl + 1` / `Ctrl + 2` | `Ctrl + 1` / `Ctrl + 2` |
+| Previous commands (in the console) | `↑` | `↑` |
+| Clear the console | `Ctrl + L` | `Ctrl + L` |
+| Restart R | `Ctrl + Shift + F10` | `Cmd + Shift + 0` |
+| Show the document outline | `Ctrl + Shift + O` | `Cmd + Shift + O` |
+| Show all shortcuts | `Alt + Shift + K` | `Option + Shift + K` |
+
+The [RStudio IDE cheat sheet](figures/rstudio_ide_cheatsheet.pdf) gives an overview of all RStudio features.
+
+## Tool 3: R Markdown {#rmarkdown}
 
 ![](figures/markdown_logo.png)
 
-Using R Markdown you can combine regular text and figures with embedded R code that will be executed to generate a final document. We call this _literate programming_.  
-You can use it to create reports in word, pdf or web (html), presentations (pdf or web) and even eBooks and websites. This entire eBook itself is written in R Markdown!
+With R Markdown you combine text, code and the output of that code (numbers, tables, plots) in a single document.
+When you **knit** the document, the code is run and the results are put in the final document: a web page, a PDF or a Word file.
+This is called _literate programming_. Because the results are generated by the code, your report is always in line with your analysis.
+This entire book is written in R Markdown.
 
-Markdown is, just like the language for the web, `html`, a **_markup_** language. Markup means that you use textual elements to indicate structure instead of content. The R extension to Markdown, R Markdown, simply is Markdown with embedded pieces of R code. Consider this piece of Markdown:
+Markdown is a **_markup_** language, just like HTML, the language of the web: you use plain-text symbols to indicate structure
+(headings, lists, emphasis) instead of formatting the text with buttons.
+R Markdown is Markdown with embedded pieces of R code.
 
+### Your first R Markdown document {#first-rmd}
+
+1. In RStudio choose _File → New File → R Markdown..._. Give a title and your name, keep the default output format (HTML) and click _OK_.
+2. RStudio opens a new document with example content. Save it, e.g. as `first_report.Rmd`.
+3. Click the **Knit** button at the top of the editor (or press `Ctrl/Cmd + Shift + K`). The rendered report opens in the Viewer or a browser window.
+
+An R Markdown document has three parts. Here is a small, complete example:
+
+````markdown
+---
+title: "Whale selenium"
+author: "Your Name"
+date: "2027-02-01"
+output: html_document
+---
+
+## Introduction
+
+Selenium concentrations were measured in the liver and teeth of **20 whales**.
+
+`r ''````{r load-data}
+whale <- read.table("data/whale_selenium.txt", header = TRUE)
+summary(whale)
 ```
-## Tool 3: R Markdown
 
-![](figures/markdown_logo.jpg)
+The mean liver selenium concentration is `r knitr::inline_expr("round(mean(whale$liver.Se), 1)")` µg/g.
+````
 
-Using RMarkdown you can combine regular text and figures with embedded R code that will be executed to generate a final document. 
+1. The **YAML header** between the two `---` lines, with the document's metadata and output format.
+2. **Text** in Markdown: here a heading (`##`) and bold text (`**...**`).
+3. **Code**: a _code chunk_, between ```` ```{r} ```` and ```` ``` ````, and _inline code_ between `` `r ` `` and `` ` ``,
+   which puts a single result in a sentence.
+
+### Code chunks {#code-chunks}
+
+A code chunk has a header between curly braces and a body with the R code.
+The header starts with the language (`r`), followed by an optional label (a name, which must be unique in the document)
+and optional **chunk options** that tell `knitr`, the engine that runs the code, how to treat the code and its output:
+
+````markdown
+`r ''````{r scatter-demo, fig.asp = 0.6, out.width = '80%', fig.cap = 'A simple scatter plot'}
+set.seed(42)
+demo <- data.frame(x = 1:100)
+demo$y <- demo$x * rnorm(100, mean = 0.2, sd = 0.1) + rnorm(100)
+ggplot(demo, aes(x = x, y = y)) +
+    geom_point()
+```
+````
+
+This chunk has label `scatter-demo` and specifies the _aspect ratio_ (height / width) of the figure, its width relative to the page,
+and the figure caption. When the document is knitted, it produces this:
+
+```{r scatter-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'A simple scatter plot'}
+set.seed(42)
+demo <- data.frame(x = 1:100)
+demo$y <- demo$x * rnorm(100, mean = 0.2, sd = 0.1) + rnorm(100)
+ggplot(demo, aes(x = x, y = y)) +
+    geom_point()
 ```
 
-The result of this snippet, after it is converted into html, is the top of the current paragraph you are reading.  
+`set.seed()` makes the "random" numbers the same every time you knit, so your report does not change by itself.
 
-Here is a piece of R code we call a **_code chunk_** that plots some random data in a scatter plot. In RStudio this piece of R code within (the current) R Markdown document looks like this:
+These are the chunk options you will use most:
 
-![](figures/code_chunk.png)
-Every code chunk consists of two parts; its _header_ and _body_. The header tells the conversion engine (**_knitr_**) how to deal with the code within the chunk, and its output. 
-In this case, this header is  
+| Option | Default | What it does |
+|--------|---------|--------------|
+| `echo` | `TRUE` | show the code in the output document |
+| `eval` | `TRUE` | run the code |
+| `include` | `TRUE` | `FALSE`: run the code, but show neither code nor output (e.g. for a setup chunk) |
+| `message`, `warning` | `TRUE` | show messages and warnings |
+| `error` | `FALSE` | `TRUE`: show errors and continue knitting instead of stopping |
+| `results` | `'markup'` | `'hide'`: hide printed output; `'hold'`: print all output at the end of the chunk |
+| `fig.cap` | `NULL` | figure caption |
+| `fig.width`, `fig.height` | `7`, `5` | figure size in inches |
+| `fig.asp` | `NULL` | aspect ratio (height / width) of the figure |
+| `out.width` | `NULL` | displayed width, e.g. `'80%'` |
+| `fig.align` | `'default'` | `'left'`, `'center'` or `'right'` |
+| `cache` | `FALSE` | `TRUE`: store the results and rerun the chunk only when its code changes |
 
-`{r simple-scatter-demo-1, fig.asp=0.6, out.width='80%', fig.align='center', fig.caption='A simple scatter plot'}`
+### Markdown syntax {#markdown-syntax}
 
-This header specifies quite a few things. First, the programming language (`r`) and the label, or "name", of the chunk (`simple-scatter-demo-1`). Next, several aspects of the generated plot are specified: its _aspect ratio_, _relative width_, _alignment_ on the page and the _figure caption_. Only the programming language is required here.   
+Here are the most used Markdown elements:
 
-Next, when you **_knit_** (translate) the document into web format it results in the piece below, together with its output, a scatter plot.
+![Markdown syntax](figures/markdownOverview.png)
 
-```{r toolbox-simple-scatter-demo-1, fig.asp=0.6, out.width='80%', fig.align='center', fig.cap = 'A simple scatter plot'}
-x <- 1:100
-y <- rnorm(100) + 1:100*rnorm(100, 0.2, 0.1)
-plot(x, y)
-```
-
-R Markdown is translated into html, the markup language of the web, before any further processing occurs. That is why you can also embed html code elements within it but that is outside the scope of this course.  
-Here are the most basic elements you can use in Markdown documents.
-
-![RMarkdown](figures/markdownOverview.png)
-
-Finally, it is also possible to embed Latex elements. For instance, equations can be defined in a text format. This:
+You can also write equations, in LaTeX syntax. This:
 
 ```
 $$d(p, q) = \sqrt{\sum_{i = 1}^{n}(q_i-p_i)^2}$$
@@ -161,39 +264,82 @@ results in this:
 
 $$d(p, q) = \sqrt{\sum_{i = 1}^{n}(q_i-p_i)^2}$$
 
-RStudio provides several cheatsheets with R, including Markdown. Have a look at Help &rarr; Cheatsheets. 
+Use single dollar signs for an equation within a sentence: `$\bar{x}$` gives $\bar{x}$.
 
-A final note. To be able to convert R Markdown into Word format you need to have MS Word installed on that machine. If you want to be able to generate pdf documents, you will need a bit more: see the screencast [Setting up on a Windows system](https://www.youtube.com/watch?v=YL3avjNu6Ak). It is a bit outdated so you should update to more recent version numbers.
+The [R Markdown cheat sheet](figures/rmarkdown_cheatsheet.pdf) summarizes all of this on two pages.
+In RStudio, _Help → Markdown Quick Reference_ shows the Markdown syntax as well.
 
+### Output formats {#output-formats}
 
-## Resources
+The `output:` field in the YAML header sets the format of the knitted document:
 
+| `output:` | Result | You need |
+|-----------|--------|----------|
+| `html_document` | web page (`.html`) | nothing extra |
+| `word_document` | Word file (`.docx`) | nothing extra (Word, or another word processor, only to open the result) |
+| `pdf_document` | PDF file | LaTeX, e.g. TinyTeX (see section \@ref(installing)) |
 
-### Screencasts {-}
+The Knit button has a small arrow to choose the output format.
 
-There is a series of screencasts to support some of the text. They can be found in two different video channels; one for Base R and one for the Tidyverse collection of packages:
+### R Markdown and Quarto {#rmd-quarto}
 
-* [base R](https://screenpal.com/channels/cY6UQuV6lf)
-* [tidyverse](https://screenpal.com/channels/cY6U6TV6li)
+::: info
+**Quarto, the successor of R Markdown**
 
+[Quarto](https://quarto.org) is the newer publishing system from Posit, the makers of RStudio. It is included in RStudio.
+A Quarto document (`.qmd`) looks almost the same as an R Markdown document (`.Rmd`): the same YAML header, Markdown and code chunks.
+The main differences:
 
-### Data Files {-}
+- the YAML header uses `format: html` instead of `output: html_document`;
+- chunk options are usually written inside the chunk, as special comments: `#| echo: false` instead of `{r, echo = FALSE}`;
+- Quarto also works with Python and Julia, and without R.
+
+Everything you learn about R Markdown in this book carries over to Quarto.
+Appendix \@ref(quarto) shows how to switch, and the [Quarto cheat sheet](figures/quarto_cheatsheet.pdf) summarizes its syntax.
+:::
+
+## Resources {#toolbox-resources}
+
+### Cheat sheets {-}
+
+These cheat sheets are part of this book, so they are also available offline (the Posit cheat sheets are licensed CC BY-SA 4.0, © Posit):
+
+- [Base R](figures/R_cheatsheet.pdf)
+- [RStudio IDE](figures/rstudio_ide_cheatsheet.pdf)
+- [R Markdown](figures/rmarkdown_cheatsheet.pdf)
+- [Quarto](figures/quarto_cheatsheet.pdf)
+
+RStudio shows more cheat sheets under _Help → Cheat Sheets_ (this needs an internet connection).
+
+### Data files {-}
 
 All data files used in this book, its exercises and the lectures are in the `data/` folder of the book's repository.
 The Datasets appendix (\@ref(datasets)) lists them all, with a description, the chapters that use them and a download link.
 
-### Web resources and references {-}
+### Screencasts {-}
 
-- **R Markdown**  
-R Markdown is a Markdown “Dialect” used for presenting, documenting and reporting in R: [http://rmarkdown.rstudio.com](http://rmarkdown.rstudio.com/)
+There are screencasts to support some of the text (online only), in two channels: one for base R and one for the tidyverse:
 
-- **R cheat sheet**  
-The [R cheat sheet](figures/R_cheatsheet.pdf).
+* [base R](https://screenpal.com/channels/cY6UQuV6lf)
+* [tidyverse](https://screenpal.com/channels/cY6U6TV6li)
 
-- **R Markdown reference**  
-The [RMarkdown reference](https://www.rstudio.com/wp-content/uploads/2015/03/rmarkdown-reference.pdf) cards with extensive documentation. Also available at the computer exam!
+### Web resources {-}
 
-- **Bioconductor**  
-Bioconductor provides tools for the analysis and comprehension of high- throughput genomic data: [http://www.bioconductor.org](http://www.bioconductor.org/)
+- [R Markdown](https://rmarkdown.rstudio.com/): the official documentation, with a gallery of examples.
+- [Quarto](https://quarto.org/): the official documentation.
+- [Bioconductor](https://www.bioconductor.org/): R packages for the analysis of high-throughput genomic data.
 
+## Key points {#toolbox-key-points}
 
+::: definitions
+- R is a free programming language for data analysis; you run R code in the **console** or from a **script** or **R Markdown document**.
+- RStudio has four panes: **source editor**, **console**, **environment/history** and **files/plots/packages/help**.
+  Set it to never save or restore `.RData`, and to use the native pipe `|>`.
+- Most used shortcuts: run line `Ctrl/Cmd + Enter`, insert chunk `Ctrl + Alt + I` / `Cmd + Option + I`, knit `Ctrl/Cmd + Shift + K`,
+  `<-` with `Alt/Option + -`, `|>` with `Ctrl/Cmd + Shift + M`.
+- An R Markdown document = **YAML header** + **Markdown text** + **code chunks** (and inline code `` `r ` ``).
+  **Knitting** runs the code and creates an HTML, Word or PDF document.
+- Chunk options such as `echo`, `eval`, `include`, `fig.cap` and `out.width` control what appears in the output.
+- Use `set.seed()` when your document uses random numbers.
+- Quarto (`.qmd`) is the successor of R Markdown and works almost the same (appendix \@ref(quarto)).
+:::

@@ -26,6 +26,12 @@ No solution for this one.
 No solution for this one.
 
 
+### First report
+
+There is no single solution. Compare your document with the example in section \@ref(first-rmd)
+and your Quarto version with the example in appendix \@ref(quarto).
+
+
 ## Basic R
 
 ### Math in the console

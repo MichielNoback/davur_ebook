@@ -1,0 +1,134 @@
+# Migrating to Quarto {#quarto}
+
+[Quarto](https://quarto.org) is the successor of R Markdown, made by Posit, the company behind RStudio.
+It is a stand-alone publishing system: it renders documents with R code (using `knitr`, just like R Markdown),
+but also with Python or Julia code, or without any code.
+Quarto comes with RStudio, so you do not need to install anything extra.
+
+R Markdown is not going away: it is stable and widely used, and this book is written with it (using `bookdown`).
+But new features appear in Quarto, so it is good to know how to switch.
+The good news: almost everything you learned about R Markdown also works in Quarto.
+
+## What stays the same {#quarto-same}
+
+- The structure of a document: a YAML header, Markdown text and code chunks.
+- The Markdown syntax: headings, lists, emphasis, links, images, tables and equations.
+- R code chunks (```` ```{r} ````) and inline R code (`` `r ` ``).
+- The chunk options: `echo`, `eval`, `include`, `message`, `warning`, figure size and so on, although they are usually written differently (see below).
+- The Knit button: in a Quarto document it is called **Render**, with the same shortcut (`Ctrl/Cmd + Shift + K`).
+
+## What is different {#quarto-differences}
+
+| | R Markdown | Quarto |
+|---|---|---|
+| File extension | `.Rmd` | `.qmd` |
+| Output format in the YAML header | `output: html_document` | `format: html` |
+| Other formats | `pdf_document`, `word_document` | `pdf`, `docx`, `revealjs` (slides), `dashboard`, ... |
+| Chunk options | in the chunk header: `{r scatter, echo = FALSE}` | inside the chunk, as `#|` comments: `#| label: scatter` and `#| echo: false` |
+| Option values | R syntax: `TRUE`, `FALSE` | YAML syntax: `true`, `false` |
+| Option names | with dots: `fig.cap`, `out.width` | with dashes: `fig-cap`, `out-width` |
+| Rendering | Knit button, `rmarkdown::render()` | Render button, `quarto render` (terminal), `quarto::quarto_render()` |
+| Cross-references | with `bookdown` only: `\@ref(fig:scatter)` | built in: label `fig-scatter`, refer to it with `@fig-scatter` |
+| Info boxes | custom HTML/CSS | built in: callouts, e.g. `::: {.callout-note}` |
+| Languages | mainly R | R, Python, Julia, Observable JS |
+| Multi-document projects | `bookdown`, `blogdown` packages | built in: `_quarto.yml` project file (books, websites) |
+
+Quarto still understands chunk options in the R Markdown style (`{r, echo = FALSE}`), so old chunks keep working;
+the `#|` style is recommended because it is the same for all languages.
+
+## Converting an R Markdown document, step by step {#quarto-convert}
+
+Take this R Markdown document, `report.Rmd`:
+
+````markdown
+---
+title: "Whale selenium"
+author: "Your Name"
+output: html_document
+---
+
+## Results
+
+`r ''````{r load-data, echo = FALSE, message = FALSE}
+library(ggplot2)
+whale <- read.table("data/whale_selenium.txt", header = TRUE)
+```
+
+`r ''````{r scatter, fig.cap = "Tooth versus liver selenium", out.width = "70%"}
+ggplot(whale, aes(x = liver.Se, y = tooth.Se)) +
+    geom_point()
+```
+
+The mean liver selenium concentration is `r knitr::inline_expr("round(mean(whale$liver.Se), 1)")` µg/g.
+````
+
+1. **Rename** the file to `report.qmd` (or save a copy under that name).
+2. **Change the YAML header**: replace `output: html_document` by `format: html`.
+3. **Convert the chunk headers** (optional, but recommended). `knitr` can do this for you:
+   ```r
+   knitr::convert_chunk_header("report.Rmd", output = "report.qmd", type = "yaml")
+   ```
+   This moves all chunk options into `#|` lines, with Quarto's names and values. It does not change the YAML header, so do step 2 afterwards.
+4. **Render** the document with the Render button.
+5. _Optional_: use Quarto's extra features, such as cross-references and callouts.
+
+The result, with a figure cross-reference and a callout added:
+
+````markdown
+---
+title: "Whale selenium"
+author: "Your Name"
+format: html
+---
+
+## Results
+
+`r ''````{r}
+#| label: load-data
+#| echo: false
+#| message: false
+library(ggplot2)
+whale <- read.table("data/whale_selenium.txt", header = TRUE)
+```
+
+@fig-scatter shows that the two concentrations are related.
+
+`r ''````{r}
+#| label: fig-scatter
+#| fig-cap: Tooth versus liver selenium
+#| out-width: 70%
+ggplot(whale, aes(x = liver.Se, y = tooth.Se)) +
+    geom_point()
+```
+
+::: {.callout-note}
+The mean liver selenium concentration is `r knitr::inline_expr("round(mean(whale$liver.Se), 1)")` µg/g.
+:::
+````
+
+Note that a figure can only be cross-referenced when its label starts with `fig-`; Quarto then numbers it
+and replaces `@fig-scatter` by "Figure 1". The same works for tables (`tbl-`) and sections (`sec-`).
+
+## Global options {#quarto-global-options}
+
+In R Markdown you set options for all chunks in a setup chunk with `knitr::opts_chunk$set(echo = FALSE)`.
+In Quarto you put them in the YAML header, under `execute:` (for code execution) and under the format (for figures):
+
+```yaml
+---
+title: "Whale selenium"
+format:
+  html:
+    fig-width: 6
+    fig-height: 4
+    toc: true
+execute:
+  echo: false
+  warning: false
+---
+```
+
+## Learning more {#quarto-more}
+
+- The [Quarto cheat sheet](figures/quarto_cheatsheet.pdf) (offline, part of this book).
+- The Quarto documentation, [quarto.org](https://quarto.org/), with the [guide for R Markdown users](https://quarto.org/docs/faq/rmarkdown.html).

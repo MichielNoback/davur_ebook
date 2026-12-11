@@ -7,8 +7,9 @@ All data files used in this book, in its exercises and in the lectures are in th
 The chapters read them from there, e.g. `read.table("data/whale_selenium.txt")`, so the code also works without an internet connection.
 
 **To use a file in your own project**, create a folder `data/` in your RStudio project and download the file into it:
-click the file name in the tables below and save the page (right-click → "Save Link As..." also works).
-In R you can also download it with `download.file(url, destfile = "data/<file name>")`.
+right-click the file name in the tables below and choose "Save Link As..." (or open it and save the page).
+The file names link to the copy that comes with this book, so this also works offline, e.g. during the exam.
+The _Online_ links point to the same file on GitHub; in R you can download it with `download.file(url, destfile = "data/<file name>")`.
 
 The column _Kind_ says whether the data are real measurements, fictitious (made up for teaching), or a reference table used to print a table in the book.
 
@@ -30,11 +31,12 @@ dataset_table <- function(which) {
     d <- catalog[catalog$folder == which, ]
     path <- ifelse(d$folder == "lectures", paste0("lectures/", d$file), d$file)
     data.frame(
-        File = sprintf("[%s](%s%s)", d$file, raw_base, path),
+        File = sprintf("[%s](data/%s)", d$file, path),
         Description = paste0("**", d$title, ".** ", d$description,
                              ifelse(is.na(d$source), "", paste0(" _Source:_ ", d$source))),
         Kind = d$kind,
         `Used in` = ifelse(is.na(d$used_in), "", d$used_in),
+        Online = sprintf("[GitHub](%s%s)", raw_base, path),
         check.names = FALSE)
 }
 ```

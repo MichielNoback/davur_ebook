@@ -480,3 +480,43 @@ ch. 14 downloads yeast.data when it is not present; it should just read the loca
 - Catalog entries to complete by the user: kind/source of `distress_score_timeseries.txt`, `placebo_drug_test.csv`;
   source of `food_constituents.txt`, `Broodbeleg.csv`, `happyscore_income.csv`.
 - Unused files kept for now: `food_constituents.txt`, `gene_expression_data.txt`, `ChickWeight_weight_gain.Rdata`.
+
+### 2026-12-11 — Step "index + ch. 2" done
+- **index.Rmd**: front-matter leftovers removed (`output:`, `documentclass:`); new sections "About this book" (course text +
+  offline exam reference, book structure), "Installing the tools" (R, RStudio, tidyverse, optional TinyTeX, pointer to ch. 17),
+  "Conventions in this book"; copyright line fixed ("Sciences"). Shortcuts moved to ch. 2.
+- **ch. 2 (toolbox)** rewritten: learning goals box; typos fixed; "base graphics deprecated" corrected; local `airquality` copy
+  (no longer changes the built-in dataset); polar plot (duplicate of ch. 12) replaced by a measles heatmap (new WHO data);
+  RStudio panes updated; new "Setting up RStudio" (.RData never, native pipe); **Win + Mac shortcut table**, checked against
+  Posit's shortcut reference (RStudio 2026.11) — the old list had `Ctrl+Shift+O` as "source", which is the document outline;
+  R Markdown: duplicate heading removed, "Your first R Markdown document" walkthrough with a complete example, code chunks
+  shown as text (fixes `fig.caption`, replaces the `code_chunk.png` screenshot), chunk-options table, inline code, seeded
+  ggplot demo, output-formats table (Word is only needed to open the result), Quarto comparison box;
+  resources: local cheat sheets (R, RStudio IDE, R Markdown, Quarto; Posit, CC BY-SA), posit.co links; "Key points" box.
+- **Appendix "Migrating to Quarto"** (`91-appendix-quarto.Rmd`): same/different table, step-by-step conversion with
+  `knitr::convert_chunk_header()`, global options, example tested with Quarto 1.7.31.
+- **Datasets appendix**: file names now link to the book's own copy (works offline; bookdown copies them into `_book/data`),
+  plus an "Online" GitHub link.
+- **Exercises**: Install the tools / Customize RStudio / Résumé updated; new exercise "First report" (+ solution pointer).
+- Build: gitbook OK and epub OK, 648/650 chunks; no unresolved references.
+
+**Open points**
+- The `file_reading/file02-15.txt` files are not linked anywhere, so they are not copied into `_book/` (offline). Fix with the
+  exercises of ch. 4 (link all 15, or a zip).
+- The Markdown overview stays a picture (`markdownOverview.png`) per the screenshot decision; a searchable syntax table
+  would suit the exam better — candidate for the quick-reference appendix (proposal H).
+- Cheat-sheet links in ch. 10, 11 and 13 point to a non-existent `graphics/` folder (proposal H).
+
+**Shot list for index + ch. 2** (user makes the screenshots; same file names, so no code change is needed)
+General: current RStudio, light default theme, window ~1400 × 900 px, crop to the RStudio window, no personal names,
+user paths or sign-ins visible (use a demo project, e.g. `~/davur_demo`). Save as PNG in `figures/`.
+1. `figures/RStudio_screen3.png` — the four panes: `first_report.Rmd` (the ch. 2 example) open in the editor, the console
+   after running its chunk, the Environment showing `whale`, the Plots pane with a ggplot scatter plot.
+2. `figures/R_code_plain.png` — a short R script (assignment, a number, a text string, a comment, a function call)
+   opened in a plain text editor (TextEdit in plain-text mode, or Notepad).
+3. `figures/R_code_highlighted.png` — the same script in the RStudio editor, same size and crop as shot 2.
+4. `figures/markdownOverview.png` — Markdown source and its rendered result side by side (e.g. the editor and the Viewer
+   with headings, a list, bold/italic, a link, an image and a table).
+Optional (new; I add them to the text when they exist):
+5. `figures/rstudio_new_rmd_dialog.png` — the dialog of File → New File → R Markdown...
+6. `figures/rstudio_knit_button.png` — the editor toolbar with the Knit button and its format dropdown opened.

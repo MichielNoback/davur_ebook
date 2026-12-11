@@ -17,8 +17,8 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Resume here (last session 2026-12-11)
-Step "Data" is done (REVISION_PLAN Log, 2026-12-11, incl. the list of prose to adapt per chapter).
-**Next:** index + ch. 2 redesign + appendix "Migrating to Quarto" + shot list for new screenshots (decisions in REVISION_PLAN Log).
+Steps "Data" and "index + ch. 2" are done (REVISION_PLAN Log, 2026-12-11; shot list for new screenshots is there).
+**Next:** review of ch. 3 (Basic R), step 1 of the chapter workflow.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -49,8 +49,8 @@ Decided 2026-12-11:
 |------|---------|--------|
 | _(global)_ | Global setup (knitr setup, formats, cleanup) | **done 2026-12-10** |
 | _(global)_ | Data step: local data, data-raw/ scripts, Datasets appendix | **done 2026-12-11** |
-| index.Rmd | Getting started | review done, 4 questions pending (REVISION_PLAN Log) |
-| 02-toolbox.Rmd | The toolbox | review done, 4 questions pending (REVISION_PLAN Log) |
+| index.Rmd | Getting started | **done 2026-12-11** (screenshots pending, see shot list) |
+| 02-toolbox.Rmd | The toolbox | **done 2026-12-11** (screenshots pending, see shot list) |
 | 03-R-basics.Rmd | Basic R | not started |
 | 04-complex-datatypes.Rmd | Complex datatypes & file reading | not started |
 | 05-ggplot-first.Rmd | ggplot2 basics | not started |
@@ -68,6 +68,8 @@ Decided 2026-12-11:
 | 17-packages.Rmd | Packages (+ renv) | not started |
 | 18-exercises_base.Rmd | Exercises | revised per chapter |
 | 19-exercises_base-solutions.Rmd | Solutions | revised per chapter |
+| 90-appendix-datasets.Rmd | Appendix: Datasets | **done 2026-12-11** |
+| 91-appendix-quarto.Rmd | Appendix: Migrating to Quarto | **done 2026-12-11** |
 
 ## Environment and tooling
 - `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports, incl. the `tidyverse` meta-package),

@@ -30,11 +30,8 @@ Most of the **_datasets_** referred to from within the exercises can be found vi
 ### Install the tools 
 **Level: &#10059;**  
 
-Install these tools on your own PC or laptop, in this order:
-
-1. R itself [https://cran.r-project.org/bin/windows/base/](https://cran.r-project.org/bin/windows/base/)  
-2. RStudio [https://rstudio.com/products/rstudio/download/](https://rstudio.com/products/rstudio/download/) (choose the free version of course)
-3. [Optionally] If you want to generate pdf documents you should also install a Latex version: MikTeX or TinyTex for Windows or MacTeX on MacOS. If you want to keep things simple I suggest you stick to HTML and MS Word output for now (Word can also export to PDF).
+Install R, RStudio and the tidyverse packages on your own PC or laptop, as described in section \@ref(installing).
+Installing TinyTeX (for PDF output) is optional: if you want to keep things simple, stick to HTML and Word output for now (Word can also export to PDF).
 
 ## The toolbox
 
@@ -43,15 +40,32 @@ Install these tools on your own PC or laptop, in this order:
 
 In RStudio, go to Tools &rarr; Global Options.
 
-- Under General, Uncheck the option "Restore .RData into workspace at startup". This is an evil option that should be removed from the app.
-- Under Appearance, select some options such as the Theme. 
+- Make the two settings of section \@ref(rstudio-setup): never save or restore `.RData`, and use the native pipe operator `|>`.
+- Under Appearance, select some options such as the editor theme and font size.
 - Under Pane Layout, customize how the panes are organized to your liking.  
 - Under Spelling, install the Dutch spell checker.  
+- Open the keyboard shortcut overview (`Alt + Shift + K`, Mac: `Option + Shift + K`) and try the shortcuts of section \@ref(shortcuts).
 
 ### Resumé  
 **Level: &#10059;&#10059;**  
 
-Create an R Markdown document called Resumé.md and create your Curriculum Vitae using Markdown syntax. Use the R Markdown Reference Guide or Cheat Sheet provided in RStudio (via Help menu), or this [Markdown Cheatsheet](https://guides.github.com/pdfs/markdown-cheatsheet-online.pdf). You don't need R for your resumé so markdown alone is enough.  
+Create an R Markdown document called `resume.Rmd` (avoid accents and spaces in file names) and write your Curriculum Vitae in it using Markdown syntax:
+headings, lists, emphasis, a link and, if you like, a photo. You don't need any R code for this.
+Use the [R Markdown cheat sheet](figures/rmarkdown_cheatsheet.pdf) or _Help &rarr; Markdown Quick Reference_ in RStudio.
+Knit it to HTML and to Word.
+
+### First report
+**Level: &#10059;&#10059;**  
+
+Create an R Markdown document that reports on the whale selenium data (`data/whale_selenium.txt`, see the Datasets appendix):
+
+- a YAML header with title, your name and the date;
+- a setup chunk that loads `ggplot2` and the data, and that does not appear in the output (`include = FALSE`);
+- a short introduction in Markdown;
+- a chunk that creates a scatter plot of tooth versus liver selenium, with a figure caption and a width of 70% of the page, without showing the code;
+- a sentence with inline R code that reports the number of whales and the mean selenium concentration in the liver.
+
+Knit it to HTML. Then save a copy as a Quarto document (`.qmd`) and convert it, following appendix \@ref(quarto).
 
 ## Basic R
 

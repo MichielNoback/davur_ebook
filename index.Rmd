@@ -1,10 +1,8 @@
---- 
+---
 title: "Data Analysis and Visualization using R"
 author: "Michiel Noback"
 date: "`r Sys.Date()`"
 site: bookdown::bookdown_site
-output: bookdown::gitbook
-documentclass: book
 bibliography: [book.bib, packages.bib]
 biblio-style: apalike
 link-citations: yes
@@ -13,17 +11,6 @@ description: "This gitbook accompanies the courses in Data Analysis & Visualizat
 ---
 
 # Getting started
-
-
-## Introduction
-
-Welcome, you have landed at the ebook accompanying my R courses for Life Science students.
-
-Before reading on, you should check whether you are ready to work with R on your own computer.
-You should have installed R, RStudio and optionally Tinytech or some other Latex alternative for your OS if you would like to create pdf documents from RMarkdown.
-
-Copyright &copy; Michiel Noback, Hanze University of Applied Science, Groningen, The Netherlands
-
 
 ```{r global-setup, include=FALSE}
 ## Global setup for the whole book (chapters are knitted in one R session).
@@ -41,18 +28,71 @@ if (!file.exists("packages.bib") || !identical(readLines("packages.bib"), bib_ne
 }
 ```
 
+## About this book
 
-## RStudio Shortcuts {#shortcuts}
+Welcome! This is the ebook that accompanies the R courses for Life Science students at the
+Hanze University of Applied Sciences. It teaches you to analyse and visualize data with R and the
+_tidyverse_ collection of packages, and to report your work reproducibly with R Markdown.
 
-Here are the best keyboard shortcuts for RStudio:  
+You can use the book in two ways:
 
-- `ctr + 1` go to code editor
-- `ctr + 2` go to console
-- `ctr + alt + i` insert code chunk (RMarkdown)
-- `ctr + enter` run current line
-- `ctr + shift + k` knit current document
-- `ctr + alt + c` run current code chunk
-- `ctr + shift + o` source the current document
+- **as a course text**: read the chapters in order and do the exercises at the end of the book;
+- **as a reference**: the book is also available during the (offline) computer exam.
+  Use the search function (the magnifying glass at the top left), the table of contents and the appendices
+  to find what you need quickly. Everything the book needs, including the data files and the cheat sheets, works without an internet connection.
 
+The book consists of
 
+- the **chapters**, from the basics of R to data wrangling, visualization and exploratory data analysis;
+- the **exercises** (chapter \@ref(exercises)) and their **solutions** (chapter \@ref(exercise-solutions)), with the same numbering as the chapters;
+- the **appendices**, among which an overview of all datasets (appendix \@ref(datasets)).
 
+## Installing the tools {#installing}
+
+To work with this book you need R and RStudio on your own computer.
+Install them in this order:
+
+1. **R**, the programming language: download the latest release for your operating system from [CRAN](https://cran.r-project.org/).
+2. **RStudio Desktop**, the program you work in: download it from [Posit](https://posit.co/download/rstudio-desktop/).
+3. **The tidyverse packages**: start RStudio and type in the console (the lower left pane)
+   ```r
+   install.packages("tidyverse")
+   ```
+   Other packages are installed in the same way when a chapter needs them.
+4. _Optional_: to knit R Markdown documents to **PDF**, you also need LaTeX. The easiest way is the TinyTeX distribution:
+   ```r
+   install.packages("tinytex")
+   tinytex::install_tinytex()
+   ```
+
+Keep R and your packages up to date: install a new R release once a year, and update packages with
+`update.packages()` (or the _Update_ button in the _Packages_ pane).
+How to fix the package versions of a project, so your analysis keeps working, is discussed in chapter \@ref(packages).
+
+## Conventions in this book {#conventions}
+
+R code is shown in grey boxes. Its output follows in a box below it, with each line starting with `##`:
+
+```{r conventions-demo}
+mean(c(2, 4, 9))
+```
+
+You can copy the code with the copy button at the top right of a code box, and run it yourself.
+The output is not part of the code: do not copy the `##` lines.
+
+Function names are written with parentheses, like `mean()`, and package names in code font, like `ggplot2`.
+The notation `dplyr::filter()` means "function `filter()` from package `dplyr`".
+
+Some text is placed in boxes:
+
+::: info
+**Information**: background, tips and pointers to more details.
+:::
+
+::: attention
+**Attention**: something that is important to remember, or a common mistake.
+:::
+
+---
+
+Copyright &copy; Michiel Noback, Hanze University of Applied Sciences, Groningen, The Netherlands
