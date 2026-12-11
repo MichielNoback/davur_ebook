@@ -668,3 +668,64 @@ Optional (new; I add them to the text when they exist):
   Tools → Global Options → Pane Layout and the default layout. The old image is kept by the user as
   `figures/RStudio_screen3_old.png` (not referenced, not committed).
 - Ch. 2: the pane-layout note is an info box under the figure ("Changing the pane layout", step by step), on request.
+
+### 2026-12-11 — Review of ch. 5 (ggplot2 basics) — review done, decisions pending
+(ggplot2 installed: 4.0.5)
+
+**Correctness**
+- `airqual$Month <- as.factor(month.abb[...])` sorts the months alphabetically (Aug, Jul, Jun, May, Sep): every
+  Month legend/axis in the chapter is in the wrong order. Text item (b) still speaks of "months 8 and 9".
+- Boxplot definition: whiskers are not min/max, outliers are not "1.5·IQR from the median" (they are beyond 1.5·IQR
+  from the box).
+- `stat(count)` deprecated → `after_stat(count)`; `geom_freqpoly()` called a density plot; `facet_wrap(. ~ x)` → `~ x`.
+- Beavers: `b2_start` uses `beaver1`; the `time` column is hhmm (840 = 08:40), so `/60` is wrong; uses `%>%` + dplyr.
+- Prose still describes two doses ("dose10mg and dose10mg", "`dose_10_response` and `dose_100_response`").
+- Wickham 2010/2012 quotes without references; `[@tidy-data]` has no bib entry (the only citeproc warning of the build).
+- Smoother/ribbon example: `predict(loess())` inside `aes()`, and `ylim()` silently drops data; `geom_smooth()` without
+  `method`/`formula` prints a message. "Except for Statistics and Coordinates, each layer will be discussed" — labels,
+  scales and themes are not discussed in ch. 5 (they are in ch. 12).
+- `geom_bar(aes(weight = ))` instead of `geom_col()`; `gridExtra::grid.arrange()` (patchwork is the current standard,
+  already installed as a dependency, not in DESCRIPTION). Setup loads `DT` (unused) and `tidyr`.
+
+**Didactics / exam**
+- No learning goals / key points; no `labs()` section although "always annotate" is the first rule; the layer table
+  lists scale/coord/theme without examples.
+- Missing: `geom_col()`, bar `position` (stack/dodge/fill), `geom_density()`, `facet_grid()`, `labs()`, basic themes.
+- 657-color chart (fig.asp = 3) is useful offline but heavy.
+- `iris` used for colour examples; R ≥ 4.5 ships `penguins` in datasets.
+
+**Exercises (18) / solutions (19)**
+- Insect Sprays: "a dataset called `?`". USArrests (II) B: `..density..` (deprecated; the warning in the build),
+  "thick red line" vs solution `darkred` without `linewidth`.
+- Diauxic A and Virginia A require `pivot_longer()` (tidyr chapter, later); Virginia uses `%>%`/dplyr.
+- `stat_smooth()` without `formula` (message), `facet_wrap(. ~)`; global temperature solution uses `read.table` (fine).
+
+**Decisions (2026-12-11)**
+- Ch. 5 gets the basics of labels (`labs()`), scales (limits, log, colour scales) and themes (ready-made themes,
+  legend position); ch. 12 keeps the advanced parts and is trimmed where it repeats (in step ch. 12).
+- **patchwork** replaces gridExtra (DESCRIPTION; ch. 5 now, ch. 12/14/15 in their steps).
+- Exercises Diauxic growth A and Virginia death rates A: tidy data given as prep code in ch. 5; the pivoting parts move
+  to the tidyr exercises.
+- Extras: `geom_col()` + bar positions, `geom_density()` with `after_stat()`, `facet_grid()`, `penguins` instead of
+  `iris`, a compact named-colour chart.
+
+### 2026-12-11 — Step "ch. 5 (ggplot2 basics)" done
+- **Ch. 5 rewritten**: learning goals; first plot with explicit NA handling and Month as a factor in calendar order;
+  grammar of graphics (paraphrased, cited: wickham2010, wickham2016, tidy-data — bib entries added, citeproc warning
+  gone); tidy data with the three-dose dataset; aesthetics (**mapping vs setting**, inheritance, compact named-colour
+  chart with automatic text colour, colour-blind palette, shapes, line types, size/alpha); geometries (point with
+  `penguins`, line with `group`, beavers with correct hhmm → hours, boxplot with the correct definition, jitter,
+  overlays, smoothers with method/formula, histogram + `after_stat()`, density, violin, `geom_bar()` vs `geom_col()`,
+  bar positions); faceting (`facet_wrap(~)`, `facet_grid()`, free scales); **finishing**: `labs()`, axis and log scales,
+  limits vs `coord_cartesian()`, colour scales (manual/brewer/viridis/gradient), themes + legend position; **patchwork**;
+  key points + function reference table.
+- `data/geom_functions.txt` extended (17 geoms); local ggplot2 cheat sheet `figures/data-visualization.pdf`
+  (Posit, CC BY-SA, 2026-08), also listed in ch. 2. DESCRIPTION: patchwork (lockfile already had it).
+- Exercises: InsectSprays typo; `after_stat(density)`; Diauxic and Virginia start from given tidy data
+  (Virginia with base R `as.table()` + `sub()`, no dplyr); their pivoting tasks moved to the tidyr exercises
+  ("Diauxic growth (tidy)", "Virginia death rates (tidy)"), with solutions. Solutions: `geom_smooth(formula)`,
+  `facet_wrap(~)`, `geom_col()`, thick red line with `linewidth`.
+
+**Open points**
+- Ch. 12 repeats labels/scales/themes and uses gridExtra → trim/convert in step ch. 12 (also ch. 14/15 gridExtra).
+- `show_palette()` (scripts/utils.R) still uses `stringsAsFactors`/`print()`; harmless.

@@ -1,221 +1,183 @@
 # Basics of the `ggplot2` package {#ggplot2}
 
-```{r, include=FALSE}
+```{r ggplot2-setup, include = FALSE}
 ## Book-wide from here on: print 3 significant digits (chapters 02-04 use R's default)
 options(digits = 3)
-library(tidyr)
-library(DT)
 library(ggplot2)
+library(tidyr)
+library(patchwork)
 ```
 
-In this chapter, we'll explore the basics of the `ggplot2` package. This package is one of the most popular packages of R, and the de facto standard for creating publishable visualizations. A later chapter will present more details of it possibilities.
+::: info
+**In this chapter you will learn**
 
-Whole books have been written about ggplot2 (e.g. [ggplot2 - Elegant Statistics for Data Aanalysis](https://ggplot2-book.org/)); these will not be repeated here. Instead, I have selected the minimal amount of information and examples to get you going in your own visualization endeavours in biomedical research. For that reason, this chapter only deals with the base `ggplot()` function and its most important usage scenarios.  
-In my opinion, you are best prepared when first learning the ggplot "language" structure, not the complete listing of possibilities. You can check these out later on your own. If you are interested in what the package has to offer, type `help(package="ggplot2")` on the console.
+- how a ggplot is built from data, aesthetic mappings and geometries, combined with `+`;
+- why ggplot2 needs "tidy" data;
+- the difference between _mapping_ an aesthetic (inside `aes()`) and _setting_ it (outside `aes()`);
+- the most used geometries: points, lines, boxplots, jitter, smoothers, histograms, density and violin plots, bar charts;
+- how to split a plot into panels with `facet_wrap()` and `facet_grid()`;
+- how to finish a plot with labels, scales and a theme;
+- how to combine plots into one figure with `patchwork`.
+:::
 
-## Getting started
+ggplot2 is one of the most popular R packages, and the de facto standard for publication-quality graphics.
+Whole books have been written about it, such as _ggplot2: Elegant Graphics for Data Analysis_ [@wickham2016],
+which is also [available online](https://ggplot2-book.org/). This chapter teaches you the "language" of ggplot2 and
+its most used parts, enough to make good plots of biological data. Chapter \@ref(ggplot2-adv) adds more advanced topics.
+
+## Getting started {#ggplot-start}
 
 ### Keep the goal in mind {-}
 
-You should always remember the purpose with which you create a plot:
+There are two reasons to make a plot:
 
-1. **_Communicate results in a visual way_**. The _audience_ consists of other professionals: fellow scientists, students, project managers, CEO's. The _scope_ is in reports, publications, presentations etc. Your plots should be immaculately annotated - have a title and/or caption, axis labels with physical quantities (e.g. Temperature) and measurement units (e.g. Celsius), and a legend (if relevant).
-2. **_Create a representation of data for visual inspection_**. The _audience_ is yourself. This is especially important in Exploratory Data Analysis (EDA). You visualize your data in order to discover patterns, trends, outliers and to generate new questions and hypotheses. The biggest challenge is to select the correct, most appropriate visualization that keeps you moving on your research track.  
+1. **_Communicate results_**. The audience consists of other people: fellow scientists, students, managers.
+   The plot ends up in a report, publication or presentation, so it must be immaculately annotated: a title or caption,
+   axis labels with the quantity (e.g. Temperature) and its unit (e.g. °C), and a legend when needed.
+2. **_Explore data_**. The audience is yourself. In Exploratory Data Analysis (chapter \@ref(eda-1)) you make many quick
+   plots to discover patterns, trends and outliers, and to generate new questions. Here the challenge is to choose the
+   visualization that answers your question.
 
-Besides this, you should of course choose a relevant visualization for your data. For instance, generating a boxplot representing only a few data points is a poor choice, as will a scatterplot for millions of data points almost always be.
-
-To help your imagination and see what is possible you should really browse through [The R Graph Gallery](https://www.r-graph-gallery.com/). It has code for all the charts in the gallery.
+In both cases, choose a plot type that suits the data: a boxplot of only five data points or a scatter plot of a
+million points is almost always a poor choice.
+For inspiration, browse [The R Graph Gallery](https://r-graph-gallery.com/), which shows the code for every chart.
 
 ### A first plot {-}
 
-Install the packages `ggplot2` first, if not already installed. 
+ggplot2 is part of the tidyverse, so it is already installed if you installed the tidyverse (section \@ref(installing)).
+Load it at the start of your document:
 
-```{r install-ggplot2, eval=F}
-install.packages("ggplot2")
-```
-
-After installing, you'll need to load the packages.
-
-```{r load-libs, warning=FALSE, eval=FALSE}
+```{r load-ggplot2, eval = FALSE}
 library(ggplot2)
 ```
 
+Let's create a first plot from the `airquality` dataset (daily air quality measurements in New York, May to September 1973):
 
-Let's dive right in and create a first plot, and walk through the different parts of this code.
-
-```{r first-plot, fig.asp=.75, out.width='80%', fig.align='center', fig.cap="A scatter plot visualizing Ozone as a function of Temperature"}
-ggplot(data = airquality, mapping = aes(x = Temp, y = Ozone)) + 
+```{r first-plot, warning = TRUE, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = "Ozone as a function of temperature."}
+ggplot(data = airquality, mapping = aes(x = Temp, y = Ozone)) +
   geom_point()
 ```
 
-There are two **_chained function calls_**: `ggplot()` and `geom_point()`. They are chained using the `+` operator. The first function, `ggplot()`, creates the base layer of the plot. It receives the data and defines how it maps to the two axes. By itself, `ggplot()`, will not display anything of your data. It creates an empty plot where the axes are defined and have the correct scale:
+There are two function calls, chained with the `+` operator.
+`ggplot()` creates the base of the plot: it receives the data, and with `aes()` it defines how the columns are
+**_mapped_** to the axes. By itself, it draws an empty plot, with axes of the right scale:
 
-```{r empty-plot, fig.asp=.75, out.width='80%', fig.align='center', fig.cap="An empty plot pane"}
+```{r empty-plot, fig.asp = 0.6, out.width = '60%', fig.align = 'center', fig.cap = "An empty plot."}
 ggplot(data = airquality, mapping = aes(x = Temp, y = Ozone))
 ```
 
-The next function, `geom_point()`, builds on the base layer it receives via the `+` operator and adds a new layer to the plot, a data representation using points.
+`geom_point()` adds a **_layer_** to the plot that represents the data as points.
 
-The `geom_point()` function encounters rows with missing data and issues a warning (`Warning: Removed 37 rows...`) but proceeds anyway. There are two ways to prevent this annoying warning message. The first is to put a `warning=FALSE` statement in the RMarkdown chunk header. This is usually **not** a good idea because you should be explicit about problem handling when implementing a data analysis workflow because it hinders the reproducibility of your work. Therefore, removing the missing values explicitly is a better solution:
+`geom_point()` warned that it removed 37 rows with missing values. You could hide the warning with the chunk option
+`warning = FALSE`, but it is better to deal with the missing values explicitly. Here we remove the incomplete rows with
+`na.omit()`, and turn the month numbers into month names (as a factor, with the levels in calendar order):
 
 ```{r recode-airquality}
 airqual <- na.omit(airquality)
-#convert to use month labels instead of numbers
-airqual$Month <- as.factor(month.abb[airqual$Month])
+airqual$Month <- factor(month.abb[airqual$Month], levels = month.abb[5:9])
 ```
-
-
-```{r plot-warnings-prevented, eval=FALSE}
-ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone)) +
-  geom_point()
-```
-
-To obtain a similar plot as created above with "base" R, you would have done something like this:
-
-```{r first-plot-baseR, fig.asp=0.75, out.width='80%', fig.align='center', fig.cap='The same visualization with base R'}
-with(airqual, plot(x = Temp, y = Ozone))
-```
-
-You can immediately see why ggplot2 has become so popular. When creating more complex plots it becomes more obvious still, as shown below.
 
 ### Adding a dimension using color {-}
 
-This plot shows the power of ggplot2: building complex visualizations with minimal code.
+Mapping a third variable to the color of the points takes one extra argument:
 
-```{r first-plot-w-color1, fig.asp=.75, out.width='80%', fig.align='center', warning=FALSE, fig.cap='Ozone as function of Temp with plot symbols colored by Month'}
-
+```{r first-plot-w-color1, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Ozone as a function of temperature, colored by month.'}
 ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone, color = Month)) +
-  geom_point() 
+  geom_point()
 ```
 
+### Inspecting and tuning the figure {-}
 
-### Inspecting and tuning the figure  {-}
+What can you tell about the data and its measurements from this plot?
 
-What can you tell about the data and its measurements when looking at this plot? 
+(a) The temperature is probably in degrees Fahrenheit, but the plot doesn't say so. The unit of ozone is missing too;
+    the documentation (`?airquality`) says it is parts per billion (ppb).
+(b) The temperature is lowest in May, and highest in July and August.
+(c) Ozone levels increase with temperature, but not in a linear way.
+(d) The temperature is measured in whole degrees only, which shows as vertical "stripes" of points.
 
-Looking at the above plot, you should notice that  
+The plot below fixes these issues. You will learn the details in this chapter; for now, the message is:
+**_be meticulous in constructing your plot_**.
 
-(a) the temperature measurement is probably in degrees Fahrenheit. This should be apparent from the plot. The measurement unit for Ozone is missing. You should look both up; the `datasets` package doc says it is in Parts Per Billion (ppb).  
-(b) temperature is lowest in the fifth month -probably May but once again you should make certain- and highest in months 8 and 9.
-(c) ozone levels seem positively correlated with temperature (or Month), but not in an obvious linear way
-(d) a detail: temperature is measured in whole degrees only. This will give plotting artifacts: discrete vertical lines of data points.  
-
-The plot below fixes and addresses the above issues to create a publication-ready figure. We'll get to the details of this code as we proceed in this chapter. For now the message is **_be meticulous in constructing your plot_**.
-
-```{r first-plot-w-color2, fig.asp=.75, out.width='80%', fig.align='center', warning=FALSE, fig.cap='Ozone level dependency on Temperature. Grey area: Loess smoother with 95% confidence interval. Source: R dataset \"Daily air quality measurements in New York, May to September 1973.\"'}
-
-ggplot(data = airqual, 
-       mapping = aes(x = Temp, y = Ozone)) +
-  geom_point(mapping = aes(color = Month)) + 
-  geom_smooth(method = "loess", formula = y ~ x) + #the default formula, but prevents a printed message
-  xlab(expression("Temperature " (degree~F))) +
-  ylab("Ozone (ppb)") 
+```{r first-plot-w-color2, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Ozone level as a function of temperature. Grey area: loess smoother with 95% confidence interval. Source: R dataset "Daily air quality measurements in New York, May to September 1973".'}
+ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone)) +
+  geom_point(mapping = aes(color = Month)) +
+  geom_smooth(method = "loess", formula = y ~ x) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)")
 ```
 
-## Overview of ggplot
+## The grammar of graphics {#grammar-of-graphics}
 
-### ggplot2 and the theory of graphics
+ggplot2 is based on "the grammar of graphics": a statistical graphic is a **_mapping_** from data to the
+**_aesthetic_** attributes (position, color, shape, size) of **_geometric_** objects (points, lines, bars).
+The plot may also contain statistical transformations of the data, is drawn in a coordinate system, and can be split
+into panels ("facets") that each show a subset of the data [@wickham2010].
+Because a plot is built from these independent parts, you can go from the plot in your head to code step by step.
 
-#### Philosophy of ggplot2 {-}
+### The layered plot architecture {#ggplot-layers}
 
-The author of ggplot2, Hadley Wickham, had a very clear goal in mind when he embarked on the development of this package:
+A ggplot is built from these building blocks:
 
-_"The emphasis in ggplot2 is reducing the amount of thinking time by making it easier to go from the plot in your brain to the plot on the page." (Wickham, 2012)_
-
-The way this is achieved is through "**_The grammar of graphics_**"
-
-#### The grammar of graphics {-}
-
-The grammar of graphics tells us that a statistical graphic is a mapping from data to geometric objects (points, lines, bars) with aesthetic attributes (color, shape, size).
-
-The plot may also contain statistical transformations of the data and is drawn on a specific coordinate system. Faceting -grid layout- can be used to generate the same plot for different subsets of the dataset.
-(Wickham, 2010)
-
-
-### Building plots with ggplot2
-
-#### The layered plot architecture {-}
-
-A graph in ggplot2 is built using a few "layers", or building blocks. 
-
-```{r ggplot2-building-blocks-1, fig.asp=.75, out.width='80%', fig.align='center', echo=FALSE}
-blocks <- read.table("data/ggplot2_elements.txt",
-                     sep=";",
-                     header = T,
-                     as.is = 1:2)
-#datatable(blocks[1:3, ], caption = 'The three core ggplot2 layers')
-knitr::kable(blocks[1:3,],
-            caption = 'The three core ggplot2 layers')
+```{r ggplot2-building-blocks-1, echo = FALSE}
+blocks <- read.table("data/ggplot2_elements.txt", sep = ";", header = TRUE)
+names(blocks) <- c("Element", "Description")
+knitr::kable(blocks, caption = "The building blocks of a ggplot.")
 ```
 
-First, there is the **_data_** layer - the input data that you want to visualize:
+First, there is the **_data_** that you want to visualize:
 
 ![The data layer](figures/data_layer_50p.png)
 
-Next, using the `aes()` function, the data is **_mapped_** to a coordinate system. This encompasses not only the xy-coordinates but also possible extra plot dimensions such as color and shape.
-
+Next, with `aes()`, the data is **_mapped_** to aesthetics: the x and y position, and possibly color, shape, size and more.
 
 ![The data and aesthetic layers](figures/data_aes_layers_50p.png)
 
-As a third step, the data is **_visually represented_** in some way, using a **_geometry_** (dealt with by one of the many `geom_....()` functions). Examples of geometries are **_point_** for scatterplots, **_boxplot_**, **_line_** etc.
+Then the data is **_represented_** by a **_geometry_**, with one of the `geom_xxx()` functions: points for a scatter
+plot, boxes for a boxplot, lines, bars, etc.
 
 ![The data, aesthetic and geometry layers](figures/data_aes_geom_layers_50p.png)
 
-At a minimum, these three layers are used in every plot you create. 
-
-Besides these fundamental aspects there are other elements you may wish to add or modify: axis labels, legend, titles, etc. These constitute additional, optional layers:
+These three are needed in every plot. The other layers are optional: facets, statistics, coordinates,
+scales (including the axis labels) and the theme.
 
 ![All layers](figures/all_layers_50p.png)
 
-Except for Statistics and Coordinates, each of these layers will be discussed in detail in subsequent paragraphs.
+### Tidy data {#ggplot-tidy-data}
 
-#### "Tidy" the data {-}
+ggplot2 expects its data in a **_tidy_** format. A dataset is tidy when [@tidy-data]
 
-This is a very important aspect of plotting using ggplot2: getting the data in a way that ggplot2 can deal with it. Sometimes it may be a bit challenging to get the data in such a format: some form of data mangling is often required. How to get your data like this is the topic of a next chapter, but here you'll already see a little preview.
+1. each variable has its own column;
+2. each observation has its own row;
+3. each value has its own cell.
 
-The ggplot2 function expects its data to come in a **_tidy_** format. A dataset is considered **_tidy_** when it is formed according to these rules:
+Getting your data in this shape is the topic of chapter \@ref(tidyr), but here is a preview.
+The file `data/dose_response.txt` (chapter \@ref(data-io)) holds the response of patients to three doses of a drug:
 
-1. Each variable has its own column.
-2. Each observation has its own row.
-3. Each value has its own cell.
-
-Want to know more about tidy data? Read the paper by Hadley Wickham: [@tidy-data].
-
-Here is an example dataset that requires some mangling, or **_tidying_**, to adhere to these rules.
-
-```{r read-dose-response, echo=FALSE}
-dose_response <- read.table("data/dose_response.txt",
-                            header = TRUE,
-                            sep = ";",
-                            colClasses = c("character", "factor", "integer", "integer", "integer", "integer"))
-dose_response
+```{r read-dose-response}
+dose_response <- read.table("data/dose_response.txt", header = TRUE, sep = ";",
+                            colClasses = c("character", "factor", "integer",
+                                           "integer", "integer", "integer"))
+head(dose_response)
 ```
 
-This dataset is not tidy because there is an independent variable -the dose- that should have its own column; its value is now buried inside two column headers (`dose10mg` and `dose10mg`). Also, there is actually a single variable -the response- that is now split into two columns. Thus, a row now contains two observations. 
+This dataset is not tidy. The dose is a variable, but its values (10, 50 and 100 mg) are hidden in the three column
+names `dose10mg`, `dose50mg` and `dose100mg`. And the response, a single variable, is spread over those three columns.
+So each row holds three observations.
 
-Suppose you want to plot the response as a function of the dose. That is not quite possible right now in ggplot2. This is because you want to do something like
+To plot the response per dose, you want to map the dose to x and the response to y, but there is no dose column
+and no response column to map:
 
-```{r does-not-work1, eval=FALSE}
-ggplot(data=dose_response,
-       mapping = aes(x = "<I want to get the dose levels here>",
-                     y = "<I want to get the response here>")) +
-    geom_boxplot()
+```{r does-not-work1, eval = FALSE}
+ggplot(data = dose_response,
+       mapping = aes(x = "<the dose levels here>", y = "<the response here>")) +
+  geom_boxplot()
 ```
 
-The problem is you cannot **_specify the mapping in a straightforward manner_**.
-Note that in base R you would probably do this:
-
-```{r plot-with-untidy-data, fig.asp=.75, out.width='50%', fig.align='center', fig.cap='Selecting untidy data'}
-boxplot(dose_response$dose10mg, dose_response$dose50mg, dose_response$dose100mg)
-```
-
-So, we need to tidy this dataframe since the `dose_10_response` and `dose_100_response` columns actually describe the same variable (measurement) but with different _conditions_. 
-Luckily, there is a very nice package that makes this quite easy: `tidyr`.
-
-#### Tidying data using `tidyr::pivot_longer()` {-}
+The function `pivot_longer()` from the `tidyr` package turns the three dose columns into two columns, `dose` and
+`response`:
 
 ```{r tidy-it1}
-## tidy
+library(tidyr)
 dose_response_tidy <- pivot_longer(data = dose_response,
                                    cols = c("dose10mg", "dose50mg", "dose100mg"),
                                    names_pattern = "dose(\\d+)mg",
@@ -223,442 +185,547 @@ dose_response_tidy <- pivot_longer(data = dose_response,
                                    values_to = "response")
 ## keep the doses in their natural order (as text, "100" would sort before "50")
 dose_response_tidy$dose <- factor(dose_response_tidy$dose, levels = c("10", "50", "100"))
-
-## interactive table in HTML, plain table in epub (helper from scripts/utils.R)
-show_table(dose_response_tidy, 
-           options = list(pageLength = 15,
-                          dom = 'tpli'))
+head(dose_response_tidy)
 ```
 
-The data is tidy now, and ready for use within ggplot2.
+The data is tidy now: one row per patient per dose. Creating the plot is a breeze:
 
-We'll explore the `pivot_longer()` function in detail in a next chapter when discussing the `tidyr` package. 
-
-Now, creating the plot in ggplot2 is a breeze
-
-```{r plot-tidy-basic, fig.asp=.75, out.width='80%', fig.align='center'}
-dr_plot <- ggplot(dose_response_tidy, aes(x = dose, y = response))
-dr_plot + 
-    geom_boxplot()
+```{r plot-tidy-basic, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+ggplot(data = dose_response_tidy, mapping = aes(x = dose, y = response)) +
+  geom_boxplot()
 ```
 
-Would you proceed with this hypothetical drug?
+Would you proceed with this hypothetical drug? (Section \@ref(geom-jitter) shows a surprise.)
 
-### Inheritance of aesthetics
+## Aesthetics {#aesthetics}
 
-In the code that creates the figure above you see two calls to the `aes()` function: one in `ggplot()` and one in `geom_point()`. Look at the same code, but with the aesthetics combined into the main ggplot call.  
+The **_aesthetics_** are the visual properties that represent your data. Roughly, each aesthetic is a "dimension" of
+your plot. In the airquality example there were three: x for temperature, y for ozone, and color for the month.
+Besides x, y and color, you can use `fill` (the color of areas), `shape`, `size`, `alpha` (transparency),
+`linetype` and `linewidth`, and facets (section \@ref(faceting)).
 
-```{r first-plot-w-color3, fig.asp=.75, out.width='80%', fig.align='center', warning=FALSE, fig.cap='Ozone level dependency on Temperature. Grey area: Loess smoother with 95% confidence interval. Source: R dataset \"Daily air quality measurements in New York, May to September 1973.\"'}
-
-ggplot(data = airqual, 
-       mapping = aes(x = Temp, y = Ozone, color = Month)) +
-  geom_point() + 
-  geom_smooth(method = "loess", formula = y ~ x) + #the default formula, but prevents a printed message
-  xlab(expression("Temperature " (degree~F))) +
-  ylab("Ozone (ppb)") 
-```
-
-The difference is cause by inheritance of aesthetics!  
-
-Like the main `ggplot()` function, every `geom_` function accepts its own `mapping = aes(...)`. The mapping is _inherited_ from the ggplot() function so any `aes(...)` mapping defined in the main `ggplot()` call applies to all subsequent layers. However, you can specify your own "local" aesthetic mapping within a `geom_xxxx()`. Aesthetics defined within a `geom_` function are scoped to that function call only. 
-
-In the plot below you see another example of how this works (it is not a nice plot any more).
-
-```{r inheritance, fig.asp=.75, out.width='80%', fig.align='center', warning=F}
-ggplot(data = airqual, mapping = aes(x = Solar.R, y = Ozone)) +
-    geom_smooth(aes(linetype = Month), method = "lm", formula = y ~ x) +
-    geom_point(aes(color = Month), alpha = 0.7) 
-```
-
-:::attention
-Any aesthetics defined outside the `aes()` function calls are _static_ properties and will be dealt with in a literal manner.
+::: attention
+Don't clutter your plot with too many aesthetics: two or three dimensions are usually the maximum a reader can take in.
 :::
 
+### Mapping versus setting {#mapping-setting}
 
-Note that you can "override" global (`ggplot()`) aesthetics in `geom_xxx()` but this can give unexpected behavior, as seen in the paragraph on Color.
+There is an important difference between _mapping_ and _setting_ an aesthetic:
 
-## Aesthetics 
+- **mapping**: inside `aes()`, the aesthetic depends on a variable (a column): `aes(color = Month)`.
+  ggplot chooses the colors and adds a legend.
+- **setting**: outside `aes()`, the aesthetic is a fixed value for all points: `geom_point(color = "darkblue")`.
 
-After you obtain a tidy dataset and pass it to ggplot you must decide what the aesthetics are: the way the data are represented in your plot. Very roughly speaking, you could correlate the aesthetics to the **_dimensions_** of the data you want to visualize. For instance, given this chapters' first example of the airquality dataset, the aesthetics were defined in three "dimensions":  
-- dimension "X" for temperature, 
-- dimension "Y" for Ozone 
-- dimension "color" for the month. 
+When you mix them up, you get strange results. Here `"darkblue"` is treated as a variable with a single value,
+so the points get the first default color, and a useless legend appears:
 
-Although color is used most often to represent an extra dimension in the data, other aesthetics you may consider are shape, size, line width, line type and facetting (making a grid of plots).
-
-### Colors {-}
-
-Colors can be defined in a variety of ways in ggpplot (and R in general):
-
-- color name
-- existing color palette
-- custom color palette
-
-Below is a panel displaying all named colors you can use in R
-
-```{r color-names, fig.asp=3, echo=FALSE, out.width='100%'}
-d <- data.frame(c = colors(), 
-                y = seq(0, length(colors())-1)%%66, 
-                x = seq(0, length(colors())-1)%/%66)
-ggplot() +
-scale_x_continuous(name="", breaks=NULL, expand=c(0, 0)) +
-scale_y_continuous(name="", breaks=NULL, expand=c(0, 0)) +
-scale_fill_identity() +
-geom_rect(data=d, mapping=aes(xmin=x, xmax=x+1, ymin=y, ymax=y+1), fill="white") +
-geom_rect(data=d, mapping=aes(xmin=x+0.05, xmax=x+0.95, ymin=y+0.5, ymax=y+1, fill=c)) +
-geom_text(data=d, mapping=aes(x=x+0.5, y=y+0.5, label=c, size = 5), 
-          colour="black", hjust=0.5, vjust=1, size=3)
+```{r color-scope-1, fig.asp = 0.6, out.width = '60%', fig.align = 'center'}
+ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone)) +
+  geom_point(aes(color = "darkblue"))
 ```
 
-
-When you provide a literal (character) for the color aesthetic it will simply be that color. If you want to map a property (e.g. "Month") to a range of colors, you should use a color palette. Since ggplot has build-in color palettes, you can simply use `color=<my-third-dimension-variable>`. This variable mapping to color can be either a factor (discrete scale) or numeric (continuous scale). 
-The ggplot function will map the variable the default color palette.
-
-Be aware that there is a big difference in where you specify an aesthetic. When it should be mapped onto a variable (the values within a column) you should put it within the `aes()` call. When you want to specify a literal -static- aesthetic (e.g. color) you place it outside the `aes()` call. When you misplace the mapping you get strange behavior:
-
-```{r color-scope-1, fig.asp=.75, out.width='60%', fig.align='center'}
-ggplot(iris, aes(Sepal.Length, Sepal.Width)) + 
-    geom_point(aes(color = 'Green'))
-```
-
-This will not work either (not evaluated because it gives an error):
+And this gives an error, because outside `aes()` there is no variable `Month`:
 
 ```{r color-scope-2, eval = FALSE}
-ggplot(iris, aes(Sepal.Length, Sepal.Width)) + 
-    geom_point(color = Species)
+ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone)) +
+  geom_point(color = Month)
 ```
 
-And when you specify it twice the most 'specific' will take precedence (but the legend label is incorrect here):
+### Inheritance of aesthetics {#aes-inheritance}
 
-```{r color-scope-3, fig.asp=.75, out.width='60%', fig.align='center'}
-ggplot(data = airqual, 
-       mapping = aes(x = Ozone, y = Solar.R, color = Month)) +
-    geom_point(mapping = aes(color = Day))
+Every `geom_xxx()` function accepts its own `mapping = aes(...)`. Mappings defined in `ggplot()` are **inherited** by
+all layers; mappings defined in a geom apply to that layer only.
+
+Compare this plot with the last airquality plot of section \@ref(ggplot-start). There, `color = Month` was mapped in
+`geom_point()` only, so `geom_smooth()` drew one smoother through all points. Here it is mapped in `ggplot()`, so it also
+applies to `geom_smooth()`, which now draws a smoother for each month:
+
+```{r first-plot-w-color3, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone, color = Month)) +
+  geom_point() +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)")
 ```
 
-Have a look at the paragraph "Inheritance of aesthetics" for more detail.
-Here are some ways to work with color palettes
+Map aesthetics in `ggplot()` when they apply to all layers, and in a geom when they apply to that layer only.
 
-#### The default palette {-}
+### Colors {#colors}
 
-```{r color-palette-default, fig.asp=.75, out.width='80%', fig.align='center'}
-#store it in variable "sp" for re-use in subsequenct chunks
-sp <- ggplot(iris, aes(Sepal.Length, Sepal.Width)) + 
-    geom_point(aes(color = Species))
-sp
-```
+When you map a variable to `color` (or `fill`), ggplot uses a default palette: distinct colors for a factor or text
+(a discrete scale), a gradient for numbers (a continuous scale). Section \@ref(color-scales) shows how to choose other
+palettes.
 
+When you _set_ a color, you can use a name or a hexadecimal code. R knows 657 color names (`colors()` lists them).
+Here is a selection:
 
-#### Manual palettes {-}
-
-You can specify your own colors using `scale_color_manual()` for scatter plots or `scale_fill_manual()` for boxplots and bar plots.
-
-```{r color-palette-manual, fig.asp=.75, out.width='80%', fig.align='center'}
-sp + scale_color_manual(values = c("#00AFBB", "#E7B800", "#FC4E07"))
-```
-
-Here the palette is defined using the **_hexadecimal_** notation: Each color can be specified as a mix of Red, Green, and Blue values in a range from 0 to 255. In Hexadecimal notation these are the position 1 and 2 (Red), 3 and 4 (Green) and 5 and 6 (Blue) after the hash sign (#). `00` equals zero and `FF` equals 255 (16*16). This is quite a universal encoding: a gazillion websites style their pages using this notation.
-
-Here is a nice set of colors:
-
-```{r custom-palette1, fig.asp=0.3, out.width='80%', fig.align='center'}
-custom_col <- c("#FFDB6D", "#C4961A", "#F4EDCA", 
-                "#D16103", "#C3D7A4", "#52854C", "#4E84C4", "#293352")
-show_palette(custom_col, cols=length(custom_col))
-```
-
-Here is a colorblind-friendly palette:
-
-```{r custom-palette2, fig.asp=0.3, out.width='80%', fig.align='center'}
-# The palette with grey:
-cbp1 <- c("#999999", "#E69F00", "#56B4E9", "#009E73",
-          "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
-
-show_palette(cbp1, cols=length(cbp1))
-```
-
-When you pass a palette that is longer than the number of levels in your factor, R will only use as many as required:
-
-```{r color-palette-manual2, fig.asp=.75, out.width='80%', fig.align='center'}
-sp + scale_color_manual(values = cbp1)
-```
-
-
-### Shapes {-}
-
-These are the shapes available in ggplot2 (and base R as well).
-
-```{r shapes-overview, fig.asp=.75, out.width='80%', fig.align='center'}
-shapes <- data.frame(
-  shape = c(0:19, 22, 21, 24, 23, 20),
-  x = 0:24 %/% 5,
-  y = -(0:24 %% 5)
-)
-ggplot(shapes, aes(x, y)) + 
-  geom_point(aes(shape = shape), size = 5, fill = "red") +
-  geom_text(aes(label = shape), hjust = 0, nudge_x = 0.15) +
-  scale_shape_identity() +
-  #expand_limits(x = 4.1) +
+```{r color-names, echo = FALSE, fig.asp = 0.55, out.width = '100%'}
+some_colors <- c("black", "grey30", "grey50", "grey70", "grey90", "white",
+                 "darkred", "red", "firebrick", "tomato", "salmon", "pink",
+                 "darkorange", "orange", "gold", "yellow", "khaki", "beige",
+                 "darkgreen", "forestgreen", "seagreen", "limegreen", "olivedrab", "palegreen",
+                 "darkblue", "navy", "royalblue", "steelblue", "dodgerblue", "skyblue",
+                 "cyan4", "turquoise", "aquamarine", "lightblue", "lightcyan", "azure",
+                 "purple", "darkviolet", "orchid", "plum", "lavender", "magenta",
+                 "saddlebrown", "sienna", "chocolate", "peru", "tan", "wheat")
+## white text on dark colors: brightness from the red, green and blue values
+brightness <- colSums(col2rgb(some_colors) * c(0.299, 0.587, 0.114))
+color_chart <- data.frame(color = some_colors,
+                          x = rep(1:6, times = 8),
+                          y = rep(8:1, each = 6))
+ggplot(color_chart, aes(x = x, y = y)) +
+  geom_tile(aes(fill = color), color = "white", linewidth = 1) +
+  geom_text(aes(label = color), size = 3.2,
+            color = ifelse(brightness < 128, "white", "black")) +
+  scale_fill_identity() +
   theme_void()
 ```
 
+A **_hexadecimal_** color code like `"#E69F00"` gives the amounts of red, green and blue, each as two hexadecimal
+digits from `00` (0) to `FF` (255): `"#FF0000"` is pure red, `"#000000"` black and `"#FFFFFF"` white.
+This notation is used everywhere, from websites to drawing programs.
 
-Warning: do not clutter your plot with too many dimensions/aesthetics!
+Here is a palette that is friendly for color-blind readers (about 1 in 12 men has some form of color blindness):
 
-### Lines {-}
+```{r custom-palette2, fig.asp = 0.3, out.width = '80%', fig.align = 'center'}
+cbp1 <- c("#999999", "#E69F00", "#56B4E9", "#009E73",
+          "#F0E442", "#0072B2", "#D55E00", "#CC79A7")
+show_palette(cbp1, cols = length(cbp1))
+```
 
-Geoms that draw lines have a "linetype" parameter.
+### Shapes {#shapes}
 
-Legal values are the strings "blank", "solid", "dashed", "dotted", "dotdash", "longdash", and "twodash". Alternatively, the numbers 0 to 6 can be used (0 for "blank", 1 for "solid", ...).
+These are the plot symbols (`shape =`) available in ggplot2 (and base R). Shapes 21 to 25 have both a border
+(`color`) and a fill (`fill`):
 
-You can set line type to a constant value. For this you use the linetype geom parameter. For instance, `geom_line(data=d, mapping=aes(x=x, y=y), linetype=3)` sets the line type of all lines in that layer to 3, which corresponds to a dotted line), but you can also use it dynamically.
+```{r shapes-overview, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+shapes <- data.frame(shape = 0:24,
+                     x = 0:24 %/% 5,
+                     y = -(0:24 %% 5))
+ggplot(shapes, aes(x = x, y = y)) +
+  geom_point(aes(shape = shape), size = 5, fill = "red") +
+  geom_text(aes(label = shape), hjust = 0, nudge_x = 0.2) +
+  scale_shape_identity() +
+  theme_void()
+```
 
-Here is an example where the female and male deaths in the UK for 72 successive months are plotted. The `linetype = sex` aesthetic could as well have been defined within the global `ggplot` call. It may be a bit more logical to specify it where it applies to the geom.
+### Line types {#linetypes}
 
-```{r linecolor-dim, fig.asp=.75, out.width='80%', fig.align='center'}
-deaths <- data.frame(
-    month = rep(1:72, times = 2), 
-    sex = rep(factor(c("m", "f")), each = 72),
-    deaths = c(mdeaths, fdeaths)
-)
+Lines have a `linetype`: `"solid"`, `"dashed"`, `"dotted"`, `"dotdash"`, `"longdash"` or `"twodash"`
+(or the numbers 1 to 6), and a width (`linewidth`). Like color, they can be set or mapped.
+Here the monthly deaths from lung diseases in the UK (1974–1979) are plotted for men and women, with the sex mapped to
+the line type:
 
+```{r linecolor-dim, fig.asp = 0.5, out.width = '80%', fig.align = 'center'}
+deaths <- data.frame(month = rep(1:72, times = 2),
+                     sex = rep(c("male", "female"), each = 72),
+                     deaths = c(mdeaths, fdeaths))
 ggplot(data = deaths, mapping = aes(x = month, y = deaths)) +
-    geom_line(aes(linetype = sex))
-```
-When you want to add lines of same type, color and width, you can use the `group=` argument in `geom_line()`. In the next example, all the chickens on the same diet get the same colour:
-
-```{r geom-line-group-example, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = ChickWeight,
-       mapping = aes(x = Time, y = weight, color = Diet)) +
-    geom_line(aes(group=Chick)) +
-    theme_classic()
+  geom_line(aes(linetype = sex), linewidth = 0.7) +
+  labs(x = "Month (from January 1974)", y = "Deaths from lung diseases")
 ```
 
+### Size and transparency {#size-alpha}
 
+The size of the plot symbol can represent an extra numeric variable. Here it is the solar radiation;
+`alpha = 0.5` makes the points half transparent, so overlapping points remain visible:
 
-
-### Size {-}
-
-The size of the plotting symbol can also be used as an extra dimension in your visualization. Here is an example showing the solar radiation of the airquality data as third dimension.
-
-```{r sizes-demo, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = airqual, 
-       mapping = aes(x = Wind, y = Ozone, size = Solar.R)) +
-    geom_point(color = "red", alpha = 0.5) +
-    labs(size = "Solar radiation (Lang)") 
+```{r sizes-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ggplot(data = airqual, mapping = aes(x = Wind, y = Ozone, size = Solar.R)) +
+  geom_point(color = "darkred", alpha = 0.5) +
+  labs(x = "Wind (mph)", y = "Ozone (ppb)", size = "Solar radiation (Langley)")
 ```
 
+## Geometries {#geometries}
 
-## Geometries
+The geometries are the shapes that represent the data. There are many; type `geom_` in the console to see the list.
+This section shows the ones used most in the life sciences.
 
-### What are geometries {-}
+### Scatter plots: `geom_point()` {#geom-point}
 
-Geometries are the ways data can be visually represented. Boxplot, scatterplot and histogram are a few examples. There are **_many_** geoms available in ggplot2; type `geom_` in the console and you will get a listing. Even more are available outside the ggplot2 package. Here we'll only explore the most used geoms in science. 
+The scatter plot shows the relation between two numeric variables; you have seen several already.
+Here is one with the `penguins` dataset (size measurements of three penguin species in Antarctica; part of R since
+version 4.5):
 
-### Boxplot {-}
-
-Boxplot is one of the most-used data visualizations. It displays the 5-number summary containing from bottom to top: minimum, first quartile, median (= second quartile), third quartile, maximum. Outliers, usually defined as more than `1.5 * IQR` from the median, are displayed as separate points. Some color was added in the example below.
-
-```{r plot_geom_boxplot, fig.width=6, fig.height=3.5}
-dr_plot <- ggplot(dose_response_tidy, aes(x = dose, y = response))
-dr_plot + geom_boxplot(fill='#E69F00')
+```{r geom-point-penguins, warning = FALSE, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ggplot(data = penguins, mapping = aes(x = flipper_len, y = body_mass, color = species)) +
+  geom_point(alpha = 0.7) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)", color = "Species")
 ```
 
-### Jitter {-}
+(`warning = FALSE` hides the warning about the two penguins without measurements.)
 
-Jitter is a good alternative to boxplot when you have small sample sizes, or discrete measurements with many exact copies, resulting in much overlap. Use the width and height attributes to adjust the jittering.
+### Line plots: `geom_line()` {#geom-line}
 
-```{r plot_geom_jitter, fig.width=6, fig.height=3.5}
+When the points have a logical order, usually in time, connect them with a line.
+`geom_line()` connects the points in the order of the x values. When the data contains several series, tell ggplot which
+points belong together with `group =` (or by mapping a variable to color or linetype, as in the `deaths` plot above).
+In `ChickWeight`, each chick has its own growth curve, and the chicks are colored by diet:
+
+```{r geom-line-group-example, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ggplot(data = ChickWeight, mapping = aes(x = Time, y = weight, color = Diet)) +
+  geom_line(aes(group = Chick)) +
+  labs(x = "Time (days)", y = "Weight (g)")
+```
+
+To show both the measurements and the line, add both geoms. In this example, the body temperature of two beavers was
+measured every 10 minutes; the color of the points shows whether the beaver was active outside its lodge.
+The `time` column is written as hhmm (840 is 08:40), so first we calculate the hours since the start of the first day:
+
+```{r overlay-points-lines-beavers, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+beaver1$beaver <- "1"
+beaver2$beaver <- "2"
+beaver1$hours <- (beaver1$day - min(beaver1$day)) * 24 + beaver1$time %/% 100 + beaver1$time %% 100 / 60
+beaver2$hours <- (beaver2$day - min(beaver2$day)) * 24 + beaver2$time %/% 100 + beaver2$time %% 100 / 60
+beavers <- rbind(beaver1, beaver2)
+beavers$activity <- factor(beavers$activ, levels = c(0, 1), labels = c("inactive", "active"))
+
+ggplot(data = beavers, mapping = aes(x = hours, y = temp)) +
+  geom_line(aes(linetype = beaver)) +
+  geom_point(aes(color = activity), size = 1) +
+  labs(x = "Time (hours since midnight of day 1)", y = "Body temperature (°C)")
+```
+
+### Boxplots: `geom_boxplot()` {#geom-boxplot}
+
+The boxplot summarizes the distribution of a numeric variable, often split over groups.
+
+- The box runs from the first quartile (Q1, 25%) to the third quartile (Q3, 75%); its length is the
+  **_interquartile range_** (IQR). The line in the box is the median.
+- The whiskers reach to the most extreme values that lie within 1.5 × IQR from the box.
+- Values further away are drawn as separate points: potential **_outliers_**.
+
+```{r plot-geom-boxplot, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+dr_plot <- ggplot(data = dose_response_tidy, mapping = aes(x = dose, y = response))
+dr_plot + geom_boxplot(fill = "#E69F00")
+```
+
+`dr_plot` stores the base of the plot in a variable, so we can add different layers to it below.
+
+### Jitter: `geom_jitter()` {#geom-jitter}
+
+A boxplot hides the individual values. With small samples, show the values themselves. With many identical values,
+points would hide each other, so `geom_jitter()` moves each point a little, randomly. Use `width =` and `height =` to
+control the amount; here only horizontally, because the response values must stay exact:
+
+```{r plot-geom-jitter, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
 dr_plot + geom_jitter(width = 0.1, height = 0)
 ```
 
-Note that vertical jitter was set to zero because the y-axis values are already in a continuous scale. You should use vertical jittering only when these have discreet values that otherwise overlap too much.  
+Now color the points by sex. Suddenly, a dramatic effect of the dose becomes visible, which was hidden when the two
+sexes were combined:
 
-Below, a split over the sexes is added. Suddenly, a dramatic dosage effect becomes apparent that was smoothed out when the two sexes were combined. 
-
-```{r plot_tidy_color, fig.width=7, fig.height=4}
-dr_plot + geom_jitter(width = 0.1, height = 0, aes(colour = sex))
+```{r plot-tidy-color, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+dr_plot + geom_jitter(aes(color = sex), width = 0.1, height = 0)
 ```
 
-Alternatively, use a grid of plots to emphasize the contrast further.
- 
-```{r plot_tidy_facet, fig.width=7, fig.height=4}
-dr_plot + 
-    geom_jitter(width = 0.1, height = 0, aes(colour = sex)) + 
-    facet_wrap( . ~ sex)
+### Layers on top of each other {#overlays}
+
+Layers are drawn in the order you add them. Here a boxplot with the data points on top (left), and the same layers
+in reverse order (right): the boxes now hide the points. The two plots are combined with patchwork
+(section \@ref(patchwork)).
+
+```{r plot-overlays, fig.asp = 0.45, out.width = '100%'}
+p1 <- dr_plot +
+  geom_boxplot(fill = "#E69F00") +
+  geom_jitter(width = 0.1, height = 0, alpha = 0.5)
+p2 <- dr_plot +
+  geom_jitter(width = 0.1, height = 0, alpha = 0.5) +
+  geom_boxplot(fill = "#E69F00")
+p1 + p2
 ```
 
-### Plot overlays: boxplot + jitter {-}
+When you plot the points on top of a boxplot, add `outlier.shape = NA` to `geom_boxplot()`; otherwise the outliers are
+drawn twice.
 
-This example shows how you can overlay plots on top of each other as much as you like. The order in which you define the layers is the order in which they are stacked on top of each other in the graph. You could use this as a feature:
+### Smoothers: `geom_smooth()` {#geom-smooth}
 
-```{r plot-overlays, fig.asp=.75, out.width='80%', fig.align='center'}
-library(gridExtra) 
-dr_plot <- ggplot(dose_response_tidy, aes(x = dose, y = response))
-p1 <- dr_plot + 
-    geom_boxplot(fill='#E69F00') +
-    geom_jitter(width = 0.1, height = 0, size = 2, alpha = 0.4)
-p2 <- dr_plot + 
-    geom_jitter(width = 0.1, height = 0, size = 2, alpha = 0.6) +
-    geom_boxplot(fill='#E69F00') 
-grid.arrange(p1, p2, nrow = 1) #create a panel of plots
-```
-The `gridExtra` package is discussed in a more complex setting below, in section "Advanced plotting aspects".
+`geom_smooth()` adds a trend line with a confidence band (`se = FALSE` leaves the band out). With `method = "lm"` it is
+a straight regression line; with `method = "loess"` a flexible curve. Always give `method` and `formula`; otherwise
+ggplot prints a message about its choice.
 
-### Plot overlays: smooth + ribbon {-}
-
-Here is another pair of examples of overlays of different geoms. In the first, the original datapoints are included. 
-
-
-```{r plot-overlays-2}
-ggplot(mpg, aes(displ, hwy)) +
-    geom_point(alpha = 0.4) +
-    geom_smooth(se = FALSE, color = "darkgreen", method = "loess", formula = "y ~ x") +
-    geom_ribbon(aes(ymin = 0,
-                    ymax = predict(loess(hwy ~ displ))),
-                alpha = 0.3, fill = 'green')
+```{r plot-smoothers, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+p_lm <- ggplot(penguins, aes(x = flipper_len, y = body_mass)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)", title = "method = \"lm\"")
+p_loess <- ggplot(airqual, aes(x = Temp, y = Ozone)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "loess", formula = y ~ x, color = "darkgreen") +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", title = "method = \"loess\"")
+p_lm + p_loess
 ```
 
-Note that the `method = "loess", formula = "y ~ x"` arguments to `geom_smooth()` are the defaults. However, if omitted they trigger a message (`\`geom_smooth()\` using method = 'loess' and formula 'y ~ x'`) that I do not like in my output.
-In this second example, the data points are omitted altogether, making the plot focus solely on global trend.
+### Distributions: histogram, density and violin {#geom-distributions}
 
-```{r plot-overlays-3}
-ggplot(mpg, aes(displ, hwy)) +
-    geom_smooth(se = FALSE, color = "darkgreen") +
-    geom_ribbon(aes(ymin = 10,
-                    ymax = predict(loess(hwy ~ displ))),
-                alpha = 0.3, fill = 'green') +
-    ylim(10, max(mpg$hwy))
+A **_histogram_** shows the distribution of a numeric variable by counting the values in bins.
+Always try a few bin sizes, with `binwidth =` (the width of a bin) or `bins =` (the number of bins): the shape can change
+a lot. Here are the waiting times between eruptions of the Old Faithful geyser:
+
+```{r histogram1, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+ggplot(data = faithful, mapping = aes(x = waiting)) +
+  geom_histogram(binwidth = 3, fill = "steelblue", color = "white") +
+  labs(x = "Waiting time to next eruption (min)", y = "Count")
 ```
 
+The histogram layer calculates new variables: the count per bin (`count`), and the `density` (the proportion per unit on
+the x axis, so that the area of all bars is 1). By default the count is shown on the y axis. To use another one, map it
+with `after_stat()`:
 
-### Scatterplot: Points {-}
-
-The `geom_point()` function is used to create the good old scatterplot of which we have seen several examples already.
-
-
-### Line plots {-}
-
-When points can be logically connected it may be a good idea to use a line to visualize trends, as we have seen in the `deaths` plot in section Aesthetics.
-
-If you want both lines and points you need to overlay them. In this example I take it a bit further bu adding the dimension 'activity' to the points geom only. This is a typical case for geom_line since the measurements of the two beavers were taken sequentially, for that particular beaver.
-
-```{r overlay-points-lines-beavers, fig.asp=.75, out.width='80%', fig.align='center'}
-b1_start <- beaver1[1, "time"] / 60
-b2_start <- beaver1[2, "time"] / 60
-
-suppressMessages(library(dplyr))
-#uses dplyr (later this course)
-beaverA <- beaver1 %>% mutate(time_h = seq(from = b1_start, 
-                                           to = b1_start + (nrow(beaver1)*10)/60, 
-                                           length.out = nrow(beaver1)))
-beaverB <- beaver2 %>% mutate(time_h = seq(from = b2_start, 
-                                           to = b2_start + (nrow(beaver2)*10)/60, 
-                                           length.out = nrow(beaver2)))
-beavers_all <- bind_rows(beaverA, beaverB) %>%
-    mutate(beaver = c(rep("1", nrow(beaverA)), rep("2", nrow(beaverB))),
-           activity = factor(activ, levels = c(0, 1), labels = c("inactive", "active")))
-
-ggplot(data = beavers_all, aes(x = time_h, y = temp)) +
-    geom_line(aes(linetype = beaver)) +
-    geom_point(aes(color = activity)) +
-    xlab("time (h)") +
-    ylab(expression('Temperature ('*~degree*C*')'))
+```{r histogram2, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+ggplot(data = faithful, mapping = aes(x = waiting)) +
+  geom_histogram(aes(y = after_stat(count / sum(count) * 100)), binwidth = 3) +
+  labs(x = "Waiting time to next eruption (min)", y = "Percentage of eruptions")
 ```
 
+A **_density plot_** is a smoothed histogram. With `fill` mapped and some transparency, you can compare groups;
+combined with a histogram on the density scale, it shows both:
 
-
-
-### Histograms {-}
-
-A histogram is a means to visualize the distribution of a dataset, as are boxplot (`geom_boxplot()`), violin plot (`geom_violin()`) and density plot (`geom_freqpoly()`).
-
-Here we look at the eruption intervals of the "faithful" geyser. A `binwidth` argument is used to adjust the number of bins. Alternative use the `bins` argument.
-
-```{r histogram1, fig.asp=.75, out.width='60%', fig.align='center'}
-ggplot(data=faithful, mapping = aes(x = waiting)) + 
-    geom_histogram(binwidth = 3)
+```{r density-plot, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+p_dens <- ggplot(penguins, aes(x = flipper_len, fill = species)) +
+  geom_density(alpha = 0.5) +
+  labs(x = "Flipper length (mm)")
+p_hist_dens <- ggplot(faithful, aes(x = waiting)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 3, fill = "grey80") +
+  geom_density(color = "darkblue", linewidth = 1) +
+  labs(x = "Waiting time (min)")
+p_dens + p_hist_dens
 ```
 
-There are some statistics available to adjust what is shown on the y axis. The default that is used by `geom_histogram` is `stat(count)`, so if you don't specify anything this will be used. But if you want it scaled to a maximum of 1, use `stat(count / max(count))`. The `stat()` function is a flag to ggplot2 that you want to use calculated aesthetics produced by the statistic.You can use any transformation of the statistic, e.g. `y = stat(log2(count))`.
+A **_violin plot_** is a mirrored density plot, shown per group like a boxplot.
+It shows the shape of each distribution, for instance whether it has two peaks:
 
-```{r histogram2, fig.asp=.75, out.width='60%', fig.align='center'}
-ggplot(data=faithful, mapping = aes(x = waiting)) + 
-    geom_histogram(binwidth = 3, aes(y = stat(count / max(count)))) + 
-    ylab(label = "normalized proportion")
+```{r violinplot, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+ggplot(data = airqual, mapping = aes(x = Month, y = Temp, fill = Month)) +
+  geom_violin() +
+  labs(y = "Temperature (°F)") +
+  theme(legend.position = "none")
 ```
 
-Alternatively, if you want percentages, you can use `y = stat(count / sum(count) * 100)`.
+### Bar charts: `geom_bar()` and `geom_col()` {#geom-bar}
 
-```{r histogram3, fig.asp=.75, out.width='60%', fig.align='center'}
-ggplot(data=faithful, mapping = aes(x = waiting)) + 
-    geom_histogram(binwidth = 3, mapping = aes(y = stat(count / sum(count) * 100))) + 
-    ylab(label = "%")
+There are two bar chart geoms:
+
+- `geom_bar()` **counts** the rows per category: you only map `x`;
+- `geom_col()` uses **values** from your data as bar heights: you map `x` and `y`.
+
+```{r barplot1, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+p_bar <- ggplot(penguins, aes(x = island)) +
+  geom_bar(fill = "darkgreen") +
+  labs(x = "Island", y = "Number of penguins", title = "geom_bar()")
+
+gut_bacteria <- data.frame(genus = c("Bacteroides", "Prevotella", "Faecalibacterium",
+                                     "Bifidobacterium", "Akkermansia"),
+                           abundance = c(32.1, 14.5, 9.8, 6.2, 3.4)) # example values, %
+p_col <- ggplot(gut_bacteria, aes(x = genus, y = abundance)) +
+  geom_col(fill = "steelblue") +
+  labs(x = "Genus", y = "Relative abundance (%)", title = "geom_col()")
+p_bar + p_col
 ```
 
-### Violin plot {-}
+When you map a second variable to `fill`, the bars are stacked. The `position =` argument changes that:
+`"dodge"` puts the bars side by side, and `"fill"` stacks them to 100%, to compare proportions:
 
-A violin plot is a compact display of a continuous distribution. It is a blend of geom_boxplot() and geom_density(): a violin plot is a mirrored density plot displayed in the same way as a boxplot. It is not seen as often as should be. An example best explains.
-
-```{r violinplot, fig.asp=.75, out.width='70%', fig.align='center'}
-ggplot(data=airqual, mapping = aes(x = Month, y = Temp, fill = Month)) +
-    geom_violin() + theme(legend.position = "none")
+```{r barplot-positions, fig.asp = 0.45, out.width = '100%'}
+p_stack <- ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar() + labs(title = "stack (default)")
+p_dodge <- ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar(position = "dodge") + labs(title = "dodge")
+p_fill <- ggplot(penguins, aes(x = island, fill = species)) +
+  geom_bar(position = "fill") + labs(title = "fill", y = "proportion")
+p_stack + p_dodge + p_fill +
+  plot_layout(guides = "collect") &
+  theme(legend.position = "bottom")
 ```
 
-### Barplot {-}
+### Overview of geometries {#geom-overview}
 
-The bar plot is similar to a histogram in appearance, but quite different in intent. Where a histogram visualizes the density of a continuous variable, a bar plot tries to visualize the counts (or weights) of distinct groups.
-
-If you don't provide a `weight` aesthetic, geom_bar will count all occurrences of the different values in the provided x-axis variable. Here is an example.
-
-```{r barplot1, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = esoph,
-       mapping = aes(x = alcgp)) +
-    geom_bar(fill = "darkgreen") +
-    theme_classic()
+```{r ggplot2-geoms-table, echo = FALSE}
+geoms <- read.table("data/geom_functions.txt", sep = ";", header = TRUE)
+names(geoms) <- c("Function", "Description")
+knitr::kable(geoms, caption = "Frequently used geoms.")
 ```
 
-You can provide a `weight` argument In that case the counts will be replaced by the literal value found in that variable.
-Here is a small example where the ten subjects of the `sleep` dataset have been charted (the x axis), and the `extra` column provided the height of the bar, split over the two groups. I used the `position` argument to get side-by-side bars instead of stacked on top of each other.
+All geoms are listed on the [ggplot2 reference page](https://ggplot2.tidyverse.org/reference/), and in the
+[ggplot2 cheat sheet](figures/data-visualization.pdf) (local copy).
 
-```{r barplot2, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = sleep, mapping = aes(ID)) +
-    geom_bar(aes(weight = extra, fill = group), 
-             position = position_dodge(width=0.7),
-             alpha = 0.6, color = "black") +
-    scale_fill_manual(values = c("darkblue", "red")) +
-    labs(x = "student ID", y = "increase in sleep (h)", fill = "Drug") + 
-    theme_classic()
-```
-The `position = ` argument could have been `"dodge"` for simple side-by-side plotting of the bars.
+## Faceting {#faceting}
 
+**_Faceting_** splits a plot into panels with the same axes, each showing a subset of the data.
+It is a powerful alternative to colors when groups overlap.
 
-### Overview of the main geoms {-}
+`facet_wrap(~ variable)` makes one panel per value of the variable, wrapped over rows; set the layout with `nrow =` or
+`ncol =`:
 
-There are many geoms and even more outside the ggplot2 package.
-Here is a small overview of some of them.
-
-```{r ggplot2-building-blocks-2, echo=FALSE}
-geoms <- read.table("data/geom_functions.txt",
-                     sep = ";",
-                     header = T,
-                     as.is = 1:2)
-knitr::kable(geoms, caption = 'Some more geoms')
+```{r plot-tidy-facet, fig.asp = 0.45, out.width = '100%'}
+dr_plot +
+  geom_jitter(aes(color = sex), width = 0.1, height = 0) +
+  facet_wrap(~ sex)
 ```
 
-If you want to know them all, simply type `?geom_` and select the one that looks like the thing you want, or go to the tidyverse [ggplot2 reference page](https://ggplot2.tidyverse.org/reference/).
+`facet_grid(rows ~ cols)` makes a grid with one variable in the rows and another in the columns:
 
-
-
-## Faceting
-
-Faceting is the process of splitting into multiple plots with exactly the same coordinate system where each plot show a subset of the data. It can be applied to any geom. The figure above could be improved slightly with this technique. 
-
-```{r facetting, fig.asp=.75, out.width='80%', fig.align='center', warning=F}
-ggplot(data = airqual, mapping = aes(x = Solar.R, y = Ozone)) +
-    geom_smooth(aes(linetype = Month), method = "lm", formula = y ~ x) +
-    geom_point(aes(color = Month), alpha = 0.7) + 
-    facet_wrap(. ~ Month)
+```{r facet-grid, warning = FALSE, fig.asp = 0.6, out.width = '90%', fig.align = 'center'}
+ggplot(data = na.omit(penguins), mapping = aes(x = flipper_len, y = body_mass)) +
+  geom_point(alpha = 0.5) +
+  facet_grid(sex ~ species) +
+  labs(x = "Flipper length (mm)", y = "Body mass (g)")
 ```
 
+By default, all panels have the same axis ranges, which makes them easy to compare. With `scales = "free"`
+(or `"free_x"`, `"free_y"`), each panel gets its own range.
 
+## Finishing a plot {#finishing-plots}
+
+### Labels {#labels}
+
+A plot for others needs good labels. `labs()` sets them all: the title, subtitle and caption, the axis labels, and the
+legend titles (named after the aesthetic: `color =`, `fill =`, `size =`, ...).
+Write the quantity _and_ its unit in axis labels. Symbols like °, µ and ² can be typed directly.
+
+```{r labels-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone, color = Month)) +
+  geom_point() +
+  labs(title = "Ozone increases with temperature",
+       subtitle = "New York, May to September 1973",
+       x = "Temperature (°F)",
+       y = "Ozone (ppb)",
+       color = "Month",
+       caption = "Source: R dataset airquality")
+```
+
+For subscripts and superscripts, use `expression()`, e.g. `y = expression(CO[2]~"(ppm)")` or
+`x = expression(Area~(mm^2))`.
+
+### Scales {#scales-basic}
+
+A **_scale_** controls how data values are translated into an aesthetic: into positions on an axis, or into colors.
+Scale functions are named `scale_<aesthetic>_<type>()`.
+
+#### Axes {-}
+
+`scale_x_continuous()` and `scale_y_continuous()` set the axis `limits`, `breaks` (tick positions) and `labels`.
+For data that spans several orders of magnitude, use a **log scale**. Here the brain and body weights of mammals
+(dataset `msleep` from ggplot2):
+
+```{r scales-log, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+p_lin <- ggplot(msleep, aes(x = bodywt, y = brainwt)) +
+  geom_point() +
+  labs(x = "Body weight (kg)", y = "Brain weight (kg)", title = "Linear axes")
+p_log <- p_lin +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(title = "Log axes")
+p_lin + p_log
+```
+
+::: attention
+**Zooming in: limits remove data**
+Setting limits with `scale_y_continuous(limits = c(0, 100))` or `ylim(0, 100)` _removes_ all values outside the limits
+before anything is calculated; smoothers and boxplots then change. To zoom in without removing data, use
+`coord_cartesian(ylim = c(0, 100))`.
+:::
+
+#### Color scales {#color-scales}
+
+For a discrete variable (factor or text):
+
+- `scale_color_manual(values = c(...))` with your own colors, e.g. the color-blind friendly palette of section \@ref(colors);
+- `scale_color_brewer(palette = "Dark2")` with one of the [ColorBrewer](https://colorbrewer2.org) palettes;
+- `scale_color_viridis_d()`, color-blind friendly and readable in grey print.
+
+For a numeric variable: `scale_color_gradient(low = , high = )`, `scale_color_gradient2(low = , mid = , high = )` for
+values around a midpoint (e.g. 0), and `scale_color_viridis_c()`.
+For fills, use the same functions with `fill` instead of `color`.
+
+```{r color-scales, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+penguin_plot <- ggplot(penguins, aes(x = bill_len, y = bill_dep, color = species)) +
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)")
+p_manual <- penguin_plot + scale_color_manual(values = c("#E69F00", "#56B4E9", "#009E73"))
+p_viridis <- penguin_plot + scale_color_viridis_d()
+p_manual + p_viridis + plot_layout(guides = "collect")
+```
+
+### Themes {#themes-basic}
+
+The **_theme_** sets the look of everything that is not data: background, grid lines, fonts, the position of the legend.
+ggplot2 has several complete themes; `base_size =` sets the font size of all text:
+
+```{r themes-demo, warning = FALSE, fig.asp = 0.75, out.width = '100%'}
+(penguin_plot + theme_grey() + labs(title = "theme_grey() (default)") +
+   penguin_plot + theme_bw() + labs(title = "theme_bw()")) /
+  (penguin_plot + theme_minimal() + labs(title = "theme_minimal()") +
+     penguin_plot + theme_classic() + labs(title = "theme_classic()")) &
+  theme(legend.position = "none") # legends left out to save space
+```
+
+Individual elements are changed with `theme()`. The most used one is the legend position:
+
+```{r theme-legend, warning = FALSE, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+penguin_plot +
+  theme_bw(base_size = 14) +
+  theme(legend.position = "bottom")
+```
+
+`theme(legend.position = "none")` removes the legend. To use one theme for all plots of a document, put
+`theme_set(theme_bw())` in the setup chunk. Chapter \@ref(ggplot2-adv) shows how to change any element of a theme.
+
+## Combining plots with patchwork {#patchwork}
+
+The `patchwork` package combines plots into one figure. Store each plot in a variable, then combine them with
+operators:
+
+- `p1 + p2` or `p1 | p2`: side by side;
+- `p1 / p2`: on top of each other;
+- parentheses for more complex layouts: `(p1 | p2) / p3`.
+
+`plot_layout(guides = "collect")` merges identical legends (add `& theme(legend.position = "bottom")` to put the
+merged legend below the plots; `&` applies a theme to all plots), and `plot_annotation(tag_levels = "A")` labels the panels
+A, B, C, as in a publication:
+
+```{r patchwork-demo, warning = FALSE, fig.asp = 0.8, out.width = '100%'}
+library(patchwork)
+(p_bar | p_dens) / p_lm +
+  plot_annotation(tag_levels = "A")
+```
+
+To save a plot or a combined figure to a file, use `ggsave()` (section \@ref(save-plots)).
+
+## Key points {#ggplot2-key-points}
+
+::: definitions
+- A ggplot = `ggplot(data, aes(...))` + one or more `geom_xxx()` layers + optional facets, scales, labels and theme,
+  combined with `+`.
+- ggplot2 needs **tidy data**: one variable per column, one observation per row (`tidyr::pivot_longer()`).
+- **Map** an aesthetic to a variable inside `aes()`; **set** a fixed value outside `aes()`. Mappings in `ggplot()` are
+  inherited by all layers.
+- Geoms: `geom_point()`, `geom_line()` (with `group =`), `geom_boxplot()`, `geom_jitter()`, `geom_smooth(method, formula)`,
+  `geom_histogram(binwidth)`, `geom_density()`, `geom_violin()`, `geom_bar()` (counts), `geom_col()` (values).
+- Boxplot: box = Q1 to Q3 with the median; whiskers to the most extreme values within 1.5 × IQR; beyond that: outliers.
+- `facet_wrap(~ var)` and `facet_grid(rows ~ cols)` split a plot into panels.
+- Always use `labs()` for axis labels with units, and legend titles. Use `coord_cartesian()` to zoom without dropping data.
+- Choose colors with `scale_color_manual()`, `_brewer()` or `_viridis_d()`; choose a theme like `theme_bw()`.
+- Combine plots with patchwork: `p1 + p2`, `p1 / p2`; save with `ggsave()`.
+:::
+
+### Function reference {#ggplot2-reference}
+
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `ggplot()`, `aes()` | data and mappings | `ggplot(df, aes(x = dose, y = response, color = sex))` |
+| `geom_point()`, `geom_jitter()` | points | `geom_jitter(width = 0.1, height = 0)` |
+| `geom_line()` | lines | `geom_line(aes(group = id))` |
+| `geom_boxplot()`, `geom_violin()` | distributions per group | `geom_boxplot(outlier.shape = NA)` |
+| `geom_histogram()`, `geom_density()` | distributions | `geom_histogram(binwidth = 2)` |
+| `geom_bar()`, `geom_col()` | bar charts (counts / values) | `geom_bar(position = "dodge")` |
+| `geom_smooth()` | trend line | `geom_smooth(method = "lm", formula = y ~ x, se = FALSE)` |
+| `after_stat()` | use a calculated variable | `aes(y = after_stat(density))` |
+| `facet_wrap()`, `facet_grid()` | panels | `facet_wrap(~ species, nrow = 1)` |
+| `labs()` | titles and labels | `labs(x = "Dose (mg)", y = "Response", color = "Sex")` |
+| `scale_x_log10()`, `scale_y_continuous()` | axes | `scale_y_continuous(limits = c(0, NA))` |
+| `coord_cartesian()` | zoom without removing data | `coord_cartesian(ylim = c(0, 50))` |
+| `scale_color_manual()`, `_brewer()`, `_viridis_d()`, `_gradient()` | color scales | `scale_fill_brewer(palette = "Set2")` |
+| `theme_bw()`, `theme_minimal()`, `theme_classic()` | complete themes | `theme_bw(base_size = 14)` |
+| `theme()` | change theme elements | `theme(legend.position = "bottom")` |
+| `+`, `/`, `plot_layout()`, `plot_annotation()` (patchwork) | combine plots | `(p1 + p2) / p3` |
+| `ggsave()` | save to file | `ggsave("fig1.png", width = 15, height = 10, units = "cm")` |

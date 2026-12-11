@@ -662,7 +662,7 @@ As extra practice you could convert the values to the metric system first.
 
 ### Insect Sprays 
 
-The `datasets` package that is shipped with R has a dataset called `?`. Type `?InsectSprays` to get information on it. 
+The `datasets` package that is shipped with R has a dataset called `InsectSprays`. Type `?InsectSprays` to get information on it. 
 
 **A [&#10059;]**  
 
@@ -698,7 +698,7 @@ Add a linear regression line without error margins, as a thick red line.
 
 **B** [&#10059;&#10059;]  
 Create a histogram of the Assault variable and overlay it with a density plot in darkblue.  
-Use `aes(y=..density..)` in the histogram layer to get a density histogram instead of a count histogram.
+Use `aes(y = after_stat(density))` in the histogram layer to get a density histogram instead of a count histogram.
 
 
 ### Orchard Sprays
@@ -722,9 +722,20 @@ In 1941, Jacques Monod discovered the phenomenon of **_diauxic growth_** in bact
 
 Some of the data used to generate the figure in that original publication are in file `data/monod_diauxic_growth.csv` (see the Datasets appendix). 
 
-**A [&#10059;&#10059;]**  
+The file has one column per substrate combination. This code reads it and makes it tidy with `pivot_longer()`
+(see section \@ref(ggplot-tidy-data)), so that you have three columns: `Time`, `Substrate` and `OD`:
 
-Load the file and attach it to variable `diauxic`. Next, tidy this data into long format so you have three columns left: `Time`, `Substrate` and `OD`.
+```{r diauxic-prep}
+library(tidyr)
+diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
+diauxic <- pivot_longer(data = diauxic,
+                        cols = -Time,
+                        names_to = "Substrate",
+                        values_to = "OD")
+```
+
+**A [&#10059;]**  
+Look at the data before and after tidying (`head()`). What changed?
 
 **B [&#10059;]**  
 
@@ -732,7 +743,7 @@ Convert the newly created `Substrate` variable into a factor with nicer labels, 
 
 **C [&#10059;&#10059;]**  
 
-Create a line plot with all four growth curves within a single panel. use `stat_smooth()` and its `span =` parameter to have a line-and-point visualization.
+Create a line plot with all four growth curves within a single panel. Use `geom_smooth()` and its `span =` parameter to have a line-and-point visualization.
 
 **D [&#10059;&#10059;&#10059;]**  
 
@@ -741,24 +752,27 @@ Create a multi-panel plot like the one from the original publication.
 
 ### Virginia Death Rates
 
-The `datasets` package that is shipped with R has a dataset (a `matrix`) called `VADeaths`. Type `?VADeaths` to get information on it. First you should convert this matrix into a tibble (a kind of data frame) and the rownames into a real variable using the chunk below (study it so you understand what happens here):
+The `datasets` package that is shipped with R has a dataset (a `matrix`) called `VADeaths`. Type `?VADeaths` to get
+information on it. This code converts the matrix into a tidy data frame (`as.table()` and `as.data.frame()` turn the
+matrix into one row per cell; `sub()` splits "Rural Male" into its two words, see chapter \@ref(regex)):
 
-```{r VADeaths-prep, message = FALSE}
-library(dplyr)
-## %>% is used to pipe results from one operation to the other, just like '|' in Linux.
-virginia_death_rates <- as_tibble(VADeaths)
-virginia_death_rates <- virginia_death_rates %>% 
-    mutate("Age Group" = factor(rownames(virginia_death_rates), ordered = TRUE)) %>% 
-    select(`Age Group`, everything()) #reorder the columns
+```{r VADeaths-prep}
+virginia_death_rates <- as.data.frame(as.table(VADeaths))
+names(virginia_death_rates) <- c("age_group", "habitat_gender", "death_rate")
+virginia_death_rates$habitat <- sub(" .*", "", virginia_death_rates$habitat_gender) # first word
+virginia_death_rates$gender <- sub(".* ", "", virginia_death_rates$habitat_gender)  # last word
+head(virginia_death_rates)
 ```
 
-**A [&#10059;&#10059;&#10059;]**  
+**A [&#10059;&#10059;]**  
 
-Pivot this table to long (tidy) format. This should generate a dataframe with four columns: `Age Group`, `Habitat`, `Gender` and `DeathRate`.
+Create a bar chart with the age groups on the x-axis and the death rate on the y-axis, with side-by-side bars for
+the four combinations of habitat (rural/urban) and gender.
 
 **B [&#10059;&#10059;]**  
 
-Create a bar chart with the age groups on the x-axis and Rural/Urban and Male/Female using side-by-side bars. 
+Make a better version: use facets for one of the two variables (habitat or gender) and color for the other.
+Which comparison does each version make easiest?
 
 ### Global temperature  
 
@@ -1011,6 +1025,20 @@ Create a boxplot panel of the three types: female, male and total. Are there out
 
 
 
+
+### Diauxic growth (tidy)
+**Level: &#10059;&#10059;**  
+
+In the ggplot2 exercise "Diauxic growth", the file `data/monod_diauxic_growth.csv` was made tidy for you.
+Now do it yourself: read the file and tidy it into long format, with three columns: `Time`, `Substrate` and `OD`.
+
+### Virginia death rates (tidy)
+**Level: &#10059;&#10059;&#10059;**  
+
+Convert the `VADeaths` matrix into a tibble with the row names as a column `age_group`
+(hint: `tibble::as_tibble(VADeaths, rownames = "age_group")`).
+Then pivot it to long (tidy) format with `pivot_longer()`, so that you get four columns: `age_group`, `habitat`,
+`gender` and `death_rate`. Hint: look at the `names_sep =` argument.
 
 ## Old school data mangling
 

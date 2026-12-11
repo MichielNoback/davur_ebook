@@ -1,9 +1,18 @@
 function;description
-geom_abline();Add reference lines to a plot, either horizontal, vertical, or diagonal
-geom_bar();A bar plot makes the height of the bar proportional to the number of cases in each group
-geom_density();Computes and draws kernel density estimate, which is a smoothed version of the histogram
-geom_line();Connects the observations in order of the variable on the x axis
+geom_point();Points: scatter plots
+geom_jitter();Points with a small random displacement, to avoid overlap
+geom_line();Connects the observations in order of the x variable (use group = for several series)
 geom_path();Connects the observations in the order in which they appear in the data
-geom_qq();geom_qq and stat_qq produce quantile-quantile plots
-geom_smooth();Aids the eye in seeing patterns in the presence of overplotting
-geom_violin();A violin plot is a compact display of a continuous distribution. It is a blend of geom_boxplot() and geom_density()
+geom_smooth();A trend line (method = "lm" or "loess") with a confidence band
+geom_boxplot();Boxplot: median, quartiles, whiskers and outliers
+geom_violin();Violin plot: a mirrored density plot per group
+geom_histogram();Histogram: counts in bins of a numeric variable
+geom_density();Density plot: a smoothed histogram
+geom_bar();Bar chart of counts per category
+geom_col();Bar chart with the heights given by a variable
+geom_tile();Rectangles (heatmaps)
+geom_text(), geom_label();Text labels at x/y positions
+geom_hline(), geom_vline(), geom_abline();Reference lines: horizontal, vertical, or with intercept and slope
+geom_errorbar();Error bars (ymin and ymax)
+geom_area(), geom_ribbon();Filled areas under a line or between two lines
+geom_qq(), geom_qq_line();Quantile-quantile plot, to compare a distribution with the normal distribution

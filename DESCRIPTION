@@ -19,6 +19,7 @@ Imports:
     kableExtra,
     knitr,
     lubridate,
+    patchwork,
     plotly,
     tidyverse,
     RColorBrewer,

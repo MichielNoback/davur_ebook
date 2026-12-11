@@ -814,7 +814,7 @@ ggplot(data = trees,
 
 ### Insect Sprays 
 
-The `datasets` package that is shipped with R has a dataset called `?`. Type `?InsectSprays` to get information on it. 
+The `datasets` package that is shipped with R has a dataset called `InsectSprays`. Type `?InsectSprays` to get information on it. 
 
 **A [&#10059;]**  
 
@@ -875,20 +875,18 @@ ggplot(data = USArrests,
        mapping = aes(x = Assault,
                      y = Murder)) +
   geom_point(color = "darkgreen") +
-  geom_smooth(method = "lm", formula = y~x, se = FALSE, color = "darkred") +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "red", linewidth = 1.5) +
   labs(x = "Assault arrests (per 100,000)", y = "Murder arrests (per 100,000)")
 ```
 
 **B**  
 
 ```{r ggplot-usarrests-hist-dens-a}
-scale <- 1
 ggplot(data = USArrests,
        mapping = aes(x = Assault)) +
-  geom_histogram(aes(y=..density..), fill = "lightblue", color = "black", bins = 30) +
+  geom_histogram(aes(y = after_stat(density)), fill = "lightblue", color = "black", bins = 30) +
   geom_density(color = "darkblue") +
-  #scale_y_continuous(sec.axis = sec_axis(~ . * scale, name="Assault prob")) +
-  labs(x = "Assault arrests (per 100,000)")
+  labs(x = "Assault arrests (per 100,000)", y = "Density")
 ```
 
 
@@ -913,15 +911,16 @@ ggplot(data = OrchardSprays,
 
 ### Diauxic growth 
 
-**A [&#10059;&#10059;]**  
-
-```{r diauxic-growth-A}
+```{r diauxic-prep-a, include = FALSE}
+## the prep code of the exercise
 diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
-diauxic <- pivot_longer(data = diauxic,
-                        cols = -1,
-                        names_to = "Substrate",
-                        values_to = "OD")
+diauxic <- pivot_longer(data = diauxic, cols = -Time, names_to = "Substrate", values_to = "OD")
 ```
+
+**A [&#10059;]**  
+Before tidying, there is one column per substrate combination, with the OD values. After tidying, the substrate
+combination is a variable of its own (`Substrate`), and all OD values are in a single column; the data frame has four
+times as many rows.
 
 **B [&#10059;]**  
 
@@ -933,16 +932,14 @@ diauxic$Substrate <- factor(diauxic$Substrate,
 
 **C [&#10059;&#10059;]**  
 
-Create a line plot with all four growth curves within a single graph.
-
 ```{r diauxic-growth-C, fig.asp=0.7, out.width='80%', fig.align='center', warning = FALSE, fig.cap = "Monod's Diauxic shift experiment."}
 ggplot(data = diauxic,
        mapping = aes(x = Time, y = OD, color = Substrate)) +
     geom_point() +
-    stat_smooth(method = "loess", se = FALSE, span = 0.3) +
+    geom_smooth(method = "loess", formula = y ~ x, se = FALSE, span = 0.3) +
+    labs(x = "Time (h)") +
     theme_bw()
 ```
-
 
 **D [&#10059;&#10059;&#10059;]**  
 
@@ -950,41 +947,44 @@ ggplot(data = diauxic,
 ggplot(data = diauxic,
        mapping = aes(x = Time, y = OD)) +
     geom_point() +
-    stat_smooth(method = "loess", se = FALSE, span = 0.3) +
-    facet_wrap(. ~ Substrate, nrow = 2) +
+    geom_smooth(method = "loess", formula = y ~ x, se = FALSE, span = 0.3) +
+    facet_wrap(~ Substrate, nrow = 2) +
+    labs(x = "Time (h)") +
     theme_bw()
 ```
 
 
 ### Virginia Death Rates
 
-```{r VADeaths-prep-rep}
-library(dplyr)
-## %>% is used to pipe results from one operation to the other, just like '|' in Linux.
-virginia_death_rates <- as_tibble(VADeaths)
-virginia_death_rates <- virginia_death_rates %>% 
-    mutate("Age Group" = factor(rownames(virginia_death_rates), ordered = TRUE)) %>% 
-    select(`Age Group`, everything()) #reorder the columns
+```{r VADeaths-prep-rep, include = FALSE}
+## the prep code of the exercise
+virginia_death_rates <- as.data.frame(as.table(VADeaths))
+names(virginia_death_rates) <- c("age_group", "habitat_gender", "death_rate")
+virginia_death_rates$habitat <- sub(" .*", "", virginia_death_rates$habitat_gender)
+virginia_death_rates$gender <- sub(".* ", "", virginia_death_rates$habitat_gender)
 ```
 
-**A (&#10059;&#10059;&#10059;)**  
+**A (&#10059;&#10059;)**  
 
-Pivot this table to long (tidy) format. This should generate a dataframe with four columns: `Age Group`, `Habitat`, `Gender` and `DeathRate`.
-
-```{r VADeaths-A, results = 'hide'}
-virginia_death_rates <- virginia_death_rates %>% pivot_longer(cols = -1, 
-                 names_to = c("Habitat", "Gender"), 
-                 names_sep = " ", 
-                 values_to = "DeathRate")
+```{r VADeaths-A, fig.asp=0.6, out.width='80%', fig.align='center', fig.cap="Virginia death rates (per 1000) in 1940."}
+ggplot(data = virginia_death_rates,
+       mapping = aes(x = age_group, y = death_rate, fill = habitat_gender)) +
+    geom_col(position = "dodge") +
+    labs(x = "Age group (years)", y = "Death rate (per 1000)", fill = "Group")
 ```
 
 **B (&#10059;&#10059;)**  
 
-
-```{r VADeaths-B, fig.asp=0.7, out.width='70%', fig.align='center', fig.cap="Virginia Death rates"}
-ggplot(data = virginia_death_rates, aes(Gender)) +
-    geom_bar(aes(weight = DeathRate, fill = Habitat), position = "dodge")
+```{r VADeaths-B, fig.asp=0.5, out.width='90%', fig.align='center', fig.cap="Virginia death rates (per 1000) in 1940."}
+ggplot(data = virginia_death_rates,
+       mapping = aes(x = age_group, y = death_rate, fill = gender)) +
+    geom_col(position = "dodge") +
+    facet_wrap(~ habitat) +
+    labs(x = "Age group (years)", y = "Death rate (per 1000)", fill = "Gender")
 ```
+
+With color for gender and facets for habitat, men and women are compared directly (next to each other), and rural
+and urban less directly (in different panels). Swap the two to make the rural-urban comparison easiest.
 
 ### Global temperature
 
@@ -1418,6 +1418,29 @@ So this was February 1976. A quick Google search turned up a pdf document "CDC I
 As you may know, (lung) cancer patients are especially vulnerable for influenza infections.
 
 
+
+### Diauxic growth (tidy)
+
+```{r diauxic-tidy-a}
+diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
+diauxic <- pivot_longer(data = diauxic,
+                        cols = -Time,
+                        names_to = "Substrate",
+                        values_to = "OD")
+head(diauxic)
+```
+
+### Virginia death rates (tidy)
+
+```{r VADeaths-tidy-a}
+virginia_death_rates <- tibble::as_tibble(VADeaths, rownames = "age_group")
+virginia_death_rates <- pivot_longer(data = virginia_death_rates,
+                                     cols = -age_group,
+                                     names_to = c("habitat", "gender"),
+                                     names_sep = " ",
+                                     values_to = "death_rate")
+head(virginia_death_rates)
+```
 
 ## Old school data mangling
 
