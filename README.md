@@ -16,6 +16,7 @@ The book is written in R Markdown and built with [bookdown](https://bookdown.org
 | `19-exercises_base-solutions.Rmd` | Exercise solutions |
 | `90-appendix-datasets.Rmd` | Appendix: all datasets, with download links |
 | `91-appendix-quarto.Rmd` | Appendix: migrating from R Markdown to Quarto |
+| `92-appendix-base-graphics.Rmd` | Appendix: base R graphics, a short reference |
 | `data/` | Data read by the chapters and exercises; `data/lectures/` holds lecture-only datasets |
 | `data/datasets_catalog.csv` | Description of every data file; the Datasets appendix is built from it |
 | `data-raw/` | R scripts that download or generate the data files (fixed sources and seeds) |

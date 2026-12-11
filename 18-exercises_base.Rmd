@@ -124,7 +124,7 @@ generate these -exact- outputs using one of the listed functions:
 ```
 
 **F** [&#10059;]   
-Using the on the website provided [cheat sheet](https://michielnoback.github.io/bincourses/course_contents/davur/R_cheatsheet.pdf), find the String manipulation function that will convert this vector of author names
+Using the [base R cheat sheet](figures/R_cheatsheet.pdf), find the String manipulation function that will convert this vector of author names
 
 ```{r convert-names-q, eval = FALSE}
 names <- c("William Shakespeare", "Agatha Christie", "J. K. Rowling")
@@ -147,7 +147,7 @@ into this:
 
 **G** [&#10059;]  
 
-Using the on the website provided [cheat sheet](https://michielnoback.github.io/bincourses/course_contents/davur/R_cheatsheet.pdf), find the data selection function that will accept this vector of bird names and returns a vector with all duplicates removed.
+Using the [base R cheat sheet](figures/R_cheatsheet.pdf), find the data selection function that will accept this vector of bird names and returns a vector with all duplicates removed.
 
 ```{r find-correct-q, eval = FALSE}
 birds <- c("robin", "wagtail", "blackbird", "robin", "blackbird", "buzzard")
@@ -170,23 +170,24 @@ F. $\log_{10}{(x \times y)}$
 ### Vectors
 
 
-#### Circles  {-}
+#### Circles and spheres  {-}
 
-The circumference of a circle is $2\pi\cdot r$, its surface $4\pi \cdot r^2$ and its volume $4/3 \pi\cdot r^3$.
-Given this vector of circle radiuses,
+The circumference of a circle with radius $r$ is $2\pi r$ and its area is $\pi r^2$.
+A sphere with radius $r$ has a surface area of $4\pi r^2$ and a volume of $\frac{4}{3} \pi r^3$.
+Given this vector of radiuses,
 
 ```{r radiuses-defined, eval = FALSE}
 radiuses <- c(0, 1, 2, pi, 4)
 ```
 
 **A** [&#10059;]   
-Calculate their circumference.
+Calculate the circumference of circles with these radiuses.
 
 **B** [&#10059;]   
-Calculate their surface.
+Calculate the area of these circles.
 
 **C** [&#10059;]   
-Calculate their volume.
+Calculate the volume of spheres with these radiuses.
 
 
 #### Creating vectors {-}
@@ -213,6 +214,98 @@ Create the following vectors, _as efficiently as possible_. The functions `rep()
 
 **G** [&#10059;&#10059;]    
 `[1] "0.5A5.0" "0.4B4.0" "0.3C3.0" "0.2D2.0" "0.1E1.0"`
+
+
+#### Precedence puzzle {-}
+
+**[&#10059;&#10059;]**  
+Predict the result of `6 - 2:5 < 3` before you run it. Then explain the result, step by step, using the operator
+precedence table in section \@ref(operators).
+
+
+#### Selecting elements {-}
+
+These are the resting heart rates (in beats per minute) of ten participants of a study:
+
+```{r heart-rates-q, eval = FALSE}
+heart_rates <- c(72, 85, 64, 90, 101, 58, 77, 69, 95, 80)
+```
+
+**A** [&#10059;]  
+Select the third value, and the third to fifth values.
+
+**B** [&#10059;]  
+Select all values except the first and the last one.
+
+**C** [&#10059;]  
+Select the last three values, using `length()` instead of typing the positions; then do the same with `tail()`.
+
+**D** [&#10059;]  
+Select all heart rates above 80. How many are there? Answer the second question in two ways: with `length()` and with `sum()`.
+
+**E** [&#10059;&#10059;]  
+Which participants (positions) have a heart rate below 60 or above 100?
+
+**F** [&#10059;&#10059;]  
+What proportion of the participants has a heart rate from 60 up to and including 80?
+
+**G** [&#10059;&#10059;]  
+Participant 5 turns out to have been measured right after climbing the stairs. Replace this value with `NA`.
+What is the mean heart rate of the other participants?
+
+
+#### Missing values {-}
+
+These are the fasting blood glucose values (mmol/L) of seven patients; two values are missing:
+
+```{r glucose-q, eval = FALSE}
+glucose <- c(5.2, 6.1, NA, 4.8, 7.3, NA, 5.9)
+```
+
+**A** [&#10059;]  
+Why does `mean(glucose)` return `NA`? Calculate the mean of the available values.
+
+**B** [&#10059;]  
+How many values are missing? And at which positions?
+
+**C** [&#10059;&#10059;]  
+Select the glucose values above 5.5, without `NA` in the result.
+
+**D** [&#10059;&#10059;]  
+Create a new vector in which the missing values are replaced by the mean of the available values (this is called _imputation_).
+
+
+#### Is it in there? `%in%` {-}
+
+In an experiment, the expression of these genes was measured:
+
+```{r genes-q, eval = FALSE}
+measured_genes <- c("TP53", "BRCA1", "EGFR", "MYC", "KRAS", "PTEN")
+cancer_panel <- c("KRAS", "TP53", "ALK", "PTEN")
+```
+
+**A** [&#10059;]  
+Which of the measured genes are part of the cancer panel? Give the answer as a logical vector, and as gene names.
+
+**B** [&#10059;&#10059;]  
+Which genes of the panel were _not_ measured?
+
+**C** [&#10059;]  
+How many of the measured genes are in the panel?
+
+
+#### The pipe {-}
+
+**A** [&#10059;]  
+Rewrite this nested function call with the pipe `|>`: `round(log10(sum(heart_rates)), digits = 2)`
+(use `heart_rates` from the exercise "Selecting elements").
+
+**B** [&#10059;&#10059;]  
+The function `sort()` sorts a vector; with `decreasing = TRUE` from high to low.
+Use the pipe to get the three highest heart rates.
+
+**C** [&#10059;&#10059;]  
+Use the pipe to calculate the mean of the squares of the numbers 1 to 10.
 
 
 

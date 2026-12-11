@@ -1,0 +1,171 @@
+# Base R graphics {#base-graphics}
+
+::: info
+This appendix is a short reference of the plotting functions that come with R itself ("base graphics").
+In this course you make your plots with `ggplot2` (chapter \@ref(ggplot2)), but base plots are quick for a first look
+at your data, and you will meet them in help pages, older code and some chapters of this book.
+:::
+
+The main base plot functions:
+
+| Function | Plot type | Typical call |
+|----------|-----------|--------------|
+| `plot()` | scatter or line plot | `plot(x, y)`, `plot(y ~ x)` |
+| `barplot()` | bar chart | `barplot(table(groups))` |
+| `hist()` | histogram | `hist(x, breaks = 20)` |
+| `plot(density())` | density plot | `plot(density(x))` |
+| `boxplot()` | boxplot(s) | `boxplot(values ~ groups)` |
+| `points()`, `lines()` | add data to an existing plot | `points(x, y2, col = "red")` |
+| `abline()` | add a helper line | `abline(h = 0)`, `abline(lm(y ~ x))` |
+| `legend()` | add a legend | `legend("topleft", legend = c("a", "b"), col = ..., pch = ...)` |
+| `par(mfrow = c(1, 2))` | put several plots side by side | |
+
+Base plots are built step by step: the first call (e.g. `plot()`) creates the plot, and later calls (`points()`,
+`abline()`, `legend()`) draw on top of it.
+
+## Scatter and line plots: `plot()` {#base-plot}
+
+```{r base-plot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+time <- c(1, 2, 3, 4, 5, 6)
+response <- c(0.09, 0.30, 0.41, 0.48, 0.72, 1.12)
+plot(x = time, y = response)
+```
+
+Instead of `x =` and `y =` you can use the **_formula notation_** `plot(response ~ time)`,
+which reads as "response as a function of time". Many modelling functions, such as `lm()`, only use the formula notation.
+
+A plot should always have axis labels with the quantity and its unit, and a title or caption.
+The most used arguments of `plot()`:
+
+| Argument | Purpose | Example |
+|----------|---------|---------|
+| `xlab`, `ylab`, `main` | axis labels and title | `xlab = "Time (hours)"` |
+| `type` | points `"p"`, lines `"l"`, both `"b"`, overplotted `"o"` | `type = "b"` |
+| `pch` | plot symbol (0–25) | `pch = 19` |
+| `col` | color | `col = "blue"` |
+| `cex` | symbol size (1 is default) | `cex = 0.6` |
+| `lty`, `lwd` | line type and width | `lty = 2, lwd = 2` |
+| `xlim`, `ylim` | axis ranges | `xlim = c(0, 8)` |
+
+```{r base-plot-2, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+plot(x = time, y = response, type = "b", pch = 19, col = "blue", xlim = c(0, 8),
+     xlab = "Time (hours)", ylab = "Systemic response (a.u.)",
+     main = "Systemic response to agent X")
+```
+
+With many data points, use small symbols and a transparent color (`rgb()` with `alpha =`, or `adjustcolor()`):
+
+```{r base-plot-3, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+set.seed(1)
+x <- rnorm(1000, mean = 10, sd = 2)
+y <- x + rnorm(1000, mean = 0.5, sd = 0.5)
+plot(x, y, pch = 19, cex = 0.6, col = rgb(red = 0, green = 0, blue = 1, alpha = 0.2))
+```
+
+## More data, a legend and helper lines {#base-legend}
+
+Add a second data series with `points()` (or `lines()`), and explain the series with `legend()`.
+`abline()` draws helper lines: horizontal (`h =`), vertical (`v =`), with intercept and slope (`a =`, `b =`),
+or the regression line of a linear model fitted with `lm()`.
+
+```{r base-legend-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+response2 <- c(0.07, 0.10, 0.17, 0.28, 0.46, 0.61)
+plot(x = time, y = response, type = "b", pch = 19, col = "blue",
+     xlab = "Time (hours)", ylab = "Systemic response (a.u.)")
+points(x = time, y = response2, type = "b", pch = 19, col = "red")
+legend("topleft", legend = c("agent X", "agent Y"), col = c("blue", "red"), pch = 19)
+abline(h = 0.3, lty = 2, col = "darkgrey")              # a threshold
+abline(lm(response ~ time), lwd = 2, col = "darkgreen") # linear regression line
+```
+
+## Bar charts: `barplot()` {#base-barplot}
+
+`barplot()` takes a vector of bar heights, or a frequency table made with `table()`.
+(`plot()` on a factor also gives a bar chart of the level counts.)
+
+```{r base-barplot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+frequencies <- c(22, 54, 12, 29)
+barplot(frequencies, names.arg = c("one", "two", "three", "four"))
+```
+
+A two-way table gives a **stacked** bar chart; with `beside = TRUE` the bars are placed side by side:
+
+```{r base-barplot-2, fig.asp = 0.5, fig.width = 8}
+set.seed(1234)
+course <- rep(c("biology", "chemistry"), each = 10)
+passed <- sample(c("Passed", "Failed"), size = 20, replace = TRUE)
+tbl <- table(passed, course) # the first variable gives the bar segments
+tbl
+par(mfrow = c(1, 2)) # two plots side by side
+barplot(tbl, col = c("red", "darkblue"), legend.text = rownames(tbl))
+barplot(tbl, col = c("red", "darkblue"), beside = TRUE)
+```
+
+## Distributions: `hist()` and `density()` {#base-hist}
+
+A histogram shows the distribution of a numeric variable. Always try a few values for `breaks` (the number of bins):
+the picture can change a lot.
+
+```{r base-hist-1, fig.asp = 0.4, fig.width = 8}
+set.seed(42)
+male_weights <- rnorm(500, mean = 80, sd = 8)
+par(mfrow = c(1, 2))
+hist(male_weights, breaks = 5, col = "gold", main = "5 breaks", xlab = "Weight (kg)")
+hist(male_weights, breaks = 25, col = "gold", main = "25 breaks", xlab = "Weight (kg)")
+```
+
+A density plot is a smoothed version of the histogram; `polygon()` fills the area under the curve:
+
+```{r base-density-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+plot(density(male_weights), main = "Male weights", xlab = "Weight (kg)", lwd = 2)
+polygon(density(male_weights), col = "lightblue")
+```
+
+## Boxplots: `boxplot()` {#base-boxplot}
+
+A boxplot summarizes a numeric variable: the box spans the first to the third quartile with the median as a line;
+the whiskers reach to the most extreme values within 1.5 × the box length (the IQR) from the box;
+values beyond that are drawn as separate points (outliers).
+With the formula notation you get one box per group:
+
+```{r base-boxplot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+set.seed(7)
+sex <- rep(c("male", "female"), each = 100)
+weight <- c(rnorm(100, mean = 80, sd = 6), rnorm(100, mean = 70, sd = 8))
+boxplot(weight ~ sex, ylab = "Weight (kg)", col = c("orange", "skyblue"))
+```
+
+Use `varwidth = TRUE` to make the box widths show the group sizes, and `notch = TRUE` for a rough
+confidence interval of the median.
+
+## Graphical parameters at a glance {#base-parameters}
+
+The values of the most used graphical parameters:
+
+```{r base-parameters, fig.asp = 0.6, fig.width = 8}
+series <- 1:20
+colors <- hcl.colors(20, palette = "viridis", alpha = 0.8)
+plot(0, 0, xlim = c(1, 20), ylim = c(0.5, 7.5), col = "white", yaxt = "n", ylab = "", xlab = "")
+
+points(series, rep(1, 20), pch = 1:20, cex = 2)                    # pch
+points(series, rep(2, 20), col = colors, pch = 16, cex = 3)        # col
+points(series, rep(3, 20), col = "black", pch = 16, cex = series * 0.2) # cex
+points(series, rep(4, 20), pch = 21:25, cex = 2.5, col = "blue", bg = colors) # pch 21-25 have a fill (bg)
+
+for (i in 1:6) {                                                   # lty
+  lines(c(-2, 0) + i * 3, c(5, 5), lty = i, lwd = 3)
+  text(i * 3 - 1, 5.25, i)
+}
+for (i in 1:4) {
+  type <- c("p", "l", "b", "o")[i]                                 # type
+  points(c(-4, -3, -2, -1) + i * 5, rep(6, 4), type = type, lwd = 2)
+  text(i * 5 - 2.5, 6.4, type)
+  lines(c(-4, -1) + i * 5, c(7, 7), col = "blue", lwd = i)          # lwd
+  text(i * 5 - 2.5, 7.25, i)
+}
+axis(side = 2, at = 1:7, labels = c("pch", "col", "cex", "pch 21-25", "lty", "type", "lwd"),
+     tick = FALSE, las = 1, cex.axis = 0.8)
+```
+
+Colors can be given by name (`colors()` lists all 657 names), as a hex code (`"#1F77B4"`), with `rgb()`,
+or as a palette: `hcl.colors(n, palette = "viridis")`; `hcl.pals()` lists the palettes.

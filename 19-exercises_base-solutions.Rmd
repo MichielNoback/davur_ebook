@@ -88,7 +88,7 @@ library(RColorBrewer)
 
 ```{r rounding-numberz-a, eval = FALSE}
 ceiling(numberz)
-trunc(numberz) # or signif(numberz, 3)
+trunc(numberz)
 round(numberz, 3)
 floor(numberz)
 ```
@@ -124,34 +124,31 @@ log10(x * y)
 
 ### Vectors
 
-#### Circles {-}
+#### Circles and spheres {-}
 
-The circumference of a circle is $2\pi\cdot r$, its surface $4\pi \cdot r^2$ and its volume $4/3 \pi\cdot r^3$.
-Given this vector of circle radiuses,
-
-```{r radiuses-defined2, eval = FALSE}
+```{r radiuses-defined2}
 radiuses <- c(0, 1, 2, pi, 4)
 ```
 
 **A**  
-Calculate their cirumference.
+Circumference of the circles:
 
-```{r circle-circumference, eval = FALSE}
+```{r circle-circumference}
 2 * pi * radiuses
 ```
 
 **B**  
-Calculate their surface.
+Area of the circles:
 
-```{r circle-surface, eval = FALSE}
-4 * pi * radiuses^2
+```{r circle-area}
+pi * radiuses^2
 ```
 
 **C**  
-Calculate their volume.
+Volume of the spheres:
 
-```{r circle-volume, eval = FALSE}
-4/3 * pi * radiuses^3
+```{r sphere-volume}
+4 / 3 * pi * radiuses^3
 ```
 
 #### Creating vectors {-}
@@ -206,6 +203,164 @@ paste0(5:0, 0, 5:0)
 
 ```{r create-vector-G, eval = FALSE}
 paste0(seq(from = 0.5, to = 0.1, by = -0.1),  LETTERS[1:5], 5:1, ".0")
+```
+
+#### Precedence puzzle {-}
+
+```{r precedence-puzzle-a}
+6 - 2:5 < 3
+```
+
+The colon operator has the highest precedence of the three operators, so `2:5` is evaluated first, giving `c(2, 3, 4, 5)`.
+Next comes the subtraction: `6 - c(2, 3, 4, 5)` is `c(4, 3, 2, 1)` (the 6 is recycled).
+The comparison has the lowest precedence: `c(4, 3, 2, 1) < 3` gives `FALSE FALSE TRUE TRUE`.
+
+#### Selecting elements {-}
+
+```{r heart-rates-a}
+heart_rates <- c(72, 85, 64, 90, 101, 58, 77, 69, 95, 80)
+```
+
+**A**  
+
+```{r heart-rates-a-A}
+heart_rates[3]
+heart_rates[3:5]
+```
+
+**B**  
+
+```{r heart-rates-a-B}
+heart_rates[-c(1, length(heart_rates))]
+```
+
+**C**  
+Note the parentheses: without them, `length(heart_rates) - 2:length(heart_rates)` would be calculated.
+
+```{r heart-rates-a-C}
+heart_rates[(length(heart_rates) - 2):length(heart_rates)]
+tail(heart_rates, n = 3)
+```
+
+**D**  
+
+```{r heart-rates-a-D}
+heart_rates[heart_rates > 80]
+length(heart_rates[heart_rates > 80])
+sum(heart_rates > 80)
+```
+
+**E**  
+
+```{r heart-rates-a-E}
+which(heart_rates < 60 | heart_rates > 100)
+```
+
+**F**  
+The mean of a logical vector is the proportion of `TRUE` values.
+
+```{r heart-rates-a-F}
+mean(heart_rates >= 60 & heart_rates <= 80)
+```
+
+**G**  
+Here a copy is changed, so `heart_rates` itself stays the same for the pipe exercise.
+
+```{r heart-rates-a-G}
+heart_rates_corrected <- heart_rates
+heart_rates_corrected[5] <- NA
+mean(heart_rates_corrected, na.rm = TRUE)
+```
+
+#### Missing values {-}
+
+```{r glucose-a}
+glucose <- c(5.2, 6.1, NA, 4.8, 7.3, NA, 5.9)
+```
+
+**A**  
+Any calculation with an `NA` gives `NA`: if some values are unknown, their mean is unknown too.
+With `na.rm = TRUE` the missing values are removed first.
+
+```{r glucose-a-A}
+mean(glucose, na.rm = TRUE)
+```
+
+**B**  
+
+```{r glucose-a-B}
+sum(is.na(glucose))
+which(is.na(glucose))
+```
+
+**C**  
+`glucose > 5.5` is `NA` for the missing values, and selecting with `NA` gives `NA`. So exclude them explicitly:
+
+```{r glucose-a-C}
+glucose[glucose > 5.5]
+glucose[!is.na(glucose) & glucose > 5.5]
+```
+
+**D**  
+
+```{r glucose-a-D}
+glucose_imputed <- glucose
+glucose_imputed[is.na(glucose_imputed)] <- mean(glucose, na.rm = TRUE)
+glucose_imputed
+```
+
+#### Is it in there? `%in%` {-}
+
+```{r genes-a}
+measured_genes <- c("TP53", "BRCA1", "EGFR", "MYC", "KRAS", "PTEN")
+cancer_panel <- c("KRAS", "TP53", "ALK", "PTEN")
+```
+
+**A**  
+
+```{r genes-a-A}
+measured_genes %in% cancer_panel
+measured_genes[measured_genes %in% cancer_panel]
+```
+
+**B**  
+Turn the question around (which panel genes are in the measured genes?) and negate the result with `!`:
+
+```{r genes-a-B}
+cancer_panel[!cancer_panel %in% measured_genes]
+```
+
+**C**  
+
+```{r genes-a-C}
+sum(measured_genes %in% cancer_panel)
+```
+
+#### The pipe {-}
+
+**A**  
+
+```{r pipe-a-A}
+heart_rates |>
+  sum() |>
+  log10() |>
+  round(digits = 2)
+```
+
+**B**  
+
+```{r pipe-a-B}
+heart_rates |>
+  sort(decreasing = TRUE) |>
+  head(n = 3)
+```
+
+**C**  
+The exponent `^` has a higher precedence than the pipe, so the squares are calculated first.
+
+```{r pipe-a-C}
+(1:10)^2 |>
+  mean()
 ```
 
 

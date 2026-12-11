@@ -520,3 +520,71 @@ user paths or sign-ins visible (use a demo project, e.g. `~/davur_demo`). Save a
 Optional (new; I add them to the text when they exist):
 5. `figures/rstudio_new_rmd_dialog.png` — the dialog of File → New File → R Markdown...
 6. `figures/rstudio_knit_button.png` — the editor toolbar with the Knit button and its format dropdown opened.
+
+### 2026-12-11 — Review of ch. 3 (Basic R) — review done, decisions pending
+
+**Correctness**
+- Title typo "fuctions"; typos throughout (descripton, fromthe, selecing, ususaly, retun, retreived, neative, generae, wit,
+  "less then", "build" → built).
+- Atomic types table: lists `factor` (not atomic; ch. 4), lacks complex/raw, shows logicals as `true`/`false`, and has a
+  stray ")". `numeric` vs `double` (`typeof`) is never mentioned.
+- Coercion: "the preferred type is numeric" is wrong; the rule is the hierarchy logical < integer < double < character.
+- Operators: `^` is called unary (it is binary; unary are `-`, `+`, `!`). The operators table lacks `|>` and `!=` is only in
+  the table; `&&`/`||` are not explained (since R 4.3 an error for length > 1, verified on 4.6.2).
+- `%/%` is said to "chop off the decimal part" (that is `trunc()`): `-7 %/% 2` is -4. `floor()` equality is correct.
+- Rounding: "round half to even" is stated without the floating-point caveat (`round(0.15, 1)` gives 0.1, `round(2.675, 2)` 2.67).
+- `<<-` "assigns in the Global environment" — imprecise (it assigns in the enclosing environment); not needed in ch. 3.
+- Dangling sentence "If you want a more detailed" (histograms).
+- Chunk `indexing-2` re-assigns `x` after using it (stray line).
+- "Special case" `6 - 2 : 5 < 3` is posed but never answered.
+
+**Missing for a beginner (and used in ch. 4/5 before ch. 6 teaches it)**
+- `NA` / missing values (`is.na`, `na.rm = TRUE`), plus `NULL`, `NaN`, `Inf`: used from ch. 4 on, only taught in ch. 6.
+- Negative indexing (`x[-1]`), changing elements (`x[2] <- 10`), `length()`, `head()`/`tail()`.
+- Variable naming rules (case-sensitive, no leading digit, snake_case), `ls()`/`rm()`, and `T`/`F` vs `TRUE`/`FALSE`.
+- Packages: `install.packages()` vs `library()` (ch. 5 first uses it; exercise "Functions (I) D" asks for it).
+- The pipe (proposal D, decided: native `|>`; placement open).
+- Learning goals and a key points / function reference box (proposal L).
+
+**Didactics & style**
+- Style is mixed: `1 : 5` with spaces next to `1:5`, `T`/`F`, `prompt = TRUE` on some chunks (copy-paste breaks on `>`).
+- Matrices paragraph mentions data frames before they are introduced (ch. 4).
+- Base plotting is half the chapter (lines 528–818), marked optional/deprecated → appendix (decided, proposal B).
+  Other chapters (ch. 6 `boxplot()`, ch. 14 base EDA) still use base plots; they can point to the appendix.
+
+**Exercises (18) / solutions (19)**
+- Circles: "surface 4πr²" and "volume" are sphere formulas (finding 4 of the review): rephrase to sphere, or use circle area πr².
+- Functions (I) F/G link to the old course site cheat sheet; a local `figures/R_cheatsheet.pdf` exists.
+- Solution E: comment "or signif(numberz, 3)" is wrong (gives -1.33 -1.55 …).
+- No exercises on logical indexing, `which()`, `%in%`, NA — the core of the chapter.
+
+**Decisions (2026-12-11)**
+- Base plotting → appendix "Base R graphics" (`92-appendix-base-graphics.Rmd`), trimmed to a reference: one example per
+  plot type plus the parameter chart.
+- Pipe `|>` introduced at the end of ch. 3 (with vectors), with a note on `%>%`.
+- Additions to ch. 3: missing values (NA etc.), more indexing, variables & packages, learning goals + key points box.
+  Learning goals go at the top of **every** chapter (global).
+- Code style: tidyverse style guide, applied per chapter as it is revised.
+- Exercises: fix the errors and add new ones on logical indexing, `which()`, `%in%`, NA and the pipe.
+
+### 2026-12-11 — Step "ch. 3 (Basic R)" done
+- **Ch. 3 rewritten** (`#basic-r`): learning goals; console with an operator table; precedence; expressions/comments;
+  functions and help (`??`); variables (naming rules, `ls()`/`rm()`); packages (`install.packages()` vs `library()`, `::`);
+  vectors (atomic types table without factor, `class()`/`typeof()`, coercion hierarchy, recycling);
+  operators (precedence table now with `|>`; comparison and logical tables, `&&`/`||`, logical sums, modulo, rounding
+  table with the floating-point caveat, `%in%`); **missing and special values** (new); indexing (negative indices,
+  `head()`/`tail()`, NA in selections, `which()`, changing elements); vector creation; matrices (short);
+  **the pipe `|>`** with a note on `%>%` (new); key points + function reference table. Tidyverse style throughout.
+- **Base plotting** moved to `92-appendix-base-graphics.Rmd` (`#base-graphics`), trimmed: overview table, `plot()` +
+  argument table, points/legend/abline, barplot, hist/density, boxplot (correct whisker definition), parameter chart.
+  Random data now seeded.
+- `data/operators.txt`: `|>` added, descriptions corrected.
+- Chapter IDs added: ch. 4 `#complex-datatypes`, ch. 6 `#builtin-functions`, ch. 7 `#flow-control`.
+- **Exercises**: local base-R cheat sheet; "Circles and spheres" (correct formulas); new: precedence puzzle, selecting
+  elements, missing values, `%in%`, the pipe. **Solutions**: fixed `signif()` comment; new solutions (evaluated).
+- Build: gitbook OK and epub OK, 672/674 chunks; no unresolved references. A `|` inside code in Markdown tables renders
+  wrongly (kable escapes it, pandoc keeps `\|`): use `<code>a &#124; b</code>` in table cells.
+
+**Open points**
+- Ch. 6 (`boxplot()`) and ch. 14 (base EDA) can point to appendix \@ref(base-graphics) when they are revised.
+- Ch. 6 "Dealing with NAs" now partly overlaps ch. 3: trim it to the extras (`complete.cases()`, `na.omit()`, ...) in step ch. 6.

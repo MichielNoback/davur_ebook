@@ -1,4 +1,4 @@
-# Built-in Functions
+# Built-in Functions {#builtin-functions}
 
 
 ```{r, include=FALSE}

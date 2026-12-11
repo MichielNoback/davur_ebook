@@ -1,4 +1,4 @@
-# Flow control and scripting
+# Flow control and scripting {#flow-control}
 
 So far you have only used the functions that are build in R, or in some installed packages such as ggplot2. Moreover, the only R code you have seen was written in the console or in the code chunks of an RMarkdown document.  
 
