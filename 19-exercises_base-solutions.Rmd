@@ -1031,11 +1031,11 @@ No solutions for this one.
 This assignment has no solution of course. It is included here solely to keep the numbering consistent for both assignment chapters.
 
 
-## Functions (II)
+## Statistics, sampling and other functions
 
 ### `cut()`  
 
-```{r usarrests-factor-a, eval=FALSE}
+```{r usarrests-factor-a}
 USArrests$UrbanPop_f <- cut(USArrests$UrbanPop, 
                   breaks = c(0, 60, 80, 100),
                   labels = c("low", "mid", "high"),
@@ -1054,9 +1054,145 @@ precip[precip < quantile(precip, probs = 0.1)]
 
 **B**  
 
-```{r infert-quantile-a, eval = FALSE}
+```{r infert-quantile-a}
 sel_range <- quantile(infert$age, probs = c(0.4, 0.6))
-infert[infert$age > sel_range["40%"] & infert$age < sel_range["60%"], ]
+sel_range
+middle_ages <- infert[infert$age >= sel_range["40%"] & infert$age <= sel_range["60%"], ]
+nrow(middle_ages)
+```
+
+### The normal distribution
+
+**A**  
+
+```{r bp-a}
+pnorm(140, mean = 120, sd = 15, lower.tail = FALSE)
+```
+
+About 9% of adults.
+
+**B**  
+
+```{r bp-b}
+pnorm(130, mean = 120, sd = 15) - pnorm(110, mean = 120, sd = 15)
+```
+
+**C**  
+
+```{r bp-c}
+qnorm(0.95, mean = 120, sd = 15)
+```
+
+**D**  
+
+```{r bp-d, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+set.seed(1)
+bp <- rnorm(500, mean = 120, sd = 15)
+mean(bp)
+sd(bp)
+mean(bp > 140) # proportion above 140; compare with A
+ggplot(data = data.frame(bp = bp), mapping = aes(x = bp)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 5, fill = "lightblue", color = "white") +
+  geom_function(fun = dnorm, args = list(mean = 120, sd = 15), color = "darkred") +
+  labs(x = "Systolic blood pressure (mmHg)", y = "Density")
+```
+
+The simulated values are close to, but not exactly equal to the theoretical ones: a sample of 500 varies by chance.
+
+### Sampling
+
+**A**  
+
+```{r dice-a}
+rolls <- sample(1:6, size = 60, replace = TRUE)
+table(rolls)
+set.seed(10)
+rolls <- sample(1:6, size = 60, replace = TRUE)
+table(rolls)
+```
+
+Without a seed, every run gives different counts; with `set.seed(10)` before `sample()`, every run gives the same counts.
+
+**B**  
+
+```{r plate-order-a}
+samples <- sprintf("S%02d", 1:12) # S01 ... S12; or paste0("S", c(paste0("0", 1:9), 10:12))
+set.seed(2026)
+sample(samples)
+```
+
+**C**  
+
+```{r airquality-sample-a}
+set.seed(3)
+airquality[sample(nrow(airquality), size = 10), ]
+```
+
+### Counting
+
+**A**  
+
+```{r penguins-count-a}
+table(penguins$species)
+table(penguins$sex, useNA = "ifany")
+```
+
+**B**  
+
+```{r penguins-count-b}
+round(prop.table(table(penguins$species, penguins$island), margin = 2) * 100)
+```
+
+**C**  
+
+```{r penguins-count-c}
+length(unique(penguins$year))
+island_counts <- table(penguins$island)
+which.max(island_counts)
+```
+
+### Missing values per column
+
+**A**  
+
+```{r aq-na-a}
+colSums(is.na(airquality))
+```
+
+**B**  
+
+```{r aq-na-b}
+mean(complete.cases(airquality)) * 100
+```
+
+**C**  
+
+```{r aq-na-c}
+nrow(airquality[!is.na(airquality$Ozone), ])
+nrow(na.omit(airquality))
+```
+
+`na.omit()` also removes the rows where only `Solar.R` is missing.
+
+### Formatting numbers
+
+**A**  
+
+```{r format-a}
+formatC(mean(airquality$Temp), format = "f", digits = 2)
+```
+
+**B**  
+
+```{r format-b}
+may_temp <- airquality$Temp[airquality$Month == 5]
+sprintf("In May the mean temperature was %.1f °F (%d days).", mean(may_temp), length(may_temp))
+```
+
+**C**  
+
+```{r format-c}
+formatC(1234567.891, format = "f", digits = 2, big.mark = ",")
 ```
 
 

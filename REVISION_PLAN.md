@@ -729,3 +729,49 @@ Optional (new; I add them to the text when they exist):
 **Open points**
 - Ch. 12 repeats labels/scales/themes and uses gridExtra → trim/convert in step ch. 12 (also ch. 14/15 gridExtra).
 - `show_palette()` (scripts/utils.R) still uses `stringsAsFactors`/`print()`; harmless.
+
+### 2026-12-11 — Review of ch. 6 (Built-in functions) — review done, decisions pending
+(The I/O sections already moved to ch. 04b; the chapter is now ~290 lines.)
+
+**Correctness**
+- `pnorm` part: "one standard deviation should represent 68%" followed by `pnorm(92)` = 0.159 and "(100 - (15.9 * 2) =
+  68.2)" — confusing; the 68% is `pnorm(108) - pnorm(92)` (verified 0.683). `qnorm()` is listed but never used.
+- Theoretical density overlay: a data frame glues a `seq()` of 1000 x values to 1000 unrelated random values;
+  `geom_function()`/`stat_function()` is the clean way.
+- `drop_na()` attributed to dplyr (it is tidyr). Typos: "interquantile", "inclusi", "dstribution", "curvee".
+- `summary()` called a "6-number summary" while ch. 5 calls the boxplot a 5-number summary (both fine, but explain).
+- `set.seed()` is used but never explained (reproducibility of random numbers).
+- `quantile` exercise B: "at most 10% from the median" but the solution uses strict `>`/`<` on the 40%/60% quantiles.
+
+**Overlap / structure**
+- "Dealing with NAs", "Memory management" (`ls`/`rm`) and `paste()` are now taught in ch. 3; `with()` is base-R
+  style (used with base plots).
+- Base `plot()`/`boxplot()` in the `cut()` and boxplot examples (base graphics is an appendix now).
+- No learning goals / key points; the descriptive-statistics table misses `sum()`, `length()`, `table()`,
+  `prop.table()`, `cor()`, `cumsum()`, `which.max()`, `unique()`/`duplicated()`, `scale()`.
+- Nothing on formatting numbers for reports (`round()`, `format()`, `sprintf()`/`formatC()`), used in R Markdown
+  inline code.
+
+**Exercises**: only `cut()` and two `quantile()` exercises; none on distributions, sampling or missing values.
+
+**Decisions (2026-12-11)**
+- New title "Statistics, Sampling and Other Functions" (ID `#builtin-functions` kept).
+- Add: counting & frequencies (`table`, `prop.table`, `unique`, `duplicated`, `cumsum`, `which.max`), `set.seed()`
+  explained, formatting numbers (`round`, `format`, `formatC`, `sprintf`). Not: `cor()`/`scale()`.
+- Overlap with ch. 3 trimmed to extras (NA tools; `paste(collapse =)`); memory management and `with()` dropped.
+- Base plots converted to ggplot. New exercises (distributions, sampling, counting, NA per column, formatting);
+  quantile B fixed.
+
+### 2026-12-11 — Step "ch. 6" done
+- **Ch. 6 rewritten** as "Statistics, Sampling and Other Functions" (`#builtin-functions`, file name unchanged):
+  learning goals; descriptive statistics with `na.rm`; quantiles/IQR; `summary()` vs a ggplot boxplot (with the
+  skewness of ChickWeight explained, numbers verified); **counting** (`table()` incl. two-way and `useNA`,
+  `prop.table(margin =)`, `unique()`, `duplicated()`, `cumsum()`, `diff()`, `which.max()`); distributions (d/p/q/r
+  table, `geom_function(dnorm)` overlay, `pnorm` below/above/between with the 68% rule computed correctly, `qnorm` and
+  1.96, other distributions table, `dbinom` example); **`set.seed()` and pseudo-random numbers**; `sample()` incl.
+  `prob =` and rows of a data frame; NA tools for data frames (`anyNA`, `colSums(is.na())`, `complete.cases`, `na.omit`
+  vs dropping only needed columns, `tidyr::drop_na`); `cut()` with ggplot and a clear `right =` explanation;
+  **formatting numbers** (`format`, `formatC`, `sprintf`, inline R in reports, `paste(collapse =)`); key points + reference.
+- Dropped: memory management, `with()`, the repeated NA basics and `paste()` (now in ch. 3).
+- Exercises: section renamed; quantile B made precise (inclusive, with count); new: normal distribution, sampling,
+  counting, missing values per column, formatting numbers. All solutions evaluated (cut solution too).

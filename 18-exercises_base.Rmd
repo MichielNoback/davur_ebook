@@ -824,7 +824,7 @@ Present this visualization in class, addressing these topics:
 3. Why does it appeal to you?
 4. Show an example with the R code, explain difficulties and point out caveats.
 
-## Functions (II)
+## Statistics, sampling and other functions
 
 ### `cut()` 
 **Level: &#10059;&#10059;**  
@@ -832,7 +832,7 @@ Present this visualization in class, addressing these topics:
 We'll revisit the `USArrests` dataset. 
  
 Convert the `UrbanPop` column into a factor, `UrbanPop_f` and attach it to the dataframe. 
-Use these cutoffs: "low": < 60; "mid": 60 <= 80; "high": >= 80.
+Use these cutoffs: "low": < 60; "mid": 60 to < 80; "high": >= 80.
 
 Next, tabulate this split.
 
@@ -844,7 +844,86 @@ Using the `quantile` function, select the bottom 10% of the states in the built-
 
 **B** [&#10059;&#10059;&#10059;]  
 
-Using the `quantile` function, select from the `infert` dataset those rows that have the `age` variable at most 10% from the median (i.e. 50% quantile). 
+Using the `quantile` function, select from the `infert` dataset those rows where the `age` lies between the 40% and the
+60% quantile (inclusive), i.e. the middle 20% of the ages around the median. How many rows are there?
+
+### The normal distribution
+**Level: &#10059;&#10059;**  
+
+Suppose the systolic blood pressure of adults follows a normal distribution with a mean of 120 mmHg and a standard
+deviation of 15 mmHg (example values).
+
+**A**  
+What proportion of adults has a systolic blood pressure above 140 mmHg?
+
+**B**  
+What proportion lies between 110 and 130 mmHg?
+
+**C**  
+Below which value do 95% of the blood pressures lie?
+
+**D**  
+Simulate the blood pressures of 500 adults (use `set.seed(1)`). Compare the mean, the standard deviation and the
+proportion above 140 mmHg with the values you expect. Plot the simulated values as a histogram with the theoretical
+density curve on top.
+
+### Sampling
+**Level: &#10059;&#10059;**  
+
+**A**  
+Simulate 60 rolls of a die. How often did each number come up? Run your code twice, without and with `set.seed()`.
+What is the difference?
+
+**B**  
+You have 12 samples, `S01` to `S12`, that you want to put on a 96-well plate in a random order (to prevent
+position effects). Create a random order of the sample names, reproducibly.
+
+**C**  
+Draw 10 random rows from the `airquality` dataset.
+
+### Counting
+**Level: &#10059;&#10059;**  
+
+Use the `penguins` dataset.
+
+**A**  
+How many penguins of each species are there? And how many of each sex, including the unknown ones?
+
+**B**  
+Create a table of species per island, with the percentages per island (each column sums to 100), rounded to whole
+numbers.
+
+**C**  
+In how many different years were the penguins measured? Which island has the most penguins? Use `which.max()`.
+
+### Missing values per column
+**Level: &#10059;&#10059;**  
+
+Use the `airquality` dataset.
+
+**A**  
+How many missing values does each column have?
+
+**B**  
+What percentage of the rows is complete?
+
+**C**  
+How many rows remain when you remove the rows with a missing `Ozone` value, and how many with `na.omit()`?
+Explain the difference.
+
+### Formatting numbers
+**Level: &#10059;&#10059;**  
+
+**A**  
+Print the mean temperature of the `airquality` dataset with exactly two decimals.
+
+**B**  
+Use `sprintf()` to create the sentence "In May the mean temperature was 65.5 °F (31 days)."
+Calculate both numbers from the data.
+
+**C**  
+Format the number 1234567.891 as `"1,234,567.89"`.
+
 
 
 

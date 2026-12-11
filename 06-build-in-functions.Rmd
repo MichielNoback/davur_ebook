@@ -1,288 +1,400 @@
-# Built-in Functions {#builtin-functions}
+# Statistics, Sampling and Other Functions {#builtin-functions}
 
-
-```{r, include=FALSE}
+```{r builtin-functions-setup, include = FALSE}
 library(ggplot2)
 ```
 
+::: info
+**In this chapter you will learn**
 
-This chapter deals with the most-used functions that R has to offer. A clean installation of R already contains hundreds of functions; see [here](https://stat.ethz.ch/R-manual/R-devel/library/base/html/00Index.html) for a complete listing of functions in the `base` package.
-Obviously, this eBook is not the platform to discuss these exhaustively. Therefore, I chose to only deal with the ones I use regularly.  
-Besides that, the tidyverse packages `tidyr` and `dplyr` offer functionality that are better alternatives for many base R functions. These packages are discussed in later chapters. 
+- the functions for descriptive statistics, and how they deal with missing values;
+- how to count values and combinations with `table()` and `prop.table()`, and find unique and duplicated values;
+- how to work with the normal distribution and other distributions: the `d`, `p`, `q` and `r` functions;
+- how to draw random samples, and make them reproducible with `set.seed()`;
+- more tools for missing values in data frames;
+- how to turn a numeric variable into categories with `cut()`;
+- how to format numbers for a report.
+:::
 
+R contains thousands of functions; the `base` and `stats` packages alone have hundreds. This chapter shows the ones
+you will use most for describing data. The tidyverse packages of the next chapters (`dplyr`, `tidyr`) offer
+alternatives for some of them, especially for working with data frames.
 
-## Descriptive statistics
+## Descriptive statistics {#descriptive-stats}
 
-R provides a wealth of descriptive statistics functions. The most important ones of them are listed below. The ones with an asterisk are described in more detail in following paragraphs.
+| Function | Calculates |
+|----------|------------|
+| `mean()`, `median()` | mean, median |
+| `min()`, `max()`, `range()` | minimum, maximum, both |
+| `sum()`, `length()` | sum, number of values |
+| `var()`, `sd()` | variance $s^2$, standard deviation $s$ |
+| `quantile()` | quantiles (by default the quartiles) |
+| `IQR()` | interquartile range: the distance between the first and third quartile |
+| `summary()` | minimum, quartiles, median, mean and maximum (and the number of `NA`s) |
 
-| function        |  purpose             | 
-|-----------------|----------------------| 
-| `mean( )`       | mean                 | 
-| `median( )`     | median               | 
-| `min( )`        | minimum              | 
-| `max( )`        | maximum              | 
-| `range( )`      | min and max          | 
-| `var( )`        | variance s^2         | 
-| `sd( )`         | standard deviation s | 
-| `summary( )`    | 6-number summary     | 
-| `quantile( )` * | quantiles            | 
-| `IQR( )`  *     | interquantile range  | 
+All of them return `NA` when the data contains missing values, unless you add `na.rm = TRUE` (section \@ref(missing-values)).
+`length()` has no `na.rm`; it counts the `NA`s too.
 
+```{r descriptive-demo}
+weights <- c(68.2, NA, 81.5, 74.0, 59.8, 90.3)
+mean(weights, na.rm = TRUE)
+sd(weights, na.rm = TRUE)
+range(weights, na.rm = TRUE)
+length(weights)
+```
 
-#### The `quantile()` function {-}
+### Quantiles {#quantiles}
 
-This function gives the data values corresponding to the specified quantiles. The function defaults to the quantiles `0%  25%  50%  75% 100%`: these are the _quartiles_ of course.
+A quantile is the value below which a given proportion of the data lies. `quantile()` gives the quartiles by default
+(0%, 25%, 50%, 75% and 100%); with `probs =` you choose other ones:
 
 ```{r quantiles-1}
 quantile(ChickWeight$weight)
-quantile(ChickWeight$weight, probs = seq(0, 1, 0.2))
+quantile(ChickWeight$weight, probs = c(0.1, 0.9))
 ```
 
-#### Interquantile range `IQR()` {-}
-
-Function `IQR()` gives the range between the 25% and 75% quantiles.
+`IQR()` gives the **_interquartile range_**, the distance between the 25% and 75% quantiles:
 
 ```{r quantiles-2}
 IQR(ChickWeight$weight)
-## same as
-quantile(ChickWeight$weight)[4] - quantile(ChickWeight$weight)[2]
-## same as
-diff(quantile(ChickWeight$weight, probs = c(0.25, 0.75)))
+quantile(ChickWeight$weight, probs = 0.75) - quantile(ChickWeight$weight, probs = 0.25) # the same
 ```
 
-#### `boxplot()` is `summary()` visualized {-}
+### `summary()` and the boxplot {#summary-boxplot}
 
-Boxplot is a graph of the 5-number summary, but `summary()` also gives the mean 
+`summary()` gives the five numbers that a boxplot shows (section \@ref(geom-boxplot)), plus the mean:
 
-```{r box_demo, fig.height=2.5, fig.width=3.5}
+```{r box-demo, fig.asp = 0.5, out.width = '50%', fig.align = 'center'}
 summary(ChickWeight$weight)
-boxplot(ChickWeight$weight)
+ggplot(data = ChickWeight, mapping = aes(y = weight)) +
+  geom_boxplot() +
+  labs(y = "Chick weight (g)")
 ```
 
-## Sampling and distributions
+The median (103) is much lower than the mean (122): the distribution is skewed to the right, with a long tail of heavy
+chicks, as the outliers above the upper whisker also show.
+(The base R function `boxplot()` makes a quick boxplot too; see appendix \@ref(base-graphics).)
 
-You may have noticed the use of `rnorm` in a few examples of this book. This function samples values from a normal distribution. Sampling data from a distribution or specific collection of values is done very often. Here is a short overview of the main ones.
+## Counting and frequencies {#counting}
 
-### `rnorm` and friends.
+### `table()` and `prop.table()` {#table}
 
-Many distributions have been described in statistics. The most well-known is of course the *normal distribution*, characterized by the bell-shaped curve when a density plot is created.  
-Getting values from a normal distribution is done using the `rnorm` function. Actually, there is a family of related functions:  
+`table()` counts how often each value occurs. With two variables, it counts each combination (a **_contingency table_**):
 
->Density, distribution function, quantile function and random generation for the normal distribution with mean equal to `mean` and standard deviation equal to `sd`.
-
-```{r, eval = FALSE}
-dnorm(x, mean = 0, sd = 1, log = FALSE)
-pnorm(q, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)
-qnorm(p, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE)
-rnorm(n, mean = 0, sd = 1)
+```{r table-demo}
+table(penguins$species)
+table(penguins$species, penguins$island)
 ```
 
-where `dnorm` gives the density, `pnorm` gives the distribution function, `qnorm` gives the quantile function, and `rnorm` generates random deviates.  
-(see `?rnorm`)
+`prop.table()` turns counts into proportions. For a two-way table, `margin = 1` gives proportions per row,
+`margin = 2` per column:
 
-So, `rnorm` can be used to generate random values from a normal dstribution:
+```{r prop-table-demo}
+species_counts <- table(penguins$species)
+prop.table(species_counts)
+round(prop.table(table(penguins$species, penguins$island), margin = 2), 2) # per island
+```
+
+By default, `table()` leaves out `NA`; add `useNA = "ifany"` to count them as well:
+
+```{r table-na}
+table(penguins$sex, useNA = "ifany")
+```
+
+### Unique and duplicated values {#unique}
+
+- `unique(x)` returns each value once; `length(unique(x))` is the number of different values.
+- `duplicated(x)` is `TRUE` for each value that occurred earlier in the vector; it also works on data frames
+  (duplicated rows).
+
+```{r unique-demo}
+visits <- c("P01", "P02", "P01", "P03", "P02", "P01")
+unique(visits)
+length(unique(visits))
+duplicated(visits)
+visits[!duplicated(visits)] # the first visit of each patient
+```
+
+### Cumulative sums, maximum and minimum {#cumsum}
+
+- `cumsum()` gives the running total, for instance the total number of cases up to each day;
+  `cumprod()`, `cummax()` and `cummin()` work likewise.
+- `which.max()` and `which.min()` give the _position_ of the (first) maximum or minimum.
+- `diff()` gives the differences between consecutive values.
+
+```{r cumsum-demo}
+new_cases <- c(3, 5, 2, 8, 12, 7)
+cumsum(new_cases)
+diff(new_cases)
+which.max(new_cases) # the day with the most new cases
+```
+
+## Distributions {#distributions}
+
+### The normal distribution: `rnorm()` and friends {#normal-distribution}
+
+For each probability distribution, R has four functions, named with a prefix and the name of the distribution.
+For the normal distribution (`norm`), with a given `mean` and standard deviation `sd`:
+
+| Function | Gives | Example |
+|----------|-------|---------|
+| `dnorm(x)` | the **d**ensity: the height of the curve at `x` | `dnorm(100, mean = 100, sd = 8)` |
+| `pnorm(q)` | the **p**robability of a value less than or equal to `q` | `pnorm(92, mean = 100, sd = 8)` |
+| `qnorm(p)` | the **q**uantile: the value below which a proportion `p` lies | `qnorm(0.975, mean = 100, sd = 8)` |
+| `rnorm(n)` | `n` **r**andom values from the distribution | `rnorm(10, mean = 100, sd = 8)` |
+
+`rnorm()` generates random values, for instance to simulate data:
 
 ```{r rnorm-demo}
 set.seed(4040)
-random_normal <- rnorm(1000, 100, 8)
+random_normal <- rnorm(1000, mean = 100, sd = 8)
+mean(random_normal)
+sd(random_normal)
 ```
 
-These values should give a nice bell-shaped curvee when plotted:
+(`set.seed()` makes these "random" numbers the same every time you run the code; see section \@ref(set-seed).)
 
-```{r rnorm-plot1}
-df <- data.frame(x = random_normal)
-ggplot(data = df, mapping = aes(x = x)) +
-    geom_histogram(aes(y = after_stat(density)), 
-                   bins = 40, 
-                   fill = "lightblue", 
-                   color = "darkblue") +
-    geom_density(color = "darkred", linewidth = 1.5)
+A histogram of these values should look like the bell-shaped normal curve. `geom_function()` draws the theoretical
+density curve (made with `dnorm()`) on top:
+
+```{r rnorm-plot, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ggplot(data = data.frame(x = random_normal), mapping = aes(x = x)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 40,
+                 fill = "lightblue", color = "white") +
+  geom_function(fun = dnorm, args = list(mean = 100, sd = 8),
+                color = "darkred", linewidth = 1) +
+  labs(x = "Value", y = "Density")
 ```
 
-This is pretty close to a bell shape. You can check by adding a theoretical density function as well, using the `dnorm` function.
+### Probabilities and quantiles {#pnorm-qnorm}
 
-```{r rnorm-plot2}
-x <- seq(60, 130, length.out = 1000)
-y_dens <- dnorm(x = x, mean = 100, sd = 8) # generate y values of theoretical density
-df <- data.frame(x = x,
-                obs = random_normal,
-                y_dens = y_dens)
-ggplot(data = df, mapping = aes(x = x)) +
-    geom_histogram(aes(x = obs, y = after_stat(density)), 
-                   bins = 40, 
-                   fill = "lightblue",
-                   color = "blue", 
-                   alpha = 0.6) +
-    geom_density(aes(x = obs), color = "darkred", linewidth = 1.3) + 
-    geom_line(aes(y = y_dens), color = "darkgreen", linewidth = 1.3) +
-    theme_minimal()
-```
-
-Finally, the `pnorm` function can be used to find the probability of observing a certain value, or below (or above):
+`pnorm(q)` gives the probability of a value less than or equal to `q`; the area under the curve to the left of `q`.
+With `lower.tail = FALSE` you get the area to the right: the probability of a value _greater_ than `q`.
 
 ```{r pnorm-demo1}
-pnorm(q = 100, mean = 100, sd = 8, lower.tail = TRUE)
+pnorm(100, mean = 100, sd = 8)                     # half of the values lie below the mean
+pnorm(120, mean = 100, sd = 8, lower.tail = FALSE) # P(value > 120)
 ```
 
-The value 100 is the mean, so the probability of finding it, or a value below it, is 0.5. One standard deviation should represent 68% of the values:
+The probability of a value _between_ two values is the difference of two `pnorm()` results.
+About 68% of the values lie within one standard deviation from the mean:
 
 ```{r pnorm-demo2}
-pnorm(q = 92, mean = 100, sd = 8, lower.tail = TRUE)
-```
-(`100 - (15.9 * 2) = 68.2`)
-
-```{r pnorm-demo3}
-pnorm(q=120, mean=100, sd=8, lower.tail = FALSE)
+pnorm(108, mean = 100, sd = 8) - pnorm(92, mean = 100, sd = 8)
 ```
 
-Similarly, there are `d`, `p`, `q`, and `r` functions for all important distributions:
+`qnorm()` does the reverse: it gives the value that belongs to a probability. The middle 95% of the values lie between
+the 2.5% and the 97.5% quantiles, which are 1.96 standard deviations from the mean:
 
-- `*binom` -- binomial 
-- `*unif` -- uniform distribution
-- `*pois` -- Poisson
-- `*t` -- Student's t distribution
-
-Type `?distributions` to see a listing of all available ones.
-
-### Sampling from vectors or ranges
-
-For random sampling we have the `sample` and `sample.int` functions.
-
-The example below samples three values from the numbers between 1 (inclusi) and (inclusive) 5:
-
-```{r sample-int-demo1}
-sample.int(n=5, size=3)
+```{r qnorm-demo}
+qnorm(c(0.025, 0.975), mean = 100, sd = 8)
+qnorm(0.975)   # the standard normal distribution (mean 0, sd 1)
 ```
 
-Note that if the number of values you request is larger than the range, you get an error: `cannot take a sample larger than the population when 'replace = FALSE'`.  
-You need to use `replace = TRUE`:
+### Other distributions {#other-distributions}
 
-```{r sample-int-demo2}
-sample.int(n=5, size=10, replace=TRUE)
+The same four functions exist for all common distributions, for instance:
+
+| Distribution | Functions | Parameters |
+|--------------|-----------|------------|
+| uniform | `dunif`, `punif`, `qunif`, `runif` | `min`, `max` |
+| binomial | `dbinom`, `pbinom`, `qbinom`, `rbinom` | `size` (number of trials), `prob` |
+| Poisson | `dpois`, `ppois`, `qpois`, `rpois` | `lambda` (mean number of events) |
+| Student's t | `dt`, `pt`, `qt`, `rt` | `df` (degrees of freedom) |
+| chi-squared | `dchisq`, `pchisq`, `qchisq`, `rchisq` | `df` |
+
+For example: what is the probability of exactly 2 boys in a family of 4 children, when the probability of a boy is 0.51?
+
+```{r dbinom-demo}
+dbinom(2, size = 4, prob = 0.51)
 ```
 
-If you provide only a single number, `size` becomes equal to `n`, and you get a permutation of the range:
+Type `?distributions` for the full list.
 
-```{r sample-int-demo3}
-sample.int(5)
+## Random numbers and sampling {#sampling}
+
+### Reproducible randomness: `set.seed()` {#set-seed}
+
+Computers can't generate truly random numbers. They use an algorithm that produces a series of numbers that _look_
+random: **_pseudo-random numbers_**. The series starts from a number called the **_seed_**. Normally R picks a new seed
+every session, so you get different random numbers each time:
+
+```{r seed-demo-1}
+runif(3)
+runif(3)
 ```
 
-The `sample()` function needs a vector to sample from. For large numbers of values this is of course much less efficient than `sample.int()`.
-Here is an example:
+With `set.seed()` you choose the seed yourself, and get the same "random" numbers every time:
 
-```{r sample-demo1}
-sample(x = 1:1000, size = 3)
+```{r seed-demo-2}
+set.seed(123)
+runif(3)
+set.seed(123)
+runif(3)
 ```
 
-Thus, to sample five rows from a dataframe you would use this technique:
+::: attention
+Always use `set.seed()` (once, at the start) in an analysis or report that uses random numbers: sampling, simulation,
+random train/test splits, or jittered plots. Then your results are reproducible, and the numbers in your text stay
+the same each time you knit.
+:::
 
-```{r sample-int-demo4}
-iris[sample.int(n = nrow(iris), size = 5), ]
+### `sample()` {#sample}
+
+`sample(x, size)` draws `size` elements from the vector `x`. By default each element can be drawn only once
+(sampling _without replacement_); with `replace = TRUE` elements can be drawn repeatedly. `prob =` gives each element its
+own probability. Without `size`, `sample()` returns all elements in random order (a permutation).
+
+```{r sample-demo}
+set.seed(1)
+sample(1:10, size = 3)
+sample(c("heads", "tails"), size = 10, replace = TRUE)
+sample(c("A", "B", "AB", "O"), size = 10, replace = TRUE, prob = c(0.42, 0.10, 0.04, 0.44))
+sample(1:5)
 ```
 
+Asking for more elements than there are, without `replace = TRUE`, gives an error:
+`cannot take a sample larger than the population when 'replace = FALSE'`.
 
-## General purpose functions
+To draw random rows from a data frame, sample the row numbers:
 
-### Dealing with NAs
-
-Dealing with NA is a **_very big thing_**. When you work with external data there is always the possibility that some values will be missing.
-
-You should be aware that it is not possible to test for `NA` values (Not Available) values in any other way; using `==` will simply return `NA`:
-
-```{r dealing-with-na-1}
-x <- NA
-x == NA
+```{r sample-rows-demo}
+set.seed(2)
+penguins[sample(nrow(penguins), size = 4), ]
 ```
 
-Important functions for dealing with that are `na.omit()` (`drop_na()` in dplyr) and `complete.cases()`. The first drops rows from a dataframe that contain at least one NA; the other returns a logical indicating which rows are complete; i.e. without any NA.  
-Besides that, many functions in R have a (variant of) the `na.rm = ` argument. For instance, when the `sum()` function encounters an NA in its input vector, it will always return `NA`:
+(`dplyr::slice_sample()`, chapter \@ref(dplyr), does the same in tidyverse style.)
 
-```{r dealing-with-na-2}
-x <- c(1, 2, 3, NA)
-sum(x)
-sum(x, na.rm = TRUE)
+## Missing values: more tools {#missing-values-more}
+
+Section \@ref(missing-values) introduced `NA`, `is.na()` and `na.rm = TRUE`. For data frames, these functions help:
+
+| Function | Purpose |
+|----------|---------|
+| `anyNA(x)` | is there at least one `NA`? |
+| `colSums(is.na(df))` | the number of `NA`s per column |
+| `complete.cases(df)` | `TRUE` for each row without any `NA` |
+| `na.omit(df)` | the data frame without the rows that contain an `NA` |
+
+```{r na-tools-demo}
+anyNA(airquality)
+colSums(is.na(airquality))
+sum(complete.cases(airquality)) # rows without missing values
+nrow(na.omit(airquality))       # the same number
 ```
 
+`na.omit()` removes a row when _any_ column has an `NA`, also columns you don't use. Often it is better to remove only
+the rows with an `NA` in the columns you need, for instance with `airquality[!is.na(airquality$Ozone), ]`,
+or `tidyr::drop_na(airquality, Ozone)` (chapter \@ref(tidyr)).
 
-### Convert numeric vector to factor: `cut()`
+## From numbers to categories: `cut()` {#cut}
 
-Sometimes it is useful to work with a factor instead of a numeric vector. For instance, when working with a Body Mass Index (bmi) variable it may be nice to split this into a factor for some analyses.
-The function `cut()` is used for this.
-Suppose you have the following fictitious dataset
+Sometimes you want to analyse a numeric variable in categories. For example, the Body Mass Index (BMI) is often split
+into the WHO classes underweight (< 18.5), normal (18.5 to 25), overweight (25 to 30) and obese (30 or more).
+`cut()` does this:
 
-```{r cut-demo-1, tidy = F}
-## body mass index
-bmi <- c(22, 32, 21, 37, 28, 34, 26, 29,
-         41, 18, 22, 27, 32, 31, 26)
-## year income * 1000 euros
-income <- c(23, 14, 20, 13, 47, 15, 38, 29, 
-            12, 25, 33, 24, 19, 42, 38)
-my_data <- data.frame(bmi = bmi, income = income)
+```{r cut-demo-1}
+## fictitious data: body mass index and yearly income (x 1000 euros)
+my_data <- data.frame(bmi = c(22, 32, 21, 37, 28, 34, 26, 29, 41, 18, 22, 27, 32, 31, 26),
+                      income = c(23, 14, 20, 13, 47, 15, 38, 29, 12, 25, 33, 24, 19, 42, 38))
+my_data$bmi_class <- cut(my_data$bmi,
+                         breaks = c(0, 18.5, 25, 30, Inf),
+                         right = FALSE,
+                         labels = c("underweight", "normal", "overweight", "obese"),
+                         ordered_result = TRUE)
+head(my_data)
 ```
 
-You can of course look at income as a function of bmi using a scatter plot:
-
-```{r cut-demo-2, out.width='70%', fig.asp=.75, fig.align='center'}
-with(my_data, plot(income ~ bmi))
+```{r cut-demo-2, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+ggplot(data = my_data, mapping = aes(x = bmi_class, y = income)) +
+  geom_boxplot() +
+  labs(x = "BMI class", y = "Income (x 1000 euro)")
 ```
 
-But wouldn't it be nice to look at the bmi categories as defined by the WHO? To be able to do this, you need to split the numeric `bmi` variable into a factor using `cut()`.
+The arguments of `cut()`:
 
+- `breaks =`: the boundaries of the intervals. Use `-Inf` and `Inf` for open ends.
+- `right =`: is the right boundary part of the interval? With the default `right = TRUE`, an interval is written as
+  `(18.5,25]`: from 18.5 (excluded) up to and including 25. With `right = FALSE` it is `[18.5,25)`: from 18.5 (included)
+  up to 25 (excluded), which is how the WHO classes are defined.
+- `labels =`: names for the intervals, one fewer than the number of breaks.
+- `ordered_result = TRUE`: make an ordered factor.
 
-```{r cut-demo-3, out.width='70%', fig.asp=.75, fig.align='center'}
-my_data$bmi_class <- cut(bmi,
-    breaks = c(0, 18.5, 25.0, 30.0, Inf), 
-    right = F,
-    labels = c("underweight", "normal", "overweight", "obese"),
-    ordered_result = T)
-with(my_data, boxplot(income ~ bmi_class))
-```
+Values outside all intervals become `NA`. Here 10 falls outside, because the last interval `[5,10)` excludes 10:
 
-The `breaks =` argument specifies the split positions; the `right = F` arguments specifies that the interval is _inclusive_ on the lower (left) boundary:
-
-```{r cut-demo-4}
+```{r cut-demo-3}
 x <- c(2, 5, 10)
-cut(x, breaks = c(0, 2, 5, 10), right = F)
-cut(x, breaks = c(0, 2, 5, 10), right = T)
+cut(x, breaks = c(0, 2, 5, 10), right = FALSE)
+cut(x, breaks = c(0, 2, 5, 10), right = TRUE)
 ```
 
-An interval written as `(5,10]` means it is from -but excluding- 5 to -but including- 10. 
-Note that in the first example the last value (10) becomes NA because 10 is exclusive in that interval specification.
+`include.lowest = TRUE` includes the outer boundary in the first (or, with `right = FALSE`, the last) interval.
 
+## Formatting numbers {#formatting-numbers}
 
-### Memory management {-}
+For a report, numbers must be printed with a sensible number of decimals. `round()` and `signif()` (section \@ref(rounding))
+change the value itself; the functions below turn a number into _text_ with a fixed format.
 
-When working with large datasets it may be useful to free some memory once in a while (i.e. intermediate results). Use `ls()` to see what is in memory; use `rm()` to delete single or several items: `rm(genes)`, `rm(x, y, z)` and clear all by typing `rm(list = ls())`
+| Function | Example | Result |
+|----------|---------|--------|
+| `round(x, digits = 2)` | `round(3.14159, 2)` | `3.14` (a number) |
+| `format(x, nsmall = 2)` | `format(3.1, nsmall = 2)` | `"3.10"`: at least 2 decimals |
+| `format(x, big.mark = ",")` | `format(1234567, big.mark = ",")` | `"1,234,567"` |
+| `formatC(x, format = "f", digits = 2)` | `formatC(3.14159, format = "f", digits = 2)` | `"3.14"`: exactly 2 decimals |
+| `sprintf(template, ...)` | `sprintf("%.1f%%", 45.678)` | `"45.7%"` |
 
+Note that `round(3.10, 2)` prints as `3.1`: a number has no "trailing zeros". To always show two decimals,
+use `format()` or `formatC()`.
 
-### Glueing character elements: `paste()` {-}
+`sprintf()` fills values into a text template, with a placeholder for each value: `%d` for whole numbers,
+`%.2f` for a number with 2 decimals, `%s` for text, and `%%` for a percent sign:
 
-Use `paste()` to combine elements into a string
-
-```{r paste-demo-2}
-paste(1, 2, 3)
-paste(1, 2, 3, sep="-")
-paste(1:12, month.abb)
+```{r sprintf-demo}
+n_patients <- 25
+mean_age <- 54.3762
+sprintf("%d patients, mean age %.1f years", n_patients, mean_age)
+sprintf("Sample %s: OD = %.3f", c("A", "B"), c(0.4567, 0.1)) # vectorised
 ```
 
-There is a variant, `paste0()` which uses no separator by default. 
+In R Markdown, use these functions in inline code, so the numbers in your text always match the data. For example,
+`r knitr::inline_expr("formatC(mean(weights, na.rm = TRUE), format = 'f', digits = 1)")` in the text of your
+document prints the mean weight with one decimal.
 
-### A local namespace: `with()` {-}
+To combine all elements of a vector into a single text, use `paste()` with `collapse =`:
 
-When you have a piece of related code operating on a single dataset, use `with()` so you don't have to type its name all the time.
-
-```{r with-demo, eval=FALSE}
-with(airquality, {
-  mdl <- lm(Solar.R ~ Temp)
-  plot(Solar.R ~ Temp)
-  abline(mdl)
-})
+```{r paste-collapse-demo}
+paste(c("TP53", "BRCA1", "EGFR"), collapse = ", ")
 ```
 
-Local variables such as `mdl` will not end up in the global environment. 
+## Key points {#builtin-functions-key-points}
 
+::: definitions
+- Descriptive statistics: `mean()`, `median()`, `sd()`, `var()`, `min()`, `max()`, `range()`, `quantile()`, `IQR()`,
+  `summary()`; add `na.rm = TRUE` when there are missing values.
+- Count with `table()` (also two-way), proportions with `prop.table()`; `unique()`, `duplicated()`, `cumsum()`,
+  `diff()`, `which.max()`.
+- Distributions: `d` (density), `p` (probability ≤ q), `q` (quantile), `r` (random values), e.g. `pnorm()`, `qnorm()`,
+  `rnorm()`, `dbinom()`. Probability between a and b: `pnorm(b) - pnorm(a)`.
+- Random numbers are pseudo-random: use `set.seed()` for reproducible results. `sample(x, size, replace, prob)`.
+- Missing values in data frames: `colSums(is.na(df))`, `complete.cases()`, `na.omit()`.
+- `cut(x, breaks, right, labels)` turns numbers into a factor of intervals.
+- Format numbers as text with `format()`, `formatC()` or `sprintf()`; use them in inline R code in reports.
+:::
 
-### Files: reading, writing and saving {-}
+### Function reference {#builtin-functions-reference}
 
-Working with files and folders, reading and writing data files, saving R objects and saving plots
-are all covered in chapter \@ref(data-io).
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `mean()`, `median()`, `sd()`, `var()` | center and spread | `mean(x, na.rm = TRUE)` |
+| `quantile()`, `IQR()`, `summary()` | quantiles and summary | `quantile(x, probs = c(0.05, 0.95))` |
+| `table()`, `prop.table()` | counts and proportions | `prop.table(table(df$group))` |
+| `unique()`, `duplicated()` | unique values, repeats | `length(unique(df$id))` |
+| `cumsum()`, `diff()`, `which.max()` | running totals, differences, position of maximum | `cumsum(cases)` |
+| `dnorm()`, `pnorm()`, `qnorm()`, `rnorm()` | normal distribution | `pnorm(120, mean = 100, sd = 8, lower.tail = FALSE)` |
+| `dbinom()`, `rpois()`, `runif()`, ... | other distributions | `dbinom(2, size = 4, prob = 0.5)` |
+| `set.seed()` | reproducible random numbers | `set.seed(42)` |
+| `sample()` | random sample | `sample(1:100, size = 10)` |
+| `anyNA()`, `complete.cases()`, `na.omit()` | missing values | `colSums(is.na(df))` |
+| `cut()` | numbers to interval categories | `cut(x, breaks = c(0, 18.5, 25, 30, Inf), right = FALSE)` |
+| `format()`, `formatC()`, `sprintf()` | numbers as formatted text | `sprintf("%.2f", x)` |
+| `paste(..., collapse = )` | combine a vector into one text | `paste(x, collapse = ", ")` |
