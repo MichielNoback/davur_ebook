@@ -16,11 +16,9 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
    and check `logs/build-summary.txt` plus warnings in the output.
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
-## Resume here (last session ended 2026-12-10)
-The review of index.Rmd + ch. 2 is written up in `REVISION_PLAN.md` → Log, "Review of index.Rmd + ch. 2".
-**Next:** ask its 4 open questions again (data links, Quarto depth, screenshots, shortcuts) as multiple-choice,
-ask whether the user wants to add anything, and then redesign index + ch. 2 (step 3 of the workflow).
-Data links is a book-wide decision: record the answer under Global decisions.
+## Resume here (last session 2026-12-11)
+The 4 questions for index + ch. 2 are answered, and the data audit is decided (REVISION_PLAN Log, 2026-12-11).
+**Next:** step "Data" (data overhaul + Datasets appendix), then the index + ch. 2 redesign + Quarto appendix.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -38,6 +36,13 @@ Decided 2026-12-10:
   in ch. 5 (ch. 2-4 keep R's default). Chapters must not set knitr options or digits themselves.
 - **Reporting tool**: teach R Markdown; the toolbox chapter also discusses Quarto. The book itself stays bookdown.
 - **File renumbering**: postponed until the whole chapter pass is finished (decided 2026-12-10).
+Decided 2026-12-11:
+- **Data files**: code always reads local `data/xxx` (never remote URLs). An appendix table lists every data file
+  with a link to this repo's raw GitHub URL for downloading.
+- **Quarto**: a short comparison box in the toolbox chapter plus an appendix "Migrating to Quarto".
+- **Screenshots**: Claude writes a shot list per chapter; the user makes the new screenshots.
+- **Data layout**: `data/` book data, `data/lectures/` lecture-only sets, `data-raw/` seeded generator + download scripts.
+  Appendix "Datasets" lists every file (name, description, used in, download link). Details: REVISION_PLAN Log, "Data files audit".
 
 ## Chapter status
 | File | Chapter | Status |

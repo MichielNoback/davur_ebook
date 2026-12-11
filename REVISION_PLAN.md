@@ -401,3 +401,55 @@ with a pointer to renv in ch. 17; add a "Key points" box to ch. 2.
    (the Markdown overview becomes a searchable syntax table); (c) both; (d) keep them for now.
 4. *Shortcuts:* (a, recommended) a Win + Mac table in ch. 2, adding the pipe, comment and help shortcuts, later copied to the quick-reference appendix;
    (b) keep them in index and add the Mac keys; (c) put them only in the quick-reference appendix.
+
+**Answers (2026-12-11)**
+1. Data links: (a) code reads `data/xxx`; an appendix table lists every data file with a link to this repo's raw URL. Book-wide (see CLAUDE.md, Global decisions).
+2. Quarto: (a) a short comparison box in ch. 2, **plus** a new appendix "Migrating to Quarto".
+3. Screenshots: (a) Claude writes a shot list; the user takes new screenshots.
+4. Shortcuts: (a) a Win + Mac table in ch. 2 (with pipe, comment and help shortcuts), later copied to the quick-reference appendix.
+
+### 2026-12-11 — Data files audit (requested with the data-links decision)
+Sources: local `data/` (1.5 MB), the dead davur1 repo (ch. 2 list), and the separate repo `MichielNoback/datasets`
+(local clone: `~/git_projects/datasets`), which ch. 14, 18 and 19 read remotely.
+
+**Unused:** `ChickWeight_weight_gain.Rdata`, `gene_expression_data.txt`; `Observations-Data-2014.csv` (410 KB) and
+`food_constituents.txt` appear only in the ch. 2 download list. The wine file (Kaggle, 130k rows) is used nowhere.
+**Missing:** `data/hit_proteins.txt` (ch. 11 Prosite exercise links to it).
+**Remote only (datasets repo):** `monod_diauxic_growth.csv`, `urine.csv`, `dietox.csv`, `GLB.Ts+dSST.csv` (to 2023),
+`EDU_DEM_….csv` (OECD 2020, 5.9 MB); `annual.csv` (to 2016) and `yeast.data` already have local copies.
+ch. 14 downloads yeast.data when it is not present; it should just read the local file.
+
+| File | Kind | Assessment |
+|---|---|---|
+| whale_selenium.txt | real, 20 rows | good, keep |
+| measles/rubella…csv | real WHO 2011–2019 | fine for tidyr; dated, WHO source URL dead |
+| yeast.data, risk_factors_cervical_cancer*.csv | real UCI | keep |
+| annual.csv / GLB.Ts+dSST.csv | real NASA/NOAA | stale (2016 / 2023) and inconsistent with each other |
+| urine, dietox, monod_diauxic_growth | real, small | copy into data/ |
+| EDU_DEM population | real OECD, 5.9 MB | too large; subset or replace |
+| dose_response2.txt + dose_response_long.Rdata | fictitious | small; .Rdata is derived and contains a stray object |
+| time_series_drug_test.txt | fictitious, 6 subjects × 2 days | thin for date-time work |
+| distress_score_timeseries.txt | real-looking, decimal commas | keep (decimal-comma reading lesson) |
+| growth-exp-data.csv, untidy1-3.csv, eyecolor_data.csv, file_reading/ | fictitious | OK |
+| fasta_headers.txt | real, old NCBI `gi|` format | gi numbers retired by NCBI in 2016 |
+| operators / geom_functions / ggplot2_elements.txt | book tables | not data; revisit per chapter (Markdown tables are searchable) |
+| ambiguity-codes.Rmd/.html (631 KB) | reference page | better as a searchable table in the book |
+| source_demo.R | script demo | keep |
+
+**Decisions on the data audit (2026-12-11)**
+- Delete: wine reviews (link only) and `Observations-Data-2014.csv`. Keep `food_constituents.txt`, `gene_expression_data.txt`,
+  `ChickWeight_weight_gain.Rdata` for now (look for a use; else lecture sets).
+- Copy into data/: urine, dietox, monod_diauxic_growth (from `~/git_projects/datasets`). ch. 14 reads `data/yeast.data` directly.
+- Population exercise: replace the OECD file with **World Bank WDI** population by country, sex and 5-year age group,
+  2000–2024, keeping the raw wide export (metadata columns, footer) for the cleanup exercise. Exercise + solution rewritten.
+- Refresh: global temperature (annual + monthly GISTEMP, to 2025), measles/rubella (current WHO download), FASTA headers
+  (current UniProt + RefSeq formats). Ambiguity-codes page stays as it is.
+- Generate (seeded scripts in `data-raw/`): `hit_proteins.txt`; dose-response extended (50 mg dose, age, ~40 patients;
+  drop `dose_response_long.Rdata`, build the long form with `pivot_longer()`); drug time series extended
+  (~12 subjects × 4 days, a missing value, a DST switch); 1–2 extra untidy files (combined columns, units in values).
+- New lecture datasets (in `data/lectures/`, not used in chapters): plate-reader export (96 wells, messy), growth curves
+  (4 strains × 3 replicates × 2 media), qPCR Ct values (+ sample sheet), clinical trial (patients + visits, for joins and dates).
+  The Desktop folder `~/Desktop/DAVuR/data/` moves into `data/lectures/` (newest version of each file wins).
+- Layout: `data/` = book data, `data/lectures/` = lecture-only, `data-raw/` = generator and download scripts.
+  One appendix "Datasets": table with name, description, used in, download link (this repo's raw URL).
+- Order: **step "Data" first** (chapters touched only as far as needed to build), then index + ch. 2 + Quarto appendix.
