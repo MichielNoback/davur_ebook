@@ -1096,3 +1096,46 @@ evaluated. Built-in datasets are no longer modified; `mean_sd()` from ch. 7 is n
 "Old school data mangling" sections from ch. 18/19; ch. 7 reference updated; `BASE_R_READ_ALLOWED` updated;
 datasets catalog `used_in` updated. Build: bs4_book OK (1.6 min, 702/703 chunks), appendix 0 errors, 4 intended
 warnings (solution E), cross-references resolve; unnamed chunks 54 → 47.
+
+### 2026-12-14: review of ch. 11 (Text processing with regex)
+Findings:
+- **Errors**: quantifiers listed as `{n, }` and `{ ,n}`: with a space they fail in stringr (ICU: `U_REGEX_BAD_INTERVAL`,
+  tested), and `{,n}` fails in stringr too (works in base R); use `{n,}` and `{0,n}`. `[[:alpha:]]` is not
+  `[a-zA-Z]`: it also matches accented letters (tested: `é`). The "Anchoring" section says "Now the date matching is
+  correct" *before* the Dutch-dates example that shows the problem; the metacharacter example has no anchors and matches
+  the wrong date. Prosite B solution has a stray space (`.{2} [DE]`), copied from a typo in the exercise text.
+- **Missing essentials**: escaping (`\\.`, `\\d`: why two backslashes in an R string) is never explained; no groups /
+  `str_match()` / backreferences in the chapter (`str_match()` appears only in the exercise intro); no greedy vs lazy
+  (`.+?` is used in the fasta solutions); no `str_view()` (the best tool to learn regex); no `str_length()`,
+  `str_trim()`/`str_squish()`, `str_remove()`, `str_starts()`, `regex(ignore_case = TRUE)`, `fixed()`;
+  nothing on strings in data frames (`filter(str_detect())`, `mutate(str_replace())`, link to `separate_wider_regex()`).
+- **Leftovers from lecture slides**: "This is the last presentation in the tidyverse series", "course DAVuR1",
+  "Two of them will be dealt with in the exercises"; the pattern-matching definition appears twice.
+- **Order**: base R regex functions first, stringr second (the global decisions put the tidyverse first, base R alongside).
+- **Exercises inside the chapter text** ("Exercise: Postal codes", "Exercise: Prosite patterns" with `data/hit_proteins.txt`)
+  have no solutions anywhere.
+- **Offline / links**: stringr cheat sheet link `graphics/stringr.pdf` is broken (no such file, no local copy);
+  Prosite links are online only.
+- **Locale section**: vague ("we will stick to US English ... times only"); locale is covered in ch. 4b.
+- **Hygiene**: `####` headings (only 2 `##` in the TOC), no goals box / key points, camelCase (`dateRegex`), `=`
+  assignment, `results = "hold"`, Pulp Fiction quote as example text, setup chunk label typo `setup-stringrr`.
+- **Exercises (18/19)**: restriction-enzyme and Prosite solutions `eval = FALSE`, variable `pacI_re` holds a sequence
+  (not a regex); fasta intro has 2 unnamed chunks; all fasta solutions `eval = FALSE`; `./data/` paths.
+Decisions (2026-12-14): stringr first, base R regex functions in one section with a "stringr ↔ base R" table;
+the in-text exercises "Postal codes" and "Prosite patterns" (`data/hit_proteins.txt`) move to ch. 18 with evaluated
+solutions in ch. 19; additions: `str_view()` + escaping, groups / `str_match()` / backreferences / greedy vs lazy,
+cleaning helpers **as a table** (`str_length()`, `str_trim()`/`str_squish()`, `str_remove()`, `str_starts()`,
+`regex(ignore_case = TRUE)`, `fixed()`, ...), strings in data frames on the measles country names (+ pointer to
+`separate_wider_regex()`); locale becomes a short note; local copy of Posit's stringr cheat sheet in `figures/`.
+(The additions question was re-asked once because the user's selection was in doubt; confirmed in plain text.)
+Step "ch. 11 (regex)" done (2026-12-14): chapter rewritten as "Text processing with stringr and regex" `{#regex}`:
+goals box; why patterns; `str_view()`; regex syntax (overview table, character classes incl. `[[:alpha:]]` note,
+quantifiers with the stringr brace rules, anchors with the date example in the right order, alternatives/groups,
+escaping with `writeLines()` and `fixed()`); stringr function table + `_all` variants + `ignore_case`; groups,
+`str_match()`, backreferences; greedy vs lazy (FASTA header); combine/split/substrings (`str_split_1()`); cleaning
+helpers **as a table** + locale note; strings in data frames on the measles country names (`filter(str_detect())`,
+`str_remove()`, `str_match()` in `mutate()`, `separate_wider_regex()`); "stringr ↔ base R" table; key points.
+Local Posit stringr cheat sheet `figures/stringr_cheatsheet.pdf` (also listed in ch. 2). Exercises: new Postal codes
+and The HIT motif (moved from the chapter text, with `prosite_to_regex()` as new Prosite C), Prosite B typo fixed,
+fasta intro shortened; all solutions evaluated. Catalog `used_in` updated. Build: bs4_book OK (1.6 min, 705/706),
+regex page and its solutions 0 errors / 0 warnings; unnamed chunks 47 → 45.

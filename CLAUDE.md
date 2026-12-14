@@ -21,9 +21,9 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-14)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)" and "ch. 9 (→ appendix 93)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)" and "ch. 11 (regex)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** ch. 11 (regex & stringr).
+**Next:** ch. 12 (ggplot2 revisited).
 Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -109,7 +109,7 @@ Decided 2026-12-14:
 | 10-data-mangling-dplyr.Rmd | dplyr basics | **done 2026-12-11** |
 | 10b-dplyr-advanced.Rmd | Combining data and advanced dplyr (new) | **done 2026-12-11** |
 | 10c-tidyr.Rmd | Tidying data with tidyr (was 08-tidyr.Rmd) | **done 2026-12-14** |
-| 11-regex-text-processing.Rmd | Regex & stringr | not started |
+| 11-regex-text-processing.Rmd | Text processing with stringr and regex | **done 2026-12-14** |
 | 12-advanced-ggplot.Rmd | ggplot2 revisited | not started |
 | 13-date-time.Rmd | Date-time | not started |
 | 14-eda-1.Rmd | EDA I | not started |

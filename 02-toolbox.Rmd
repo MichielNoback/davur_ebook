@@ -325,6 +325,7 @@ These cheat sheets are part of this book, so they are also available offline (th
 - [RStudio IDE](figures/rstudio_ide_cheatsheet.pdf)
 - [R Markdown](figures/rmarkdown_cheatsheet.pdf)
 - [Quarto](figures/quarto_cheatsheet.pdf)
+- [stringr](figures/stringr_cheatsheet.pdf) and [regular expressions](figures/RegExCheatsheet.pdf)
 - [Data visualization with ggplot2](figures/data-visualization.pdf)
 
 RStudio shows more cheat sheets under _Help → Cheat Sheets_ (this needs an internet connection).

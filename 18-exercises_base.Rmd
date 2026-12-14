@@ -1443,34 +1443,79 @@ columns and one row per pig, for both the weight and the feed intake.
 
 ## Text processing with regex
 
+Test every pattern with `str_view()` (section \@ref(str-view)) before you use it. The
+[stringr cheat sheet](figures/stringr_cheatsheet.pdf) lists all functions and the regex syntax.
+
+### Postal codes
+
+Here are some Dutch postal codes, written in different ways. A Dutch postal code has four digits (the first one is
+not a zero) and two letters, optionally separated by a space or a hyphen. The last two elements are not correct.
+
+```{r ex-postal-codes-data}
+zips <- c("1234 AA", "2345-BB", "3456CC", "4567 dd", "56789aa", "6789a_")
+```
+
+**A** [&#10059;]  
+Write a regex that detects the correct postal codes, and test it with `str_detect()`.
+
+**B** [&#10059;&#10059;]  
+Convert the correct postal codes to the standard notation: four digits, a space and two capital letters
+(`"2345 BB"`). Hint: use groups (section \@ref(regex-groups)).
 
 ### Restriction enzymes
 
 **A** [&#10059;&#10059;]  
-The restriction enzyme PacI has the recognition sequence "TTAATTAA". Define (at least) three alternative regex patterns that will catch these sites.
+The restriction enzyme PacI has the recognition sequence "TTAATTAA". Define (at least) three alternative regex
+patterns that will catch these sites.
 
 **B** [&#10059;&#10059;]  
-The restriction enzyme SfiI has the recognition sequence "GGCCNNNNNGGCC".  Define (at least) three alternative regex patterns that will catch these sites.
+The restriction enzyme SfiI has the recognition sequence "GGCCNNNNNGGCC", where N is any nucleotide.
+Define (at least) three alternative regex patterns that will catch these sites.
 
-### Prosite Patterns
+### Prosite patterns
+
+[Prosite](https://prosite.expasy.org/) is a database of protein motifs. Its patterns use their own syntax
+([explained here](https://prosite.expasy.org/prosuser.html#conv_pa)): elements are separated by `-`,
+`[ABC]` means A, B or C, `{ABC}` means anything but A, B or C, `x` is any amino acid, `x(2)` two of them,
+and the pattern ends with a dot.
 
 **A** [&#10059;&#10059;]  
-The Prosite pattern PS00211 (ABC-transporter-1; https://prosite.expasy.org/PS00211) has the pattern:
-"[LIVMFYC]-[SA]-[SAPGLVFYKQH]-G-[DENQMW]-[KRQASPCLIMFW]-[KRNQSTAVM]-[KRACLVM]-[LIVMFYPAN]-{PHY}-[LIVMFW]-[SAGCLIVP]-{FYWHP}-{KRHP}-[LIVMFYWSTA]."
-Translate it into a regex pattern. Info on the syntax is here: https://prosite.expasy.org/prosuser.html#conv_pa
+The Prosite pattern PS00211 (ABC-transporter-1) is  
+`[LIVMFYC]-[SA]-[SAPGLVFYKQH]-G-[DENQMW]-[KRQASPCLIMFW]-[KRNQSTAVM]-[KRACLVM]-[LIVMFYPAN]-{PHY}-[LIVMFW]-[SAGCLIVP]-{FYWHP}-{KRHP}-[LIVMFYWSTA].`  
+Translate it into a regex.
 
 **B** [&#10059;&#10059;]  
-The Prosite pattern PS00018 (EF-hand calcium-binding domain; https://prosite.expasy.org/PS00018) has the pattern:
-"D-{W}-[DNS]-{ILVFYW}-[DENSTG]-[DNQGHRK]-{GP}-[LIVMC]-[DENQSTAGC]-x(2)- [DE]-[LIVMFYW]."
-Translate it into a regex pattern.
+The Prosite pattern PS00018 (EF-hand calcium-binding domain) is  
+`D-{W}-[DNS]-{ILVFYW}-[DENSTG]-[DNQGHRK]-{GP}-[LIVMC]-[DENQSTAGC]-x(2)-[DE]-[LIVMFYW].`  
+Translate it into a regex.
 
+**C** [&#10059;&#10059;&#10059;]  
+Translating by hand is slow and error-prone. Write a function `prosite_to_regex()` that does it with
+`str_remove_all()` and `str_replace_all()`, and check it against your answers to A and B.
+Think about the order of the replacements. Hint: backreferences (section \@ref(regex-groups)).
 
-You could exercise more by simply browsing Prosite. Test your pattern by fetching the proteins referred to within the Prosite pattern details page.
+### The HIT motif
 
-### Fasta Headers
+The Histidine Triad (HIT) motif (Prosite PS00892) is  
+`[NQAR]-x(4)-[GSAVY]-x-[QFLPA]-x-[LIVMY]-x-[HWYRQ]-[LIVMFYST]-H-[LIVMFT]-H-[LIVMF]-[LIVMFPT]-[PSGAWN].`  
+File `data/hit_proteins.txt` contains ten protein sequences from a screening, in FASTA format: a header line
+starting with `>`, followed by the sequence, spread over several lines.
 
-The fasta sequence format is a very common sequence file format used in molecular biology.
-It looks like this (I omitted most of the actual protein sequences for better representation):
+**A** [&#10059;&#10059;]  
+Convert the motif to a regex, with your function of the previous exercise.
+
+**B** [&#10059;&#10059;&#10059;]  
+Read the file with `readLines()` and make a tibble with one row per protein and the columns `id` (e.g. `HP001`)
+and `sequence` (the complete sequence as one string). Hint: put the lines in a tibble; `cumsum(str_starts(line, ">"))`
+gives every line the number of its protein; then `summarise()` per protein, with `str_c(..., collapse = "")`.
+
+**C** [&#10059;&#10059;]  
+Which proteins contain the HIT motif, and at which position does it start?
+
+### Fasta headers
+
+The FASTA sequence format is very common in molecular biology. It looks like this (most of the protein sequences
+omitted):
 
 ```
 >sp|P49789|FHIT_HUMAN Bis(5'-adenosyl)-triphosphatase OS=Homo sapiens OX=9606 GN=FHIT PE=1 SV=3
@@ -1479,50 +1524,24 @@ MSFRFGQHLIK...ALRVYFQ
 MSFRFGQHLIK...LRVYFQ
 ```
 
-As you can see there are several distinct elements within the Fasta **_header_** which is the description line above the actual sequence: database identifiers, a protein description or name and an organism name.
-The two major protein databases use different header styles. UniProt headers (first example) start with the database (`sp` for Swiss-Prot or `tr` for TrEMBL), the accession and the entry name, followed by the protein name and `key=value` fields; `OS=` holds the organism.
-NCBI RefSeq headers (second example) start with the accession, followed by the protein name and the organism between square brackets. Study the format - we are going to extract some elements from these fasta headers using the `stringr` package. Install it if you don't have it yet.
+The **_header_** (the line above the sequence) contains database identifiers, a protein name and an organism name.
+The two major protein databases use different header styles. UniProt headers (first example) start with the database
+(`sp` for Swiss-Prot or `tr` for TrEMBL), the accession and the entry name, followed by the protein name and
+`key=value` fields; `OS=` holds the organism. NCBI RefSeq headers (second example) start with the accession, followed
+by the protein name and the organism between square brackets.
 
-Here is a small example:
-
-```{r stringr-demo}
-library(stringr)
-hinfII_re <- "GA[GATC]TC"
-sequences <- c("GGGAATCC", "TCGATTCGC", "ACGAGTCTA")
-str_extract(string = sequences,
-            pattern = hinfII_re)
-```
-
-Function `str_extract()` simply extracts the exact match of your regex (shown above). On the other hand, function `str_match()` supports **_grouping capture_** through bounding parentheses:
-
-```{r}
-phones <- c("+31-6-23415239", "+49-51-55523146", "+31-50-5956566")
-phones_re <- "\\+(\\d{2})-(\\d{1,2})" #matching country codes and area codes
-matches <- str_match(phones, phones_re)
-matches
-```
-
-Thus, each set of parentheses will yield a column in the returned matrix. Simply use its column index to get that result set:
-
-```{r}
-matches[, 2] ##the country codes
-```
-
-Now, given the fasta headers in [./data/fasta_headers.txt](./data/fasta_headers.txt)
-which you can simply load into a character vector using `readLines()`, extract the following.
-
-The file contains headers of both styles.
+File `data/fasta_headers.txt` contains headers of both styles. Read it into a character vector with `readLines()`,
+and use `str_match()` with groups (section \@ref(regex-groups)) to extract the following.
 
 **A** [&#10059;&#10059;&#10059;]  
 - Extract all complete organism names, from both header styles.
-- Extract all species-level organism names (genus and species only, omitting subspecies, strains etc).
+- Extract all species-level organism names (genus and species only, omitting subspecies, strains etc.).
 
 **B** [&#10059;&#10059;&#10059;]  
 Extract all accessions: `P49789` from the UniProt header and `NP_001135729.1` from the RefSeq header above.
 
 **C** [&#10059;&#10059;&#10059;]  
 Extract all protein names/descriptions.
-
 
 
 ## Package ggplot2 revisited

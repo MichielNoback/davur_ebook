@@ -2137,61 +2137,119 @@ With two columns in `values_from`, the new column names combine the value column
 
 ## Text processing with regex
 
+### Postal codes
+
+**A**
+
+```{r sol-postal-codes-a}
+zips <- c("1234 AA", "2345-BB", "3456CC", "4567 dd", "56789aa", "6789a_")
+zip_regex <- "^([1-9][0-9]{3})[ -]?([A-Za-z]{2})$"
+str_detect(zips, zip_regex)
+```
+
+**B**  
+Groups capture the digits and the letters; the replacement puts them back with a space.
+
+```{r sol-postal-codes-b}
+correct_zips <- str_subset(zips, zip_regex)
+str_replace(correct_zips, zip_regex, "\\1 \\2") |> str_to_upper()
+```
 
 ### Restriction enzymes
 
-**A** [&#10059;&#10059;]    
-```{r resenz-1, eval = FALSE}
-pacI_re <- "TTAATTAA"
-patterns <- c("T{2}A{2}T{2}A{2}",
-           "(TTAA){2}",
-           "(T{2}A{2}){2}")
-for(ptrn in patterns){
-    print(grepl(ptrn, pacI_re))
+**A**
+
+```{r sol-resenz-paci}
+test_sequences <- c("GGTTAATTAACC", "TTAATTGA", "ttaattaa")
+str_detect(test_sequences, "T{2}A{2}T{2}A{2}")
+str_detect(test_sequences, "(TTAA){2}")
+str_detect(test_sequences, "(T{2}A{2}){2}")
+```
+
+Add `regex(..., ignore_case = TRUE)` when sequences can be in lower case.
+
+**B**
+
+```{r sol-resenz-sfii}
+test_sequences <- c("AGGCCACGTAGGCCT", "GGCCACGTGGCC")
+str_detect(test_sequences, "G{2}C{2}[ACGT]{5}G{2}C{2}")
+str_detect(test_sequences, "GGCC[ACGT]{5}GGCC")
+str_detect(test_sequences, "GGCC.{5}GGCC")   # less specific: any character
+```
+
+### Prosite patterns
+
+**A**
+
+```{r sol-prosite-a}
+ps00211 <- "[LIVMFYC][SA][SAPGLVFYKQH]G[DENQMW][KRQASPCLIMFW][KRNQSTAVM][KRACLVM][LIVMFYPAN][^PHY][LIVMFW][SAGCLIVP][^FYWHP][^KRHP][LIVMFYWSTA]"
+```
+
+**B**
+
+```{r sol-prosite-b}
+ps00018 <- "D[^W][DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC].{2}[DE][LIVMFYW]"
+```
+
+**C**  
+`{...}` must become `[^...]` _before_ `x(2)` becomes `.{2}`; otherwise the new braces would be replaced too.
+
+```{r sol-prosite-c}
+prosite_to_regex <- function(pattern) {
+  pattern |>
+    str_remove("\\.$") |>                                # the final dot
+    str_remove_all("-") |>                               # the separators
+    str_replace_all("\\{([A-Z]+)\\}", "[^\\1]") |>       # {ABC} -> [^ABC]
+    str_replace_all("x", ".") |>                         # x -> any amino acid
+    str_replace_all("\\((\\d+(,\\d+)?)\\)", "{\\1}")     # (2) -> {2}, (2,4) -> {2,4}
 }
+prosite_to_regex("[LIVMFYC]-[SA]-[SAPGLVFYKQH]-G-[DENQMW]-[KRQASPCLIMFW]-[KRNQSTAVM]-[KRACLVM]-[LIVMFYPAN]-{PHY}-[LIVMFW]-[SAGCLIVP]-{FYWHP}-{KRHP}-[LIVMFYWSTA].") == ps00211
+prosite_to_regex("D-{W}-[DNS]-{ILVFYW}-[DENSTG]-[DNQGHRK]-{GP}-[LIVMC]-[DENQSTAGC]-x(2)-[DE]-[LIVMFYW].") == ps00018
 ```
 
-**B** [&#10059;&#10059;]    
-```{r resenz-2, eval = FALSE}
-sfiI_re <- "GGCCACGTAGGCC"
-patterns <- c("G{2}C{2}[GATC]{5}G{2}C{2}",
-           "GGCC[GATC]{5}GGCC",
-           "[GC]{4}[GATC]{5}[GC]{4}") #last one is less specific!
-for(ptrn in patterns){
-    print(grepl(ptrn, sfiI_re))
-}
+### The HIT motif
+
+**A**
+
+```{r sol-hit-a}
+hit_regex <- prosite_to_regex("[NQAR]-x(4)-[GSAVY]-x-[QFLPA]-x-[LIVMY]-x-[HWYRQ]-[LIVMFYST]-H-[LIVMFT]-H-[LIVMF]-[LIVMFPT]-[PSGAWN].")
+hit_regex
 ```
 
-### Prosite Patterns
+**B**
 
-**A** [&#10059;&#10059;]    
-PS00211:
-"[LIVMFYC]-[SA]-[SAPGLVFYKQH]-G-[DENQMW]-[KRQASPCLIMFW]-[KRNQSTAVM]-[KRACLVM]-[LIVMFYPAN]-{PHY}-[LIVMFW]-[SAGCLIVP]-{FYWHP}-{KRHP}-[LIVMFYWSTA]."
-
-```{r prosite-1, eval = FALSE}
-PS00211<- "[LIVMFYC][SA][SAPGLVFYKQH]G[DENQMW][KRQASPCLIMFW][KRNQSTAVM][KRACLVM][LIVMFYPAN][^PHY][LIVMFW][SAGCLIVP][^FYWHP][^KRHP][LIVMFYWSTA]"
+```{r sol-hit-b}
+hit_lines <- readLines("data/hit_proteins.txt")
+proteins <- tibble(line = hit_lines) |>
+  mutate(protein = cumsum(str_starts(line, ">"))) |>
+  summarise(header = first(line),
+            sequence = str_c(line[-1], collapse = ""),   # all lines except the header
+            .by = protein) |>
+  mutate(id = str_match(header, "^>(\\S+)")[, 2]) |>
+  select(id, sequence)
+proteins
 ```
 
-**B** [&#10059;&#10059;]    
-PS00018:
-"D-{W}-[DNS]-{ILVFYW}-[DENSTG]-[DNQGHRK]-{GP}-[LIVMC]-[DENQSTAGC]-x(2)- [DE]-[LIVMFYW]."
+**C**
 
-```{r prosite-2, eval = FALSE}
-PS00018 <- "D[^W][DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC].{2} [DE][LIVMFYW]"
+```{r sol-hit-c}
+proteins |>
+  mutate(has_hit = str_detect(sequence, hit_regex),
+         start = str_locate(sequence, hit_regex)[, "start"]) |>
+  filter(has_hit) |>
+  select(id, start)
 ```
 
+### Fasta headers
 
-### Fasta Headers
-
-```{r stringr-fasta-1, eval = FALSE}
-library(stringr)
-fasta_headers <- readLines("./data/fasta_headers.txt")
+```{r sol-fasta-read}
+fasta_headers <- readLines("data/fasta_headers.txt")
 ```
 
-**A** [&#10059;&#10059;&#10059;]  
+**A**  
 The organism is behind `OS=` (up to ` OX=`) in UniProt headers, and between square brackets in RefSeq headers.
 
-```{r stringr-fasta-2, eval = FALSE}
+```{r sol-fasta-a}
 organism <- if_else(str_detect(fasta_headers, "OS="),
                     str_match(fasta_headers, "OS=(.+?) OX=")[, 2],
                     str_match(fasta_headers, "\\[(.+)\\]$")[, 2])
@@ -2200,19 +2258,24 @@ organism
 str_extract(organism, "^[A-Z][a-z]+ [a-z]+")
 ```
 
-**B** [&#10059;&#10059;&#10059;]  
-```{r stringr-fasta-3, eval = FALSE}
+**B**
+
+```{r sol-fasta-b}
 if_else(str_detect(fasta_headers, "^>(sp|tr)\\|"),
         str_match(fasta_headers, "^>(?:sp|tr)\\|(\\w+)\\|")[, 2],
         str_match(fasta_headers, "^>(\\S+)")[, 2])
 ```
 
-**C** [&#10059;&#10059;&#10059;]  
-```{r stringr-fasta-4, eval = FALSE}
+`(?:...)` is a group that does not capture, so the accession is still group 1.
+
+**C**
+
+```{r sol-fasta-c}
 if_else(str_detect(fasta_headers, "OS="),
         str_match(fasta_headers, "^>\\S+ (.+?) OS=")[, 2],
         str_match(fasta_headers, "^>\\S+ (.+?) \\[")[, 2])
 ```
+
 
 ## Package ggplot2 revisited
 
