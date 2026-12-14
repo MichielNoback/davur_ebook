@@ -145,7 +145,7 @@ Two settings in _Tools → Global Options_ make your work more reproducible and 
   Your analysis should be reproducible from your code, not from objects left in memory by an earlier session.
 - _Code → Editing_: **check** "Use native pipe operator, |>". The pipe shortcut (see below) then inserts `|>`, the pipe used in this book.
 
-### Keyboard shortcuts {#shortcuts}
+## RStudio keyboard shortcuts {#shortcuts}
 
 RStudio has keyboard shortcuts for almost everything. These are the most useful ones.
 _Help → Keyboard Shortcuts Help_ (or `Alt + Shift + K`) shows all of them.

@@ -10,7 +10,9 @@ and findability (headings, summaries, reference tables) matters as much as didac
 Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per step:
 
 1. **Review** the chapter (correctness & currency, exam usability, didactics & flow, build hygiene).
-2. **Suggestions**, with open choices put to the user as multiple-choice questions.
+2. **Suggestions**, with open choices put to the user as multiple-choice questions. **Every move of a whole section**
+   (to another chapter or place) is its own explicit question (decided 2026-12-14). Headings that should show in the
+   bs4_book "On this page" TOC are `##` (e.g. reference tables such as `#shortcuts`).
 3. **Redesign** the chapter after agreement (and its exercises + solutions in ch. 18/19).
 4. **Build check**: render (at least the HTML) via `tools/launch.sh build Rscript tools/build_book.R bs4_book`
    and check `logs/build-summary.txt`, `logs/build-checks.txt` (for the chapter: no unnamed chunks, no base-R reading,
