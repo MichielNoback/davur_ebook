@@ -274,7 +274,7 @@ Version 1 copies the whole vector in every round, which becomes very slow for lo
 create the result vector first with the right length (version 2). But first ask yourself whether you need a loop at
 all: vectorised code (version 3) and functions such as `sum()`, `ifelse()` and `cumsum()` are almost always shorter
 and faster. To apply a function to every column of a data frame, you will use `across()` in dplyr
-(section \@ref(across)), or the `apply()` family of base R (chapter \@ref(mangling)).
+(section \@ref(across)), or the `apply()` family of base R (appendix \@ref(base-wrangling)).
 
 ## Writing functions {#writing-functions}
 

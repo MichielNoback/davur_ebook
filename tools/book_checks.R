@@ -14,9 +14,7 @@
 # file name -> level-2 section headings (regex) where it is allowed; NA = the whole file.
 BASE_R_READ_ALLOWED <- list(
     "04b-reading-writing-data.Rmd"        = "^Reading text files with base R",
-    "09-data-mangling-base-r.Rmd"         = NA,
-    "18-exercises_base.Rmd"               = "^Old school data mangling",
-    "19-exercises_base-solutions.Rmd"     = "^Old school data mangling"
+    "93-appendix-base-wrangling.Rmd"      = NA
 )
 BASE_R_READ_PATTERN <- "\\bread\\.(table|csv2?|delim2?)\\("
 

@@ -21,10 +21,9 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-14)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b" and "ch. 8 (tidyr, now `10c-tidyr.Rmd`)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)" and "ch. 9 (→ appendix 93)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** ch. 9 (base R data mangling → appendix, with a "dplyr ↔ base R" table; its exercises/solutions "Old school
-data mangling" move along — each section move is an explicit question). Then ch. 11 (regex).
+**Next:** ch. 11 (regex & stringr).
 Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -61,7 +60,8 @@ Decided 2026-12-11:
   saveRDS, ggsave, project-relative paths. Ch. 6 no longer has I/O sections.
 - **Plot panels**: patchwork (not gridExtra). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
 - **Base R graphics**: appendix `92-appendix-base-graphics.Rmd` (`#base-graphics`), a trimmed reference.
-- **Base R data wrangling**: ch. 9 becomes an appendix (apply family, split, aggregate, merge, subset) with a
+- **Base R data wrangling**: ch. 9 becomes appendix `93-appendix-base-wrangling.Rmd` (`#base-wrangling`; done 2026-12-14;
+  its exercises and solutions live inside the appendix, not in ch. 18/19) (apply family, split, aggregate, merge, subset) with a
   "dplyr ↔ base R" table. Only ch. 9 moves: base R needed by the main text stays (`[ ]`, `$`, `[[ ]]`,
   `read.table` next to readr, statistics functions).
 - **Tidyverse currency**: use what modern workflows use (R4DS 2nd ed., current tidyverse docs), not the newest additions:
@@ -106,7 +106,6 @@ Decided 2026-12-14:
 | 05-ggplot-first.Rmd | ggplot2 basics | **done 2026-12-11** |
 | 06-build-in-functions.Rmd | Statistics, sampling & other functions | **done 2026-12-11** |
 | 07-flow-control-scripting.Rmd | Flow control & scripting | **done 2026-12-11** |
-| 09-data-mangling-base-r.Rmd | Base R data mangling (→ appendix) | not started |
 | 10-data-mangling-dplyr.Rmd | dplyr basics | **done 2026-12-11** |
 | 10b-dplyr-advanced.Rmd | Combining data and advanced dplyr (new) | **done 2026-12-11** |
 | 10c-tidyr.Rmd | Tidying data with tidyr (was 08-tidyr.Rmd) | **done 2026-12-14** |
@@ -122,6 +121,7 @@ Decided 2026-12-14:
 | 90-appendix-datasets.Rmd | Appendix: Datasets | **done 2026-12-11** |
 | 91-appendix-quarto.Rmd | Appendix: Migrating to Quarto | **done 2026-12-11** |
 | 92-appendix-base-graphics.Rmd | Appendix: Base R graphics | **done 2026-12-11** |
+| 93-appendix-base-wrangling.Rmd | Appendix: Base R data wrangling (was ch. 9; incl. its exercises + solutions) | **done 2026-12-14** |
 
 ## Environment and tooling
 - `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports, incl. the `tidyverse` meta-package),

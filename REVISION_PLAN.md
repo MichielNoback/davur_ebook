@@ -1063,3 +1063,36 @@ Proposal (Claude):
 Done 2026-12-14 (user: "add it now"): subsection `### Paths from the project folder: here {#here-package}` in ch. 4b
 (after the setwd() box), a key point, a row "Working directory while rendering" in the appendix 91 table,
 `here` in DESCRIPTION + renv.lock (with rprojroot). Build OK (bs4_book, 707/708 chunks), cross-references resolve.
+
+### 2026-12-14: review of ch. 9 (Old school data mangling → appendix)
+Findings:
+- **Book-wide side effects**: `women$bmi <- ...` and `airquality$Temp_factor <- ...` create modified copies of built-in
+  datasets that persist into all later chapters (one R session). The solutions define `mean_sd()`, which overwrites the
+  `mean_sd()` from ch. 7.
+- **Incorrect claim**: "Looping with for is highly discouraged because it's inefficient". Not true in current R:
+  `apply()` is itself a loop; the gain is readability, and vectorised code is what is fast. It also clashes with ch. 7.
+- **Outdated / wrong references**: ends with `group_by() %>% summarise()` "the topic of the next part of this chapter"
+  (dplyr is now ch. 10); "In this presentation"; claims `cbind()/rbind()/subset()` were "already seen".
+- **Gotchas not mentioned**: `apply()` on a data frame converts it to a matrix (mixed types → all character);
+  `aggregate()` with a formula silently drops rows with NA (`na.action = na.omit`); `sapply()` returns a list or a vector
+  depending on the input (`vapply()` is the safe variant).
+- **Missing for a "dplyr ↔ base R" appendix**: `merge()`, `order()`, `subset()`/`transform()`, `do.call(rbind, ...)`,
+  `with()`, `\(x)` lambdas; and the table itself.
+- **Hygiene**: 4 unnamed chunks; `####` headings without `##`/`###` parents (nothing in the TOC); camelCase,
+  `=` assignment, `T`; typos (te, weigth, its, build in); base `boxplot()`; no goals box / key points.
+- **Exercises/solutions** ("Old school data mangling", 18/19): note that `read.table()` can read URLs (against the local-data
+  rule); whale E (inline `print(paste())`) has nothing to do with apply; whale D uses `apply()` row-wise where `/` is
+  vectorised; solutions A–D of whale are `eval = FALSE`; unnamed chunks; `T`.
+Decisions (2026-12-14): `git mv` to `93-appendix-base-wrangling.Rmd` (last appendix); the "Old school data mangling"
+exercises and solutions move **into the appendix** (user's choice), as `## Exercises` and `## Solutions` at its end;
+content = trimmed reference + pitfalls + "dplyr ↔ base R" table + key points; "Many roads lead to Rome" is folded
+into the table; whale exercise E is replaced by a pitfall exercise.
+Step "ch. 9 → appendix" done (2026-12-14): `git mv` to `93-appendix-base-wrangling.Rmd`, rewritten as
+"Base R data wrangling" `{#base-wrangling}`: goals box; apply family (table, for-vs-apply note, `apply()` matrix
+pitfall, `sapply()`/`vapply()`, `\(x)`), `split()` + `do.call(rbind)`, `merge()`, `aggregate()` (NA pitfall + fix,
+`with()`), the "dplyr ↔ base R" table (with the "many roads" example), key points, `## Exercises` + `## Solutions`
+(whale A–E with a new E on the apply pitfall, D vectorised; urine A–D, D with `na.action = na.pass`); all solutions
+evaluated. Built-in datasets are no longer modified; `mean_sd()` from ch. 7 is no longer overwritten. Removed the
+"Old school data mangling" sections from ch. 18/19; ch. 7 reference updated; `BASE_R_READ_ALLOWED` updated;
+datasets catalog `used_in` updated. Build: bs4_book OK (1.6 min, 702/703 chunks), appendix 0 errors, 4 intended
+warnings (solution E), cross-references resolve; unnamed chunks 54 → 47.

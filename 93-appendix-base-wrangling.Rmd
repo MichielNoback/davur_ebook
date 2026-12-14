@@ -1,0 +1,418 @@
+# Base R data wrangling {#base-wrangling}
+
+::: info
+**In this appendix you will learn**
+
+- how to apply a function to every column, row or list element with the `apply()` family:
+  `apply()`, `lapply()`, `sapply()`, `vapply()` and `tapply()`;
+- how to split a data frame into groups with `split()` and combine the pieces again with `do.call(rbind, ...)`;
+- how to join two data frames with `merge()`;
+- how to make grouped summaries with `aggregate()`;
+- which base R code does the same as the dplyr verbs (table in section \@ref(dplyr-base-table)).
+:::
+
+In this course you wrangle data with dplyr and tidyr (chapters \@ref(dplyr), \@ref(dplyr-advanced) and \@ref(tidyr)).
+The base R functions in this appendix do much of the same. You will meet them in help pages, in older code,
+in other people's scripts and in packages; and sometimes they are simply the shortest way to get something done.
+
+```{r base-wrangling-setup, include = FALSE}
+library(ggplot2)
+```
+
+The examples use built-in datasets: `cars`, `iris`, `chickwts` and `airquality`. When an example adds a column,
+it does so on a copy (such as `aq`), never on the built-in dataset itself.
+
+## The apply family {#apply-family}
+
+The functions of the apply family call a function once for every column, row, list element or group,
+and collect the results:
+
+| Function | Applies a function to ... | Returns |
+|----------|---------------------------|---------|
+| `apply(X, MARGIN, FUN)` | every row (`MARGIN = 1`) or column (`MARGIN = 2`) of a matrix or data frame | a vector or matrix |
+| `lapply(X, FUN)` | every element of a list (or column of a data frame) | a list |
+| `sapply(X, FUN)` | the same, and simplifies the result | a vector or matrix if possible, otherwise a list |
+| `vapply(X, FUN, FUN.VALUE)` | the same, with the type of each result given | always a vector or matrix of that type |
+| `tapply(X, INDEX, FUN)` | every group of a vector, groups given by a factor | a (named) vector |
+
+::: attention
+An apply function is not faster than a `for` loop: it _is_ a loop, written shorter.
+Its advantage is readability: no result vector to create and fill. What makes R code fast is vectorised code,
+such as `df$a / df$b` or `colMeans(df)` (section \@ref(loops)). So don't use `apply()` where a vectorised
+function exists.
+:::
+
+### `apply()`: rows and columns {#apply}
+
+`apply()` needs the data (`X`), the margin (`MARGIN`: `1` = rows, `2` = columns) and the function (`FUN`).
+Extra arguments for the function come after it, such as `na.rm = TRUE` here:
+
+```{r apply-columns}
+apply(X = cars, MARGIN = 2, FUN = mean)
+apply(X = airquality[, 1:4], MARGIN = 2, FUN = mean, na.rm = TRUE)
+```
+
+For sums and means there are faster vectorised functions: `colMeans()`, `colSums()`, `rowMeans()` and `rowSums()`.
+`apply()` is useful for other functions, including your own. You can write a short function in place, with the
+`\(x)` notation (short for `function(x)`, see section \@ref(writing-functions)):
+
+```{r apply-rows}
+## the range (max - min) of the four measurements of the first three flowers
+apply(X = iris[1:3, 1:4], MARGIN = 1, FUN = \(x) max(x) - min(x))
+```
+
+::: attention
+`apply()` first converts a data frame to a **matrix**, and a matrix has only one data type.
+When a data frame has one non-numeric column, _everything_ becomes text:
+
+```{r apply-pitfall}
+apply(X = head(iris, n = 3), MARGIN = 2, FUN = class)
+```
+
+So `apply(iris, 2, mean)` gives only `NA`s, with warnings. Select the numeric columns first (`iris[, 1:4]`),
+or use `sapply()`/`vapply()`, which handle each column separately.
+:::
+
+### `lapply()`, `sapply()` and `vapply()`: lists {#lapply-sapply}
+
+`lapply()` applies a function to every element of a list and always returns a list of the same length:
+
+```{r lapply-demo}
+numbers <- list(
+  one = c(1, 3, 4),
+  two = c(3, 2, 6, 1),
+  three = c(5, 7, 6, 8, 9)
+)
+lapply(X = numbers, FUN = mean)
+```
+
+`sapply()` does the same but simplifies the result: here to a named vector. When the results have different lengths,
+it cannot simplify and returns a list, just like `lapply()`:
+
+```{r sapply-demo}
+sapply(X = numbers, FUN = mean)
+sapply(X = numbers, FUN = range)   # every result has length 2: a matrix
+sapply(X = numbers, FUN = sqrt)    # different lengths: a list
+```
+
+Because the type of the result depends on the data, `sapply()` can surprise you in a script. `vapply()` is the safe
+variant: you tell it what each result looks like (`FUN.VALUE`), and it gives an error when a result does not match:
+
+```{r vapply-demo}
+vapply(X = numbers, FUN = mean, FUN.VALUE = numeric(1))   # each result: one number
+```
+
+A data frame is a list of columns, so these functions also work column by column on a data frame,
+each column keeping its own type:
+
+```{r sapply-data-frame}
+sapply(X = iris, FUN = class)
+sapply(X = iris[, 1:4], FUN = \(x) round(sd(x) / mean(x), 2))   # coefficient of variation
+```
+
+### `tapply()`: groups of a vector {#tapply}
+
+`tapply()` splits a vector into groups, given by a second vector (usually a factor),
+and applies a function to each group:
+
+```{r tapply-demo}
+tapply(X = chickwts$weight, INDEX = chickwts$feed, FUN = mean)
+```
+
+## Splitting and combining {#split-combine}
+
+### `split()`: a data frame per group {#split}
+
+`split()` divides a vector or data frame into groups and returns a **list** with one element per group.
+Together with `lapply()` and `do.call(rbind, ...)` this is the base R version of a grouped analysis
+("split, apply, combine"):
+
+```{r split-demo}
+per_feed <- split(x = chickwts, f = chickwts$feed)
+names(per_feed)
+head(per_feed$casein, n = 3)
+
+## apply: a one-row data frame per group
+feed_stats <- lapply(per_feed, \(df) data.frame(feed = df$feed[1], n = nrow(df), mean_weight = mean(df$weight)))
+
+## combine: stack the list of data frames into one data frame
+do.call(rbind, feed_stats)
+```
+
+`do.call(rbind, list_of_data_frames)` calls `rbind()` with all list elements as arguments; dplyr's `bind_rows()`
+does the same.
+
+### `merge()`: joining two data frames {#merge}
+
+`merge()` joins two data frames on one or more key columns, like the dplyr joins (section \@ref(joins)):
+
+```{r merge-demo}
+samples <- data.frame(id = c("s1", "s2", "s3", "s4"),
+                      treatment = c("control", "drug", "drug", "control"))
+measurements <- data.frame(id = c("s1", "s2", "s3", "s5"),
+                           od = c(0.41, 0.95, 0.88, 0.37))
+merge(samples, measurements, by = "id")                # inner join: only ids in both
+merge(samples, measurements, by = "id", all.x = TRUE)  # left join: all samples
+merge(samples, measurements, by = "id", all = TRUE)    # full join: all ids
+```
+
+When the key columns have different names, use `by.x = ` and `by.y = `. Unlike the dplyr joins,
+`merge()` sorts the result by the key.
+
+## Grouped summaries: `aggregate()` {#aggregate}
+
+`aggregate()` splits the data into groups, computes a summary for each group and returns a data frame.
+The easiest form uses a formula: `values ~ groups`.
+
+```{r aggregate-formula}
+aggregate(weight ~ feed, data = chickwts, FUN = mean)
+```
+
+Several value columns go in `cbind()`, all other columns are `.`, and several grouping columns are joined with `+`:
+
+```{r aggregate-more}
+aggregate(cbind(Temp, Wind) ~ Month, data = airquality, FUN = mean)
+aq <- airquality   # a copy: the built-in dataset is not changed
+aq$temp_class <- cut(aq$Temp, breaks = 2, labels = c("low", "high"))
+aggregate(Wind ~ Month + temp_class, data = aq, FUN = mean)
+```
+
+::: attention
+With a formula, `aggregate()` silently **drops every row with an `NA`** in one of the columns used. So the mean
+Ozone per month changes when you add `Solar.R`, which has `NA`s in other rows:
+
+```{r aggregate-na-pitfall}
+aggregate(Ozone ~ Month, data = airquality, FUN = mean)
+aggregate(cbind(Ozone, Solar.R) ~ Month, data = airquality, FUN = mean)
+```
+
+To keep all rows, pass the `NA`s on (`na.action = na.pass`) and remove them per column in the function:
+
+```{r aggregate-na-fix}
+aggregate(cbind(Ozone, Solar.R) ~ Month, data = airquality,
+          FUN = \(x) mean(x, na.rm = TRUE), na.action = na.pass)
+```
+:::
+
+The other form of `aggregate()` takes vectors: the values as `x` and the groups as a named list `by`.
+It keeps the `NA` rows. `with()` saves you from typing the data frame name before every column:
+
+```{r aggregate-by}
+with(aq, aggregate(x = Wind, by = list(month = Month, temperature = temp_class), FUN = mean))
+```
+
+## dplyr and base R side by side {#dplyr-base-table}
+
+`df` is a data frame with numeric columns `a` and `b` and a grouping column `g`; `x` and `y` are data frames with a
+key column `id`. Use `?function` for the details.
+
+| Task | dplyr / tidyr | base R |
+|------|---------------|--------|
+| choose columns | `select(df, a, b)` | `df[, c("a", "b")]`, `subset(df, select = c(a, b))` |
+| one column as a vector | `pull(df, a)` | `df$a`, `df[["a"]]` |
+| filter rows | `filter(df, a > 1)` | `subset(df, a > 1)`, `df[which(df$a > 1), ]` |
+| sort rows | `arrange(df, a, desc(b))` | `df[order(df$a, -df$b), ]` |
+| first rows | `slice_head(df, n = 3)` | `head(df, n = 3)` |
+| unique rows | `distinct(df)` | `unique(df)` |
+| new or changed column | `mutate(df, c = a / b)` | `df$c <- df$a / df$b`, `transform(df, c = a / b)` |
+| rename a column | `rename(df, new = old)` | `names(df)[names(df) == "old"] <- "new"` |
+| summary of a column | `summarise(df, m = mean(a))` | `mean(df$a)` |
+| a function on every column | `summarise(df, across(c(a, b), mean))` | `sapply(df[, c("a", "b")], mean)`, `colMeans(df[, c("a", "b")])` |
+| grouped summary | `summarise(df, m = mean(a), .by = g)` | `aggregate(a ~ g, data = df, FUN = mean)`, `tapply(df$a, df$g, mean)`, `sapply(split(df$a, df$g), mean)` |
+| count per group | `count(df, g)` | `table(df$g)` |
+| inner join | `inner_join(x, y, join_by(id))` | `merge(x, y, by = "id")` |
+| left join | `left_join(x, y, join_by(id))` | `merge(x, y, by = "id", all.x = TRUE)` |
+| full join | `full_join(x, y, join_by(id))` | `merge(x, y, by = "id", all = TRUE)` |
+| stack data frames | `bind_rows(x, y)` | `rbind(x, y)` (same column names) |
+| stack a list of data frames | `bind_rows(list_of_dfs)` | `do.call(rbind, list_of_dfs)` |
+| drop rows with `NA` | `drop_na(df)` | `na.omit(df)`, `df[complete.cases(df), ]` |
+
+::: attention
+`df[df$a > 1, ]` keeps rows where `a` is `NA`, as rows full of `NA`s. `filter()`, `subset()` and `which()` drop them.
+:::
+
+The "grouped summary" row in action: there is more than one way to do it.
+
+```{r many-roads}
+aggregate(weight ~ feed, data = chickwts, FUN = mean)
+tapply(chickwts$weight, chickwts$feed, mean)
+sapply(split(chickwts$weight, chickwts$feed), mean)
+dplyr::summarise(chickwts, mean_weight = mean(weight), .by = feed)
+```
+
+## Key points {#base-wrangling-key-points}
+
+::: definitions
+- `apply(X, MARGIN, FUN)`: a function on every row (`1`) or column (`2`). It converts a data frame to a matrix, so use
+  numeric columns only. For sums and means use `colMeans()`, `rowSums()` and friends.
+- `lapply()` returns a list; `sapply()` simplifies when it can; `vapply(X, FUN, FUN.VALUE)` always returns the type
+  you specify. On a data frame they work column by column.
+- `tapply(values, groups, FUN)`: a function per group of a vector.
+- `split()` + `lapply()` + `do.call(rbind, ...)`: split, apply, combine.
+- `merge(x, y, by = )` joins; `all.x = TRUE` / `all = TRUE` for a left / full join.
+- `aggregate(values ~ groups, data, FUN)`: grouped summaries; it drops rows with `NA` unless `na.action = na.pass`.
+- Write short functions in place with `\(x) ...`; pass extra arguments after `FUN`, such as `na.rm = TRUE`.
+- Apply functions are loops in disguise: vectorised code is faster.
+:::
+
+## Exercises {#base-wrangling-exercises}
+
+Solutions are in section \@ref(base-wrangling-solutions).
+
+### Whale selenium {#ex-whale-selenium}
+
+File `data/whale_selenium.txt` contains the selenium concentration in the liver and the teeth of 20 whales.
+Read it with base R; the first column (the whale number) becomes the row names:
+
+```{r read-whale-file, eval = FALSE}
+whale_selenium <- read.table("data/whale_selenium.txt", header = TRUE, row.names = 1)
+```
+
+**A** [&#10059;]
+Report the means of both columns using `apply()`.
+
+**B** [&#10059;]
+Report the standard deviation of both columns using `apply()`.
+
+**C** [&#10059;&#10059;]
+Report the standard error of the mean (SEM) of both columns using `apply()`. The SEM is calculated as
+$$\frac{sd}{\sqrt{n}}$$ where $sd$ is the sample standard deviation and $n$ the number of measurements.
+Write the function that calculates the SEM yourself.
+
+**D** [&#10059;&#10059;]
+Add the ratio $Se_{tooth} / Se_{liver}$ to `whale_selenium` as column `ratio`. Do you need `apply()` for this?
+Create a histogram of the ratio.
+
+**E** [&#10059;&#10059;]
+Add a column `level` to `whale_selenium`, with the value `"high"` when the liver selenium is above 20 and `"low"`
+otherwise (hint: `ifelse()`). Now run your code of exercise A again. What happens, and why?
+Give two ways to get the column means right.
+
+### Urine properties {#ex-urine}
+
+File `data/urine.csv` contains physical characteristics of 79 urine specimens, collected to find out whether these
+are related to the formation of calcium oxalate crystals (Andrews & Herzberg, 1985). The columns are:
+
+- `ID`: specimen number
+- `r`: presence (1) or absence (0) of calcium oxalate crystals
+- `gravity`: the specific gravity of the urine
+- `ph`: the pH of the urine
+- `osmo`: the osmolarity (proportional to the concentration of molecules in solution)
+- `cond`: the conductivity (proportional to the concentration of charged ions in solution)
+- `urea`: the urea concentration in millimoles per litre
+- `calc`: the calcium concentration in millimoles per litre
+
+**A** [&#10059;]
+Read the data with base R into a data frame with the name `urine`.
+
+**B** [&#10059;&#10059;]
+Convert the column `r` into a factor with the levels `no` and `yes`, and give it a better name: `ox_crystals`.
+
+**C** [&#10059;&#10059;&#10059;]
+Using `apply()`, report the mean and standard deviation of the numeric columns only, with two decimal digits.
+Let your function return a _named vector_, so you get this output:
+
+```
+     gravity   ph   osmo  cond   urea calc
+mean    1.02 6.03 615.04 20.90 266.41 4.14
+sd      0.01 0.72 238.25  7.95 131.25 3.26
+```
+
+**D** [&#10059;&#10059;]
+Using `aggregate()`, report the mean of the numeric columns per level of `ox_crystals`. Make sure no specimens are
+dropped (see the `NA` pitfall in section \@ref(aggregate)). Which variables seem most likely to be related
+to the formation of oxalate crystals?
+
+## Solutions {#base-wrangling-solutions}
+
+### Whale selenium {#sol-whale-selenium}
+
+```{r sol-whale-read}
+whale_selenium <- read.table("data/whale_selenium.txt", header = TRUE, row.names = 1)
+```
+
+**A**
+
+```{r sol-whale-a}
+apply(X = whale_selenium, MARGIN = 2, FUN = mean)
+```
+
+**B**
+
+```{r sol-whale-b}
+apply(X = whale_selenium, MARGIN = 2, FUN = sd)
+```
+
+**C**
+
+```{r sol-whale-c}
+sem <- function(x) {
+  sd(x) / sqrt(length(x))
+}
+apply(X = whale_selenium, MARGIN = 2, FUN = sem)
+```
+
+**D**
+No `apply()` needed: `/` is vectorised and divides the two columns element by element.
+
+```{r sol-whale-d, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+whale_selenium$ratio <- whale_selenium$tooth.Se / whale_selenium$liver.Se
+ggplot(data = whale_selenium, mapping = aes(x = ratio)) +
+  geom_histogram(bins = 15) +
+  labs(x = "Tooth / liver selenium ratio", y = "Number of whales")
+```
+
+**E**
+`apply()` converts the data frame to a matrix. Because `level` is text, the whole matrix becomes text,
+and `mean()` of text gives `NA` with a warning.
+
+```{r sol-whale-e}
+whale_selenium$level <- ifelse(whale_selenium$liver.Se > 20, "high", "low")
+apply(X = whale_selenium, MARGIN = 2, FUN = mean)
+```
+
+Two solutions: use only the numeric columns, or use `sapply()`/`vapply()`, which handle every column separately
+(the text column still gives `NA`, but the others are correct):
+
+```{r sol-whale-e-fix}
+apply(X = whale_selenium[, c("liver.Se", "tooth.Se", "ratio")], MARGIN = 2, FUN = mean)
+colMeans(whale_selenium[, c("liver.Se", "tooth.Se", "ratio")])
+```
+
+### Urine properties {#sol-urine}
+
+**A**
+
+```{r sol-urine-a}
+urine <- read.csv("data/urine.csv")
+```
+
+**B**
+
+```{r sol-urine-b}
+names(urine)[names(urine) == "r"] <- "ox_crystals"
+urine$ox_crystals <- factor(urine$ox_crystals, levels = c(0, 1), labels = c("no", "yes"))
+```
+
+**C**
+There are missing values, so `na.rm = TRUE` is needed.
+
+```{r sol-urine-c}
+mean_and_sd <- function(x) {
+  c(mean = round(mean(x, na.rm = TRUE), 2),
+    sd = round(sd(x, na.rm = TRUE), 2))
+}
+apply(X = urine[, 3:8], MARGIN = 2, FUN = mean_and_sd)
+```
+
+**D**
+Two specimens have an `NA` (in `osmo` and `cond`); with the default `na.action`, `aggregate()` would drop them
+from _all_ columns.
+
+```{r sol-urine-d}
+aggregate(cbind(gravity, ph, osmo, cond, urea, calc) ~ ox_crystals, data = urine,
+          FUN = \(x) round(mean(x, na.rm = TRUE), 2), na.action = na.pass)
+```
+
+The calcium concentration (`calc`) differs most between the groups, followed by `urea`, `osmo` and `gravity`.
+A plot of each variable per group (and a statistical test) is needed to support this.
