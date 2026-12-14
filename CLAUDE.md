@@ -12,14 +12,17 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 1. **Review** the chapter (correctness & currency, exam usability, didactics & flow, build hygiene).
 2. **Suggestions**, with open choices put to the user as multiple-choice questions.
 3. **Redesign** the chapter after agreement (and its exercises + solutions in ch. 18/19).
-4. **Build check**: render (at least gitbook) via `tools/launch.sh build Rscript tools/build_book.R gitbook`
-   and check `logs/build-summary.txt` plus warnings in the output.
+4. **Build check**: render (at least the HTML) via `tools/launch.sh build Rscript tools/build_book.R bs4_book`
+   and check `logs/build-summary.txt`, `logs/build-checks.txt` (for the chapter: no unnamed chunks, no base-R reading,
+   no lifecycle warnings) plus warnings in the output.
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
-## Resume here (last session 2026-12-11)
-Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7" and "ch. 10 + new 10b (dplyr)" are done
-(REVISION_PLAN Log, 2026-12-11; shot list for new screenshots is there).
-**Next:** review of ch. 8 (tidyr), step 1 of the chapter workflow; then ch. 9 (base R → appendix).
+## Resume here (last session 2026-12-14)
+Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)"
+and "readr + chunk IDs + build checks + bs4_book" are done (REVISION_PLAN Log; shot list for new screenshots is there).
+**Next:** review of ch. 8 (tidyr, may use dplyr; evaluate the moved Population numbers solutions there; its base-R
+reading and the tidyr exercise solutions are listed by the base-r-reading check), then ch. 9 (base R → appendix,
+with a "dplyr ↔ base R" table). Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -32,7 +35,7 @@ Decided 2026-12-10:
 - **EDA**: merge ch. 14 + 15 into one finished tidyverse EDA chapter.
 - **Base-R plotting** (ch. 3): move to an appendix.
 - **Solutions** (ch. 19): stay in the book, also in the exam version.
-- **Output formats**: HTML gitbook is primary; epub is nice-to-have; drop PDF.
+- **Output formats**: HTML is primary (theme: `bs4_book`, see 2026-12-14); epub is nice-to-have; drop PDF.
   Interactive elements: per-element switch via `show_table()` / `show_interactive()` (scripts/utils.R):
   DT/plotly in HTML, kable/static ggplot in epub. Never call `DT::datatable()` or print a widget directly.
 - **Global setup**: `index.Rmd` chunk `global-setup` sources `scripts/utils.R`. `options(digits = 3)` starts
@@ -63,6 +66,26 @@ Decided 2026-12-11:
   `...` in `across()`, `%>%` except one note); newest additions (e.g. dplyr 1.2 `recode_values()`) at most as a note.
   Check the build log for lifecycle warnings.
 - **dplyr split**: ch. 10 "dplyr basics" + new `10b-…` "Combining and advanced dplyr" (decided 2026-12-11).
+- **Reading data = readr** (decided 2026-12-11): all reading code students see uses readr (`read_csv()`, `read_csv2()`,
+  `read_tsv()`, `read_delim()`). Exceptions: the base-R section of ch. 4b and the base-R appendix (ch. 9) + its
+  exercises. Hidden helper chunks follow the rule too.
+- **Chunk IDs**: every chunk gets a unique ID (also display-only `eval = FALSE` chunks).
+- **Build checks** (built 2026-12-14, `tools/book_checks.R`, run by `tools/build_book.R`): reports unnamed chunks, base-R read calls outside the
+  allowed files, and lifecycle (deprecation) warnings in `logs/build-summary.txt`; report only, never fail.
+
+Decided 2026-12-14:
+- **Exam delivery**: students open the HTML book as a **local folder / zip on the exam PCs** (`file://`). The rendered book
+  must work fully offline: make search work under `file://` (bs4_book `fetch()`es `search.json`, which browsers block there),
+  **bundle MathJax locally**, and no CDN scripts (e.g. fuse.js). Done **at the end, together with proposal K**
+  (infrastructure), plus a build check "no http(s) script/CSS links in `_book/`" and a test in a browser via `file://`.
+
+- **HTML theme = `bs4_book`** (corrects the 2026-12-10 "gitbook primary" entry, which was based on my wrong reading that
+  `bs4_book` was unused). The live site https://michielnoback.github.io/rbook/ (repo `MichielNoback/rbook`, built
+  2024-03-25 with bookdown 0.29 + `bs4_book`) is a copy of a build of this repo. bs4_book also loads CDN scripts and
+  `fetch()`es `search.json`, so the offline fix above applies to it too.
+- **Publishing**: a sibling clone of the `rbook` repo (e.g. `../rbook_site`) and `tools/publish.sh`: clean build →
+  `rsync --delete` of `_book/` into the clone (keeps `.git`, `.nojekyll`) → show the diff → commit/push only after the
+  user confirms. The same clone is the source for the exam zip. Built with proposal K (end of the chapter pass).
 
 ## Chapter status
 | File | Chapter | Status |
@@ -100,6 +123,12 @@ Decided 2026-12-11:
 - Long jobs (builds, installs) run detached: `tools/launch.sh [--stall-min N] [--slow-min N] <name> <cmd>`;
   watcher log in `logs/<name>.watch.log` (OK/SLOW/STALLED/FINISHED/ENDED). `logs/` is not committed.
 - Build script `tools/build_book.R [format ...]` writes a per-chunk heartbeat and a per-format summary.
+  Preview: open `_book/index.html` after an HTML (bs4_book) build (`_book/` is not committed; stale pages of renamed chapters may linger there).
+- All chapters are knitted in **one R session** (no `new_session`): chunk labels must be unique book-wide, objects
+  persist into later chapters, and built-in datasets must never be overwritten. Chapter order = file name order
+  (`04b`, `10b` sort after `04`, `10`).
+- Quick check of one chapter without a full build: copy it to the scratchpad and `knitr::knit()` it with
+  `opts_knit$set(root.dir = <repo>)`; delete the `figure/` folder that this leaves in the repo root.
 - Data: chapters read only `data/…`. New data file → row in `data/datasets_catalog.csv` (the appendix build checks it);
   downloaded/generated files come from `data-raw/*.R` (constants at the top; rerun deliberately).
 

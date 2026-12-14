@@ -914,7 +914,7 @@ ggplot(data = OrchardSprays,
 
 ```{r diauxic-prep-a, include = FALSE}
 ## the prep code of the exercise
-diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
+diauxic <- read_delim("data/monod_diauxic_growth.csv", delim = ";", show_col_types = FALSE)
 diauxic <- pivot_longer(data = diauxic, cols = -Time, names_to = "Substrate", values_to = "OD")
 ```
 
@@ -992,9 +992,7 @@ and urban less directly (in different panels). Swap the two to make the rural-ur
 Load the data.
 
 ```{r global-temp-load-a}
-global_temp <- read.table("data/global_temp_annual.csv",
-                          header = TRUE,
-                          sep = ",")
+global_temp <- read_csv("data/global_temp_annual.csv", show_col_types = FALSE)
 ```
 
 #### Create a scatter-and-line-plot [&#10059;&#10059;]

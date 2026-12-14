@@ -1,14 +1,9 @@
-# Output formats: HTML gitbook (primary, interactive) and epub (static).
-# PDF was dropped in the 2027 revision (see REVISION_PLAN.md).
-bookdown::gitbook:
+# Output formats: HTML (bs4_book, the theme of the published site) and epub (static).
+# PDF was dropped in the 2027 revision; the theme switched from gitbook to bs4_book on 2026-12-14 (see REVISION_PLAN.md).
+bookdown::bs4_book:
   css: style.css
-  config:
-    toc:
-      before: |
-        <li><a href="./">DAVuR ebook</a></li>
-      after: |
-        <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
-    edit: https://github.com/MichielNoback/davur_ebook/edit/main/%s
-    download: ["epub"]
+  repo:
+    base: https://github.com/MichielNoback/davur_ebook
+    branch: main
 bookdown::epub_book:
   stylesheet: style.css

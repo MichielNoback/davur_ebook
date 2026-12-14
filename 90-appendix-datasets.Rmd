@@ -4,7 +4,7 @@
 
 All data files used in this book, in its exercises and in the lectures are in the folder `data/` of the
 [book's repository](https://github.com/MichielNoback/davur_ebook); the lecture-only files are in `data/lectures/`.
-The chapters read them from there, e.g. `read.table("data/whale_selenium.txt")`, so the code also works without an internet connection.
+The chapters read them from there, e.g. `read_delim("data/whale_selenium.txt", delim = " ")`, so the code also works without an internet connection.
 
 **To use a file in your own project**, create a folder `data/` in your RStudio project and download the file into it:
 right-click the file name in the tables below and choose "Save Link As..." (or open it and save the page).
@@ -14,7 +14,7 @@ The _Online_ links point to the same file on GitHub; in R you can download it wi
 The column _Kind_ says whether the data are real measurements, fictitious (made up for teaching), or a reference table used to print a table in the book.
 
 ```{r datasets-catalog, include = FALSE}
-catalog <- read.csv("data/datasets_catalog.csv", na.strings = "")
+catalog <- readr::read_csv("data/datasets_catalog.csv", show_col_types = FALSE)  # empty cells become NA
 raw_base <- "https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/data/"
 
 ## Build hygiene: the catalog and the data folder must agree.

@@ -51,7 +51,8 @@ output: html_document
 
 `r ''````{r load-data, echo = FALSE, message = FALSE}
 library(ggplot2)
-whale <- read.table("data/whale_selenium.txt", header = TRUE)
+library(readr)
+whale <- read_delim("data/whale_selenium.txt", delim = " ")
 ```
 
 `r ''````{r scatter, fig.cap = "Tooth versus liver selenium", out.width = "70%"}
@@ -88,7 +89,8 @@ format: html
 #| echo: false
 #| message: false
 library(ggplot2)
-whale <- read.table("data/whale_selenium.txt", header = TRUE)
+library(readr)
+whale <- read_delim("data/whale_selenium.txt", delim = " ")
 ```
 
 @fig-scatter shows that the two concentrations are related.

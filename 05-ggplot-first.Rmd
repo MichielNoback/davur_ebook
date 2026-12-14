@@ -5,6 +5,7 @@
 options(digits = 3)
 library(ggplot2)
 library(tidyr)
+library(readr)
 library(patchwork)
 ```
 
@@ -119,7 +120,7 @@ Because a plot is built from these independent parts, you can go from the plot i
 A ggplot is built from these building blocks:
 
 ```{r ggplot2-building-blocks-1, echo = FALSE}
-blocks <- read.table("data/ggplot2_elements.txt", sep = ";", header = TRUE)
+blocks <- readr::read_delim("data/ggplot2_elements.txt", delim = ";", show_col_types = FALSE)
 names(blocks) <- c("Element", "Description")
 knitr::kable(blocks, caption = "The building blocks of a ggplot.")
 ```
@@ -154,9 +155,8 @@ Getting your data in this shape is the topic of chapter \@ref(tidyr), but here i
 The file `data/dose_response.txt` (chapter \@ref(data-io)) holds the response of patients to three doses of a drug:
 
 ```{r read-dose-response}
-dose_response <- read.table("data/dose_response.txt", header = TRUE, sep = ";",
-                            colClasses = c("character", "factor", "integer",
-                                           "integer", "integer", "integer"))
+## col_types: patient as text (keeps the leading zeros), sex as factor, the rest integer (section \@ref(col-types))
+dose_response <- read_delim("data/dose_response.txt", delim = ";", col_types = "cfiiii")
 head(dose_response)
 ```
 
@@ -540,7 +540,7 @@ p_stack + p_dodge + p_fill +
 ### Overview of geometries {#geom-overview}
 
 ```{r ggplot2-geoms-table, echo = FALSE}
-geoms <- read.table("data/geom_functions.txt", sep = ";", header = TRUE)
+geoms <- readr::read_delim("data/geom_functions.txt", delim = ";", show_col_types = FALSE)
 names(geoms) <- c("Function", "Description")
 knitr::kable(geoms, caption = "Frequently used geoms.")
 ```

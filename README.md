@@ -66,11 +66,12 @@ flowchart LR
     A[index.Rmd + chapter .Rmd files] --> B[bookdown::render_book]
     R[renv.lock / project library] --> B
     D[data/ figures/] --> B
-    B --> G[_book/ gitbook HTML, interactive]
+    B --> G[_book/ HTML bs4_book, interactive]
+    B --> C[logs/build-checks.txt]
     B --> E[_book/DAVuR.epub, static]
 ```
 
-The book is built as an HTML gitbook (primary; interactive tables and plots) and an epub
+The book is built as an HTML book with the `bs4_book` theme (primary; interactive tables and plots) and an epub
 (static: interactive elements are replaced by plain tables and ggplot2 figures through the
 helpers `show_table()` and `show_interactive()` in `scripts/utils.R`). There is no PDF version.
 
@@ -83,14 +84,17 @@ Quick build of both formats:
 Builds take several minutes. To run one detached, with progress monitoring, use:
 
 ```sh
-tools/launch.sh build Rscript tools/build_book.R            # gitbook and epub_book
-tools/launch.sh build Rscript tools/build_book.R gitbook    # HTML only
+tools/launch.sh build Rscript tools/build_book.R            # bs4_book and epub_book
+tools/launch.sh build Rscript tools/build_book.R bs4_book   # HTML only
 ```
 
 - `logs/build.log`: full render output
 - `logs/build.heartbeat`: chunks done / total and the chunk in progress
 - `logs/build.watch.log`: watcher status (OK / SLOW / STALLED / FINISHED / ENDED)
-- `logs/build-summary.txt`: result and duration per format
+- `logs/build-summary.txt`: result and duration per format, plus one line per build check
+- `logs/build-checks.txt`: findings of the build checks (`tools/book_checks.R`): chunks without a label,
+  base-R reading (`read.table()` etc.) outside the base-R sections, and lifecycle (deprecation) warnings in the HTML.
+  The checks only report; they never stop a build. Run the source checks alone with `Rscript tools/book_checks.R`.
 
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).

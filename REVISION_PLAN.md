@@ -927,3 +927,46 @@ hidden pivot of `dose_response` in the setup chunk of ch. 10 becomes visible cod
   **Moved to the tidyr exercises:** Population numbers (whole exercise: D–F build on B/C; solutions still
   `eval = FALSE`, to evaluate in the tidyr step) and Pigs (wide) (new evaluated solution). All dplyr solutions
   evaluated; `library(readr)` added to the solutions setup. Catalog "used in" updated.
+
+### 2026-12-11 — Decisions: readr everywhere, chunk IDs, build checks
+- Audit: unnamed chunks remain in ch. 9 (4), 12 (1), 15 (42 of 54), 16 (1), 17 (1) and the later exercise sections,
+  plus 5 display chunks added in the ch. 7 exercises (fix now). Visible base-R reading in revised parts: ch. 2
+  (R Markdown example), ch. 5 (`dose_response`), Quarto appendix (2), ch. 5 exercise solutions (diauxic growth,
+  global temperature); hidden helper chunks in ch. 3, ch. 5 (2), ch. 2 heatmap, Datasets appendix.
+- **Decision:** readr for all reading code (exceptions: base-R section of ch. 4b, base-R appendix ch. 9 + exercises).
+  A small separate step now for the revised chapters; unrevised chapters follow in their own steps.
+- **Decision:** `tools/build_book.R` reports unnamed chunks, base-R reading outside the allowed files, and lifecycle
+  warnings in the build summary (report only).
+
+### 2026-12-14 — New issue: exam delivery / offline rendered book
+- Finding: the rendered `_book/` is not fully offline. (1) Search loads `search_index.json` with `$.getJSON`
+  (`libs/gitbook-2.6.7/js/plugin-search.js`), which browsers block under `file://` (search silently returns nothing;
+  not yet tested in a browser). (2) MathJax 2.7.9 comes from a CDN: formulas in ch. 2, 3, 15, 18 show raw LaTeX offline.
+  (3) Every page loads `fuse.js` from jsdelivr.
+- **Decisions:** exam delivery = local folder / zip on the exam PCs (`file://`); MathJax bundled locally; the fix is
+  done at the end together with proposal K. It includes inlining the search index, removing CDN links, a build check for
+  http(s) script/CSS links in `_book/`, and a browser test via `file://`.
+- Found: the live site `michielnoback.github.io/rbook` is `bs4_book` (bookdown 0.29, built 2024-03-25), copied into a
+  separate repo `rbook`. The global setup step had removed the `bs4_book` entry from `_output.yml` as "unused"; that was
+  wrong. The live bs4_book also uses CDN scripts (fuse, autocomplete, mark, clipboard, Font Awesome) and `fetch('search.json')`.
+- **Decision:** HTML theme = `bs4_book`. **Decision:** publishing via a sibling clone of `rbook` + `tools/publish.sh`
+  (clean build, `rsync --delete`, confirm, commit/push), instead of the nested-`.git` setup of the pesticides docs
+  (a clean build would delete its `.git` file). Done with proposal K.
+
+### 2026-12-14 — Step "readr + chunk IDs + build checks + bs4_book" done
+- **readr** in the revised parts: ch. 2 (R Markdown example, hidden heatmap chunk), ch. 3 (operators table), ch. 5
+  (two helper tables; `dose_response` now `read_delim(..., col_types = "cfiiii")`, `library(readr)` in the setup),
+  ch. 5 exercise prep + solutions (diauxic growth, global temperature), Quarto appendix (2 examples), Datasets appendix
+  (catalog + example in the text), exercises intro. Note: `monod_diauxic_growth.csv` and the measles file use `;` with
+  `.` decimals, so `read_delim(delim = ";")`, not `read_csv2()` (which would read 2.5 as 25). Results checked against base R.
+- **Chunk IDs**: the 5 display chunks of the ch. 7 exercises are named (`*-template`).
+- **Build checks**: `tools/book_checks.R` (sourced by `tools/build_book.R`, also runnable alone): unnamed chunks,
+  base-R reading outside the allowed sections (04b "Reading text files with base R", ch. 9, the "Old school data
+  mangling" exercises/solutions), lifecycle warnings in the HTML (`lifecycle_verbosity = "warning"` in the build).
+  Findings → `logs/build-checks.txt`, one line per check in `logs/build-summary.txt`. Report only.
+  Current findings, all in unrevised parts: 54 unnamed chunks (ch. 9, 12, 15, 16, 17, regex exercises, solutions of
+  Basic R (1) and old-school (3)); 20 base-R reads (ch. 8, 12, 13, 14, 15, tidyr solutions, date-time solution);
+  6 lifecycle warnings (ch. 12 `size`, ch. 15 external vector in `select()`).
+- **bs4_book**: `_output.yml` = bs4_book (css, repo link to davur_ebook) + epub; `downlit` added to DESCRIPTION and
+  renv.lock (with brio, desc, fansi); `_build.sh` and the build script default to bs4_book. `style.css` works unchanged
+  (info/definitions boxes render). Build: bs4_book OK, 1.9 min, 699/700 chunks.

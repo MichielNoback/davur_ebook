@@ -74,7 +74,7 @@ ggplot(data = aq, mapping = aes(x = Solar.R, y = Ozone)) +
 ```
 
 ```{r toolbox-heatmap, fig.asp=0.45, out.width='90%', fig.align='center', echo = FALSE, fig.cap='A heatmap: reported measles cases per month in a few European countries (WHO, provisional data)'}
-measles <- read.table("data/measles_cases_by_month.csv", sep = ";", header = TRUE, quote = "")
+measles <- readr::read_delim("data/measles_cases_by_month.csv", delim = ";", show_col_types = FALSE)
 measles <- measles[measles$Country %in% c("Netherlands (Kingdom of the)", "Belgium", "Germany", "France", "Romania", "Italy") &
                    measles$Year >= 2016, ]
 measles_long <- tidyr::pivot_longer(measles, cols = January:December, names_to = "Month", values_to = "Cases")
@@ -206,7 +206,8 @@ output: html_document
 Selenium concentrations were measured in the liver and teeth of **20 whales**.
 
 `r ''````{r load-data}
-whale <- read.table("data/whale_selenium.txt", header = TRUE)
+library(readr)
+whale <- read_delim("data/whale_selenium.txt", delim = " ")
 summary(whale)
 ```
 

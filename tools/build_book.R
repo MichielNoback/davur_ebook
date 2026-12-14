@@ -1,7 +1,7 @@
 # Build the book, one output format at a time, writing a heartbeat after every code chunk.
 #
 # Run detached:  tools/launch.sh build Rscript tools/build_book.R [--keep-going] [format ...]
-#   format        gitbook and/or epub_book (default: both, as in _build.sh)
+#   format        bs4_book (the HTML book), epub_book, gitbook (default: bs4_book and epub_book, as in _build.sh)
 #   --keep-going  render chunk errors into the output instead of stopping (error = TRUE),
 #                 and list every failing chunk in logs/build-errors.txt. For audits only.
 #   --skip=a,b    do not evaluate the chunks with these labels (e.g. known plot-time errors,
@@ -10,13 +10,17 @@
 # Every format is rendered in a fresh R process, like _build.sh: chapters modify global
 # objects (e.g. airquality in ch. 2), so a second render in the same session would break.
 # Per-format results go to logs/build-summary.txt; a failing format does not stop the others.
+# Build checks (tools/book_checks.R, report only): unnamed chunks and base-R reading before rendering, lifecycle
+# warnings in the HTML after rendering bs4_book or gitbook. The child sets lifecycle_verbosity = "warning", so every
+# use of a deprecated function warns (not only the first one in 8 hours).
 
 args <- commandArgs(trailingOnly = TRUE)
 keep_going <- "--keep-going" %in% args
 skip_arg <- grep("^--skip=", args, value = TRUE)
 skip <- if (length(skip_arg)) strsplit(sub("^--skip=", "", skip_arg), ",")[[1]] else character(0)
 formats <- setdiff(args, c("--keep-going", skip_arg))
-if (!length(formats)) formats <- c("gitbook", "epub_book")
+if (!length(formats)) formats <- c("bs4_book", "epub_book")
+source("tools/book_checks.R")
 
 hb_file <- Sys.getenv("HEARTBEAT_FILE", "logs/build.heartbeat")
 dir.create("logs", showWarnings = FALSE)
@@ -52,6 +56,7 @@ if (nzchar(one_format)) {
         if (options$label %in% skip) options$eval <- FALSE
         options
     })
+    options(lifecycle_verbosity = "warning")
     write_hb()
     bookdown::render_book("index.Rmd", paste0("bookdown::", one_format), quiet = FALSE)
     cat(sprintf("CHUNKS_DONE %d %d\n", st$done, n_total))
@@ -64,6 +69,7 @@ cat(sprintf("%s build started; R %s; formats: %s%s\n", now(), getRversion(),
             paste0(if (keep_going) " (keep-going)", if (length(skip)) paste0(" (skip: ", paste(skip, collapse = ","), ")"))),
     file = "logs/build-summary.txt", append = TRUE)
 if (keep_going) unlink("logs/build-errors.txt")
+run_source_checks()
 
 for (fmt in formats) {
     t0 <- Sys.time()
@@ -77,4 +83,5 @@ for (fmt in formats) {
                    as.numeric(difftime(Sys.time(), t0, units = "mins")),
                    if (length(chunks)) paste0(", chunks ", sub(" ", "/", chunks)) else "")
     cat(msg); cat(msg, file = "logs/build-summary.txt", append = TRUE)
+    if (status == 0 && fmt %in% c("bs4_book", "gitbook")) report_check("lifecycle", check_lifecycle_html())
 }

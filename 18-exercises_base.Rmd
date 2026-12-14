@@ -4,7 +4,7 @@ This chapter only contains exercises, where subsections correspond to the previo
 The solutions of these exercises are in the next chapter, which also has a numbering parallel to this one.
 
 **Data files.** All data files used in these exercises are listed, with download links, in the Datasets appendix (\@ref(datasets)).
-Download the ones you need into a folder `data/` of your RStudio project: the code in the exercises and solutions reads them from there, e.g. `read.table("data/whale_selenium.txt")`.
+Download the ones you need into a folder `data/` of your RStudio project: the code in the exercises and solutions reads them from there, e.g. `read_delim("data/whale_selenium.txt", delim = " ")`.
 
 To work on the exercises it is best to download this chapter as separate RMarkdown file and work on that. You can download it [here](https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/18-exercises_base.Rmd). Before commencing you should put in a new Markdown YAML header at the top of the file, with at least these contents:
 
@@ -726,8 +726,9 @@ The file has one column per substrate combination. This code reads it and makes 
 (see section \@ref(ggplot-tidy-data)), so that you have three columns: `Time`, `Substrate` and `OD`:
 
 ```{r diauxic-prep}
+library(readr)
 library(tidyr)
-diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
+diauxic <- read_delim("data/monod_diauxic_growth.csv", delim = ";", show_col_types = FALSE)
 diauxic <- pivot_longer(data = diauxic,
                         cols = -Time,
                         names_to = "Substrate",
@@ -946,7 +947,7 @@ prints "unknown" in that case.
 
 A patient receives these daily doses of a drug (mg):
 
-```{r eval = FALSE}
+```{r running-total-template, eval = FALSE}
 doses <- c(50, 50, 75, 0, 100, 50)
 ```
 
@@ -958,7 +959,7 @@ Create the result vector before the loop. Check your answer with the vectorised 
 
 A pH meter gave these readings:
 
-```{r eval = FALSE}
+```{r skip-and-stop-template, eval = FALSE}
 readings <- c(7.1, 7.3, NA, 7.0, 8.9, 7.2)
 ```
 
@@ -993,7 +994,7 @@ deviation of a vector of numbers, without actually using `sd()`.
 
 Suppose we have some random numbers:
 
-```{r eval = FALSE}
+```{r my-max-template, eval = FALSE}
 set.seed(123) 
 my_nums <- sample(10000, 1000)
 ```
@@ -1020,7 +1021,7 @@ Use only `for`, `if` and `c()` (and `seq_along()`) to get to your solution.
 
 So, this snippet should return the given expected result:
 
-```{r, eval = FALSE}
+```{r find-match-template, eval = FALSE}
 x <- c("Pro", "Glu", "Lys", "Pro", "Ser")
 where_is_it(x, "Pro")
 ## expected:
@@ -1056,7 +1057,7 @@ numeric vector, a lower quantile and an upper quantile (as probabilities between
 difference (range) between these two quantile values. The lower quantile should default to 0 and the upper to 1,
 thus returning `max(x)` minus `min(x)`. The function therefore has this "signature":
 
-```{r eval = FALSE}
+```{r iqr-template, eval = FALSE}
 interquantile_range <- function(x, lower = 0, upper = 1) {}
 ```
 

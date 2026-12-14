@@ -344,7 +344,7 @@ This table lists all R operators, in order of precedence (highest first).
 Many of them will be new to you; you will meet most of them during the course.
 
 ```{r operators-listing, echo = FALSE}
-operators <- read.table("data/operators.txt", sep = ";", header = TRUE)
+operators <- readr::read_delim("data/operators.txt", delim = ";", show_col_types = FALSE)
 # HTML code cells: a "|" inside backticks would break the Markdown table
 op <- gsub("&", "&amp;", operators$operator, fixed = TRUE)
 op <- gsub("<", "&lt;", op, fixed = TRUE)

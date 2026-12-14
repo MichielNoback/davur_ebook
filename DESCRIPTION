@@ -7,6 +7,7 @@ Description: Sources of the DAVuR ebook. This file lists the packages needed to
 Imports:
     bookdown,
     corrplot,
+    downlit,
     dplyr,
     DT,
     GGally,
