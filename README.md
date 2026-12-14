@@ -17,6 +17,7 @@ The book is written in R Markdown and built with [bookdown](https://bookdown.org
 | `90-appendix-datasets.Rmd` | Appendix: all datasets, with download links |
 | `91-appendix-quarto.Rmd` | Appendix: migrating from R Markdown to Quarto |
 | `92-appendix-base-graphics.Rmd` | Appendix: base R graphics, a short reference |
+| `93-appendix-base-wrangling.Rmd` | Appendix: base R data wrangling (apply family, split, merge, aggregate), a dplyr ↔ base R table, with exercises |
 | `data/` | Data read by the chapters and exercises; `data/lectures/` holds lecture-only datasets |
 | `data/datasets_catalog.csv` | Description of every data file; the Datasets appendix is built from it |
 | `data-raw/` | R scripts that download or generate the data files (fixed sources and seeds) |
