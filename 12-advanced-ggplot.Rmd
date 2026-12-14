@@ -1,610 +1,473 @@
 # Package `ggplot2` revisited {#ggplot2-adv}
 
-```{r, include=FALSE}
+::: info
+**In this chapter you will learn**
+
+- what to do when a scatter plot has too many points, or when there are many measurements per x value;
+- how to put categories in a meaningful order with `forcats`;
+- how to label individual points;
+- how to plot many variables at once: the tidy way with facets, or with a plot function and `patchwork`;
+- how to plot categorical data, and a few useful extension packages: `ggpubr`, `corrplot`, `GGally` and `ggExtra`;
+- how to make a secondary y-axis (and why you should be careful with it), change any theme element and add annotations;
+- how a plot is developed step by step for a specific audience (case study).
+:::
+
+```{r ggplot-adv-setup, include = FALSE}
 library(ggplot2)
 library(dplyr)
 library(tidyr)
-library(kableExtra)
-library(DT)
+library(readr)
+library(forcats)
+library(patchwork)
 ```
 
+This chapter builds on the ggplot2 basics of chapter \@ref(ggplot2): aesthetics, geoms, facets, labels, scales,
+themes and patchwork. It uses the data wrangling of chapters \@ref(dplyr) and \@ref(tidyr) to prepare the data.
 
-This chapter deals with more advanced aspects of plotting with ggplot.  
+## Too many points: binning {#binning}
 
+With thousands of points, a scatter plot becomes one big blob. Transparency (`alpha`) helps a bit; binning
+helps more: the plot area is divided into small bins, and the color shows how many points fall in each bin.
 
-
-## Dedicated plots
-
-### Binning geoms for too many points
-
-Sometimes there are simply too many data points for a scatter plot to be intelligible, even with minimum point size and maximum transparency. In that case you will need to do some binning of the points, a form of data reduction.
-
-For instance, this will not work:
-
-```{r geom-bin-example-1}
-size <- 10000
-sim_data <- tibble(x = rnorm(size, 100, 10), 
-                   y = x + rnorm(x, mean = 5, 5))
-ggplot(data = sim_data, mapping = aes(x, y)) +
-    geom_point() +
-    theme_classic()
+```{r binning-demo, fig.asp = 0.45, out.width = '100%'}
+set.seed(123)
+sim_data <- tibble(x = rnorm(10000, mean = 100, sd = 10),
+                   y = x + rnorm(10000, mean = 5, sd = 5))
+p_points <- ggplot(data = sim_data, mapping = aes(x = x, y = y)) +
+  geom_point(alpha = 0.1) +
+  labs(title = "geom_point(alpha = 0.1)")
+p_hex <- ggplot(data = sim_data, mapping = aes(x = x, y = y)) +
+  geom_hex(bins = 40) +
+  scale_fill_viridis_c() +
+  labs(title = "geom_hex()")
+p_points + p_hex
 ```
 
-In  such cases some binning comes in handy. There are several available:
+Other binning geoms are `geom_bin_2d()` (rectangular bins) and `geom_density_2d()` / `geom_density_2d_filled()`
+(contour lines of the point density). `geom_hex()` needs the package `hexbin` to be installed.
 
-* `geom_hex()`: hexagonal heatmap
-* `geom_bin_2d()`: rectangular heatmap
-* `geom_density_2d()` and `geom_density_2d_filled()`: two-dimensional density
+## Many measurements per x value {#many-y-values}
 
-Here is a `geom_hex()` example with a custom color scale:
+The built-in dataset `ChickWeight` has the weight of 50 chicks on four diets, measured every two days.
+Growth is roughly exponential, so the y-axis has a log scale. There are several ways to show it:
 
-```{r geom-bin-example-2}
-ggplot(data = sim_data, mapping = aes(x, y)) +
-    geom_hex() +
-    scale_fill_gradient(low = "white", high = "red") +
-    theme_classic()
-```    
-
-### Multiple y-axis values for a single x-axis value
-
-When you have multiple measurements for a single x-axis point there are already several options available to you: 
-Since this is growth data I caried out a log2-transformation on the weight variable
-- `geom_line()`: Multiple lines; these tend to get cluttered really quick
-
-```{r multiple-y-axis-measurements-1, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = ChickWeight,
-       mapping = aes(x = Time, y = weight, color = Diet)) +
-    geom_line(aes(group=Chick)) +
-    scale_y_log10() +
-    theme_classic()
-```
-- `geom_point()` or `geom_jitter()`: Tend to lead away from observing patterns
-
-```{r multiple-y-axis-measurements-2, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = ChickWeight,
-       mapping = aes(x = Time, y = weight, color = Diet)) +
-    geom_point() +
-    scale_y_log10() +
-    theme_classic()
+```{r many-y-lines-boxes, fig.asp = 0.45, out.width = '100%'}
+p_lines <- ggplot(data = ChickWeight, mapping = aes(x = Time, y = weight, color = Diet)) +
+  geom_line(mapping = aes(group = Chick)) +   # one line per chick
+  scale_y_log10() +
+  labs(title = "A line per chick")
+p_boxes <- ggplot(data = ChickWeight, mapping = aes(x = factor(Time), y = weight, fill = Diet)) +
+  geom_boxplot(outlier.size = 0.5) +
+  scale_y_log10() +
+  labs(x = "Time", title = "Boxplots per time point")
+p_lines + p_boxes + plot_layout(guides = "collect")
 ```
 
-- `geom_boxplot()`: Multiple boxplots are already better but also get cluttered. 
+- A line per individual (`aes(group = ...)`) shows individual patterns, but quickly gets cluttered.
+- Points or jitter (`geom_jitter()`) show all data but hide the trend.
+- Boxplots or violins (`geom_violin()`) per x value summarise the distribution; with many groups they get cluttered too.
+- A summary (mean or median with a range or error bar) shows the trend most clearly.
 
-```{r multiple-y-axis-measurements-3, fig.asp=.75, out.width='90%', fig.align='center'}
-ggplot(data = ChickWeight,
-       mapping = aes(x = factor(Time), y = weight, fill = Diet)) +
-    geom_boxplot() +
-    scale_y_log10() +
-    theme_classic()
-```
--  `geom_violin()`: Multiple violin plots; only when sufficient data are present
+For the last option, compute the summary with dplyr first. `position_dodge()` shifts the diets a little sideways,
+so the ranges don't overlap. It needs equally spaced x positions, so `Time` is used as a factor here
+(the last two measurements, day 20 and 21, are only one day apart):
 
-```{r multiple-y-axis-measurements-4, fig.asp=.75, out.width='90%', fig.align='center'}
-ggplot(data = ChickWeight,
-       mapping = aes(x = factor(Time), y = weight, fill = Diet)) +
-    geom_violin() +
-    scale_y_log10() +
-    theme_classic()
-```
-
-- `geom_errorbar()` and related (`geom_linerange()`, `geom_crossbar()` and `geom_pointrange()`): Sometimes the best solution for more focus on the data patterns. Here, I added some shift on the x-axis (Time) in order to prevent the points and error bars to overlap.
-
-
-```{r multiple-y-axis-measurements-5, fig.asp=.75, out.width='90%', fig.align='center'}
-ChickWeight %>%
-    group_by(Diet, Time) %>%
-    summarize(mean = mean(weight), 
-              min = min(weight),
-              max = max(weight), 
-              .groups = "drop") %>%
-    mutate(Time = Time + 0.20 * as.numeric(Diet)) %>% # shift to prevent overlap
-    ggplot(mapping = aes(x = Time, y = mean, color = Diet)) +
-        geom_point(size = 2) +
-        geom_errorbar(aes(ymin = min, ymax = max), width = 0.2, linewidth = 0.3) + 
-        scale_y_log10() +
-        theme_classic()
+```{r many-y-summary, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+ChickWeight |>
+  summarise(mean = mean(weight), min = min(weight), max = max(weight), .by = c(Diet, Time)) |>
+  ggplot(mapping = aes(x = factor(Time), y = mean, ymin = min, ymax = max, color = Diet)) +
+  geom_pointrange(position = position_dodge(width = 0.7), size = 0.3) +
+  scale_y_log10() +
+  labs(x = "Time (days)", y = "Weight (g): mean and range")
 ```
 
+Related geoms are `geom_errorbar()`, `geom_linerange()` and `geom_crossbar()`; they all need `ymin` and `ymax`.
 
+## Ordering categories: forcats {#fct-order}
 
-### Multivariate Categorical Data
+ggplot2 shows the categories of a discrete axis, legend or facet in the order of the factor levels
+(section \@ref(factor-levels)), and character columns in alphabetical order. That order is rarely the most informative
+one. The `forcats` package (part of the tidyverse) has functions to reorder factor levels:
 
-Visualizing multivariate categorical data requires another approach. Scatter- and line plots and histograms are all unsuitable for factor data. Here are some plotting examples that work well for categorical data. Copied and adapted from [STHDA site](http://www.sthda.com/english/articles/32-r-graphics-essentials/129-visualizing-multivariate-categorical-data/).
+| Function | New order | Example |
+|----------|-----------|---------|
+| `fct_reorder(f, x)` | by a summary (default: the median) of another variable | boxes by median weight |
+| `fct_infreq(f)` | by frequency, most frequent first | bars by count |
+| `fct_rev(f)` | reversed | the largest bar at the top of a horizontal bar chart |
+| `fct_relevel(f, "a", "b")` | the given levels first (or at the place given by `after =`) | a control group first |
+| `fct_inorder(f)` | the order in which the values first appear in the data | |
+| `fct_lump_n(f, n)` | keeps the `n` most frequent levels, the rest becomes "Other" | |
 
-The first example deals with the builtin dataset `HairEyeColor`. It is a contingency table and a `table` object so it must be converted into a dataframe before use.
+Boxplots of chick weight per feed (built-in dataset `chickwts`), in alphabetical order and ordered by the median:
 
-```{r ggplot-adv-data-1}
-hair_eye_col_df <- as.data.frame(HairEyeColor)
-head(hair_eye_col_df)
+```{r fct-reorder-demo, fig.asp = 0.4, out.width = '100%'}
+p_alpha <- ggplot(data = chickwts, mapping = aes(x = feed, y = weight)) +
+  geom_boxplot() +
+  labs(title = "Alphabetical")
+p_ordered <- ggplot(data = chickwts, mapping = aes(x = fct_reorder(feed, weight), y = weight)) +
+  geom_boxplot() +
+  labs(x = "feed", title = "Ordered by median weight")
+p_alpha + p_ordered
 ```
 
-#### Bar plots of contingency tables {-}
+A horizontal bar chart of the number of car models per class (dataset `mpg` from ggplot2), most frequent at the top.
+`fct_infreq()` puts the most frequent class first, which is at the bottom of the y-axis, so `fct_rev()` turns it around:
 
-```{r faceted-barplot, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(hair_eye_col_df, aes(x = Hair, y = Freq)) +
-    geom_bar(aes(fill = Eye), 
-           stat = "identity", 
-           color = "white",
-           position = position_dodge(0.7)) + #causes overlapping bars
-    facet_wrap(~ Sex) 
+```{r fct-infreq-demo, fig.asp = 0.5, out.width = '70%', fig.align = 'center'}
+ggplot(data = mpg, mapping = aes(y = fct_rev(fct_infreq(class)))) +
+  geom_bar() +
+  labs(x = "Number of models", y = NULL)
 ```
 
-#### Balloon plot {-}
+You can reorder inside `aes()` as above, or change the column first with `mutate()`. The latter is better when the
+same order is needed in several plots: `mpg |> mutate(class = fct_infreq(class))`.
 
-Here is a dataset called `housetasks` that contains data on who does what tasks within the household. 
+## Labels on points {#point-labels}
 
-```{r ggplot-adv-data-2}
-(housetasks <- read.delim(
-  system.file("demo-data/housetasks.txt", package = "ggpubr"),
-  row.names = 1))
+`geom_text()` writes text at the x and y positions of the data, `geom_label()` the same in a box. Labelling every point
+is rarely readable; usually you label a few, by giving the geom its own `data`:
+
+```{r point-labels-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+car_models <- tibble::rownames_to_column(mtcars, var = "model")   # the model names are row names in mtcars
+efficient <- filter(car_models, mpg > 30)
+ggplot(data = car_models, mapping = aes(x = hp, y = mpg)) +
+  geom_point() +
+  geom_point(data = efficient, color = "darkred") +
+  geom_label(data = efficient, mapping = aes(label = model), hjust = 0, nudge_x = 5, size = 3) +
+  labs(x = "Horse power", y = "Miles per gallon")
 ```
-A balloon plot is an excellent way to visualize this kind of data. The function `ggballoonplot()` is part of the ggpubr package ("'ggplot2' Based Publication Ready Plots"). Have a look at [this page](https://rpkgs.datanovia.com/ggpubr/) for a nice review of its possibilities. 
 
-```{r balloonplot1, fig.asp=.75, out.width='80%', fig.align='center'}
-ggpubr::ggballoonplot(housetasks, fill = "value")
+Useful arguments: `nudge_x` / `nudge_y` move the labels away from the points; `hjust = 0` aligns the text to the left
+(`1` to the right); `size` sets the text size; `check_overlap = TRUE` (in `geom_text()`) leaves out labels that
+would overlap others. The extension package `ggrepel` (not used in this book) moves labels automatically so that
+they don't overlap.
+
+## Plots for many variables {#many-variables}
+
+You often want the same plot for several variables, for instance a histogram of every numeric column.
+
+**The tidy way.** Make the data long with `pivot_longer()` (section \@ref(pivot-longer)), and make one panel per
+variable with `facet_wrap()`. `scales = "free"` gives each panel its own axes:
+
+```{r many-vars-facets, warning = FALSE, fig.asp = 0.6, out.width = '90%', fig.align = 'center'}
+airquality |>
+  pivot_longer(cols = Ozone:Temp, names_to = "variable", values_to = "value") |>
+  ggplot(mapping = aes(x = value)) +
+  geom_histogram(bins = 20) +
+  facet_wrap(~ variable, scales = "free")
 ```
 
-As you can see the counts map to both size and color.
-Balloon plots can also be faceted.
+This is usually all you need. When the plots must differ more (other geoms, other titles), write a function that makes
+one plot, and combine the plots with patchwork.
 
-```{r balloonplot2, fig.asp=.75, out.width='80%', fig.align='center'}
-ggpubr::ggballoonplot(hair_eye_col_df, x = "Hair", y = "Eye", size = "Freq",
-              fill = "Freq", facet.by = "Sex",
-              ggtheme = theme_bw()) +
+**A plot function.** Inside `aes()` you cannot simply use a variable that holds a column _name_: `aes(x = var)` looks
+for a column called `var`. Use the `.data` pronoun instead: `.data[[var]]` is the column whose name is in `var`.
+
+```{r many-vars-function}
+plot_histogram <- function(data, var) {
+  ggplot(data = data, mapping = aes(x = .data[[var]])) +
+    geom_histogram(bins = 20, na.rm = TRUE) +
+    labs(title = var)
+}
+```
+
+Make a list of plots with a `for` loop (section \@ref(loops)), and combine them with `wrap_plots()` from patchwork:
+
+```{r many-vars-patchwork, fig.asp = 0.6, out.width = '90%', fig.align = 'center'}
+variables <- c("Ozone", "Solar.R", "Wind", "Temp")
+plots <- list()
+for (var in variables) {
+  plots[[var]] <- plot_histogram(airquality, var)
+}
+wrap_plots(plots, ncol = 2)
+```
+
+`lapply(variables, \(var) plot_histogram(airquality, var))` makes the same list in one line
+(appendix \@ref(base-wrangling)).
+
+::: attention
+Inside a `for` loop a plot is not shown automatically. Store it in a list, as above, or show it with `print(p)`.
+:::
+
+## Categorical data {#categorical-plots}
+
+When all variables are categorical, the data are counts. The built-in `HairEyeColor` is a contingency table;
+`as.data.frame()` turns it into a data frame with a count column `Freq`:
+
+```{r categorical-data}
+hair_eye <- as.data.frame(HairEyeColor)
+head(hair_eye, n = 4)
+```
+
+A bar chart with dodged bars, faceted by sex. The counts are already in the data, so `geom_col()` is used:
+
+```{r categorical-bars, fig.asp = 0.45, out.width = '90%', fig.align = 'center'}
+eye_colors <- c(Brown = "sienna4", Blue = "steelblue", Hazel = "goldenrod3", Green = "seagreen")
+ggplot(data = hair_eye, mapping = aes(x = Hair, y = Freq, fill = Eye)) +
+  geom_col(position = "dodge") +
+  scale_fill_manual(values = eye_colors) +
+  facet_wrap(~ Sex)
+```
+
+A **_balloon plot_** shows a count as the size of a point in a grid of two categorical variables.
+With plain ggplot2, map the count to `size` (with raw data instead of counts, `geom_count()` does the counting):
+
+```{r categorical-balloon, fig.asp = 0.45, out.width = '90%', fig.align = 'center'}
+ggplot(data = hair_eye, mapping = aes(x = Hair, y = Eye, size = Freq)) +
+  geom_point(color = "steelblue") +
+  scale_size_area(max_size = 12) +   # the area, not the radius, is proportional to the count
+  facet_wrap(~ Sex)
+```
+
+## Extension packages {#ggplot-extensions}
+
+Many packages extend ggplot2. These four are often useful; they all have more options than shown here, so read
+their help pages.
+
+### Balloon plots and more: `ggpubr` {#ggpubr}
+
+`ggpubr` ("ggplot2 based publication ready plots") has ready-made functions for common plots, with
+statistics added. `ggballoonplot()` makes a balloon plot with the count in both size and color:
+
+```{r ggpubr-balloon, fig.asp = 0.45, out.width = '90%', fig.align = 'center'}
+ggpubr::ggballoonplot(hair_eye, x = "Hair", y = "Eye", size = "Freq", fill = "Freq",
+                      facet.by = "Sex", ggtheme = theme_bw()) +
   scale_fill_viridis_c(option = "C")
 ```
 
-### The `corrplot::corrplot()` function  
+Note that the column names are given as text here, unlike in `aes()`.
 
-R package `corrplot` provides a visualization interface to correlation matrices. It has _many_ parameters. Here is a simple example with the airquality dataset
+### Correlation matrices: `corrplot` {#corrplot}
 
-```{r corrplot-1}
-library(corrplot)
-M = cor(na.omit(airquality[, 1:4]))
-corrplot(M,  order = 'AOE', type = 'lower')
+`corrplot()` visualises a correlation matrix. It is not based on ggplot2 but on base R graphics, so it can't be
+combined with ggplot2 layers or patchwork:
+
+```{r corrplot-demo, fig.asp = 0.8, out.width = '60%', fig.align = 'center'}
+air_cor <- cor(airquality[, 1:4], use = "complete.obs")   # only rows without NA
+corrplot::corrplot(air_cor, type = "lower", order = "AOE")
 ```
 
-Look at the [docs](https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html) for more details.
+### Scatter plot matrices: `GGally` {#ggally}
 
+`GGally::ggpairs()` makes a scatter plot matrix: a scatter plot for each pair of variables (lower left), the
+correlations (upper right) and the distribution of each variable (diagonal):
 
-### The `GGally::ggPairs()` function  
-
-The `ggpairs()` function of the `GGally` package allows you to build a scatterplot matrix just like the base R `pairs()` function.
-
-Scatterplots of each pair of numeric variable are drawn on the left part of the figure. Pearson correlation is displayed on the right. Variable distribution is available on the diagonal.
-
-```{r ggpairs-demo, fig.asp=.75, out.width='90%', fig.align='center', message=FALSE}
-airquality_no_na <- na.omit(airquality)
-GGally::ggpairs(airquality_no_na[1:4], progress = FALSE)
+```{r ggally-demo, fig.asp = 0.8, out.width = '85%', fig.align = 'center'}
+GGally::ggpairs(na.omit(airquality[, 1:4]), progress = FALSE)
 ```
 
-Look at [https://www.r-graph-gallery.com/199-correlation-matrix-with-ggally.html](https://www.r-graph-gallery.com/199-correlation-matrix-with-ggally.html) for more examples.
+### Marginal distributions: `ggExtra` {#ggextra}
 
-### Marginal plots using `ggExtra::ggMarginal()`  
+`ggExtra::ggMarginal()` adds the distribution of x and y at the margins of a scatter plot.
+`type` can be `"histogram"`, `"density"` or `"boxplot"`:
 
-You can use `ggMarginal()` to add marginal distributions to the X and Y axis of a ggplot2 scatterplot. 
-It can be done using histogram, boxplot or density plot using the `ggExtra` package
-
-```{r ggmarginal-demo, fig.asp=.75, out.width='90%', fig.align='center', warning=FALSE}
-library(ggExtra)
-airquality <- airquality %>% 
-    mutate(Month_f = factor(month.abb[Month]))
-
-# base plot
-p <- ggplot(airquality, aes(x=Temp, y=Ozone, color=Month_f)) +
-      geom_point() +
-      theme(legend.position="none")
-
-p1 <- ggMarginal(p, type="histogram")
-p2 <- ggMarginal(p, type="density")
-p3 <- ggMarginal(p, type="boxplot")
-
-gridExtra::grid.arrange(p1, p2, p3, nrow = 1)
+```{r ggextra-demo, fig.asp = 0.8, out.width = '60%', fig.align = 'center'}
+p_scatter <- ggplot(data = na.omit(airquality), mapping = aes(x = Temp, y = Ozone)) +
+  geom_point()
+ggExtra::ggMarginal(p_scatter, type = "histogram")
 ```
 
+The result is no longer a ggplot, so you can't add layers to it any more; create the plot completely first.
 
-See [https://www.r-graph-gallery.com/277-marginal-histogram-for-ggplot2.html](https://www.r-graph-gallery.com/277-marginal-histogram-for-ggplot2.html) for more details.
+## A secondary y-axis {#secondary-axis}
 
+Sometimes you want to show two variables with different units over the same x-axis, such as ozone and temperature
+per day. ggplot2 allows a second y-axis only as a _transformation_ of the first one: you scale the second variable
+to the range of the first, and `sec_axis()` labels the right axis with the inverse transformation.
 
-
-## Advanced plotting aspects
-
-### Secondary y-axis
-
-Adding a second y-axis series is surprisingle non-intuitive in ggplot. Here is a minimal example I found on the [R Graph Gallery](https://r-graph-gallery.com/line-chart-dual-Y-axis-ggplot2.html):
-
-
-```{r secondary-y-axis, fig.asp=.75, out.width='70%', fig.align='center', warning=FALSE}
-# Build dummy data
-data <- data.frame(
-  day = as.Date("2023-01-01") + 0:99,
-  temperature = runif(100) + seq(1,100)^2.5 / 10000,
-  price = runif(100) + seq(100,1)^1.5 / 10
-)
-
-# Value used to transform the data of the second axis
-coeff <- 10
-
-temp_color <- "#69b3a2"
-price_color <- "deepskyblue3"
-ggplot(data = data, mapping = aes(x=day)) +
-  geom_line(mapping = aes(y = temperature), linewidth = 2, color = temp_color) + 
-  geom_line(mapping = aes(y=price / coeff), linewidth = 2, color = price_color) +
-  scale_y_continuous(
-    # Features of the first axis
-    name = "Temperature (Celsius °)",
-    # Add a second axis and specify its features
-    sec.axis = sec_axis(~ . * coeff, name = "Price ($)")
-  ) +
-  theme_classic() +
-  theme(
-    axis.title.y = element_text(color = temp_color, size=13),
-    axis.title.y.right = element_text(color = price_color, size=13)
-  )
+```{r secondary-axis, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+aq <- airquality |>
+  mutate(date = as.Date(paste(1973, Month, Day, sep = "-")))   # a local copy with a date column
+coeff <- 1.5   # temperature (°F) * 1.5 has about the same range as ozone (ppb)
+ozone_color <- "steelblue"
+temp_color <- "darkred"
+ggplot(data = aq, mapping = aes(x = date)) +
+  geom_line(mapping = aes(y = Ozone), color = ozone_color, na.rm = TRUE) +
+  geom_line(mapping = aes(y = Temp * coeff), color = temp_color) +
+  scale_y_continuous(name = "Ozone (ppb)",
+                     sec.axis = sec_axis(~ . / coeff, name = "Temperature (°F)")) +
+  labs(x = NULL) +
+  theme(axis.title.y = element_text(color = ozone_color),
+        axis.title.y.right = element_text(color = temp_color))
 ```
 
+::: attention
+Two y-axes are easily misread: the factor `coeff` is arbitrary, and with another factor the lines cross at other
+places and seem to tell another story. Often panels below each other, with the same x-axis, are clearer:
 
-### Plot panels from `for` loops using `gridExtra::grid.arrange()`
+```{r secondary-axis-facets, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+aq |>
+  pivot_longer(cols = c(Ozone, Temp), names_to = "variable", values_to = "value") |>
+  ggplot(mapping = aes(x = date, y = value)) +
+  geom_line(na.rm = TRUE) +
+  facet_wrap(~ variable, ncol = 1, scales = "free_y") +
+  labs(x = NULL, y = NULL)
+```
+:::
 
-Sometimes you may wish to create a panel of plots using a `for` loop, similarly to the use of `par(mfrow = c(rows, cols))` in base R. There are a few caveats to this seemingly simple notion.
+Other coordinate systems exist as well, such as `coord_polar()` for circular plots (pie and rose charts),
+but these are rarely the best choice for scientific data.
 
-For instance, to create a set of boxplots for a few columns of the `airquality` dataset, you would do something like this in base R: 
+## Changing theme elements {#theme-elements}
 
-```{r panel-plots-base-R, results='hold'}
-# set the number of rows and columns
-par(mfrow = c(2, 2))
+Section \@ref(themes-basic) showed the complete themes (`theme_minimal()`, `theme_bw()`, ...) and `theme_set()`.
+With `theme()` you can change every single element of a plot. Each element is set with a function that matches its type:
 
-# iterate the column names
-for (n in names(airquality[, 1:4])) {
-    boxplot(airquality[, n], 
-            xlab = n)
-}
+| Function | For | Main arguments |
+|----------|-----|----------------|
+| `element_text()` | titles, axis text, legend text | `size`, `color`, `face` (`"bold"`, `"italic"`), `angle`, `hjust` |
+| `element_line()` | axis lines, grid lines, ticks | `linewidth`, `color`, `linetype` |
+| `element_rect()` | backgrounds, borders | `fill`, `color`, `linewidth` |
+| `element_blank()` | removes the element | |
 
-# reset par
-par(mfrow = c(1, 1))
+The names of the elements are hierarchical: `axis.text` sets the text of both axes, `axis.text.x` only that of the
+x-axis. `?theme` lists them all. A (deliberately colorful) example:
+
+```{r theme-elements-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+aq <- aq |>
+  mutate(month = factor(month.abb[Month], levels = month.abb[5:9]))
+ggplot(data = aq, mapping = aes(x = Temp, y = Ozone)) +
+  geom_point(mapping = aes(color = month), na.rm = TRUE) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", color = "Month") +
+  theme(axis.text = element_text(size = 12, face = "bold"),
+        axis.title.x = element_text(color = "blue"),
+        axis.title.y = element_text(color = "red", angle = 0, vjust = 0.5),
+        axis.line = element_line(color = "darkblue", linewidth = 1),
+        panel.background = element_rect(fill = "lightyellow"),
+        panel.grid.minor = element_blank(),
+        legend.position = "bottom")
 ```
 
-When you naively migrate this structure to a ggplot setting, it will become something like this.
+`theme_update(...)` changes elements of the current theme for all following plots, just as `theme_set()` sets a
+complete theme.
 
-```{r panel-plots-ggplot-1, out.width="30%", results='hold'}
-par(mfrow = c(2, 2))
+## Annotations {#annotations}
 
-for (n in names(airquality[, 1:4])) {
-    plt <- ggplot(data = airquality,
-                  mapping = aes(y = n)) +
-        geom_boxplot() +
-        xlab(n)
-    print(plt)
-}
+**_Annotations_** are elements you add by hand: a text, an arrow, a shaded area. `annotate()` adds a single geom
+with values that you give directly, not from the data. Here an arrow points at the outlier, and a shaded rectangle
+marks a region of interest:
 
-par(mfrow = c(1, 1))
+```{r annotation-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+outlier <- filter(aq, Ozone > 150)
+ggplot(data = aq, mapping = aes(x = Temp, y = Ozone)) +
+  annotate("rect", xmin = 72, xmax = 77, ymin = 0, ymax = 50, alpha = 0.1, fill = "blue") +
+  geom_point(mapping = aes(color = month), na.rm = TRUE) +
+  annotate("text", x = outlier$Temp - 7, y = outlier$Ozone, label = "Outlier", hjust = 1) +
+  annotate("segment", x = outlier$Temp - 6.5, xend = outlier$Temp - 1, y = outlier$Ozone, yend = outlier$Ozone,
+           color = "darkred", linewidth = 1, arrow = arrow(length = unit(0.2, "cm"))) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", color = "Month")
 ```
 
-This is surely not the plot you would have expected: a single straight line, and no panel of plots. It turns out you can not use variables as selectors in `aes()`. 
-Until recently, you needed to use `aes_string()` for that purpose; see below (not evaluated):
+Why `annotate("rect", ...)` and not `geom_rect()`? A geom draws one shape _per row of the data_, so `geom_rect()`
+with this data would draw 153 rectangles on top of each other, and the transparency would disappear.
+`annotate()` draws exactly one.
 
-```{r panel-plots-ggplot-2, eval=FALSE}
-par(mfrow = c(2, 2))
+## Case study: an experimental PTSD treatment {#ptsd-case-study}
 
-for (name in names(airquality[, 1:4])) {
-    plt <- ggplot(data = na.omit(airquality),
-                  mapping = aes_string(x = factor(""), y = name)) +
-        geom_boxplot() +
-        xlab(NULL) +
-        xlab(name)
-    print(plt)
-}
+This case study shows how a visualization is developed step by step, with both the data and the audience in mind.
 
-par(mfrow = c(1, 1))
+The data come from a study of a treatment for PTSD (post-traumatic stress disorder). A distress score was measured
+with a questionnaire at the start (T0), after 3 months (T1) and after 12 months (T2). The group was small and there
+was no control group, so a statistical analysis was hardly possible. The question for the plot: is there an indication
+of a positive effect, and a reason to continue the research?
+
+```{r ptsd-read}
+distress <- read_tsv("data/distress_score_timeseries.txt",
+                     locale = locale(decimal_mark = ","), show_col_types = FALSE)
+head(distress, n = 4)
 ```
 
-However, since ggplot2 version 3.0.0. you need to use a different technique.
-You can do it using the `!!` operator on the variable after call to `sym()`. This will unquote and evaluate variable in the surrounding environment.
+### Choose a visualization {-}
 
-Here is a recent version.
+Before you start, consider:
 
-```{r panel-plots-ggplot-3, out.width="30%", results='hold'}
-par(mfrow = c(2, 2))
+- the **audience**: people who don't want to read tables of numbers, and who have little knowledge of statistics
+  (this is usually the case);
+- the **data**: a small sample, with repeated measurements of the same clients.
 
-for (name in names(airquality[, 1:4])) {
-    plt <- ggplot(data = na.omit(airquality),
-                  mapping = aes(x = factor(""), y = !!sym(name))) +
-        geom_boxplot() +
-        xlab(NULL) +
-        xlab(name)
-    print(plt)
-}
+A jitter plot is a good basis for small samples: it shows every measurement. A boxplot suggests information that a
+small sample doesn't really have, and it is hard to read for people not trained in statistics.
 
-par(mfrow = c(1, 1))
-```
-Also note that if you omit the `print(plt)` call this outputs _nothing_, which is really quite confusing. You need to explicitely print the plot, not implicitly as you normally can.  
+### Tidy the data {-}
 
-
-This works as required except for the panel-of-plots part. The `mfrow` option to `par()` does not work with `ggplot2`. This can be fixed through the use of the `gridExtra` package.  
-
-```{r panel-plots-ggplot-4, fig.asp=.75, out.width='80%', fig.align='center', message=FALSE}
-library(gridExtra)
-
-# a list to store the plots
-my_plots <- list()
-
-#use of indices instead of names is important!
-for (i in 1:4) {
-    n <- names(airquality)[i]
-    plt <- ggplot(data = airquality_no_na,
-                  mapping = aes(y = !!sym(n))) +
-        geom_boxplot() +
-        xlab(n)
-    my_plots[[i]] <- plt   # has to be integer, not name!
-}
-grid.arrange(grobs = my_plots, nrow = 2)
-
-#OR: use do.call() to process the list in grid.arrange
-#do.call(grid.arrange, c(my_plots, nrow = 2))
-```
-
-So the rules for usage of a for-loop to create a panel of plots:
-
-- use `aes_string()` to specify your columns
-- store the plots in a list
-- use `grid.arrange()` to create the panel, wrapped in the `do.call()` function.
-
-
-### Plot adjustments
-
-This section describes aspects that fall outside the standard realm of plot construction.
-
-#### Scales, Coordinates and Annotations {-}
-
-Scales and Coordinates are used to adjust the way your data is mapped and displayed. Here, a log10 scale is applied to the y axis using `scale_y_log10()` and the x axis is reversed (from high to low values instead of low to high) using `scale_x_reverse()`.
-
-```{r tweeking, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = cars, mapping = aes(x = speed, y = dist)) + 
-    geom_point() +
-    scale_y_log10() + 
-    scale_x_reverse() 
-```
-
-In other contexts, such as geographic information analysis, the scale is extremely important.
-The default coordinate system in ggplot2 is `coord_cartesian()`. In the plot below, a different coordinate system is used. 
-
-```{r polarplot, fig.asp=.75, out.width='80%', fig.align='center'}
-# function to compute standard error of mean
-se <- function(x) sqrt(var(x)/length(x)) 
-
-DF <- data.frame(variable = as.factor(1:10), value = log2(2:11))
-
-ggplot(DF, aes(variable, value, fill = variable)) +
-    geom_bar(width = 1, stat = "identity", color = "white") +
-    geom_errorbar(aes(ymin = value - se(value), 
-                      ymax = value + se(value), 
-                      color = variable), 
-                      width = .2) + 
-    scale_y_continuous(breaks = 0:nlevels(DF$variable)) +
-    coord_polar() 
-```
-
-#### Labels {-}
-
-You have seen the `xlab()`, `ylab()`, and `labs()` functions at work already.
-
-#### Themes {-}
-
-The theme is used to make changes to the overall appearance of the plot. Two approaches exist. The simplest one is selecting a specific theme and make some minor adjustments at most.
-Here are is the minimal theme where the text sizes have been modified somewhat.
-
-```{r themes1, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = airquality, mapping=aes(x=Temp, y=Ozone)) +
-  geom_point(mapping = aes(color = Month_f)) + 
-  geom_smooth(method = "loess", formula = y ~ x) +
-  xlab(expression("Temperature " (degree~F))) +
-  ylab("Ozone (ppb)") +
-  labs(color = "Month") +
-  theme_minimal(base_size = 14)
-```
-
-Note that if the `color = Month_f` aesthetic would have been put in the main ggplot call, the smoother would have been split over the Month groups.
-
-Alternatively, the theme can be specified completely, as show below.
-
-```{r themes2, fig.asp=.75, out.width='80%', fig.align='center'}
-ggplot(data = na.omit(airquality), mapping = aes(x = Temp, y = Ozone)) +
-  geom_point(mapping = aes(color = Month_f)) + 
-  geom_smooth(method = "loess") +
-  xlab("Temperature (F)") +
-  ylab("Ozone (ppb)") +
-  labs(color = "Month") +
-  theme(axis.text.x = element_text(size = 12, colour = "blue", face = "bold"),
-        axis.text.y = element_text(size = 12, colour = "red", face = "bold"),
-        axis.title.x = element_text(size = 16, colour = "blue", face = "bold.italic"),
-        axis.title.y = element_text(size = 14, colour = "red", face = "bold.italic"),
-        axis.line = element_line(colour = "darkblue", size = 1, linetype = "solid"),
-        panel.background = element_rect(fill = "lightblue", size = 0.5, linetype = "solid"),
-        panel.grid.minor = element_blank())
-```
-
-As you can see, there are `element_text()`, `element_line()` and `element_rect()` functions to specify these types of plot elements. The `element_blank()` function can be used in various theme aspects to prevent it from being displayed.
-
-##### Adjust or set global theme {-}
-
-You can specify within your document or R session that a certain theme should be used throughout. You can do this by using the `theme_set()`, `theme_update()` and `theme_replace()` functions, or with the esoteric `%+replace%` operator. Type `?theme_set` to find out more.
-
-#### Annotation {-}
-
-A final layer that can be added one containing **_annotations_**. Annotations are elements that are added manually to the plot. This can be a text label, a fictitious data point, a shaded box or an arrow indicating a region of interest.  
-
-In the `annotate()` method, you specify the geom you wish to add (e.g. "text", "point")
-The panel below demonstrates a few.
-
-
-```{r annotation, fig.asp=.75, out.width='80%', fig.align='center'}
-(outlier <- airquality[!is.na(airquality$Ozone) & airquality$Ozone > 150, ])
-
-ggplot(data = na.omit(airquality), mapping = aes(x = Temp, y = Ozone)) +
-  annotate("rect", xmin = 72, xmax = 77, ymin = 0, ymax = 50, 
-           alpha = 0.1, color = "blue", fill = "blue") +
-  annotate("point", x = outlier$Temp, y = outlier$Ozone, 
-           color = "darkred", size = 4, alpha = 0.3) + 
-  geom_point(mapping = aes(color = Month_f)) + 
-  geom_smooth(method = "loess", formula = y ~ x) +
-  xlab("Temperature (F)") +
-  ylab("Ozone (ppb)") + 
-  annotate("text", x = outlier$Temp, y = outlier$Ozone -5, label = "Outlier") + 
-  annotate("segment", x = outlier$Temp + 5, xend = outlier$Temp + 1, 
-           y = outlier$Ozone + 4, yend = outlier$Ozone, 
-           color = "darkred", size = 2, arrow = arrow()) 
-```
-
-Note there is a `geom_rectangle()` as well, but as I have discovered after much sorrow, it behaves quite unexpectedly when using the `alpha = ` argument on its fill color. For annotation purposes you should always use the `annotate()` function.
-
-
-## Developing a custom visualization
-
-### An experimental PTSD treatment 
-
-This chapter shows the iterative process of building a visualization where both the audience and the data story are taken into consideration.
-
-The _story_ revolves around data that was collected in a research effort investigating the effect of some treatment of subjects with PTSD (Post-traumatic stress disorder). Only one variable of that dataset is shown here, a stress score.
-
-Since the group size was very low, and there was no control group, statistical analysis was not really feasible.
-
-But the question was: is there an indication of positive effect and a reason to continue the investigations?
-An attempt was made by developing a visualization to answer this question.
-
-#### The data {-}
-
-The collected data was a distress score collected at three time points: 0 months (null measure, T0), 3 months (T1) and 12 months (T2) through questionnaires.
-
-```{r read-distress-data, echo = FALSE, out.width="80%"}
-distress_data <- read.table("data/distress_score_timeseries.txt", sep = "\t", header = T, dec=",")
-knitr::kable(distress_data, caption = "Distress data")
-```
-
-You can see this is a really small dataset. 
-
-#### Choose a visualization {-}
-
-Before starting the visualization, several aspects should be considered:
-
-- The **audience**:
-    - people do not want to read lots of numbers in a table\
-    - in this case no knowledge of statistics (and this is usually the case)
-- The **data**:
-    - here, small sample size is an issue
-    - this dataset has connected measurements (timeseries-like)
-
-For this dataset I chose a **_jitterplot_** as basis because it is well suited for small samples. A boxplot tends to be indicative of information that simply is not there with small datasets. Moreover, a boxplot has a certain complexity that people who are not schooled in statistics have problems with.
-
-#### Tidy the data {-}
-
-To work with ggplot2, a tidy ("long") version of the data is required. 
-In the next chapter this will be dealt with in detail. 
-Here the T0, T1 and T2 columns are **_gather_**ed into a single column because they actually represent a single variable: Time. All measured stress values, also a single variable, are gathered into a single column as well. This causes a flattening of the data (less columns, more rows). 
+ggplot2 needs a tidy (long) version of the data: the time points T0, T1 and T2 are values of one variable.
 
 ```{r ptsd-tidy}
-distress_data_tidy <- pivot_longer(data = distress_data,
-                                   cols = c(T0, T1, T2),
-                                   names_to = "Timepoint",
-                                   values_to = "Stress")
-
-distress_data_tidy$Timepoint <- factor(distress_data_tidy$Timepoint, ordered = T)
-knitr::kable(head(distress_data_tidy, n = 10), caption = "Tidied data")
+distress_long <- distress |>
+  pivot_longer(cols = T0:T2, names_to = "time", values_to = "stress")
 ```
 
-#### A first version {-}
+### A first version {-}
 
-This is the first version of the visualization. The jitter has been created with `geom_jitter`. The plot symbols have been made transparent to keep overlapping points visible. The plot symbols have been made bigger to support embedding in (PowerPoint) presentations. A little horizontal jitter was introduced to have less overlap of the symbols, but not too much - the discrete time points still stand out well. Vertical jitter omitted since the data are already measured in a continuous scale. A typical use case for vertical jitter is when you have discrete (and few) y-axis measurements.
+Transparent points keep overlapping points visible, and larger points work better in a presentation. A little
+horizontal jitter reduces the overlap, while the time points stay clearly separated. There is no vertical jitter,
+because the scores are on a continuous scale.
 
-```{r ptsd-jitter-1, fig.asp=.75, out.width='80%', fig.align='center', fig.cap="A first attempt"}
-ggplot(distress_data_tidy, aes(x=Timepoint, y=Stress)) +
-    geom_jitter(width = 0.1, size = 2, alpha = 0.6)
+```{r ptsd-jitter-1, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "A first version"}
+ggplot(data = distress_long, mapping = aes(x = time, y = stress)) +
+  geom_jitter(width = 0.1, height = 0, size = 2, alpha = 0.6)
 ```
 
+### Add the mean and standard deviation {-}
 
-#### Add mean and SD {-}
+To show the trend, the mean and standard deviation per time point are added with `stat_summary()`. It needs a function
+that returns `y`, `ymin` and `ymax`. It is placed _before_ the points, so that it is drawn below them. Why the mean and
+not the median? Because of the audience: everybody knows a mean, few people know what a median is.
 
-To emphasize the trend in the timeseries, means and standard deviations from the mean were added using `stat_summary()`. Always be aware of the orders of layers of your plot! Here, the `stat_summary` was placed "below" the plot symbols. Again, size was increased for enhanced visibility in presentations. Why not the median? Because of the audience! Everybody knows what a mean is, but few know what a median is - especially at management level.
-
-```{r ptsd-jitter-2, fig.asp=.75, out.width='80%', fig.align='center', fig.cap="With mean and standard deviation"}
-mean_sd <- function(x) {
-  c(y = mean(x), ymin = (mean(x) - sd(x)), ymax = (mean(x) + sd(x)))
+```{r ptsd-jitter-2, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "With mean and standard deviation"}
+mean_plus_minus_sd <- function(x) {
+  c(y = mean(x), ymin = mean(x) - sd(x), ymax = mean(x) + sd(x))
 }
-
-ggplot(distress_data_tidy, aes(x = Timepoint, y = Stress)) +
-    stat_summary(fun.data = mean_sd, color = "darkred", size = 1.5) +
-    geom_jitter(width = 0.1, size = 2, alpha = 0.6)
+ggplot(data = distress_long, mapping = aes(x = time, y = stress)) +
+  stat_summary(fun.data = mean_plus_minus_sd, color = "darkred", linewidth = 1.5, size = 1) +
+  geom_jitter(width = 0.1, height = 0, size = 2, alpha = 0.6)
 ```
 
-#### Emphasize worst cases {-}
+### Emphasise the worst cases {-}
 
-To emphasize the development of subjects who were in the worst shape at the onset of the research (T0), the top 25% with respect to distress score at T0 were highlighted.
+How did the clients do who were worst off at the start? The 25% with the highest distress at T0 are highlighted.
+This is a property of the client, so it is added _before_ pivoting:
 
-```{r ptsd-highlight-worst-at-T0, fig.asp=.75, out.width='80%', fig.align='center', fig.cap="Worst cases emphasised"}
-distress_data$high_at_T0 <- ifelse(distress_data$T0 > quantile(distress_data$T0, 0.75), "Q4", "Q1-Q3")
+```{r ptsd-highlight, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "Worst cases at T0 highlighted"}
+distress_long <- distress |>
+  mutate(group = if_else(T0 > quantile(T0, 0.75), "highest 25% at T0", "others")) |>
+  pivot_longer(cols = T0:T2, names_to = "time", values_to = "stress")
 
-distress_data_tidy <- gather(distress_data,
-                        key=Timepoint,
-                        value=Stress, "T0", "T1", "T2")
-distress_data_tidy$Timepoint <- factor(distress_data_tidy$Timepoint, ordered = T)
-knitr::kable(head(distress_data))
+p_distress <- ggplot(data = distress_long, mapping = aes(x = time, y = stress)) +
+  stat_summary(fun.data = mean_plus_minus_sd, color = "darkred", linewidth = 1.5, size = 1) +
+  geom_jitter(mapping = aes(color = group), width = 0.1, height = 0, size = 2, alpha = 0.6)
+p_distress
 ```
 
-The color is added using `aes(color = high_at_T0)` within the `geom_jitter()` call.
+### Last tweaks: theme and legend {-}
 
-```{r ptsd-jitter-3, fig.width=8, fig.height=4.5}
-p <- ggplot(distress_data_tidy, aes(x=Timepoint, y=Stress)) +
-    stat_summary(fun.data=mean_sd, color = "darkred", size = 1.5) +
-    geom_jitter(width = 0.1, size = 2, alpha = 0.6, aes(color = high_at_T0))
-p
+```{r ptsd-final, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "The final version"}
+p_distress +
+  scale_color_manual(values = c("highest 25% at T0" = "darkorange", "others" = "grey40")) +
+  labs(x = "Time point", y = "Distress score", color = NULL) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "top")
 ```
 
+The plot suggests that the distress drops in the first three months and stays lower after a year. All eight clients
+who were worst off at the start score lower at T1 and T2. That is no proof (there is no control group, and extreme
+scores tend to move towards the mean anyway), but it is a reason to continue the research with a larger group and a
+control group.
 
-### Last tweaks: fonts and legend
+## Key points {#ggplot2-adv-key-points}
 
-The plot is more or less ready. Now is the time to adjust the plot "theme".
-
-```{r ptsd-jitter-5, fig.width=8, fig.height=4.5}
-p + theme_minimal(base_size = 14) +
-    theme(legend.position = "top") +
-    labs(color="Group")
-```
-
-### The code 
-
-Here is the code used for data preparation:
-
-```{r ptsd-data-prep-code, eval=FALSE}
-
-distress_data$high_at_T0 <- ifelse(
-    distress_data$T0 > quantile(distress_data$T0, 0.75), "Q4", "Q1-Q3")
-
-distress_data_tidy <- gather(distress_data,
-                        key=Timepoint,
-                        value=Stress, "T0", "T1", "T2")
-distress_data_tidy$Timepoint <- factor(distress_data_tidy$Timepoint,
-                                       ordered = T)
-
-mean_sd <- function(x) {
-  c(y = mean(x), ymin=(mean(x)-sd(x)), ymax=(mean(x)+sd(x)))
-}
-```
-
-
-This is the final code for the plot
-
-```{r ptsd-plot-code, eval=FALSE}
-ggplot(distress_data_tidy, aes(x=Timepoint, y=Stress)) +
-    stat_summary(fun.data=mean_sd, color = "darkred", size = 1.5) +
-    geom_jitter(width = 0.1,
-                size = 2,
-                alpha = 0.6,
-                aes(color = high_at_T0)) +
-    labs(color="Group") +
-    theme_minimal(base_size = 14) +
-    theme(legend.position = "top") +
-    labs(color="Group")
-```
-
-
-
-
+::: definitions
+- Too many points: `alpha`, or bin them with `geom_hex()` / `geom_bin_2d()`.
+- Many values per x: lines per individual (`aes(group = )`), boxplots per x, or a summary with
+  `geom_pointrange()` / `geom_errorbar()` and `position_dodge()`.
+- Order categories with forcats: `fct_reorder(f, x)`, `fct_infreq(f)`, `fct_rev(f)`, `fct_relevel(f, ...)`.
+- Label a few points with `geom_text()` / `geom_label()` and their own `data =`.
+- Many variables: `pivot_longer()` + `facet_wrap(~ variable, scales = "free")`; or a plot function with
+  `aes(x = .data[[var]])` and `patchwork::wrap_plots(list_of_plots)`.
+- Counts of categories: `geom_col()`, a balloon plot (`geom_point(aes(size = n))`, `ggpubr::ggballoonplot()`).
+- Extensions: `corrplot::corrplot()`, `GGally::ggpairs()`, `ggExtra::ggMarginal()`.
+- A second y-axis is a transformation of the first: `sec_axis(~ . / coeff)`; panels are often clearer.
+- `theme()` with `element_text()`, `element_line()`, `element_rect()` and `element_blank()` changes any element.
+- `annotate()` adds a single text, segment or rectangle.
+- Design a plot for its audience and its data, and develop it step by step.
+:::

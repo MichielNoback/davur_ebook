@@ -1139,3 +1139,51 @@ Local Posit stringr cheat sheet `figures/stringr_cheatsheet.pdf` (also listed in
 and The HIT motif (moved from the chapter text, with `prosite_to_regex()` as new Prosite C), Prosite B typo fixed,
 fasta intro shortened; all solutions evaluated. Catalog `used_in` updated. Build: bs4_book OK (1.6 min, 705/706),
 regex page and its solutions 0 errors / 0 warnings; unnamed chunks 47 → 45.
+
+### 2026-12-14: review of ch. 12 (Package ggplot2 revisited)
+Findings:
+- **Book-wide side effects**: `airquality <- airquality %>% mutate(Month_f = ...)` overwrites the built-in dataset for all
+  later chapters; `mean_sd()` from ch. 7 is overwritten (different signature); `data <- data.frame(...)` masks `utils::data`.
+- **Deprecated / superseded**: `size` in `element_line()`/`element_rect()` and in `annotate("segment")` (→ `linewidth`;
+  these are the lifecycle findings), `gather()`, `aes_string()` (shown as the "rule"), `!!sym()` (current: `.data[[var]]`),
+  `geom_bar(stat = "identity")` (→ `geom_col()`), `%>%`, `summarize(.groups)`, `T`, `ordered = T`.
+- **Errors**: "I carried out a log2-transformation" but `scale_y_log10()` is used; "`geom_rectangle()`" does not exist
+  (`geom_rect()`; its alpha "problem" is one rectangle per data row); the polar-plot error bars use the SE of all values
+  (meaningless); the for-loop section's closing "rules" say to use `aes_string()` and `do.call()`, which the code above
+  no longer does; `par(mfrow)` is shown with ggplot (has no effect); the PTSD text says tidying is "in the next chapter"
+  (tidyr now comes before).
+- **Overlap with ch. 5**: labels (empty "Labels" section), themes, log scales, `theme_set()`; panels with gridExtra
+  (global decision: patchwork).
+- **Reproducibility**: simulated data (hex, secondary axis) without `set.seed()`; the secondary-axis example uses dummy data.
+- **Missing**: ordering categories in plots (forcats: `fct_reorder()`, `fct_infreq()`, `fct_relevel()`) is taught nowhere
+  in the book; plots for many variables the tidy way (`pivot_longer()` + `facet_wrap()`); `.data[[var]]` in functions.
+- **Base-R reading**: `read.delim(system.file(... ggpubr))`, `read.table(..., dec = ",")` for the distress data.
+- **Hygiene**: unnamed setup chunk; `####`/`#####` headings; no goals box / key points; DT/kableExtra loaded but unused;
+  STHDA text "copied and adapted"; `M =`, `DF`; typos (caried, surprisingle, explicitely, tweeking).
+- **Exercises (18/19)**: Eye colors: the data file is `;`-separated and has a 12th column `location`, but the text shows
+  commas and 11 columns and the solution reads it with `read_csv()` and an 11-letter `col_types` (would fail; all
+  solutions `eval = FALSE`); `recode_factor()` (superseded) with `~ .x`; base-heavy `majority()`; typo "obesrved".
+  Bacterial growth: the exercise is in "Package ggplot2 revisited" (ch. 18), its solution in "Working with date-time
+  data" (ch. 19); `read.table()`; `hour(seconds_to_period(...))` drops whole days (wrong after 24 h).
+Decisions (2026-12-14): "Plot panels from for loops" → "Plots for many variables" (pivot_longer + facet_wrap, then a
+plot function with `.data[[var]]` + `patchwork::wrap_plots()`; no gridExtra, no base R); additions: ordering categories
+with forcats and labels on points (`geom_text()`/`geom_label()`; ggrepel only mentioned) — not stat_summary, not lines
+per subject (confirmed); extension packages kept, modernised (+ ggplot-native balloon plot); polar example dropped
+(one sentence), secondary axis on real data (airquality) with a caution box + facet alternative; Eye colors exercise
+fixed and modernised, all evaluated; section move: Bacterial growth exercise → new "Working with date-time data"
+section in ch. 18 (fixed in the ch. 13 step).
+Step "ch. 12 (ggplot2 revisited)" done (2026-12-14): chapter rewritten: goals box; binning (`set.seed()`, points vs hex
+with patchwork); many values per x (lines per chick, boxplots, `geom_pointrange()` + `position_dodge()` on
+`factor(Time)`; the log2/log10 error fixed); ordering categories with forcats (table + `fct_reorder()`,
+`fct_rev(fct_infreq())`); labels on points (`geom_label()` on a subset; ggrepel mentioned); plots for many variables
+(`pivot_longer()` + `facet_wrap(scales = "free")`, plot function with `.data[[var]]`, loop + `wrap_plots()`);
+categorical data (`geom_col(position = "dodge")`, native balloon plot with `scale_size_area()`); extension packages
+(ggpubr, corrplot, GGally, ggExtra; with `pkg::fun`); secondary axis on airquality with a caution box and a faceted
+alternative (polar example dropped); theme elements table + `linewidth`; annotations (`geom_rect()` vs `annotate()`
+explained); PTSD case study with readr (decimal comma), `pivot_longer()`, `mean_plus_minus_sd()` (no longer overwrites
+ch. 7's `mean_sd()`), conclusion checked against the data; key points. Built-in datasets are no longer modified
+(local `aq`, `car_models`). Exercises: Eye colors rewritten A–F (readr with `;` and `na = "-"`, pivot, `case_when()`,
+majority vote with `slice_max()`, `geom_count()`, `fct_infreq()` bar chart), all evaluated; Bacterial growth moved
+under a new "Working with date-time data" heading in ch. 18 (fix in the ch. 13 step). Build: bs4_book OK (1.6 min,
+697/698), ch. 12 and the Eye colors solutions 0 errors / 0 warnings; lifecycle 6 → 3 (rest in ch. 15); base-R reading
+10 → 8; unnamed chunks 45 → 44.

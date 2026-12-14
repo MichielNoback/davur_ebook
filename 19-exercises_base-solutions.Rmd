@@ -2282,72 +2282,75 @@ if_else(str_detect(fasta_headers, "OS="),
 
 ### Eye colors
 
-**A** [&#10059;&#10059;]  
+**A**
 
-```{r eyecolors-load-data-a, eval=FALSE}
-(ec_data <- readr::read_csv("data/eyecolor_data.csv", 
-                            col_types = "cfiffffffff",
-                            na="-"))
+```{r sol-eyecolors-a}
+eye_colors <- read_delim("data/eyecolor_data.csv", delim = ";", na = "-",
+                         col_types = "cficcccccccf")
+glimpse(eye_colors)
 ```
 
-**B** [&#10059;&#10059;&#10059;]  
+**B**
 
-```{r eyecolors-recode-a, eval = FALSE}
-ec_data <- ec_data %>%
-    mutate(across(4:11, ~ recode_factor(.x, blauw = "blue", bruin = "brown", groen = "green")))
-
+```{r sol-eyecolors-b}
+eye_colors_long <- eye_colors |>
+  pivot_longer(cols = L_OK9308:R_OK8705,
+               names_to = c("eye", "investigator"), names_sep = "_",
+               values_to = "color")
+head(eye_colors_long, n = 3)
 ```
 
-**C** [&#10059;&#10059;&#10059;&#10059;]  
+**C**  
+`.default = color` keeps the values that need no translation (hazel) and the missing values.
 
-```{r eyecolors-majority-a, eval = FALSE}
-## Majority for use in mutate()
-majority <- function(x) {
-    #print(as.character(x))
-    # there are many other approaches to be taken
-    t <- table(x)
-    if (length(t) == 1) return(x[1]) # one entry = no problem
-    else if(length(unique(t)) == 1) return("intermediate") # same counts = no majority
-    else{
-        # order by count and return the most abundant one
-        df <- as.data.frame(t)
-        return(as.character(df[order(df$Freq, decreasing = T)[1], 1]))
-    }
-}
-
-# mutate to apply the function
-# this requires rowwise() and c_across()
-ec_data <- ec_data %>%
-    rowwise() %>%
-    mutate(majority = majority(c_across(-(1:3))))
+```{r sol-eyecolors-c}
+eye_colors_long <- eye_colors_long |>
+  mutate(color = case_when(color == "bruin" ~ "brown",
+                           color == "blauw" ~ "blue",
+                           color == "groen" ~ "green",
+                           .default = color))
+count(eye_colors_long, color)
 ```
 
-**D** [&#10059;&#10059;&#10059;]  
+**D**  
+Count the colors per subject and keep the most frequent one(s); `slice_max()` keeps ties, so a subject with more than
+one row left has no majority.
 
-```{r eyecolors-pivot-longer-a, eval = FALSE}
-ec_data_tidy <- ec_data %>%
-    pivot_longer(cols = -c(Identifier, sex, age, majority),
-                 names_sep = "_",
-                 names_to = c("eye", "experimenter"),
-                 values_to = "observed_color")
+```{r sol-eyecolors-d}
+majority <- eye_colors_long |>
+  drop_na(color) |>
+  count(Identifier, color) |>
+  slice_max(n, n = 1, by = Identifier) |>
+  summarise(majority = if (n() == 1) color else NA_character_, .by = Identifier)
+filter(majority, Identifier %in% c("A001", "A002"))
+sum(is.na(majority$majority))   # subjects without a majority
 ```
 
-**E** [&#10059;&#10059;&#10059;]  
+**E**
 
-```{r eyecolors-balloon-a, eval = FALSE}
-## create the contingency table
-counts <- ec_data_tidy %>% select(sex, eye, observed_color) %>%
-    group_by(sex, eye, observed_color) %>%
-    summarize(count = n(), .groups = "drop") 
-
-## The balloon plot. Not that quotes around variables are required!
-ggpubr::ggballoonplot(data = counts, 
-                      x = 'eye', 
-                      y = 'observed_color', 
-                      facet.by = 'sex', 
-                      size = 'count',
-                      fill = "blue")
+```{r sol-eyecolors-e, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+eye_colors_long |>
+  drop_na(color) |>
+  ggplot(mapping = aes(x = eye, y = color)) +
+  geom_count(color = "steelblue") +
+  scale_size_area(max_size = 10) +
+  facet_wrap(~ sex) +
+  labs(x = "Eye", y = "Observed color", size = "Observations")
 ```
+
+**F**
+
+```{r sol-eyecolors-f, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+majority |>
+  left_join(distinct(eye_colors, Identifier, location), join_by(Identifier)) |>
+  drop_na(majority) |>
+  ggplot(mapping = aes(x = fct_infreq(majority), fill = majority)) +
+  geom_bar(show.legend = FALSE) +
+  scale_fill_manual(values = c(blue = "steelblue", brown = "sienna4", green = "seagreen", hazel = "goldenrod3")) +
+  facet_wrap(~ location) +
+  labs(x = "Majority eye color", y = "Number of subjects")
+```
+
 
 ## Working with date-time data
 

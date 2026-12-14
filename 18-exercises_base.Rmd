@@ -1548,47 +1548,42 @@ Extract all protein names/descriptions.
 
 ### Eye colors
 
-This exercise also presents some data mangling challenges,  
-
-Some of my first year students collected eye color data in a small research project investigating both eye color frequencies at different locations, and also to assess reliability of eye color inspection.
-
-The data looks like this:
+Some first-year students collected eye color data in a small research project, both to find out the eye color
+frequencies at different locations and to assess how reliable eye color inspection is. File
+[data/eyecolor_data.csv](data/eyecolor_data.csv) starts like this:
 
 ```
-Identifier,sex,age,L_OK9308,R_OK9308,L_OK2193,R_OK2193,L_OK5609,R_OK5609,L_OK8705,R_OK8705
-A001,M,20,blauw,blauw,blauw,blauw,blauw,blauw,blauw,blauw
-A002,F,19,hazel,hazel,hazel,hazel,hazel,hazel,groen,groen
-A003,F,22,bruin,bruin,bruin,bruin,bruin,bruin,bruin,bruin
+Identifier;sex;age;L_OK9308;R_OK9308;L_OK2193;R_OK2193;L_OK5609;R_OK5609;L_OK8705;R_OK8705;location
+A001;M;20;blauw;blauw;blauw;blauw;blauw;blauw;blauw;blauw;Hanze UAS
+A002;F;19;hazel;hazel;hazel;hazel;hazel;hazel;groen;groen;Hanze UAS
 ```
 
-Columns Identifier, sex and age are obvious. The next 8 columns represent the Left and Right eye colors obesrved for that subject by the different investigators (OK9308, OK2193, OK5609, OK8705).
+`Identifier`, `sex` and `age` describe the subject, and `location` is where the subject was examined. The eight
+columns in between are the colors (in Dutch) of the left (`L`) and right (`R`) eye, as observed by four investigators
+(`OK9308`, `OK2193`, `OK5609`, `OK8705`). A missing observation is written as `-`.
 
 **A** [&#10059;&#10059;]  
+Read the data with readr. Make sure the missing values are recognised, and that `sex` and `location` become factors.
 
-Load the data from file [data/eyecolor_data.csv](data/eyecolor_data.csv) using the `readr` package. take care all columns are in the correct data type using the `col_types` argument.
+**B** [&#10059;&#10059;]  
+Make the data tidy: one row per observation, with the columns `eye` (`L` or `R`), `investigator` and `color`.
 
-**B** [&#10059;&#10059;&#10059;]  
-Recode the data so that English names are used:
-
-bruin == brown
-hazel == hazel
-blauw == blue
-groen == green
-
-Hint: use `across()`.
-
-**C** [&#10059;&#10059;&#10059;&#10059;]  
-Add a column `majority` that gives the eye color based on a majority vote of the determined colors, or NA if no majority can be established. For instance, subject A002 will get `hazel`.
-
-If you do not succeed here, you can skip ahead to the next part and proceed from there.
+**C** [&#10059;&#10059;]  
+Translate the colors to English: bruin = brown, blauw = blue, groen = green, hazel = hazel.
 
 **D** [&#10059;&#10059;&#10059;]  
+Determine the eye color of each subject by majority vote: the color observed most often. When two colors are
+observed equally often, the majority is `NA`. Subject A002, for instance, gets `hazel`.
 
-Pivot this tibble so that it becomes a tidy dataset.
+**E** [&#10059;&#10059;]  
+Make a balloon plot of the observed colors (y) for the left and right eye (x), split over sex.
+Hint: `geom_count()` (section \@ref(categorical-plots)).
 
-**E** [&#10059;&#10059;&#10059;]  
-Create a balloon plot of the eye colors, split over sex and (challenge!) left/right. 
-This requires for you to first create a contingency table.
+**F** [&#10059;&#10059;&#10059;]  
+Make a bar chart of the majority eye colors per location, with the bars ordered by frequency (section \@ref(fct-order))
+and filled with a matching color.
+
+## Working with date-time data
 
 
 ### Bacterial growth
