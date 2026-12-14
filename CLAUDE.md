@@ -21,7 +21,7 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-14)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book" and "ch. 8 (tidyr, now `10c-tidyr.Rmd`)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b" and "ch. 8 (tidyr, now `10c-tidyr.Rmd`)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
 **Next:** ch. 9 (base R data mangling → appendix, with a "dplyr ↔ base R" table; its exercises/solutions "Old school
 data mangling" move along — each section move is an explicit question). Then ch. 11 (regex).

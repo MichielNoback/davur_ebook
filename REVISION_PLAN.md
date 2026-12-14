@@ -1045,3 +1045,21 @@ numbers (moved from dplyr), Pigs (wide).)
   `case_when`; footer warning explained with `problems()`); Pigs (wide). **All solutions evaluated.**
 - Catalog "used in": measles (toolbox; tidyr), rubella (tidyr case study).
 - Build: bs4_book OK. Checks: no findings in the tidyr chapter or its exercises; base-R reads 20 → 10.
+
+### 2026-12-14: note, the `here` package in ch. 4b (open, not yet decided)
+User's idea: a paragraph on `here` in `04b-reading-writing-data.Rmd`, section `#rstudio-projects`.
+The problem it solves is already in the chapter: when you knit, the working directory is the folder of the `.Rmd`,
+so `"data/x.csv"` breaks as soon as a report lives in a subfolder (`reports/`, `analysis/`). Right now the chapter
+avoids this with "keep your .Rmd next to data/".
+Proposal (Claude):
+- A short paragraph plus one display-only chunk (`eval = FALSE`, because `here()` prints the author's own path):
+  `read_csv(here::here("data", "whales.csv"))`. Plain relative paths stay the default for everything else.
+- Alternatives, each in at most one line: the RStudio setting "Knit Directory → Project Directory" (works only in
+  RStudio and is invisible in the code, so the same file knits differently elsewhere); `"../data/x.csv"` (breaks when
+  the file moves); Quarto's `execute-dir: project` (Quarto only, so it belongs in appendix 91); `rprojroot` (the
+  lower-level package that `here` is built on, too much for this course).
+- Consequences: add `here` to DESCRIPTION and renv.lock; it must be installed on the exam PCs (check this with proposal K);
+  one key point and one row in the function overview.
+Done 2026-12-14 (user: "add it now"): subsection `### Paths from the project folder: here {#here-package}` in ch. 4b
+(after the setwd() box), a key point, a row "Working directory while rendering" in the appendix 91 table,
+`here` in DESCRIPTION + renv.lock (with rprojroot). Build OK (bs4_book, 707/708 chunks), cross-references resolve.

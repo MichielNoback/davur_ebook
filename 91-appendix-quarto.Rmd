@@ -32,6 +32,7 @@ The good news: almost everything you learned about R Markdown also works in Quar
 | Info boxes | custom HTML/CSS | built in: callouts, e.g. `::: {.callout-note}` |
 | Languages | mainly R | R, Python, Julia, Observable JS |
 | Multi-document projects | `bookdown`, `blogdown` packages | built in: `_quarto.yml` project file (books, websites) |
+| Working directory while rendering | the folder of the document | the same; in a project, `execute-dir: project` in `_quarto.yml` makes it the project folder (or use `here`, section \@ref(here-package)) |
 
 Quarto still understands chunk options in the R Markdown style (`{r, echo = FALSE}`), so old chunks keep working;
 the `#|` style is recommended because it is the same for all languages.

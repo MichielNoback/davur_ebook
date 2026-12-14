@@ -3,7 +3,7 @@
 ::: info
 **In this chapter you will learn**
 
-- how R finds files: the working directory, RStudio projects and relative paths;
+- how R finds files: the working directory, RStudio projects, relative paths and the `here` package;
 - which questions to answer before you read a data file;
 - how to read text files with the `readr` functions `read_csv()`, `read_delim()` and friends, and how to control
   separators, decimal marks, missing values, comment lines and column types;
@@ -50,6 +50,30 @@ So keep your `.Rmd` files in the project folder, next to the `data/` folder.
 Don't use `setwd("C:/Users/...")` in scripts or R Markdown documents: the path only exists on your own computer,
 so your code breaks for anyone else (including your teacher). Use an RStudio project and relative paths instead.
 :::
+
+### Paths from the project folder: `here` {#here-package}
+
+In a bigger project you may want your reports in a subfolder, e.g. `reports/analysis.Rmd`. When you knit that
+document, the working directory is `reports/`, so `"data/whales.txt"` is not found. The `here` package solves this:
+`here::here()` finds the project folder (the folder with the `.Rproj` file) and builds the path from there,
+whether the code runs in the console, in a script or in an R Markdown document in any subfolder.
+
+```{r here-demo, eval = FALSE}
+library(here)
+here()                                  # the project folder, e.g. "/Users/you/my_project"
+here("data", "whale_selenium.txt")      # "/Users/you/my_project/data/whale_selenium.txt"
+whales <- read_delim(here("data", "whale_selenium.txt"), delim = " ")
+```
+
+Give the folders and the file name as separate pieces; `here()` glues them together with the right separator.
+For files in the same folder as your document, plain relative paths remain the simplest choice.
+
+Other solutions exist, but they are less robust:
+
+- `"../data/whale_selenium.txt"` (`..` means "one folder up") breaks as soon as the document moves to another folder.
+- The RStudio setting Knit → Knit Directory → Project Directory works only in RStudio and does not show in the code,
+  so the same document fails when someone else knits it.
+- Quarto projects have the option `execute-dir: project` (see appendix \@ref(quarto)).
 
 ## Before you read a data file {#before-reading}
 
@@ -325,6 +349,7 @@ dev.off() # closes the file; don't forget it
 
 ::: definitions
 - Work in an RStudio project and use relative paths like `"data/file.csv"`; never use `setwd()` in your code.
+- Documents in a subfolder: build paths from the project folder with `here::here("data", "file.csv")`.
 - Look at a file before reading it: separator, header, comment lines, decimal mark, missing-value codes, column types.
 - readr: `read_csv()` (`,`), `read_csv2()` (`;` and decimal comma), `read_tsv()` (tab), `read_delim(delim = )`.
   Key arguments: `na =`, `comment =`, `skip =`, `col_names =`, `col_types =`, `locale = locale(decimal_mark = ",")`.
