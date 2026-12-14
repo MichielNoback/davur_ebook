@@ -1187,3 +1187,40 @@ majority vote with `slice_max()`, `geom_count()`, `fct_infreq()` bar chart), all
 under a new "Working with date-time data" heading in ch. 18 (fix in the ch. 13 step). Build: bs4_book OK (1.6 min,
 697/698), ch. 12 and the Eye colors solutions 0 errors / 0 warnings; lifecycle 6 → 3 (rest in ch. 15); base-R reading
 10 → 8; unnamed chunks 45 → 44.
+
+### 2026-12-14: review of ch. 13 (Working with date-time data)
+Findings:
+- **Data not used as designed**: `time_series_drug_test.txt` was generated (data step) around the end of summer time
+  (Sun 26 Oct 2025, Europe/Amsterdam: the night of 25/26 is one hour longer) and with one missing response; the chapter
+  ignores both. Time zones / DST are not covered at all, and the missing value silently gives `NA` means.
+- **Bugs**: `summarize(mean = median(response))`; `lag()` without `arrange()`; `mutate(date = dmy(ts$date))`
+  (`ts$` inside mutate); `error = TRUE` on chunks that give no error; `linetype = subject` with 12 subjects;
+  "doesn't care I have a typo in my format string" presented as a feature; the setup chunk is called `setup-stringr`.
+- **Book-wide**: the object `ts` masks `stats::ts()` and persists into later chapters.
+- **Reading**: `read.table(..., as.is = 2:3)` → readr (base-R check finding); `as_tibble()` afterwards.
+- **Missing**: Date vs date-time (POSIXct) types; `make_date()` / `make_datetime()`; time spans (difftime and its
+  automatic units — a classic pitfall; `time_length()`, durations vs periods), only mentioned as "outside the scope";
+  `floor_date()` / `round_date()` for grouping; date axes (`scale_x_datetime(date_breaks, date_labels)`); base R
+  equivalents (`as.Date()`, `as.POSIXct()`, `format()`, `difftime()`).
+- **Text**: "expensive package" (extensive), "baser R", "I included a library statement at the top of this document";
+  an in-text exercise ("As practice, you could try ... corrected values") without solution; `fast_strptime(lt = F)`
+  detail; `%>%`, `group_by()`+`summarize()`, `T`; no goals box / key points. Broken cheat sheet link `graphics/lubridate.pdf`.
+- **Exercise Bacterial growth** (ch. 18/19, now under "Working with date-time data"): `read.table()`; `unite(sep = "@")` +
+  `dmy_hm()`; `hour(seconds_to_period(...))` keeps only the hour component (drops days and minutes; the data span 14 h,
+  so it happens to work); secondary axis with `coeff <- 1`; all `eval = FALSE`. It is the only date-time exercise.
+Decisions (2026-12-14): additions = time spans (difftime units pitfall, `time_length()`, durations vs periods),
+building & reading dates (Date vs POSIXct, `make_date()`/`make_datetime()`, readr `col_date()`), and time zones &
+summer time (added after a check: the drug test data spans the end of summer time); not: rounding & date axes.
+"lubridate ↔ base R" table in the chapter. No lubridate cheat sheet (broken link removed). Exercises: Bacterial growth
+fixed and evaluated + a new drug-test exercise (hours since the first measurement across the summer-time change,
+treated response corrected by the control mean).
+Step "ch. 13 (date-time)" done (2026-12-14): chapter rewritten: goals box; Date vs POSIXct; drug test data read with
+readr (`time` becomes `<time>`, so `dmy_hms(paste(date, time))`), with a deliberate "mutate order" pitfall example;
+`ymd()` family, `parse_date_time(orders = )` with the format letters, `make_date()`, readr `col_date(format = )`;
+time zones and summer time on the drug test data (UTC 8.8 h vs Europe/Amsterdam 9.8 h across 25/26 Oct),
+`with_tz()` / `force_tz()`; parts table; difftime units pitfall + `time_length()`; hours since start per subject;
+durations vs periods (`ddays(1)` vs `days(1)` across the DST change, `months(1)` → NA); "lubridate ↔ base R" table;
+key points. `ts` renamed to `drug_test`; missing response handled with `na.rm`. Exercises: Bacterial growth rewritten
+(readr, `dmy_hms()` with tz, `time_length()`, two-axis plot + panels) and new Drug test A–D (gaps per night showing
+the extra hour, control-corrected responses via a join, plot); all evaluated. Build: bs4_book OK (1.5 min, 700/701),
+date-time page only the intended warning, solutions 0 errors / 0 warnings; base-R reading 8 → 6.

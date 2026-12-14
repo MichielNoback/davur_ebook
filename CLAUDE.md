@@ -21,10 +21,10 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-14)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)" and "ch. 12 (ggplot2 revisited)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)" and "ch. 13 (date-time)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** ch. 13 (date-time); its exercise "Bacterial growth" (already under "Working with date-time data" in ch. 18/19) still
-needs fixing: `read.table()`, and `hour(seconds_to_period())` drops whole days. gridExtra is still used in ch. 14/15 (EDA step).
+**Next:** ch. 14 + 15 (EDA): merge into one finished tidyverse EDA chapter (global decision); migrate from gridExtra to
+patchwork and then drop gridExtra from DESCRIPTION.
 Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -59,7 +59,8 @@ Decided 2026-12-11:
 - **Pipe**: first introduced at the end of ch. 3 (section `#pipe-intro`); later chapters may use it freely.
 - **File I/O**: one chapter, `04b-reading-writing-data.Rmd` (`#data-io`): readr first, base R alongside, readxl, write,
   saveRDS, ggsave, project-relative paths. Ch. 6 no longer has I/O sections.
-- **Plot panels**: patchwork (not gridExtra). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
+- **Plot panels**: patchwork (not gridExtra). The EDA chapters (14/15) still use gridExtra and migrate to patchwork in the EDA step;
+  then drop gridExtra from DESCRIPTION (noted 2026-12-14). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
 - **Base R graphics**: appendix `92-appendix-base-graphics.Rmd` (`#base-graphics`), a trimmed reference.
 - **Base R data wrangling**: ch. 9 becomes appendix `93-appendix-base-wrangling.Rmd` (`#base-wrangling`; done 2026-12-14;
   its exercises and solutions live inside the appendix, not in ch. 18/19) (apply family, split, aggregate, merge, subset) with a
@@ -112,7 +113,7 @@ Decided 2026-12-14:
 | 10c-tidyr.Rmd | Tidying data with tidyr (was 08-tidyr.Rmd) | **done 2026-12-14** |
 | 11-regex-text-processing.Rmd | Text processing with stringr and regex | **done 2026-12-14** |
 | 12-advanced-ggplot.Rmd | ggplot2 revisited | **done 2026-12-14** |
-| 13-date-time.Rmd | Date-time | not started |
+| 13-date-time.Rmd | Date-time | **done 2026-12-14** |
 | 14-eda-1.Rmd | EDA I | not started |
 | 15-eda-2.Rmd | EDA II | not started |
 | 16-interactivity.Rmd | Interactivity | not started |

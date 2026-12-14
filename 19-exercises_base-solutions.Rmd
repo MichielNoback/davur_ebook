@@ -2356,54 +2356,107 @@ majority |>
 
 ### Bacterial growth
 
-**A** [&#10059;&#10059;]  
+**A**  
+readr recognises the time (`<time>`), but not the day/month/year date.
 
-```{r bact-growth-read, eval=FALSE}
-bact_growth <- read.table('data/growth-exp-data.csv', 
-           sep = ";",
-           header = TRUE)
+```{r sol-bact-growth-a}
+bact_growth <- read_delim("data/growth-exp-data.csv", delim = ";", show_col_types = FALSE)
+head(bact_growth, n = 3)
 ```
 
-**B** [&#10059;&#10059;]  
+**B**  
+The time is printed with seconds, so the format is day-month-year hour-minute-second.
 
-```{r bact-growth-unite, eval=FALSE}
-bact_growth <- bact_growth %>%
-    unite(date_time, date, time, sep="@") %>%
-    mutate(date_time = lubridate::dmy_hm(date_time))
+```{r sol-bact-growth-b}
+bact_growth <- bact_growth |>
+  mutate(date_time = dmy_hms(paste(date, time), tz = "Europe/Amsterdam"))
 ```
 
-**C** [&#10059;&#10059;&#10059;]  
+**C**
 
-```{r bact-growth-hours, eval=FALSE}
-start <- bact_growth$date_time[1]
-bact_growth <- 
-    bact_growth %>%
-    mutate(elapsed_time = hour(seconds_to_period(date_time - start)))
+```{r sol-bact-growth-c}
+bact_growth <- bact_growth |>
+  mutate(elapsed = time_length(date_time - first(date_time), unit = "hour"))
+select(bact_growth, date_time, elapsed, OD600, glucose) |> tail(n = 3)
 ```
 
+**D**  
+Both variables happen to have about the same range (0 to about 1.3), so the second axis needs no scaling factor
+(`coeff <- 1`); for other data, choose `coeff` so that the ranges match.
 
-**D** [&#10059;&#10059;&#10059;]  
-
-```{r bact-growth-plot, eval=FALSE}
-# Value used to transform the data of the second axis
+```{r sol-bact-growth-d, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
 coeff <- 1
+od_color <- "darkgreen"
+glucose_color <- "steelblue"
+ggplot(data = bact_growth, mapping = aes(x = elapsed)) +
+  geom_line(mapping = aes(y = OD600), color = od_color, linewidth = 1) +
+  geom_line(mapping = aes(y = glucose * coeff), color = glucose_color, linewidth = 1) +
+  scale_y_continuous(name = "OD600",
+                     sec.axis = sec_axis(~ . / coeff, name = "Glucose")) +
+  labs(x = "Elapsed time (h)") +
+  theme(axis.title.y = element_text(color = od_color),
+        axis.title.y.right = element_text(color = glucose_color))
+```
 
-OD_color <- "#69b3a2"
-glucose_color <- "deepskyblue3"
-ggplot(data = bact_growth, mapping = aes(x=elapsed_time)) +
-  geom_line(mapping = aes(y = OD600), linewidth = 1, color = OD_color) + 
-  geom_line(mapping = aes(y=glucose / coeff), linewidth = 1, color = glucose_color) +
-  scale_y_continuous(
-    # Features of the first axis
-    name = "OD600",
-    # Add a second axis and specify its features
-    sec.axis = sec_axis(~ . * coeff, name = "Glucose level")
-  ) +
-  xlab("elapsed time (h)") +
-  theme_classic() +
-  theme(
-    axis.title.y = element_text(color = OD_color, size=13),
-    axis.title.y.right = element_text(color = glucose_color, size=13)
-  )
+As two panels:
+
+```{r sol-bact-growth-d-panels, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+bact_growth |>
+  pivot_longer(cols = c(OD600, glucose), names_to = "variable", values_to = "value") |>
+  ggplot(mapping = aes(x = elapsed, y = value)) +
+  geom_line() +
+  facet_wrap(~ variable, ncol = 1, scales = "free_y") +
+  labs(x = "Elapsed time (h)", y = NULL)
+```
+
+### Drug test
+
+**A**
+
+```{r sol-drug-test-a}
+drug_test <- read_delim("data/time_series_drug_test.txt", delim = ";", show_col_types = FALSE) |>
+  mutate(date_time = dmy_hms(paste(date, time), tz = "Europe/Amsterdam"),
+         date = dmy(date),
+         group = if_else(control == "y", "control", "treated"))
+```
+
+**B**  
+Nights are the gaps ending at the first measurement of a day (around 07:00).
+
+```{r sol-drug-test-b}
+drug_test <- drug_test |>
+  arrange(subject, date_time) |>
+  mutate(since_previous = time_length(date_time - lag(date_time), unit = "hour"), .by = subject)
+drug_test |>
+  filter(hour(date_time) == 7, !is.na(since_previous)) |>
+  summarise(mean_night = mean(since_previous), .by = date)
+```
+
+The night before 26 October is about one hour longer: summer time ended that night (section \@ref(time-zones)).
+Parsed without a time zone (UTC), this hour would be missing.
+
+**C**
+
+```{r sol-drug-test-c}
+control_means <- drug_test |>
+  filter(group == "control") |>
+  mutate(hour = hour(date_time)) |>
+  summarise(control_mean = mean(response, na.rm = TRUE), .by = c(date, hour))
+corrected <- drug_test |>
+  filter(group == "treated") |>
+  mutate(hour = hour(date_time)) |>
+  left_join(control_means, join_by(date, hour)) |>
+  mutate(corrected = response - control_mean)
+select(corrected, subject, date_time, response, control_mean, corrected) |> head(n = 4)
+```
+
+**D**  
+The corrected peaks (in the afternoon) become lower every day: the effect of the treatment decreases.
+
+```{r sol-drug-test-d, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+ggplot(data = corrected, mapping = aes(x = date_time, y = corrected, group = subject)) +
+  geom_line(alpha = 0.5, na.rm = TRUE) +
+  geom_point(size = 1, na.rm = TRUE) +
+  labs(x = NULL, y = "Response minus control mean")
 ```
 

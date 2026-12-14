@@ -3,7 +3,7 @@ whale_selenium.txt,book,Whale selenium,Selenium concentration in liver and teeth
 dose_response.txt,book,Dose-response,"Response of 40 patients to three doses (10, 50, 100 mg) of a drug, with sex and age; one column per dose.",fictitious,data-raw/generate_book_data.R,Reading and writing data; ggplot2 basics; tidyr; dplyr; advanced dplyr; exercise Round trip
 measles_cases_by_month.csv,book,Measles cases,"Monthly measles cases per country, 2012-2025; one row per country and year, one column per month.",real,"WHO Immunization Data portal, provisional data (downloaded 2026-12); data-raw/measles_rubella.R",The toolbox; tidyr; regex (strings in data frames)
 rubella_cases_by_month.csv,book,Rubella cases,"Monthly rubella cases per country, 2012-2025; same layout as the measles file.",real,"WHO Immunization Data portal, provisional data (downloaded 2026-12); data-raw/measles_rubella.R",tidyr (case study)
-time_series_drug_test.txt,book,Drug test time series,Response of 12 subjects (4 controls) measured 4 times a day for 4 days around the end of summer time (Oct 2025); one missing value.,fictitious,data-raw/generate_book_data.R,Date-time
+time_series_drug_test.txt,book,Drug test time series,Response of 12 subjects (4 controls) measured 4 times a day for 4 days around the end of summer time (Oct 2025); one missing value.,fictitious,data-raw/generate_book_data.R,Date-time; exercise Drug test
 hit_proteins.txt,book,Hit proteins,Ten protein sequences in multi-line FASTA format; some contain the Prosite HIT motif.,fictitious,data-raw/generate_book_data.R,Regex: exercise The HIT motif
 fasta_headers.txt,book,FASTA headers,Headers of FHIT/HIT family proteins in UniProt and NCBI RefSeq format.,real,UniProt and NCBI (downloaded 2026-12); data-raw/fasta_headers.R,Regex: exercise Fasta headers
 global_temp_annual.csv,book,"Global temperature, annual","Yearly global temperature anomaly (°C) 1880-2025 from two sources (NASA GISTEMP, NOAA GCAG), long format.",real,NASA GISTEMP v4 and NOAA Climate at a Glance (downloaded 2026-12); data-raw/global_temperature.R,Exercise Global temperature
@@ -20,7 +20,7 @@ risk_factors_cervical_cancer.csv,book,Cervical cancer risk factors,Risk factors 
 risk_factors_cervical_cancer_codebook.csv,book,Cervical cancer codebook,Column descriptions of the cervical cancer dataset.,real,UCI Machine Learning Repository,EDA II
 distress_score_timeseries.txt,book,Distress scores,Distress scores of 33 clients at three time points; decimal commas.,unknown,,ggplot2 revisited
 eyecolor_data.csv,book,Eye colors,"Left and right eye colors (in Dutch) of 119 subjects, each determined by four student observers.",real,"First-year student project, Hanze UAS",Exercise Eye colors
-growth-exp-data.csv,book,Bacterial growth over two days,OD600 and glucose concentration measured hourly in one culture; date and time in separate columns.,fictitious,,Exercise Bacterial growth
+growth-exp-data.csv,book,Bacterial growth over two days,OD600 and glucose concentration measured hourly in one culture; date and time in separate columns.,fictitious,,Date-time: exercise Bacterial growth
 untidy1.csv,book,Untidy 1,Creatine and calcium values of 4 patients in one value column.,fictitious,,Exercise Small examples (tidyr)
 untidy2.csv,book,Untidy 2,Creatine at two time points in separate columns.,fictitious,,Exercise Small examples (tidyr)
 untidy3.csv,book,Untidy 3,Well-being scores of three ape species under four conditions; two variables in the column names; a comment line.,fictitious,,Exercise Small examples (tidyr)

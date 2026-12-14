@@ -1585,29 +1585,43 @@ and filled with a matching color.
 
 ## Working with date-time data
 
-
 ### Bacterial growth
 
-The file `data/growth-exp-data.csv` contains some growth data of a bacterial growth experiment that spans two consecutive days. 
+File `data/growth-exp-data.csv` contains the OD600 and the glucose concentration of a bacterial culture, measured every
+hour during an experiment in Groningen that spans two days. The date and the time are in separate columns.
 
-**A** [&#10059;&#10059;]  
-
-Read in the data using `read.table`.
+**A** [&#10059;]  
+Read the data with readr.
 
 **B** [&#10059;&#10059;]  
+Combine date and time into one date-time column `date_time`, in the right time zone.
 
-Combine date and time into a date-time column with type `S3: POSIXct`.
-
-**C** [&#10059;&#10059;&#10059;]  
-
-Create a column `elapsed_time` which is the time from the start of the experiment, in hours.
-Study the lubridate vignette for this.
-
+**C** [&#10059;&#10059;]  
+Add a column `elapsed` with the time since the start of the experiment, in hours, as a number.
 
 **D** [&#10059;&#10059;&#10059;]  
-Create a line plot with two y-axes; one for OD600 and one for glucose. On the x-axis the elapsed time should be plotted.
+Plot OD600 and glucose against the elapsed time: as a line plot with two y-axes (section \@ref(secondary-axis)), or
+as two panels below each other.
 
+### Drug test
 
+Use the drug test data of chapter \@ref(date-time), file `data/time_series_drug_test.txt`: 12 subjects (4 controls)
+measured four times a day, from 24 to 27 October 2025, in the Netherlands.
 
+**A** [&#10059;&#10059;]  
+Read the data. Make a date-time column in the Dutch time zone, a date column, and a column `group` with the values
+`control` and `treated`.
 
+**B** [&#10059;&#10059;]  
+Calculate for each subject the time since the previous measurement, in hours. What is the mean time between the last
+measurement of a day and the first one of the next day, for each of the three nights? Explain the difference.
+
+**C** [&#10059;&#10059;&#10059;]  
+The response also changes during the day without treatment. Correct the responses of the treated subjects: subtract
+the mean response of the controls _at the same measurement moment_ (the same date and the same hour of the day).
+Hint: compute the control means in a separate tibble and join it.
+
+**D** [&#10059;&#10059;]  
+Plot the corrected responses of the treated subjects against time, with a line per subject. Does the effect of the
+treatment change over the days?
 

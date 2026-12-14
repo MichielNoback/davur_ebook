@@ -1,212 +1,310 @@
 # Working with date-time data {#date-time}
 
-```{r setup-stringr, include=FALSE}
+::: info
+**In this chapter you will learn**
+
+- the difference between a date and a date-time in R;
+- how to turn text into dates and date-times with `lubridate` (`dmy()`, `ymd_hm()`, `parse_date_time()`), how to
+  build them from separate columns (`make_date()`), and how to parse dates while reading with readr;
+- why time zones and summer time matter, and how to handle them (`tz =`, `with_tz()`, `force_tz()`);
+- how to extract parts of a date-time (`year()`, `month()`, `wday()`, `hour()`, ...);
+- how to calculate time spans, and the difference between durations and periods;
+- the base R equivalents: `as.Date()`, `as.POSIXct()`, `format()` and `difftime()`.
+:::
+
+```{r date-time-setup, include = FALSE}
 library(dplyr)
 library(tidyr)
 library(ggplot2)
+library(readr)
 library(lubridate)
 ```
 
-## The `lubridate` package
+Many lab data have a time component: growth curves, time series of measurements, sampling dates. Text such as
+`"24/10/2025"` or `"07:22"` is not enough for calculations: you can't subtract two strings, and a plot would treat them as
+categories. The tidyverse package `lubridate` turns such text into real dates and date-times, and makes calculating with
+them easy. It is installed with the tidyverse, but has to be loaded separately: `library(lubridate)`.
 
-### Parsing character data
+## Dates and date-times {#date-types}
 
-When working in a lab you will often encounter time-measured data. For instance, growth curves, animal behavior observations etc.
+R has two main types for points in time:
 
-The tidyverse package `lubridate` can help you with that. It is quite an expensive package; only the bare essentials will be dealt with here. For a bit more complete overview have a look at the [cheat sheet](graphics/lubridate.pdf).
+| Type | Class | Stores | Example | Created by |
+|------|-------|--------|---------|------------|
+| date | `Date` | the number of days since 1 January 1970 | `2025-10-24` | `today()`, `ymd()`, `dmy()`, `make_date()` |
+| date-time | `POSIXct` | the number of seconds since 1 January 1970 00:00 UTC, plus a time zone | `2025-10-24 07:22:00 CET` | `now()`, `ymd_hms()`, `dmy_hm()`, `make_datetime()` |
 
-A small fictitious dataset will be used here to explore some of the concepts. It can be found in file `data/time_series_drug_test.txt`.
-
-```{r lubridate-data}
-ts <- read.table("data/time_series_drug_test.txt", 
-                 header = T,
-                 sep = ";",
-                 as.is = 2:3)
-ts <- as_tibble(ts)
-ts
+```{r date-types-demo}
+today()   # the output depends on when you run it
+now()
+class(today())
+class(now())
+as.numeric(ymd("2025-10-24"))   # days since 1970-01-01
 ```
 
-If you simply want to show the timeseries as a plot, the date and time columns need to be combined first. The tidyr package has `unite()`, or do it with `mutate()`
+Use a date when the time of day doesn't matter, and a date-time when it does. Calculations work the way you expect:
+`ymd("2025-10-27") - ymd("2025-10-24")` is 3 days.
 
-```{r lubridate-unite}
-ts %>% 
-    unite("date_time", date, time, sep = "T") %>% 
-    head(3)
+## Parsing dates and times {#parse-dates}
+
+### The example data {#drug-test-data}
+
+File `data/time_series_drug_test.txt` contains a (fictitious) drug test: 12 subjects, of which 4 controls, were
+measured four times a day for four days, in the Netherlands.
+
+```{r drug-test-read}
+drug_test <- read_delim("data/time_series_drug_test.txt", delim = ";", show_col_types = FALSE)
+drug_test
 ```
 
-As you can see, the original data columns are lost in this operation. Using `mutate()` and `paste()` does keep them intact however. I will take this approach because I want the old columns for demonstration purposes.
+readr has recognised `time` as a time of day (`<time>`), but read `date` as text (`<chr>`): readr recognises dates
+automatically only in the international notation year-month-day (2025-10-24), and this file uses day/month/year.
 
-```{r lubridate-mutate}
-ts <- ts %>% 
-    mutate(date_time = paste(date, time, sep=" "))
-head(ts, 3)
+### The `ymd()` family {#ymd-functions}
+
+The names of the lubridate parsing functions describe the order of the parts: `y` year, `m` month, `d` day,
+`h` hour, `m` minute, `s` second. The separators (`/`, `-`, `.`, space) don't matter:
+
+```{r ymd-family}
+dmy("24/10/2025")
+ymd("2025-10-24")
+mdy("October 24, 2025")
+dmy_hm("24/10/2025 07:22")
+ymd_hms("2025-10-24 07:22:31")
 ```
 
-Let's reshuffle. I like it when my dependent variable comes last. 
+Text that doesn't fit the order becomes `NA`, with a warning ("failed to parse"). Always check for that.
 
-```{r lubridate-select}
-ts <- ts %>% select(subject, date, time, date_time, control, response)
-head(ts, 3)
+The drug test data has the date and the time in two columns. Paste them together and parse the result. The `time`
+column is printed with seconds (`"24/10/2025 07:22:00"`), so the function is `dmy_hms()`. The time zone (`tz`) is
+explained in section \@ref(time-zones):
+
+```{r drug-test-parse}
+drug_test <- drug_test |>
+  mutate(date = dmy(date),
+         date_time = dmy_hms(paste(date, time), tz = "Europe/Amsterdam"))
 ```
 
-If I attempt to plot the response over time for each of the subjects I get into trouble:
+Oops: `date` was changed first, so `paste()` now gets the new `date` in the notation 2025-10-24, and `dmy_hms()`
+fails: all `date_time` values are `NA`. Within `mutate()`, every new column is available to the next one.
+Parse the date-time first:
 
-```{r lubridate-ggplot, error=TRUE}
-ggplot(data = ts, 
-       mapping = aes(x = date, y = response, linetype = subject)) + 
-    geom_line()
+```{r drug-test-parse-2}
+drug_test <- read_delim("data/time_series_drug_test.txt", delim = ";", show_col_types = FALSE) |>
+  mutate(date_time = dmy_hms(paste(date, time), tz = "Europe/Amsterdam"),
+         date = dmy(date),
+         group = if_else(control == "y", "control", "treated")) |>
+  select(subject, group, date, date_time, response)
+head(drug_test, n = 3)
 ```
 
-Also, when I would like to calculate something like the change per hour in response level over the different measurements this would be difficult indeed. Take a minute to think about this. Do you know any technique in base R that you've encountered so far that supports this?  
-Actually there are some functions in baser R that can do this, but we'll stick to the tidyverse.
+`hm("07:22")` and `hms()` parse a time of day without a date; the result is a _period_ (section \@ref(time-spans)),
+not a point in time.
 
-So this is the area of the `lubridate` package. I included a `library(lubridate)` statement at the top of this document so that's not needed anymore.
+### `parse_date_time()`: several formats {#parse-date-time}
 
-Let's start with reading in date and time variables. There are many dedicated (wrapper) functions for reading date and time data. The `date` variable has the format "**D**ay/**M**onth/**Y**ear" so the function `dmy()` should be fine here:
+When a column has dates in more than one format, or you want to give the format exactly, use `parse_date_time()`.
+Its argument `orders` takes one or more formats, written with these letters:
 
-```{r lubridate-mutate-2}
-ts <- ts %>% 
-    mutate(date = dmy(ts$date))
-ts %>% head(3)
+| Letter | Meaning |
+|--------|---------|
+| `Y`, `y` | year with century (2025), without century (25) |
+| `m` | month as a number (1--12) |
+| `b`, `B` | month name, abbreviated (Oct) or full (October), in English |
+| `d` | day of the month (1--31) |
+| `H` | hour (0--23); `I` hour (1--12) together with `p` for AM/PM |
+| `M` | minute |
+| `S` | second |
+
+```{r parse-date-time-demo}
+mixed <- c("24/10/2025 07:22", "2025-10-24 12:45", "24 Oct 2025 17:32")
+parse_date_time(mixed, orders = c("dmy HM", "ymd HM"), tz = "Europe/Amsterdam")
 ```
 
-As you can see, the type has changed into `date`. Let's try the plot again:
+In base R and in readr, a format is written with `%` signs: `"%d/%m/%Y %H:%M"` (see `?strptime`).
 
-```{r lubridate-mutate-3, error=TRUE}
-ggplot(data = ts, 
-       mapping = aes(x = date, y = response, linetype = subject)) + 
-    geom_line()
+### Building dates from parts {#make-date}
+
+When year, month and day are in separate columns, `make_date()` builds the date, and `make_datetime()` a date-time.
+The built-in `airquality` data has the columns `Month` and `Day` of the year 1973:
+
+```{r make-date-demo}
+airquality |>
+  mutate(date = make_date(year = 1973, month = Month, day = Day)) |>
+  head(n = 3)
 ```
 
+### Parsing while reading {#readr-dates}
 
-Now we're getting somewhere. The times are not taken into account yet, so it is simply mapped to 00:00 hours on that day. Also, we're not really interested in the specific date, we want to know the change from T = 0. We'll get to that.
+readr can parse dates while reading, when you give the format with `col_date()` (or `col_datetime()`, `col_time()`):
 
-Parsing time is the same as parsing the date, we have an "**H**our:**M**inute" format so the function to take is `hm()` (there is also an `hms()`):
-
-```{r  lubridate-hm}
-hm(ts$time)[1:5]
+```{r readr-col-date}
+read_delim("data/time_series_drug_test.txt", delim = ";", show_col_types = FALSE,
+           col_types = cols(date = col_date(format = "%d/%m/%Y"))) |>
+  head(n = 3)
 ```
 
-And yes, there is also an `dmy_hm()` function:
+Dates in the ISO notation (2025-10-24, 2025-10-24 07:22:00) are recognised automatically.
 
-```{r lubridate-dmy-hs}
-dmy_hm(ts$date_time)[1:5]
-```
-As long as the format is not too esoteric, lubridate will figure out the separator quite well.
- 
-If you want full control -or simply want to remember only one or two functions- you could take either one of `fast_strptime()` or `parse_date_time()`. Both take a **_format string_** as argument: a string in which you specify the way your date-time character data are structured The most used symbols are these (although you should really also look at the help page):
+## Time zones and summer time {#time-zones}
 
-- **`b`** or **`B`** Abbreviated or full month name in the current locale. The C parser currently understands only English month names.
-- **`d`** Day of the month as decimal number (01--31 or 0--31)
-- **`H`** Hours as decimal number (00--24 or 0--24).
-- **`I`** Hours as decimal number (01--12 or 1--12).
-- **`m`** Month as decimal number (01--12 or 1--12). 
-- **`M`** Minute as decimal number (00--59 or 0--59).
-- **`p`** AM/PM indicator in the locale. Normally used in conjunction with I and not with H. 
-- **`S`** Second as decimal number (00--61 or 0--61).
-- **`y`** Year without century (00--99 or 0--99). In parse_date_time() also matches year with century (Y format).
-- **`Y`** Year with century.
+A date-time is a moment in time. The same moment has a different clock time in Amsterdam, London and New York. That is
+why a date-time has a time zone. The lubridate parsing functions use **UTC** (Coordinated Universal Time, the time
+zone of Greenwich without summer time) unless you give `tz =`. Time zones have names such as `"Europe/Amsterdam"`,
+`"America/New_York"` and `"UTC"`; `OlsonNames()` lists them all.
 
-Function `parse_date_time()` is the most lenient of the two with respect to the **_format string_**:
- 
-```{r lubridate-parse-1}
-parse_date_time(ts$date_time, "d.m-y H:M")[1:5] ##doesn't care I have a typo in my format string
-ts <- ts %>% mutate(date_time = parse_date_time(ts$date_time, "d/m/y H:M"))
-head(ts, 3)
+For dates alone, time zones don't matter. For date-times measured in a country with summer time, they do. In the
+Netherlands, summer time ended on Sunday 26 October 2025: at 03:00 the clocks were set back to 02:00. So the night of
+25 to 26 October lasted one hour longer. The drug test spans that night. Compare the time between the last measurement
+of 25 October and the first of 26 October, parsed in UTC and in the Dutch time zone:
+
+```{r dst-demo}
+evening <- "25/10/2025 22:19"
+morning <- "26/10/2025 07:07"
+dmy_hm(morning) - dmy_hm(evening)                                                 # UTC: wrong
+dmy_hm(morning, tz = "Europe/Amsterdam") - dmy_hm(evening, tz = "Europe/Amsterdam")  # right
 ```
 
-The `fast_strptime()` is much more picky, but much faster. You specify the date(-time) format using`%` sign together with one of the symbols listed above:
+In UTC the extra hour is missing. So: when you calculate time spans with local clock times, give the local time zone.
 
-```{r lubridate-parse-2}
-fast_strptime('29/12/2019 07:44', '%d/%m/%Y %H:%M')
+Two functions change the time zone of a date-time:
+
+- `with_tz(x, tz)`: the _same moment_, shown on the clock of another time zone;
+- `force_tz(x, tz)`: the _same clock time_, in another time zone, so a different moment. Use it to correct a date-time
+  that was parsed with the wrong time zone.
+
+```{r with-force-tz}
+measured <- dmy_hm(evening, tz = "Europe/Amsterdam")
+measured
+with_tz(measured, "UTC")     # 22:19 in Amsterdam (summer time) is 20:19 UTC
+force_tz(measured, "UTC")    # 22:19 UTC: another moment
 ```
 
-```{r lubridate-parse-3, eval = FALSE}
-## When in tibble context, you need to set `lt = F`...
-ts %>% 
-    mutate(date_time = fast_strptime(date_time, '%d/%m/%Y %H:%M', lt = F))
+## Parts of a date-time {#date-components}
+
+These functions extract a part of a date or date-time:
+
+| Function | Result | Example for 2025-10-24 07:22 |
+|----------|--------|------------------------------|
+| `date(x)` | the date, without the time | 2025-10-24 |
+| `year(x)` | the year | 2025 |
+| `month(x)`, `month(x, label = TRUE)` | the month as a number, or as an (ordered) factor; `abbr = FALSE` for the full name | 10, Oct |
+| `day(x)` | the day of the month | 24 |
+| `wday(x, label = TRUE)` | the day of the week; `week_start = 1` starts the week on Monday | Fri |
+| `yday(x)` | the day of the year | 297 |
+| `week(x)` | the week of the year | 43 |
+| `hour(x)`, `minute(x)`, `second(x)` | hour, minute, second | 7, 22, 0 |
+
+Use them inside `mutate()`, `summarise()` or `count()`. On which days of the week were the samples taken, and what was
+the mean response per time of day for the control and treated subjects? One response is missing, so `na.rm = TRUE`:
+
+```{r date-components-demo}
+count(drug_test, day = wday(date_time, label = TRUE, week_start = 1))
+drug_test |>
+  mutate(hour = hour(date_time)) |>
+  summarise(mean_response = mean(response, na.rm = TRUE), .by = c(group, hour)) |>
+  pivot_wider(names_from = group, values_from = mean_response)
 ```
 
-I think sticking to the first will suffice.
+## Time spans {#time-spans}
 
-### Current time
+### Differences between date-times {#difftime}
 
-The functions `today()` and `now()` are your friends.
+Subtracting two date-times gives a `difftime`: a number with a unit. R chooses the unit itself, depending on the size of
+the difference:
 
-
-```{r lubridate-current}
-##output will vary!
-paste("the day is ", today())
-paste("and to be really exact: ", now())
+```{r difftime-units}
+dmy_hm("24/10/2025 07:22") - dmy_hm("24/10/2025 07:07")
+dmy_hm("24/10/2025 22:19") - dmy_hm("24/10/2025 07:07")
+dmy_hm("27/10/2025 22:19") - dmy_hm("24/10/2025 07:07")
 ```
 
+::: attention
+The unit of a `difftime` changes with its size: minutes, hours, days. In a column of differences all values get the
+same unit, but in another dataset it may be another unit. Always convert a difference to a number in a fixed unit:
+`time_length(x, unit = "hour")` (units: `"second"`, `"minute"`, `"hour"`, `"day"`, `"week"`, ...)
+or, in base R, `as.numeric(x, units = "hours")`.
+:::
 
-### Getting elements from date-time objects
+The time since the first measurement of each subject, in hours, and the time since the previous measurement:
 
-Once you have the date-time object processed, you can look at the individual elements.
-
-There are -again- many functions related to this. Have a look at the [cheat sheet](graphics/lubridate.pdf) for details. Here are the most-used components:
-
-- **`date(x)`** Date component leaving the time out.
-- **`year(x)`** The year. 
-- **`month(x, label, abbr)`** The month. When called without other argument, you get the month number (e.g. 2). With the `label = TRUE` argument you will get text (e.g. Feb) and `abbr = FALSE` you get the full name of the month (February).
-- **`day(x)`** The day of the month. 
-- **`wday(x,label,abbr)`** The day of week. Label and abbr behaves the same as with `month()`.
-- **`hour(x)`** The hour
-- **`minute(x)`** Minutes.
-- **`second(x)`** Seconds.
-- **`week(x)`** Week of the year.
-
-A use case demonstration: On what days were the samples taken of the times series used so far?
-
-```{r lubridate-wday, results='hold'}
-
-ts %>% 
-    group_by(day_of_week = wday(date_time, label=T)) %>% 
-    summarize(sample_count = n())
-# or, shorter
-#ts %>% group_by(day_of_week = wday(date_time, label=T)) %>% tally()
+```{r time-since-start}
+drug_test <- drug_test |>
+  arrange(subject, date_time) |>
+  mutate(hours = time_length(date_time - first(date_time), unit = "hour"),
+         since_previous = time_length(date_time - lag(date_time), unit = "hour"),
+         .by = subject)
+drug_test |>
+  filter(subject == "S001") |>
+  select(date_time, hours, since_previous)
 ```
 
-What was the mean response on the different times of the day:
+The night of 25 to 26 October is one hour longer than the other nights (section \@ref(time-zones)).
 
-```{r lubridate-hour}
-ts %>% 
-    group_by(hour_of_day = hour(date_time)) %>% 
-    summarize(mean = mean(response))
+The response over time, with a line per subject:
+
+```{r time-series-plot, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+ggplot(data = drug_test, mapping = aes(x = hours, y = response, group = subject, color = group)) +
+  geom_line(na.rm = TRUE) +
+  labs(x = "Hours since the first measurement", y = "Response", color = NULL)
 ```
 
-And when split over the control/treatment group as well:
+### Durations and periods {#durations-periods}
 
-```{r lubridate-hour-2}
-ts %>% 
-    group_by(control, hour_of_day = hour(date_time)) %>% 
-    summarize(mean = median(response),
-              n = n())
+To add time to a date-time, lubridate has two kinds of time spans:
+
+- **_durations_** are an exact number of seconds: `dseconds()`, `dminutes()`, `dhours()`, `ddays()`, `dweeks()`;
+- **_periods_** are units on the calendar and the clock: `seconds()`, `minutes()`, `hours()`, `days()`, `weeks()`,
+  `months()`, `years()`.
+
+Usually they give the same result, but not when summer time starts or ends in between, or for months and years
+(which have different lengths):
+
+```{r durations-periods}
+noon <- ymd_hm("2025-10-25 12:00", tz = "Europe/Amsterdam")
+noon + ddays(1)   # exactly 24 hours later: 11:00, because the night was one hour longer
+noon + days(1)    # the next day at the same clock time: 12:00
+ymd("2025-01-31") + months(1)   # 31 February doesn't exist: NA
 ```
 
-Finally, let's close off with a plot
+Use periods for "the same time tomorrow" or "one month later", durations for "exactly 24 hours later".
+For a time span between two specific moments, lubridate also has _intervals_ (`interval(start, end)`); see `?interval`.
 
-```{r lubridate-hour-3}
-ggplot(data = ts, 
-       mapping = aes(x = date_time, y = response, color = subject)) + 
-    geom_line()
+## Base R date-time functions {#date-time-base-r}
+
+You will meet the base R functions in other code. Note that a format with `%` signs is required when the text is not
+in the ISO notation:
+
+| lubridate | base R |
+|-----------|--------|
+| `ymd("2025-10-24")` | `as.Date("2025-10-24")` |
+| `dmy("24/10/2025")` | `as.Date("24/10/2025", format = "%d/%m/%Y")` |
+| `dmy_hm("24/10/2025 07:22", tz = "Europe/Amsterdam")` | `as.POSIXct("24/10/2025 07:22", format = "%d/%m/%Y %H:%M", tz = "Europe/Amsterdam")` |
+| `make_date(year, month, day)` | `as.Date(paste(year, month, day, sep = "-"))` |
+| `today()`, `now()` | `Sys.Date()`, `Sys.time()` |
+| `year(x)`, `month(x)`, `hour(x)` | `as.numeric(format(x, "%Y"))`, `"%m"`, `"%H"` |
+| `wday(x, label = TRUE)`, `month(x, label = TRUE)` | `weekdays(x)`, `months(x)` (as text) |
+| `time_length(y - x, unit = "hour")` | `as.numeric(difftime(y, x, units = "hours"))` |
+| `with_tz(x, "UTC")` | `format(x, tz = "UTC")` (as text) |
+
+`format()` works on both and is the way to show a date-time as text in any layout:
+
+```{r format-demo}
+format(ymd_hm("2025-10-24 07:22"), "%A %d %B %Y, %H:%M")
 ```
 
-As practice, you could try to generate a response plot like this where subjects 1 to 3 have corrected values based on the non-treated group.
+## Key points {#date-time-key-points}
 
-### Calculations with date-time
-
-The example below shows the most basic calculation: the difference between two date-time objects.
-
-```{r lubridate-calc}
-ts %>% 
-    group_by(subject) %>%
-    select(subject, date_time) %>% 
-    mutate(lagged = lag(date_time), 
-           diff = date_time - lagged) 
-```
-
-You can define periods, durations and work with time intervals. However, this is outside the scope of this course.
-For this more advanced time math you should refer to the cheat sheet or the official docs.
-
+::: definitions
+- A `Date` has no time; a date-time (`POSIXct`) is a moment, with a time zone.
+- Parse text with the function whose name gives the order: `dmy()`, `ymd()`, `dmy_hm()`, `ymd_hms()`; for several
+  formats `parse_date_time(x, orders = c("dmy HM", "ymd HM"))`. Check for `NA`s ("failed to parse").
+- Separate columns: `make_date()`, `make_datetime()`, or `paste()` and parse. While reading:
+  `col_date(format = "%d/%m/%Y")`.
+- lubridate parses in UTC unless you give `tz = "Europe/Amsterdam"`; give the local time zone when you calculate with
+  local clock times. `with_tz()`: same moment, other clock; `force_tz()`: same clock, other moment.
+- Parts: `year()`, `month()`, `day()`, `wday()`, `hour()`, `minute()`; `label = TRUE` for names.
+- A difference of date-times has a varying unit: convert it with `time_length(x, unit = "hour")`.
+- Durations (`ddays()`) are exact seconds, periods (`days()`, `months()`) follow the calendar.
+- Base R: `as.Date()`, `as.POSIXct(format = )`, `format()`, `difftime()`, `Sys.time()`.
+:::
