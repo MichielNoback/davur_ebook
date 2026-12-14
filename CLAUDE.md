@@ -20,11 +20,12 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
 ## Resume here (last session 2026-12-14)
-Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)"
-and "readr + chunk IDs + build checks + bs4_book" are done (REVISION_PLAN Log; shot list for new screenshots is there).
-**Next:** review of ch. 8 (tidyr, may use dplyr; evaluate the moved Population numbers solutions there; its base-R
-reading and the tidyr exercise solutions are listed by the base-r-reading check), then ch. 9 (base R → appendix,
-with a "dplyr ↔ base R" table). Open at the end (proposal K): offline exam build + publishing to `rbook`.
+Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
+"readr + chunk IDs + build checks + bs4_book" and "ch. 8 (tidyr, now `10c-tidyr.Rmd`)" are done (REVISION_PLAN Log;
+shot list for new screenshots is there).
+**Next:** ch. 9 (base R data mangling → appendix, with a "dplyr ↔ base R" table; its exercises/solutions "Old school
+data mangling" move along — each section move is an explicit question). Then ch. 11 (regex).
+Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -81,6 +82,9 @@ Decided 2026-12-14:
   **bundle MathJax locally**, and no CDN scripts (e.g. fuse.js). Done **at the end, together with proposal K**
   (infrastructure), plus a build check "no http(s) script/CSS links in `_book/`" and a test in a browser via `file://`.
 
+- **Function arguments** (user's design choice): chapters teach only the most important arguments of a function;
+  students are explicitly encouraged to read the documentation (`?fun`). Exercises may need an argument that is not
+  taught, with a hint to look it up in the help page. No complete argument reviews.
 - **HTML theme = `bs4_book`** (corrects the 2026-12-10 "gitbook primary" entry, which was based on my wrong reading that
   `bs4_book` was unused). The live site https://michielnoback.github.io/rbook/ (repo `MichielNoback/rbook`, built
   2024-03-25 with bookdown 0.29 + `bs4_book`) is a copy of a build of this repo. bs4_book also loads CDN scripts and
@@ -102,10 +106,10 @@ Decided 2026-12-14:
 | 05-ggplot-first.Rmd | ggplot2 basics | **done 2026-12-11** |
 | 06-build-in-functions.Rmd | Statistics, sampling & other functions | **done 2026-12-11** |
 | 07-flow-control-scripting.Rmd | Flow control & scripting | **done 2026-12-11** |
-| 08-tidyr.Rmd | tidyr | not started |
 | 09-data-mangling-base-r.Rmd | Base R data mangling (→ appendix) | not started |
 | 10-data-mangling-dplyr.Rmd | dplyr basics | **done 2026-12-11** |
 | 10b-dplyr-advanced.Rmd | Combining data and advanced dplyr (new) | **done 2026-12-11** |
+| 10c-tidyr.Rmd | Tidying data with tidyr (was 08-tidyr.Rmd) | **done 2026-12-14** |
 | 11-regex-text-processing.Rmd | Regex & stringr | not started |
 | 12-advanced-ggplot.Rmd | ggplot2 revisited | not started |
 | 13-date-time.Rmd | Date-time | not started |
@@ -128,7 +132,8 @@ Decided 2026-12-14:
   Preview: open `_book/index.html` after an HTML (bs4_book) build (`_book/` is not committed; stale pages of renamed chapters may linger there).
 - All chapters are knitted in **one R session** (no `new_session`): chunk labels must be unique book-wide, objects
   persist into later chapters, and built-in datasets must never be overwritten. Chapter order = file name order
-  (`04b`, `10b` sort after `04`, `10`).
+  (`04b`, `10b`, `10c` sort after `04`, `10`). Until the final renumbering, a chapter that moves gets a sorting name
+  such as `10c-` (tidyr, 2026-12-14); exercise/solution sections in ch. 18/19 follow the chapter order.
 - Quick check of one chapter without a full build: copy it to the scratchpad and `knitr::knit()` it with
   `opts_knit$set(root.dir = <repo>)`; delete the `figure/` folder that this leaves in the repo root.
 - Data: chapters read only `data/…`. New data file → row in `data/datasets_catalog.csv` (the appendix build checks it);

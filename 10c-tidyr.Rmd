@@ -1,0 +1,343 @@
+# Tidying data with tidyr {#tidyr}
+
+```{r tidyr-setup, include = FALSE}
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+options(tibble.print_min = 6, tibble.print_max = 10)
+```
+
+::: info
+**In this chapter you will learn**
+
+- how to recognise untidy data, and make it tidy with `pivot_longer()`;
+- how to split column names that hold two variables;
+- how to make a wide table with `pivot_wider()`;
+- how to split and combine columns with `separate_wider_delim()`, `separate_wider_position()`,
+  `separate_longer_delim()` and `unite()`;
+- how to find and handle explicit and implicit missing values with `drop_na()`, `replace_na()`, `fill()` and
+  `complete()`;
+- how to combine tidyr and dplyr in a realistic workflow.
+:::
+
+::: definitions
+A dataset is **_tidy_** when
+
+1. each variable has its own column;
+2. each observation has its own row;
+3. each value has its own cell.
+
+You met these rules, and a first `pivot_longer()`, in section \@ref(ggplot-tidy-data).
+:::
+
+Why bother? ggplot2 and dplyr expect tidy data: one column per variable, which you can map to an axis, filter on or
+group by. Data you receive is often laid out for people to read, e.g. with one column per month, and has to be tidied
+before you can analyse it. That is what the `tidyr` package (part of the tidyverse) is for.
+
+::: attention
+This chapter shows only the most important arguments of each function. All of them have more: read the help page
+(e.g. `?pivot_longer`), and try its examples at the bottom. Some exercises ask you to look up an argument there.
+:::
+
+## Longer: `pivot_longer()` {#pivot-longer}
+
+The file `data/measles_cases_by_month.csv` holds the monthly numbers of measles cases per country, as reported to the
+WHO (see the Datasets appendix). Here are its first rows:
+
+```{r tidyr-read-measles}
+measles <- read_delim("data/measles_cases_by_month.csv", delim = ";", show_col_types = FALSE)
+measles
+```
+
+This is not tidy. The twelve month columns hold one variable, the number of cases, and the month itself, a second
+variable, is hidden in the column names. Each row holds twelve observations. `pivot_longer()` makes it tidy:
+
+```{r tidyr-pivot-longer-measles}
+measles_long <- measles |>
+  pivot_longer(cols = January:December,
+               names_to = "Month",
+               values_to = "Cases")
+measles_long
+```
+
+You give `pivot_longer()` three things:
+
+1. `cols`: the columns to pivot, here all months. They are selected like in `select()`, so you can also write
+   `cols = -(Region:Year)` or use a tidyselect helper (section \@ref(select)).
+2. `names_to`: the name of the new column that holds the old column _names_ (`"January"`, `"February"`, ...).
+3. `values_to`: the name of the new column that holds the _values_ of the pivoted columns.
+
+The other columns (`Region`, `ISO3`, `Country` and `Year`) are repeated for each of the twelve months, so the data
+gets twelve times as many rows:
+
+```{r tidyr-check-measles-dims}
+nrow(measles)
+nrow(measles_long)
+nrow(measles_long) / nrow(measles)
+```
+
+Only pivot columns that hold the same kind of measurement: one column of values must have one unit.
+
+## Two variables in the column names {#pivot-two-variables}
+
+Sometimes the column names hold two variables. In this (made up) experiment, five subjects were measured at two time
+points (`T0`, `T1`), under two conditions (`Control`, `Treated`):
+
+```{r tidyr-two-variables-data}
+experiment <- tribble(
+  ~subject, ~T0_Control, ~T0_Treated, ~T1_Control, ~T1_Treated,
+  "a",            10.8,         8.7,        13.1,        15.2,
+  "b",             9.9,         9.6,        11.4,        17.0,
+  "c",            11.1,        10.7,        10.2,        14.9,
+  "d",             9.7,         9.1,        12.0,        16.3,
+  "e",            10.4,         9.9,        11.6,        18.1
+)
+experiment
+```
+
+To be tidy, the data needs a column `time`, a column `condition` and a column `response`. Give `names_to` two
+names, and tell `pivot_longer()` how to split the column names with `names_sep`, the separator between the two parts:
+
+```{r tidyr-names-sep}
+experiment_long <- experiment |>
+  pivot_longer(cols = -subject,
+               names_to = c("time", "condition"),
+               names_sep = "_",
+               values_to = "response")
+experiment_long
+```
+
+When there is no single separator, `names_pattern` describes the parts with a regular expression, with one pair of
+parentheses per part: `names_pattern = "(T\\d)_(.+)"` gives the same result. Regular expressions are the topic of
+chapter \@ref(regex).
+
+## Wider: `pivot_wider()` {#pivot-wider}
+
+`pivot_wider()` does the opposite: it spreads one column over several columns. It needs the column that gives the new
+column names (`names_from`) and the column with the values (`values_from`):
+
+```{r tidyr-pivot-wider-back}
+experiment_long |>
+  pivot_wider(names_from = c(time, condition),
+              values_from = response)
+```
+
+Wide data is not tidy, but it is often easier for people to read. A typical use is a summary table in a report, e.g.
+the number of measles cases per year for a few countries, with one column per year:
+
+```{r tidyr-pivot-wider-report}
+measles_long |>
+  filter(Country %in% c("Belgium", "France", "Germany", "Romania"), Year >= 2020) |>
+  summarise(Cases = sum(Cases, na.rm = TRUE), .by = c(Country, Year)) |>
+  pivot_wider(names_from = Year, values_from = Cases)
+```
+
+A country and year without data would get `NA` in the wide table; `pivot_wider()` has an argument to fill in another
+value (look it up in `?pivot_wider`).
+
+## Splitting and combining columns {#separate-unite}
+
+One cell should hold one value. When a cell holds several values, split it.
+
+### Split into columns: `separate_wider_delim()` {#separate-wider}
+
+Sample names often hold several variables, such as the strain, the replicate and the time of sampling.
+`separate_wider_delim()` splits a column at a separator (`delim`) into new columns (`names`):
+
+```{r tidyr-separate-wider-delim}
+samples <- tibble(sample = c("WT_1_24h", "WT_2_24h", "dKO_1_48h", "dKO_2_48h"),
+                  od = c(0.81, 0.77, 0.42, 0.45))
+samples |>
+  separate_wider_delim(cols = sample, delim = "_", names = c("strain", "replicate", "time"))
+```
+
+The new columns are text. `readr::parse_number()` turns `"24h"` into `24`, and `as.integer()` the replicate into a
+number, in a `mutate()` afterwards.
+When some values have more or fewer parts than `names`, `separate_wider_delim()` stops with an error that tells you which
+rows are the problem; its arguments `too_few` and `too_many` say what to do with them instead.
+
+Two related functions:
+
+- `separate_wider_position()` splits at fixed positions. For instance, plate well `"A01"`:
+  `separate_wider_position(well, widths = c(row = 1, column = 2))` gives row `"A"` and column `"01"`.
+- `separate_wider_regex()` splits with regular expressions (chapter \@ref(regex)), for parts that have no separator
+  and no fixed width, such as `"A1"` and `"H12"`.
+
+### Split into rows: `separate_longer_delim()` {#separate-longer}
+
+When a cell holds a list of values of the same variable, such as several genes, split it into rows:
+
+```{r tidyr-separate-longer-delim}
+hits <- tibble(protein = c("P1", "P2", "P3"),
+               genes = c("BRCA1;BRCA2", "TP53", "MLH1;MSH2;MSH6"))
+hits |>
+  separate_longer_delim(cols = genes, delim = ";")
+```
+
+### Combine columns: `unite()` {#unite}
+
+`unite()` is the opposite of `separate_wider_delim()`: it pastes columns together. Dates and times, for instance, are
+often in separate columns, but they are one variable:
+
+```{r tidyr-unite}
+activity <- tibble(date = c("2026-12-30", "2026-12-31", "2027-01-01"),
+                   time = c("14:55", "21:01", "08:22"),
+                   steps = c(3400, 4812, 512))
+activity |>
+  unite(col = "datetime", date, time, sep = " ")
+```
+
+The result is still text; chapter \@ref(date-time) shows how to turn it into a real date-time.
+
+## Missing values {#tidyr-missing}
+
+A value can be missing in two ways:
+
+- **_explicitly_**: the cell is there, but holds `NA`;
+- **_implicitly_**: the row is not there at all.
+
+### Explicit missing values: `drop_na()` and `replace_na()` {#drop-replace-na}
+
+In the measles data, an empty cell means that the country did not report that month: the number of cases is unknown,
+not zero. `drop_na()` removes the rows with an `NA`; without column names it looks at all columns, with column names
+only at those:
+
+```{r tidyr-drop-na}
+nrow(measles_long)
+measles_reported <- measles_long |>
+  drop_na(Cases)
+nrow(measles_reported)
+```
+
+`replace_na()` replaces `NA` by a value. Use it only when you know what the missing value means. Here it would be
+wrong to replace the unreported months by 0, but in this list of a lab's orders an empty `amount` means that nothing
+was ordered:
+
+```{r tidyr-replace-na}
+orders <- tibble(item = c("pipette tips", "gloves", "agar"), amount = c(10, NA, 2))
+orders |>
+  mutate(amount = replace_na(amount, 0))
+```
+
+### Values only in the first row: `fill()` {#fill}
+
+Spreadsheets often give a value only once, for a group of rows (with merged cells, for instance). After reading, the
+other rows of the group are `NA`. `fill()` copies the last value that is not missing downwards:
+
+```{r tidyr-fill}
+plate <- tribble(
+  ~treatment, ~replicate, ~od,
+  "control",           1, 0.12,
+  NA,                  2, 0.15,
+  NA,                  3, 0.11,
+  "drug A",            1, 0.45,
+  NA,                  2, 0.48,
+  NA,                  3, 0.43
+)
+plate |>
+  fill(treatment)
+```
+
+### Implicit missing values: `complete()` {#complete}
+
+Not every country reported in every year: some country-year rows are simply absent from the measles data.
+The data covers 14 years (2012-2025); this table shows how many countries (second row) have data for how many years
+(first row):
+
+```{r tidyr-years-per-country}
+years_per_country <- measles |>
+  count(Country, name = "years")
+table(years_per_country$years)
+```
+
+Implicit missing values are easy to overlook: a mean or a plot does not show what is not there. `complete()` adds the
+missing combinations of the columns you give it, with `NA` in the other columns:
+
+```{r tidyr-complete}
+measles_years <- measles |>
+  select(Country, Year, January)
+nrow(measles_years)
+measles_complete <- measles_years |>
+  complete(Country, Year)
+nrow(measles_complete)
+## Luxembourg did not report in 2021-2023: these rows are added, with NA
+measles_complete |>
+  filter(Country == "Luxembourg", Year >= 2019)
+```
+
+Note that after `complete()` you can no longer see the difference: the rows of 2019 and 2024 were in the file with an
+empty January cell (explicit), the rows of 2021-2023 were absent (implicit).
+
+## Case study: measles and rubella {#tidyr-case-study}
+
+The WHO data also has a file with rubella cases (`data/rubella_cases_by_month.csv`), with the same layout. Rubella
+("rode hond" in Dutch) is prevented by the same vaccine as measles (MMR). How did the two diseases develop in
+Europe? This needs both files, tidied and combined into one table:
+
+```{r tidyr-case-read}
+rubella <- read_delim("data/rubella_cases_by_month.csv", delim = ";", show_col_types = FALSE)
+```
+
+The two tables have the same columns, so `bind_rows()` (section \@ref(bind-rows)) stacks them, with a column that
+says which disease each row is about. Then everything else is one pipeline:
+
+```{r tidyr-case-tidy}
+europe <- bind_rows(measles = measles, rubella = rubella, .id = "disease") |>
+  filter(Region == "EUR") |>
+  pivot_longer(cols = January:December, names_to = "month", values_to = "cases") |>
+  drop_na(cases) |>
+  summarise(cases = sum(cases), .by = c(disease, Year, month)) |>
+  mutate(date = as.Date(paste(Year, match(month, month.name), 1, sep = "-")))
+europe
+```
+
+`match(month, month.name)` gives the month number (`month.name` is the built-in vector `"January"`, ...,
+`"December"`), and `as.Date()` makes a date of the first day of the month, so the months are plotted in time order.
+With a log scale both diseases fit in one plot:
+
+```{r tidyr-case-plot, fig.asp = 0.5, out.width = '90%', fig.align = 'center', fig.cap = 'Reported measles and rubella cases per month in the WHO European Region (provisional data). Log scale; months with zero cases are not shown.'}
+europe |>
+  filter(cases > 0) |>
+  ggplot(aes(x = date, y = cases, color = disease)) +
+  geom_line() +
+  scale_y_log10() +
+  labs(x = NULL, y = "Cases per month", color = "Disease") +
+  theme_bw()
+```
+
+Rubella has gone down more than a hundredfold since 2013. Measles came back in 2018-2019 and again in 2023-2024,
+after a low during the COVID-19 pandemic, when measles cases (and the reporting of them) dropped sharply. The data are provisional: the last months are
+not complete yet, which explains part of the drop at the end.
+
+## Function overview {#tidyr-overview}
+
+| Function | Purpose | Example |
+|----------|---------|---------|
+| `pivot_longer()` | columns → rows (make tidy) | `pivot_longer(df, cols = January:December, names_to = "month", values_to = "cases")` |
+| | two variables in the names | `pivot_longer(df, -id, names_to = c("time", "group"), names_sep = "_")` |
+| `pivot_wider()` | rows → columns (e.g. a report table) | `pivot_wider(df, names_from = year, values_from = cases)` |
+| `separate_wider_delim()` | split a column at a separator | `separate_wider_delim(df, sample, delim = "_", names = c("strain", "rep"))` |
+| `separate_wider_position()` | split at fixed positions | `separate_wider_position(df, well, widths = c(row = 1, col = 2))` |
+| `separate_wider_regex()` | split with regular expressions | `separate_wider_regex(df, well, c(row = "[A-H]", col = "\\d+"))` |
+| `separate_longer_delim()` | split a cell into rows | `separate_longer_delim(df, genes, delim = ";")` |
+| `unite()` | paste columns together | `unite(df, "datetime", date, time, sep = " ")` |
+| `drop_na()` | remove rows with `NA` | `drop_na(df, cases)` |
+| `replace_na()` | replace `NA` by a value | `mutate(df, n = replace_na(n, 0))` |
+| `fill()` | copy values down into `NA` cells | `fill(df, treatment)` |
+| `complete()` | add missing combinations (implicit `NA`) | `complete(df, country, year)` |
+
+## Key points {#tidyr-key-points}
+
+::: definitions
+- Tidy data: one variable per column, one observation per row, one value per cell.
+- `pivot_longer(cols, names_to, values_to)` turns columns into rows; with two names in `names_to`, `names_sep` (or
+  `names_pattern`) splits the column names.
+- `pivot_wider(names_from, values_from)` turns rows into columns: not tidy, but good for tables that people read.
+- `separate_wider_delim()` splits a column into columns, `separate_longer_delim()` into rows; `unite()` pastes
+  columns together.
+- Explicit missing values are `NA` cells; implicit missing values are absent rows. `drop_na()`, `replace_na()` (only
+  when you know what `NA` means), `fill()` and `complete()` handle them.
+- Real data needs tidyr and dplyr together: read, stack or join, pivot, filter, summarise, plot.
+- Read the help page of a function for its other arguments.
+:::

@@ -970,3 +970,78 @@ hidden pivot of `dose_response` in the setup chunk of ch. 10 becomes visible cod
 - **bs4_book**: `_output.yml` = bs4_book (css, repo link to davur_ebook) + epub; `downlit` added to DESCRIPTION and
   renv.lock (with brio, desc, fansi); `_build.sh` and the build script default to bs4_book. `style.css` works unchanged
   (info/definitions boxes render). Build: bs4_book OK, 1.9 min, 699/700 chunks.
+
+### 2026-12-14 — Review of ch. 8 (tidyr) — review done, decisions pending
+(232 lines; tidyr 1.3.2. Exercises: Small examples (5), Lung cancer, Diauxic (tidy), Virginia (tidy), Population
+numbers (moved from dplyr), Pigs (wide).)
+
+**Structure / order (blocking)**
+- `08-tidyr.Rmd` still sorts before 09 and 10, so the book renders tidyr as ch. 9, *before* dplyr (ch. 11) and base R
+  (ch. 10); the tidyr exercises/solutions also sit before the dplyr ones in ch. 18/19. The decision "dplyr → tidyr,
+  tidyr may use dplyr" is not yet true in the rendered book. Renumbering was postponed, so this needs a file move.
+- Shared session: ch. 8 reuses the name `dose_response_long` for the two-variable demo (ch. 10 uses it for the real
+  dose-response data) and re-reads `dose_response` (already read in ch. 5).
+
+**Currency (tidyr 1.3)**
+- `separate()` is superseded → `separate_wider_delim()` / `_regex()` / `_position()`, `separate_longer_delim()`.
+- Missing: `complete()`, `fill()`, `replace_na()`, explicit vs implicit missing values; `pivot_longer()` arguments
+  `names_prefix`, `names_transform`, `values_drop_na` and `pivot_wider()` `names_prefix`, `values_fill` (several are
+  used in the solutions but never taught). `nest()`/`unnest()` absent (advanced; fine).
+- All reading is `read.table()`, incl. a `quote = ""` note that is only needed for base R.
+
+**Correctness**
+- Text says `"(T.).(Control|Treated)"`, code uses `"(T.)_(Control|Treated)"`; "random single underscore".
+- "More sophisticated techniques ... chapter on package dplyr (\@ref(mangling))" points to base R.
+- Rubella is announced ("combine two files") but never used; the file `rubella_cases_by_month.csv` exists.
+- "In a later presentation"; typos ("prided", "dealt are with", "character character", "datset"); `echo=F`, `eval = F`.
+- `tidyselect-helpers` chunk is a list of fragments with trailing commas.
+- Lung cancer prep has a stale commented check (`male_deaths`, ...).
+
+**Didactics / exam usability**
+- No learning-goals box, no key points, no function overview; headings are fine but generic.
+- The tidy-data definition duplicates ch. 5 (`#ggplot-tidy-data`), which already introduces `pivot_longer()`.
+- Regex (`names_pattern`) is used before the regex chapter (ch. 11); `names_sep` is the simpler first tool.
+- Display via `knitr::kable()` of long tables is OK; `show_table()` is not needed here.
+
+**Exercises**
+- Small examples: solutions `eval = FALSE`, base R reading; nice readr teaching points (`untidy1` IDs `001` → col_types;
+  `untidy3` has a `#` comment line; `untidy5` is `;` + decimal comma → `read_csv2()`).
+- Diauxic growth (tidy) is now trivial: the ch. 5 exercise shows the full prep code.
+- Population numbers: solutions `eval = FALSE`, use stringr/regex (ch. 11 comes later) and `read.csv` names
+  (`X2000..YR2000.`). With readr the names are `2000 [YR2000]`, `Series Code`; a regex-free solution exists:
+  `drop_na(`Series Code`)` (footer), `names_transform = parse_number`, `separate_wider_delim(`Series Code`, ".")`
+  (with `too_few`), readr trims the region names.
+- Nothing yet on separating/uniting, `complete()`/`fill()`, or combining two pivoted files.
+
+**Decisions (2026-12-14)**
+- **Move:** `08-tidyr.Rmd` → `10c-tidyr.Rmd` (renders after ch. 10b, before regex); its exercise and solution sections
+  move after "Combining data and advanced dplyr" in ch. 18/19. Label `#tidyr` unchanged.
+- Tidy rules: compact definitions box stays in the tidyr chapter + "first seen in ch. 5"; "Why" box shortened.
+- New content: `separate_wider_delim/_position/_regex`, `separate_longer_delim` (replace `separate()`), `unite()`;
+  a "Missing values" section (explicit vs implicit; `drop_na`, `replace_na`, `fill`, `complete`). No `nest()`.
+- **Arguments (global, user's design choice):** only the most important arguments are taught; students are
+  encouraged to read the documentation. Exercises may need e.g. `names_prefix` / `names_transform`, with a hint
+  to look it up. A short "read the help page" tip in the chapter.
+- Main example: measles + rubella case study at the end (tidy both, `bind_rows(.id =)`, date, plot per month).
+- Exercises: Population numbers rewritten regex-free (readr names, `drop_na`, `parse_number`, `separate_wider_delim`),
+  all evaluated; Diauxic (tidy) replaced by a new missing-values exercise; Small examples with readr, evaluated.
+- Outline approved: longer → two variables in names → wider → splitting/combining → missing values → case study →
+  function overview (`#tidyr-overview`) → key points.
+
+### 2026-12-14 — Step "ch. 8 (tidyr)" done
+- **Moved:** `08-tidyr.Rmd` → `10c-tidyr.Rmd`; renders as ch. 12, after "Combining data and advanced dplyr" and before
+  regex. Exercise and solution sections moved to the same place in ch. 18/19 (label `#tidyr` unchanged).
+- **Chapter rewritten** ("Tidying data with tidyr"): learning goals; tidy rules box ("first seen in ch. 5"); tip box
+  "read the help page"; `pivot_longer()` (measles, readr); two variables in names (`names_sep`, `names_pattern` as a
+  note → ch. regex); `pivot_wider()` incl. a report table; `separate_wider_delim()` (+ `_position`, `_regex` as
+  notes, `too_few`/`too_many`), `separate_longer_delim()`, `unite()`; missing values (explicit vs implicit:
+  `drop_na()`, `replace_na()`, `fill()`, `complete()` on real measles gaps, Luxembourg 2021-2023); case study
+  measles + rubella in the WHO European Region (`bind_rows(.id)`, pivot, summarise, date, log-scale plot);
+  function overview `#tidyr-overview`; key points. `separate()` and the `quote = ""` note are gone.
+- **Exercises:** Small examples A–E with readr (col types, `comment = "#"`, `read_csv2()`) and help-page hints;
+  Lung cancer (tibble, `slice_max()`, date via `match(month, month.abb)`); new **Missing values** exercise
+  (`fill`, `complete`, counting measured values, why not 0) replaces Diauxic (tidy); Virginia (tidy); Population
+  numbers rewritten regex-free (`drop_na`, `names_transform = parse_number`, `separate_wider_delim(too_few =)`,
+  `case_when`; footer warning explained with `problems()`); Pigs (wide). **All solutions evaluated.**
+- Catalog "used in": measles (toolbox; tidyr), rubella (tidyr case study).
+- Build: bs4_book OK. Checks: no findings in the tidyr chapter or its exercises; base-R reads 20 → 10.

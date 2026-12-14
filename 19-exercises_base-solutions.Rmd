@@ -1503,288 +1503,6 @@ The inline R code `` `r knitr::inline_expr("celsius_to_fahrenheit(37)")` `` in t
 "37 °C is `r celsius_to_fahrenheit(37)` °F".
 
 
-## Tidying dataframes using Package tidyr
-
-### Small examples
-
-The `data` folder of this eBook contains five small csv files that need tidying. Read them from file and convert them into tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
-
-**A**  
-
-Tidy file [`untidy1.csv`](data/untidy1.csv).
-
-```{r untidy-1-a, eval = FALSE}
-untidy1 <- read.table("data/untidy1.csv", 
-                      sep = ",", 
-                      header = TRUE)
-pivot_wider(data = untidy1,
-            names_from = type,
-            values_from = value)
-```
-
-
-**B**  
-
-Tidy file [`untidy2.csv`](data/untidy2.csv).
-
-```{r untidy-2-a, eval = FALSE}
-untidy2 <- read.table("data/untidy2.csv", 
-                      sep = ",", 
-                      header = TRUE)
-pivot_longer(data = untidy2,
-             cols = -patient,
-             names_prefix = "creatine_",
-             names_to = "timepoint",
-             values_to = "creatine")
-             
-```
-
-**C**  
-
-Tidy file [`untidy3.csv`](data/untidy3.csv).
-
-```{r untidy-3-a, eval = FALSE}
-untidy3 <- read.table("data/untidy3.csv", 
-                      sep = ";", 
-                      header = TRUE)
-pivot_longer(data = untidy3,
-             cols = -species,
-             names_sep = "_",
-             #OR
-             #names_pattern = "(leashed|unleashed)_(caged|free)",
-             names_to = c("leashed", "caged"),
-             values_to = "wellbeing")
-```
-
-**D**  
-
-Tidy file [`untidy4.csv`](data/untidy4.csv).
-
-```{r untidy-4-a, eval = FALSE}
-untidy4 <- read.csv("data/untidy4.csv", colClasses = c(patient = "character"))
-untidy4 |>
-    separate_wider_delim(cols = sex_age, delim = "_", names = c("sex", "age")) |>
-    mutate(age = as.integer(age),
-           creatinine_umol_l = readr::parse_number(creatinine),
-           calcium_mmol_l = readr::parse_number(calcium),
-           .keep = "unused")
-```
-
-**E**  
-
-Tidy file [`untidy5.csv`](data/untidy5.csv).
-
-```{r untidy-5-a, eval = FALSE}
-untidy5 <- read.table("data/untidy5.csv", sep = ";", dec = ",", header = TRUE)
-untidy5 |>
-    pivot_longer(cols = -plant,
-                 names_to = c("treatment", "week"),
-                 names_sep = "_week",
-                 names_transform = list(week = as.integer),
-                 values_to = "height_cm")
-```
-
-
-### Lung cancer
-
-```{r lung-deaths-to-df-a}
-lung_cancer_deaths <- data.frame(year = rep(1974:1979, each = 12),
-                     month = rep(month.abb, times = 6),
-                     male = as.integer(mdeaths),
-                     female = as.integer(fdeaths),
-                     total = as.integer(ldeaths))
-```
-
-
-**A**  
-
-```{r tidy-lung-cancer-a}
-lung_cancer_deaths <- pivot_longer(data = lung_cancer_deaths, 
-             cols = 3:5, 
-             names_to = "type",
-             values_to = "count")
-```
-
-**B**  
-
-Prep:  
-```{r lung-deaths-date-column-a}
-lung_cancer_deaths$date <- as.Date(x = paste(lung_cancer_deaths$month, lung_cancer_deaths$year, 1, sep="/"),
-        format = "%b/%Y/%d")
-```
-
-Figure:
-```{r lung-deaths-line-plot-a, fig.asp=.75, out.width='70%', fig.align='center'}
-ggplot(data = lung_cancer_deaths,
-       mapping = aes(x = date, y = count)) +
-  geom_line(aes(color = type))
-```
-
-
-**C**
-
-```{r lung-deaths-boxplot-a, fig.asp=.75, out.width='70%', fig.align='center'}
-ggplot(data = lung_cancer_deaths,
-       mapping = aes(x = type, y = count)) +
-  geom_boxplot(aes(fill=type))
-```
-
-ANSWER: You can see a single outlier in the `female` set. We can identify the year by finding out when this occurred:
-
-```{r finding-outliers}
-maximum <- max(lung_cancer_deaths[lung_cancer_deaths$type == "female", "count"]) ## 1141
-lung_cancer_deaths[lung_cancer_deaths$count == maximum, ]
-```
-
-So this was February 1976. A quick Google search turned up a pdf document "CDC Influenza Surveillance" that states
-
-> "The 1975-1976 influenza season was noteworthy because of several events. a) An H3N2 influenza virus (A/Victoria/3/75), isolated first in April 1975, caused a wide- spread epidemic late in the influenza season in the United States. Based on pneumonia- and influenza-associated mortality which peaked in February and March 1976, this was the most severe epidemic experienced by the United States since the 1968-1969 Hong Kong epidemic."
-
-([direct link](https://stacks.cdc.gov/view/cdc/287/cdc_287_DS1.pdf))
-
-As you may know, (lung) cancer patients are especially vulnerable for influenza infections.
-
-
-
-### Diauxic growth (tidy)
-
-```{r diauxic-tidy-a}
-diauxic <- read.table("data/monod_diauxic_growth.csv", sep = ";", header = TRUE)
-diauxic <- pivot_longer(data = diauxic,
-                        cols = -Time,
-                        names_to = "Substrate",
-                        values_to = "OD")
-head(diauxic)
-```
-
-### Virginia death rates (tidy)
-
-```{r VADeaths-tidy-a}
-virginia_death_rates <- tibble::as_tibble(VADeaths, rownames = "age_group")
-virginia_death_rates <- pivot_longer(data = virginia_death_rates,
-                                     cols = -age_group,
-                                     names_to = c("habitat", "gender"),
-                                     names_sep = " ",
-                                     values_to = "death_rate")
-head(virginia_death_rates)
-```
-
-### Population numbers
-
-**A** [&#10059;]
-
-```{r population-1, eval = FALSE}
-population <- read.csv("data/wdi_population.csv", na.strings = "..")
-str(population[, 1:6])
-tail(population[, 1:5], 3)
-```
-
-The last two rows are not data but the footer of the export ("Data from database: ...", "Last Updated: ...").
-Missing values are written as `..` (there happen to be none in this selection of the data).
-
-**B** [&#10059;&#10059;&#10059;]  
-
-```{r population-2, eval = FALSE}
-population <- population |>
-    filter(Series.Code != "") |>                     # the footer rows
-    select(-Series.Name) |>                          # same information as Series.Code
-    rename_with(\(x) str_extract(x, "\\d{4}"), starts_with("X")) |>
-    pivot_longer(cols = matches("^\\d{4}$"),
-                 names_to = "Year",
-                 values_to = "Population",
-                 names_transform = as.integer) |>
-    mutate(Sex = case_when(str_detect(Series.Code, "FE") ~ "female",
-                           str_detect(Series.Code, "MA") ~ "male",
-                           .default = "total"),
-           Age = case_when(str_detect(Series.Code, "0014") ~ "0-14",
-                           str_detect(Series.Code, "1564") ~ "15-64",
-                           str_detect(Series.Code, "65UP") ~ "65+",
-                           .default = "all")) |>
-    select(Country = Country.Name, Code = Country.Code, Sex, Age, Year, Population)
-population
-```
-
-**C** [&#10059;&#10059;&#10059;] 
-
-```{r population-3, eval = FALSE}
-countries <- read.csv("data/wdi_countries.csv") |>
-    filter(Region != "Aggregates") |>
-    mutate(Region = str_trim(Region)) |>
-    select(Country.Code, Region, Income.Group)
-population <- population |>
-    inner_join(countries, by = join_by(Code == Country.Code))
-
-pop_totals <- population |> filter(Sex == "total", Age == "all")
-pop_totals |>
-    filter(Code %in% c("NLD", "BEL", "DEU", "FRA", "GBR")) |>
-    select(Country, Year, Population) |>
-    pivot_wider(names_from = Year, values_from = Population) |>
-    select(Country, `2000`, `2010`, `2020`, `2025`)
-## backticks are required because these names start with a number
-```
-
-**D** [&#10059;&#10059;&#10059;&#10059;]  
-Use `lag()` after grouping per country; the data must be sorted by year for this.
-
-```{r population-4, eval = FALSE}
-pop_totals |>
-    filter(Code %in% c("NLD", "BEL", "DEU", "FRA", "GBR")) |>
-    arrange(Country, Year) |>
-    group_by(Country) |>
-    mutate(Change = Population - lag(Population)) |>
-    ungroup() |>
-    filter(Year >= 2020) |>
-    select(Country, Year, Change) |>
-    pivot_wider(names_from = Year, values_from = Change)
-```
-
-**E** [&#10059;&#10059;&#10059;]  
-
-```{r population-5, eval = FALSE}
-population |>
-    filter(Sex != "total", Age != "all", Year == 2025,
-           Code %in% c("BEL", "DEU", "FRA", "IRL", "LUX", "NLD")) |>
-    ggplot(aes(x = Age, y = Population / 1e6, fill = Sex)) +
-    geom_col(position = "dodge") +
-    facet_wrap(~ Country, scales = "free_y") +
-    labs(y = "Population (millions)", title = "Population by age group and sex, 2025")
-```
-
-**F** [&#10059;&#10059;&#10059;&#10059;]  
-
-```{r population-6, eval = FALSE}
-growth <- pop_totals |>
-    filter(Year %in% c(2000, 2025)) |>
-    select(Country, Region, Year, Population) |>
-    pivot_wider(names_from = Year, names_prefix = "Y", values_from = Population) |>
-    mutate(Growth_pct = (Y2025 - Y2000) / Y2000 * 100)
-growth |> arrange(desc(Growth_pct)) |> head(3)
-
-## per region: add up the populations first, then calculate the growth
-pop_totals |>
-    filter(Year %in% c(2000, 2025)) |>
-    group_by(Region, Year) |>
-    summarise(Population = sum(Population, na.rm = TRUE), .groups = "drop") |>
-    pivot_wider(names_from = Year, names_prefix = "Y", values_from = Population) |>
-    mutate(Growth_pct = round((Y2025 - Y2000) / Y2000 * 100, 1)) |>
-    arrange(desc(Growth_pct))
-```
-
-### Pigs (wide)
-
-```{r sol-tidyr-pigs-wide}
-pigs_wide <- read_csv("data/dietox.csv", show_col_types = FALSE) |>
-  select(-1) |>
-  pivot_wider(names_from = Time,
-              names_prefix = "w",
-              values_from = c(Weight, Feed))
-pigs_wide
-```
-
-With two columns in `values_from`, the new column names combine the value column and the time point:
-`Weight_w1`, ..., `Feed_w12`.
-
-
 ## Old school data mangling
 
 
@@ -2192,6 +1910,312 @@ patients |>
 
 `count()` gives an integer column, so the replacement value is the integer `0L` (`if_else()` is strict about types).
 `tidyr::replace_na(n_tests, 0)` does the same.
+
+
+## Tidying data with tidyr
+
+### Small examples
+
+**A** [&#10059;]  
+The patient IDs have leading zeros: read them as text.
+
+```{r sol-tidyr-untidy-1}
+untidy1 <- read_csv("data/untidy1.csv", col_types = "ccd")
+untidy1 |>
+  pivot_wider(names_from = type,
+              values_from = value)
+```
+
+**B** [&#10059;]  
+
+```{r sol-tidyr-untidy-2}
+untidy2 <- read_csv("data/untidy2.csv", col_types = "cii")
+untidy2 |>
+  pivot_longer(cols = -patient,
+               names_prefix = "creatine_",
+               names_to = "timepoint",
+               values_to = "creatine")
+```
+
+**C** [&#10059;&#10059;]  
+The file uses `;` and starts with a comment line.
+
+```{r sol-tidyr-untidy-3}
+untidy3 <- read_delim("data/untidy3.csv", delim = ";", comment = "#", show_col_types = FALSE)
+untidy3 |>
+  pivot_longer(cols = -species,
+               names_to = c("leash", "housing"),
+               names_sep = "_",
+               values_to = "wellbeing")
+```
+
+**D** [&#10059;&#10059;&#10059;]  
+
+```{r sol-tidyr-untidy-4}
+untidy4 <- read_csv("data/untidy4.csv", col_types = cols(patient = col_character()))
+untidy4 |>
+  separate_wider_delim(cols = sex_age, delim = "_", names = c("sex", "age")) |>
+  mutate(age = as.integer(age),
+         creatinine_umol_l = parse_number(creatinine),
+         calcium_mmol_l = parse_number(calcium),
+         .keep = "unused")
+```
+
+**E** [&#10059;&#10059;&#10059;]  
+`;` as separator and a decimal comma: `read_csv2()`.
+
+```{r sol-tidyr-untidy-5}
+untidy5 <- read_csv2("data/untidy5.csv", show_col_types = FALSE)
+untidy5 |>
+  pivot_longer(cols = -plant,
+               names_to = c("treatment", "week"),
+               names_sep = "_week",
+               names_transform = list(week = as.integer),
+               values_to = "height_cm")
+```
+
+### Lung cancer
+
+```{r sol-tidyr-lung-data}
+lung_deaths <- tibble(year = rep(1974:1979, each = 12),
+                      month = rep(month.abb, times = 6),
+                      male = as.integer(mdeaths),
+                      female = as.integer(fdeaths),
+                      total = as.integer(ldeaths))
+```
+
+**A** [&#10059;&#10059;]  
+Male, female and total are three values of one variable, the type of count:
+
+```{r sol-tidyr-lung-tidy}
+lung_deaths <- lung_deaths |>
+  pivot_longer(cols = male:total,
+               names_to = "type",
+               values_to = "deaths")
+lung_deaths
+```
+
+**B** [&#10059;&#10059;&#10059;]  
+`match(month, month.abb)` gives the month number:
+
+```{r sol-tidyr-lung-line, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+lung_deaths <- lung_deaths |>
+  mutate(date = as.Date(paste(year, match(month, month.abb), 1, sep = "-")))
+
+ggplot(lung_deaths, aes(x = date, y = deaths, color = type)) +
+  geom_line() +
+  labs(x = NULL, y = "Deaths per month")
+```
+
+There is a clear yearly pattern, with most deaths in winter, and a slight downward trend. The winter of 1975-1976
+has a high peak.
+
+**C** [&#10059;&#10059;&#10059;]  
+
+```{r sol-tidyr-lung-box, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+ggplot(lung_deaths, aes(x = type, y = deaths, fill = type)) +
+  geom_boxplot(show.legend = FALSE)
+```
+
+There is an outlier in the `female` data. When was it?
+
+```{r sol-tidyr-lung-outlier}
+lung_deaths |>
+  filter(type == "female") |>
+  slice_max(deaths, n = 1)
+```
+
+So this was February 1976. The CDC's influenza surveillance report of that season says:
+
+> "The 1975-1976 influenza season was noteworthy because of several events. a) An H3N2 influenza virus (A/Victoria/3/75),
+> isolated first in April 1975, caused a wide-spread epidemic late in the influenza season in the United States. Based on
+> pneumonia- and influenza-associated mortality which peaked in February and March 1976, this was the most severe
+> epidemic experienced by the United States since the 1968-1969 Hong Kong epidemic."
+
+([CDC Influenza Surveillance](https://stacks.cdc.gov/view/cdc/287/cdc_287_DS1.pdf))
+
+People with lung disease are especially vulnerable to influenza.
+
+### Missing values
+
+```{r sol-tidyr-missing-data}
+growth <- tribble(
+  ~treatment, ~replicate, ~od,
+  "control",           1, 0.12,
+  NA,                  2, 0.15,
+  NA,                  3, NA,
+  "drug A",            1, 0.45,
+  NA,                  2, 0.48,
+  NA,                  3, 0.43,
+  "drug B",            1, 0.80,
+  NA,                  3, 0.77
+)
+```
+
+**A** [&#10059;]  
+
+```{r sol-tidyr-missing-a}
+growth <- growth |>
+  fill(treatment)
+growth
+```
+
+**B** [&#10059;&#10059;]  
+The lost culture is an implicit missing value: `complete()` makes it explicit.
+
+```{r sol-tidyr-missing-b}
+growth <- growth |>
+  complete(treatment, replicate)
+growth
+```
+
+**C** [&#10059;&#10059;]  
+`sum(!is.na(od))` counts the measured values (`n()` would count the rows).
+
+```{r sol-tidyr-missing-c}
+growth |>
+  summarise(mean_od = mean(od, na.rm = TRUE),
+            measured = sum(!is.na(od)),
+            .by = treatment)
+```
+
+**D** [&#10059;]  
+No. A missing OD means "not measured", not "no growth": replacing it by 0 would lower the mean of that treatment.
+
+### Virginia death rates (tidy)
+
+```{r sol-tidyr-vadeaths}
+virginia_death_rates <- tibble::as_tibble(VADeaths, rownames = "age_group") |>
+  pivot_longer(cols = -age_group,
+               names_to = c("habitat", "gender"),
+               names_sep = " ",
+               values_to = "death_rate")
+virginia_death_rates
+```
+
+### Population numbers
+
+**A** [&#10059;]
+
+```{r sol-tidyr-population-a}
+population <- read_csv("data/wdi_population.csv", show_col_types = FALSE)
+tail(population[, 1:5], 3)
+problems(population)
+```
+
+The last rows are not data but the footer of the export ("Data from database: ...", "Last Updated: ...").
+They have one column instead of 30: that is what the warning and `problems()` are about.
+Missing values are written as `..`, so read the file again with `na = c("", "..")`
+(there happen to be no `..` in this selection of the data). The warning about the footer stays; part B removes
+those rows:
+
+```{r sol-tidyr-population-a2}
+population <- read_csv("data/wdi_population.csv", na = c("", ".."), show_col_types = FALSE)
+```
+
+**B** [&#10059;&#10059;&#10059;]  
+`separate_wider_delim()` drops the parts that get `NA` as name; `too_few = "align_start"` fills the missing sex of
+codes such as `SP.POP.TOTL` with `NA`. The column names contain spaces, so they need backticks.
+
+```{r sol-tidyr-population-b}
+population <- population |>
+  drop_na(`Series Code`) |>                                # the footer rows
+  select(-`Series Name`) |>                                # same information as the code
+  pivot_longer(cols = ends_with("]"),                      # "2000 [YR2000]", ...
+               names_to = "Year",
+               names_transform = parse_number,
+               values_to = "Population") |>
+  separate_wider_delim(cols = `Series Code`, delim = ".",
+                       names = c(NA, NA, "Age", "Sex", NA),
+                       too_few = "align_start") |>
+  mutate(Age = case_when(Age == "TOTL" ~ "all",
+                         Age == "0014" ~ "0-14",
+                         Age == "1564" ~ "15-64",
+                         Age == "65UP" ~ "65+"),
+         Sex = case_when(Sex == "FE" ~ "female",
+                         Sex == "MA" ~ "male",
+                         .default = "total")) |>
+  select(Country = `Country Name`, Code = `Country Code`, Sex, Age, Year, Population)
+population
+```
+
+**C** [&#10059;&#10059;&#10059;]  
+readr removes the spaces around values (`trim_ws = TRUE`), so the region names are clean.
+
+```{r sol-tidyr-population-c}
+countries <- read_csv("data/wdi_countries.csv", show_col_types = FALSE) |>
+  filter(Region != "Aggregates") |>
+  select(Country.Code, Region, Income.Group)
+population <- population |>
+  inner_join(countries, by = join_by(Code == Country.Code))
+
+pop_totals <- population |>
+  filter(Sex == "total", Age == "all")
+pop_totals |>
+  filter(Code %in% c("NLD", "BEL", "DEU", "FRA", "GBR")) |>
+  select(Country, Year, Population) |>
+  pivot_wider(names_from = Year, values_from = Population) |>
+  select(Country, `2000`, `2010`, `2020`, `2025`)   # backticks: these names start with a number
+```
+
+**D** [&#10059;&#10059;&#10059;&#10059;]  
+Use `lag()` per country; the data must be sorted by year for this.
+
+```{r sol-tidyr-population-d}
+pop_totals |>
+  filter(Code %in% c("NLD", "BEL", "DEU", "FRA", "GBR")) |>
+  arrange(Country, Year) |>
+  mutate(Change = Population - lag(Population), .by = Country) |>
+  filter(Year >= 2020) |>
+  select(Country, Year, Change) |>
+  pivot_wider(names_from = Year, values_from = Change)
+```
+
+**E** [&#10059;&#10059;&#10059;]  
+
+```{r sol-tidyr-population-e, fig.asp = 0.7, out.width = '90%', fig.align = 'center'}
+population |>
+  filter(Sex != "total", Age != "all", Year == 2025,
+         Code %in% c("BEL", "DEU", "FRA", "IRL", "LUX", "NLD")) |>
+  ggplot(aes(x = Age, y = Population / 1e6, fill = Sex)) +
+  geom_col(position = "dodge") +
+  facet_wrap(~ Country, scales = "free_y") +
+  labs(y = "Population (millions)", title = "Population by age group and sex, 2025")
+```
+
+**F** [&#10059;&#10059;&#10059;&#10059;]  
+
+```{r sol-tidyr-population-f}
+growth_2000_2025 <- pop_totals |>
+  filter(Year %in% c(2000, 2025)) |>
+  select(Country, Region, Year, Population) |>
+  pivot_wider(names_from = Year, names_prefix = "Y", values_from = Population) |>
+  mutate(Growth_pct = (Y2025 - Y2000) / Y2000 * 100)
+growth_2000_2025 |>
+  slice_max(Growth_pct, n = 3)
+
+## per region: add up the populations first, then calculate the growth
+pop_totals |>
+  filter(Year %in% c(2000, 2025)) |>
+  summarise(Population = sum(Population, na.rm = TRUE), .by = c(Region, Year)) |>
+  pivot_wider(names_from = Year, names_prefix = "Y", values_from = Population) |>
+  mutate(Growth_pct = round((Y2025 - Y2000) / Y2000 * 100, 1)) |>
+  arrange(desc(Growth_pct))
+```
+
+### Pigs (wide)
+
+```{r sol-tidyr-pigs-wide}
+pigs_wide <- read_csv("data/dietox.csv", show_col_types = FALSE) |>
+  select(-1) |>
+  pivot_wider(names_from = Time,
+              names_prefix = "w",
+              values_from = c(Weight, Feed))
+pigs_wide
+```
+
+With two columns in `values_from`, the new column names combine the value column and the time point:
+`Weight_w1`, ..., `Feed_w12`.
 
 
 ## Text processing with regex

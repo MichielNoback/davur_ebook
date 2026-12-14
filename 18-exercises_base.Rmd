@@ -1121,121 +1121,6 @@ in the document, also in inline R code: a sentence such as "37 °C is 98.6 °F" 
 calculated by the function.
 
 
-## Tidying dataframes using package tidyr
-
-
-### Small examples
-
-The `data` folder of this eBook contains five small csv files that need tidying (see the Datasets appendix). Read them from file and convert them into tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
-
-**A** [&#10059;]  
-
-Tidy file [`untidy1.csv`](data/untidy1.csv).
-
-**B**&#10059;  
-
-Tidy file [`untidy2.csv`](data/untidy2.csv).
-
-**C** [&#10059;&#10059;]  
-
-Tidy file [`untidy3.csv`](data/untidy3.csv).
-
-**D** [&#10059;&#10059;&#10059;]  
-
-Tidy file [`untidy4.csv`](data/untidy4.csv). Each column should hold one variable, and numbers should be numbers (put the unit in the column name). Hint: have a look at `separate_wider_delim()` and `readr::parse_number()`.
-
-**E** [&#10059;&#10059;&#10059;]  
-
-Tidy file [`untidy5.csv`](data/untidy5.csv): the heights (in cm) of five plants, in week 1 and week 4, grown with normal watering (control) or with little water (drought). Mind the decimal separator.
-
-
-### Lung cancer
-
-The R `datasets` package has three related timeseries datasets relating to lung cancer deaths. These are `ldeaths`, `mdeaths` and `fdeaths` for total, male and female deaths respectively.
-
-For convenience, the original timeseries can be converted to a dataframe using the chunk below.
-
-```{r lung-deaths-to-df-q, eval = FALSE}
-lung_cancer_deaths <- data.frame(year = rep(1974:1979, each = 12),
-                     month = rep(month.abb, times = 6),
-                     male = as.integer(mdeaths),
-                     female = as.integer(fdeaths),
-                     total = as.integer(ldeaths))
-
-#check
-#sum(lung_cancer_deaths$male_deaths + lung_cancer_deaths$female_deaths == lung_cancer_deaths$total_deaths) == nrow(lung_cancer_deaths)
-```
-
-
-**A** [&#10059;&#10059;]   
-This is not a datset in "tidy" format. Can you make it tidy?
-
-**B** [&#10059;&#10059;&#10059;]  
-Create a line plot showing the monthly mortality of male, female and totals. Do you see trends and/or outliers and if so, can you explain these?
-Note: you can create a date column by combining year and month into one column. Check out the `as.Date()` function; use as day the number 1.
-
-**C** &#10059;&#10059;&#10059;
-Create a boxplot panel of the three types: female, male and total. Are there outliers? If so, can you figure out when this occurred, and why?
-
-
-
-
-
-### Diauxic growth (tidy)
-**Level: &#10059;&#10059;**  
-
-In the ggplot2 exercise "Diauxic growth", the file `data/monod_diauxic_growth.csv` was made tidy for you.
-Now do it yourself: read the file and tidy it into long format, with three columns: `Time`, `Substrate` and `OD`.
-
-### Virginia death rates (tidy)
-**Level: &#10059;&#10059;&#10059;**  
-
-Convert the `VADeaths` matrix into a tibble with the row names as a column `age_group`
-(hint: `tibble::as_tibble(VADeaths, rownames = "age_group")`).
-Then pivot it to long (tidy) format with `pivot_longer()`, so that you get four columns: `age_group`, `habitat`,
-`gender` and `death_rate`. Hint: look at the `names_sep =` argument.
-
-### Population numbers
-
-File `data/wdi_population.csv` is an export from the World Bank's [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) database: population numbers for all countries of the world, from 2000 to 2025, split by sex and age group.
-It is exactly what you get when you download data from the World Bank website, so it is not tidy at all.
-File `data/wdi_countries.csv` describes the countries: region and income group.
-Besides the following exercises there are many, _many_ other questions you could ask yourself about this dataset, and visualizations to be created.
-For instance, how about countries and age groups, years with maximum growth, etc. Explore and practice!  
-
-**A** [&#10059;]  
-Load the data into a dataframe called `population`. Look at the end of the file as well: what is there, and how are missing values written?
-
-**B** [&#10059;&#10059;&#10059;]  
-Clean up:
-
-- remove the rows that do not contain data
-- give the year columns plain names: `2000` instead of `X2000..YR2000.`
-- pivot the data into long format, with columns `Year` and `Population`
-- the series codes (e.g. `SP.POP.0014.FE.IN`) hold two variables: sex (total, female, male) and age group (all, 0-14, 15-64, 65+). Create columns `Sex` and `Age` from them and remove the series columns.
-
-**C** [&#10059;&#10059;&#10059;]  
-The data contains not only countries, but also regions and groups of countries such as "Euro area" and "High income".
-Use `data/wdi_countries.csv` to keep only the countries, and add their region and income group (watch out for trailing spaces in the region names).
-Then create a wide table of the total population of the Netherlands, Belgium, Germany, France and the United Kingdom, with the years 2000, 2010, 2020 and 2025 as columns.
-
-**D** [&#10059;&#10059;&#10059;&#10059;]  
-For the same countries, report the yearly change in total population (the difference with the previous year) from 2020 onwards, in wide format.
-
-**E** [&#10059;&#10059;&#10059;]  
-Create a bar plot of the population in 2025 per age group, with male and female side by side, for Belgium, Germany, France, Ireland, Luxembourg and the Netherlands (one panel per country).
-
-**F** [&#10059;&#10059;&#10059;&#10059;]  
-Which three countries had the highest population growth rate (in percent) between 2000 and 2025?
-And how does the growth rate compare between regions?
-
-### Pigs (wide)
-**Level: &#10059;&#10059;&#10059;**  
-
-Use the pig data of the exercise "Pigs" (chapter dplyr). Create a wide data representation, with the time points as
-columns and one row per pig, for both the weight and the feed intake.
-
-
 ## Old school data mangling
 
 In this section you will encounter some exercises revolving around the different flavors of apply.
@@ -1477,6 +1362,150 @@ Calculate the mean glucose value per sex, only for known patients.
 **D**  
 Create a table with one row per patient (all five), with the number of lab tests of each patient (0 if there are
 none). Tip: count first, then join, then replace the `NA`s.
+
+
+## Tidying data with tidyr
+
+### Small examples
+
+The `data` folder of this eBook contains five small csv files that need tidying (see the Datasets appendix).
+Read them with readr (look at each file first: the separators, decimal marks and IDs differ) and convert them into
+tidy format, with data columns as clean as possible (e.g. not "creatine_T0" but "T0").
+
+**A** [&#10059;]  
+Tidy file [`untidy1.csv`](data/untidy1.csv). Keep the patient IDs as they are in the file.
+
+**B** [&#10059;]  
+Tidy file [`untidy2.csv`](data/untidy2.csv). Hint: `pivot_longer()` has an argument that removes a prefix from the
+column names: find it in its help page.
+
+**C** [&#10059;&#10059;]  
+Tidy file [`untidy3.csv`](data/untidy3.csv).
+
+**D** [&#10059;&#10059;&#10059;]  
+Tidy file [`untidy4.csv`](data/untidy4.csv). Each column should hold one variable, and numbers should be numbers
+(put the unit in the column name). Hint: `separate_wider_delim()` and `readr::parse_number()`.
+
+**E** [&#10059;&#10059;&#10059;]  
+Tidy file [`untidy5.csv`](data/untidy5.csv): the heights (in cm) of five plants, in week 1 and week 4, grown with
+normal watering (control) or with little water (drought). The week should be a number: look in the help page of
+`pivot_longer()` for an argument that transforms the new names column.
+
+### Lung cancer
+
+The R `datasets` package has three related time series of deaths from lung diseases in the UK: `ldeaths`, `mdeaths`
+and `fdeaths` for total, male and female deaths respectively.
+
+For convenience, this chunk converts the time series into a data frame:
+
+```{r lung-deaths-to-df-q, eval = FALSE}
+lung_deaths <- tibble(year = rep(1974:1979, each = 12),
+                      month = rep(month.abb, times = 6),
+                      male = as.integer(mdeaths),
+                      female = as.integer(fdeaths),
+                      total = as.integer(ldeaths))
+```
+
+**A** [&#10059;&#10059;]  
+This dataset is not tidy. Make it tidy.
+
+**B** [&#10059;&#10059;&#10059;]  
+Create a line plot of the monthly deaths of males, females and the total. Do you see trends and/or outliers, and if
+so, can you explain them? Hint: create a date column from year and month with `as.Date()`, with day 1
+(see the measles case study, section \@ref(tidyr-case-study); `month.abb` holds the abbreviated month names).
+
+**C** [&#10059;&#10059;&#10059;]  
+Create a boxplot per type: female, male and total. Are there outliers? If so, find out when they occurred, and why.
+
+### Missing values
+
+A student typed the results of a growth experiment into a spreadsheet: the optical density (OD) of three replicate
+cultures per treatment. The treatment was typed only once per group, and one culture was lost (replicate 2 of
+"drug B" is not in the table). The OD of one culture could not be measured.
+
+```{r tidyr-missing-exercise-data, eval = FALSE}
+growth <- tribble(
+  ~treatment, ~replicate, ~od,
+  "control",           1, 0.12,
+  NA,                  2, 0.15,
+  NA,                  3, NA,
+  "drug A",            1, 0.45,
+  NA,                  2, 0.48,
+  NA,                  3, 0.43,
+  "drug B",            1, 0.80,
+  NA,                  3, 0.77
+)
+```
+
+**A** [&#10059;]  
+Fill in the treatment for every row.
+
+**B** [&#10059;&#10059;]  
+Make the lost culture visible as a row with a missing OD.
+
+**C** [&#10059;&#10059;]  
+Calculate per treatment the mean OD and the number of cultures with a measured OD.
+
+**D** [&#10059;]  
+Would it be correct to replace the missing ODs by 0? Why (not)?
+
+### Virginia death rates (tidy)
+**Level: &#10059;&#10059;&#10059;**  
+
+Convert the `VADeaths` matrix into a tibble with the row names as a column `age_group`
+(hint: `tibble::as_tibble(VADeaths, rownames = "age_group")`).
+Then pivot it to long (tidy) format with `pivot_longer()`, so that you get four columns: `age_group`, `habitat`,
+`gender` and `death_rate`.
+
+### Population numbers
+
+File `data/wdi_population.csv` is an export from the World Bank's
+[World Development Indicators](https://databank.worldbank.org/source/world-development-indicators) database:
+population numbers for all countries of the world, from 2000 to 2025, split by sex and age group.
+It is exactly what you get when you download data from the World Bank website, so it is not tidy at all.
+File `data/wdi_countries.csv` describes the countries: region and income group.
+Besides the following exercises there are many, _many_ other questions you could ask about this dataset, and
+visualizations to create: countries and age groups, years with maximum growth, etc. Explore and practice!
+
+**A** [&#10059;]  
+Read the data into a tibble called `population`. Look at the end of the file as well: what is there? And how are
+missing values written? Read the file again, so that those become `NA`.
+
+**B** [&#10059;&#10059;&#10059;]  
+Clean up:
+
+- remove the rows that do not contain data (hint: they have no series code);
+- pivot the year columns into long format, with columns `Year` and `Population`. The year must be a number, not
+  `"2000 [YR2000]"` (hint: `readr::parse_number()`, and the help page of `pivot_longer()`);
+- the series codes (e.g. `SP.POP.0014.FE.IN`) hold two variables: the age group (`TOTL` = all, `0014` = 0-14,
+  `1564` = 15-64, `65UP` = 65+) and the sex (`FE`, `MA`, or nothing for the total). Split the code into columns
+  `Age` and `Sex` (hint: not every code has the same number of parts; look up `too_few` in the help page of
+  `separate_wider_delim()`), and give them readable values (`"0-14"`, `"female"`, `"total"`, ...);
+- keep only the columns `Country`, `Code` (the country code), `Sex`, `Age`, `Year` and `Population`.
+
+**C** [&#10059;&#10059;&#10059;]  
+The data contains not only countries, but also regions and groups of countries such as "Euro area" and "High income".
+Use `data/wdi_countries.csv` to keep only the countries, and add their region and income group.
+Then create a wide table of the total population of the Netherlands, Belgium, Germany, France and the United Kingdom,
+with the years 2000, 2010, 2020 and 2025 as columns.
+
+**D** [&#10059;&#10059;&#10059;&#10059;]  
+For the same countries, report the yearly change in total population (the difference with the previous year) from
+2020 onwards, in wide format.
+
+**E** [&#10059;&#10059;&#10059;]  
+Create a bar plot of the population in 2025 per age group, with male and female side by side, for Belgium, Germany,
+France, Ireland, Luxembourg and the Netherlands (one panel per country).
+
+**F** [&#10059;&#10059;&#10059;&#10059;]  
+Which three countries had the highest population growth (in percent) between 2000 and 2025?
+And how does the growth compare between regions?
+
+### Pigs (wide)
+**Level: &#10059;&#10059;&#10059;**  
+
+Use the pig data of the exercise "Pigs" (chapter dplyr). Create a wide data representation, with the time points as
+columns and one row per pig, for both the weight and the feed intake.
 
 
 ## Text processing with regex
