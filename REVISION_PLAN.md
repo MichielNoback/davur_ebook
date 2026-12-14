@@ -1224,3 +1224,54 @@ key points. `ts` renamed to `drug_test`; missing response handled with `na.rm`. 
 (readr, `dmy_hms()` with tz, `time_length()`, two-axis plot + panels) and new Drug test A–D (gaps per night showing
 the extra hour, control-corrected responses via a join, plot); all evaluated. Build: bs4_book OK (1.5 min, 700/701),
 date-time page only the intended warning, solutions 0 errors / 0 warnings; base-R reading 8 → 6.
+
+### 2026-12-14: review of ch. 14 + 15 (EDA I + II) — review done, decisions pending
+Findings (data claims checked with readr on the local files):
+- **Errors in ch. 15**: smoker percentage `length / sum` = 6.98 shown as "%" (correct: 123 of 845 answered = 14.6 %);
+  "the zero-years smoking is absent" is an artifact of `ylim(0, 50)`, which drops the bar of 722 zeros; "packs per year
+  ... cannot be" ignores the standard unit **pack-years** (smokers: median 1.2, max 37, plausible); `my_outlier()` uses
+  median + 1.5 IQR, not the boxplot rule Q3 + 1.5 IQR (114 vs 68 "outliers"), so the jittered points do not match the
+  boxplot; the four targets are called "explanatory variables" (they are dependent; ch. 14 says "dependent or
+  explanatory"); "read as Factor" (character since R 4.0); "tidyverse reading was not dealt with in this course" (ch. 4b
+  now); broken inline code `{r nrow(data)}`; broken chunk header `{r \nmap`; hard-coded "row 4 is dodgy".
+- **Missed EDA points in the data**: 799 of 858 rows have at least one NA (the STD time columns are 92 % NA), so a
+  blanket `drop_na()` is a trap; `STD_cervical.cond` and `STD_aids` are constant (all 0); `STDs.number` has 105 NA.
+- **Errors in ch. 14**: "9 attributes + class label" vs "8 attributes" (the file has name + 8 + class = 10 columns);
+  R² claim not computed (mcg/gvh: r = 0.58, R² = 0.34); `options(digits = 2)` inside the chapter (global rule).
+- **Unfinished (ch. 15)**: contingency table "TO BE DONE", empty k-means, hierarchical clustering "TO BE DONE";
+  `ggbiplot` (only use; DESCRIPTION); xor simulation without `set.seed()`.
+- **Outdated code**: base-R reading (ch. 14: 2×, ch. 15: 3×), base `boxplot()` loop, `aggregate()`, `!!sym()`, gridExtra,
+  `gather()`, `summarise_at()`, external vector in `select()` (lifecycle warning), `%>%`, `T`, `ylim()` that drops data,
+  `for` loop with `as.logical()` instead of readr `col_types`; object `data` masks `utils::data()`, `df`, `tmp`.
+- **Overlap with ch. 12**: binning (`geom_hex`/`geom_bin2d`), `GGally::ggpairs()`, correlation matrices, plots for many
+  variables (pivot_longer + facet_wrap): the EDA chapter should apply these, not re-teach them.
+- **Didactics / exam**: no explicit EDA workflow or checklist; two chapters split on "base R vs tidyverse" (weak);
+  `####` headings, 42 unnamed chunks (ch. 15), no goals box / key points, "Wikipedia" quote; no EDA exercises in ch. 18/19.
+Decisions (2026-12-14): one chapter `14-eda.Rmd` (`#eda`, title "Exploratory Data Analysis"; 15-eda-2.Rmd deleted,
+ch. 5 link updated); cervical cancer = main case study, yeast = shorter second case study (numeric predictors vs a
+class); `## An EDA checklist {#eda-checklist}` reference table right after the introduction; advanced part = short PCA
+(`prcomp()` + ggplot of scores + explained variance; ggbiplot removed from DESCRIPTION), clustering one sentence;
+variable engineering = `cut()`, log transform, min-max and `scale()` with `mutate(across())`, dummy coding one sentence;
+binning section dropped (link to ch. 12 #binning); density plots per class on the yeast data, XOR problem as a caution
+box with `set.seed()` (iris dropped); no EDA exercises; gridExtra → patchwork, then gridExtra out of DESCRIPTION.
+Step "EDA (ch. 14 + 15)" done (2026-12-14): one chapter `14-eda.Rmd` (`#eda`); 14-eda-1.Rmd and 15-eda-2.Rmd deleted,
+ch. 5 link updated. Goals box; introduction (EDA serves the research question, domain knowledge, EDA report in R
+Markdown); `## An EDA checklist` (10 steps × questions × functions). Cervical cancer case study: codebook (rewritten in
+snake_case: `name`, `type`, `full_name`), readr in iterations (26 text columns → `na = "?"`, codebook names), 0/1 check
+with `if_any()` before `as.logical()`, labels from the codebook (named vector, `as_labeller()`); verification (codebook
+"int" columns hold fractions, constant columns removed); missing data per column, missing in blocks, the `drop_na()`
+trap (59 of 858 rows); one variable at a time (boxplot + jitter, extreme values, `is_outlier()` with the boxplot rule,
+only outliers jittered per group); smoking (14.6 %, consistency check, `ylim()` vs `coord_cartesian()` caution,
+pack-years: packs per day median 0.25); recoding (`cut()` with `(-Inf, 0]` = never, log10, min-max and z-score with
+`across()` + named list; dummy coding as a note); targets (counts, phi correlation heatmap, contingency table; biopsy
+chosen); relations (overplotting, jitter + alpha, reusable layer list, the effect of one extreme point, r = -0.15 /
+-0.12; binning → link to ch. 12); vs the dependent variable (boxplots via pivot_longer + facets, percentages per group).
+Yeast case study: readr (`read_delim(":")` + `col_names`), verification (documentation error: EXC 35 vs 37, sum 1486;
+22 exact duplicates removed with `distinct()`), histograms per variable, erl/pox almost constant, ggpairs (R² = 0.34),
+boxplots per class with `fct_infreq()`, class means, density per class with `fct_lump_n()`, XOR caution box with
+`set.seed()`, PCA (`prcomp(scale. = TRUE)`, scree plot, loadings, scores plot; clustering one sentence). Key points.
+`%+%` (deprecated in ggplot2 4.0) avoided. Data: leading space removed from the `erl` label in
+`yeast_attribute_info.txt`; catalog "used in" → EDA. DESCRIPTION: gridExtra and ggbiplot removed, renv.lock
+re-snapshotted (ggbiplot, ggarrow, polyclip out; gridExtra stays as an indirect dependency). Build: bs4_book OK
+(1.4 min, 690/690), EDA page 0 warnings / 0 errors, all cross-references resolve; unnamed chunks 44 → 3 (ch. 16, 17,
+solutions), base-R reading 6 → 0, lifecycle 3 → 0 (the 3 reported came from the stale `_book/eda-2.html`, now removed).

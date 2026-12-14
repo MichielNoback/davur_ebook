@@ -35,7 +35,7 @@ There are two reasons to make a plot:
 1. **_Communicate results_**. The audience consists of other people: fellow scientists, students, managers.
    The plot ends up in a report, publication or presentation, so it must be immaculately annotated: a title or caption,
    axis labels with the quantity (e.g. Temperature) and its unit (e.g. °C), and a legend when needed.
-2. **_Explore data_**. The audience is yourself. In Exploratory Data Analysis (chapter \@ref(eda-1)) you make many quick
+2. **_Explore data_**. The audience is yourself. In Exploratory Data Analysis (chapter \@ref(eda)) you make many quick
    plots to discover patterns, trends and outliers, and to generate new questions. Here the challenge is to choose the
    visualization that answers your question.
 

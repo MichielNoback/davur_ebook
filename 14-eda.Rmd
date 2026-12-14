@@ -1,0 +1,865 @@
+# Exploratory Data Analysis {#eda}
+
+::: info
+**In this chapter you will learn**
+
+- what an Exploratory Data Analysis (EDA) is and why it should always serve the research question;
+- a checklist of EDA steps, with the tidyverse functions for each step;
+- how to read a messy dataset with the help of its codebook, and how to check it against its documentation;
+- how to find missing data, impossible values, outliers, duplicates and constant columns;
+- how to recode and transform variables: `cut()`, log transformation, min-max and z-score normalisation;
+- how to explore relations between variables, and between the variables and the dependent variable;
+- how to get an overview of many numeric variables with a principal component analysis (PCA).
+:::
+
+```{r eda-setup, include = FALSE}
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(forcats)
+library(patchwork)
+```
+
+The purpose of an Exploratory Data Analysis (EDA) is to get to know a dataset: its main characteristics, its quality,
+and whether it can be used for the statistical analysis you have in mind. You use data summaries and visualisations,
+and you will often already clean and transform the data. There is no fixed recipe; each dataset poses its own questions
+and challenges.
+
+::: attention
+Datasets are expensive and time-consuming to collect, so they are almost always collected with a specific goal. Do your
+EDA with that goal in mind: is the dataset of sufficient quality to answer the question it was collected for?
+:::
+
+You also need **domain knowledge**: without it you won't recognise strange, worrying or surprising results. Read the
+documentation of the data and, if needed, the original publication.
+
+An EDA is not a publication, but it is written for a reader (often your future self or a colleague). It has a short
+introduction, results with well-annotated figures, and a discussion of what the results mean for the planned analysis.
+Unlike a publication, an EDA report shows its code: that makes it transparent and reproducible. Write it in R Markdown
+(chapter \@ref(toolbox)) and describe every result in a sentence or two.
+
+This chapter demonstrates two EDAs. The first, on risk factors for cervical cancer, is a messy dataset with many
+lessons on data quality. The second, on protein localisation in yeast, shows how to explore many numeric variables
+in relation to a class.
+
+## An EDA checklist {#eda-checklist}
+
+This table lists the usual steps of an EDA. Not every step is needed for every dataset, and you will often go back to an
+earlier step when you discover something.
+
+| Step | Questions to ask | Functions |
+|------|------------------|-----------|
+| 1. Describe the data | How were the data collected? What does each variable mean, in which unit? Which variable is the dependent one? | the documentation and codebook |
+| 2. Read the data | Are all columns read with the right type? How are missing values coded? | `read_csv(na = , col_types = )`, `spec()`, `problems()`, `glimpse()` |
+| 3. Verify | Do the numbers of rows, columns and cases per class match the documentation? Duplicates? Constant columns? | `dim()`, `count()`, `distinct()`, `n_distinct()` |
+| 4. Missing data | How many values are missing, in which variables? Do they come in blocks? | `summarise(across(everything(), \(x) sum(is.na(x))))`, `drop_na()` (with care) |
+| 5. One variable at a time | What is the distribution? Skewed? Outliers? Impossible values? | `summary()`, `count()`, `geom_histogram()`, `geom_boxplot()`, `geom_density()` |
+| 6. Recode and transform | Factor instead of number? Log scale? Normalise? | `cut()`, `case_when()`, `log10()`, `scale()`, `mutate(across())` |
+| 7. Relations between variables | Which variables are correlated or redundant? | `cor()`, `geom_point()` / `geom_jitter()`, heatmap with `geom_tile()`, `GGally::ggpairs()` |
+| 8. Relations with the dependent variable | Which variables differ between the classes? | `summarise(.by = )`, `count()` (contingency table), boxplots or density plots per class |
+| 9. Overview | Is there structure in all numeric variables together? | `prcomp()` |
+| 10. Report | What did you find, and what does it mean for the analysis? | text, figures with captions, R Markdown |
+
+## Case study: risk factors for cervical cancer {#eda-cervical}
+
+### The data and the codebook {#eda-codebook}
+
+The dataset "Cervical cancer (Risk Factors)" comes from the
+[UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/383/cervical+cancer+risk+factors); a copy is in
+`data/` (see appendix \@ref(datasets)). Its abstract:
+
+> "... collected at 'Hospital Universitario de Caracas' in Caracas, Venezuela. The dataset comprises demographic
+> information, habits, and historic medical records of 858 patients. Several patients decided not to answer some of
+> the questions because of privacy concerns."
+
+The goal was to find variables that are related to cervical cancer. The last four variables are the results of four
+diagnostic tests for cervical cancer: these are the *dependent* (target) variables.
+
+A **codebook** describes every variable of a dataset. A good codebook entry has
+
+- the **name** of the column (`num_partners`);
+- the **full name** ("Number of sexual partners"), which can double as a label in plots and tables;
+- the **data type**: integer, numeric, logical, factor (with its levels), date, ...;
+- the **unit** of measurement ("years", "mg/l plasma");
+- a **description** of what was measured and how (questionnaire, lab protocol, ...), including how missing values
+  are coded.
+
+This is part of the "Attribute information" given with the data:
+
+```
+(int) Age
+(int) Number of sexual partners
+(int) First sexual intercourse (age)
+(int) Num of pregnancies
+(bool) Smokes
+(bool) Smokes (years)
+(bool) Smokes (packs/year)
+...
+(bool) Biopsy: target variable
+```
+
+It is not a good codebook: there are no column names, no units and no descriptions, and "Smokes (years)" is surely not a
+boolean. When a codebook is missing or incomplete, read the original publication and its supplements, contact the
+researchers, and only as a last resort deduce the meaning from the data and your domain knowledge.
+
+I turned the attribute information into a codebook file with a short name (in snake_case), the type and the full name
+of each variable. It is still not perfect: how would you improve it?
+
+```{r eda-read-codebook}
+codebook <- read_csv("data/risk_factors_cervical_cancer_codebook.csv", show_col_types = FALSE)
+codebook
+```
+
+### Reading the data {#eda-read-cervical}
+
+Get the reading right in a few iterations, and inspect the result each time (chapter \@ref(data-io)). Here is a first
+attempt:
+
+```{r eda-read-cervical-1}
+cervical_file <- "data/risk_factors_cervical_cancer.csv"
+cervical <- read_csv(cervical_file, show_col_types = FALSE)
+cervical |>
+  select(where(is.character)) |>
+  names()
+```
+
+`r sum(sapply(cervical, is.character))` of the `r ncol(cervical)` columns were read as text, although the codebook says they are numbers or booleans. Looking at the
+data shows why: missing values are coded with a question mark.
+
+```{r eda-read-cervical-2}
+cervical |>
+  select(`STDs: Time since first diagnosis`) |>
+  head(3)
+```
+
+Unusual codes for missing data are one of the most common causes of wrong analyses (besides data entry errors and
+sample swaps). The second attempt gives `na = "?"`, and replaces the long column names by the names from the codebook:
+
+```{r eda-read-cervical-3}
+cervical <- read_csv(cervical_file,
+                     na = "?",
+                     skip = 1,                    # skip the header line ...
+                     col_names = codebook$name,   # ... and use the codebook names
+                     show_col_types = FALSE)
+cervical |>
+  select(where(is.character)) |>
+  names()
+```
+
+All columns are now numeric. The logical columns contain zeros and ones; before converting them, check that they
+contain nothing else:
+
+```{r eda-check-logicals}
+logical_cols <- codebook |>
+  filter(type == "logical") |>
+  pull(name)
+
+cervical |>
+  filter(if_any(all_of(logical_cols), \(x) !x %in% c(0, 1, NA))) |>
+  nrow()
+```
+
+No row has another value, so they can safely become `TRUE`/`FALSE`:
+
+```{r eda-convert-logicals}
+cervical <- cervical |>
+  mutate(across(all_of(logical_cols), as.logical))
+cervical
+```
+
+The codebook makes labels for plots easy as well. A named vector maps each column name to its full name:
+
+```{r eda-labels}
+cc_labels <- setNames(codebook$full_name, codebook$name)
+cc_labels[["first_sex"]]
+```
+
+:::tip
+Data loading is the first place where an analysis goes wrong. Take your time, and always check the column types and
+the number of missing values.
+:::
+
+### Verifying the data {#eda-verify-cervical}
+
+The documentation promised 858 patients and 36 variables:
+
+```{r eda-dim-cervical}
+dim(cervical)
+```
+
+The codebook says that the columns with years (`smoke_years`, `hc_years`, `iud_years`) are integers. Are they?
+
+```{r eda-check-integers}
+cervical |>
+  summarise(across(c(smoke_years, hc_years, iud_years),
+                   \(x) sum(x != round(x), na.rm = TRUE)))
+```
+
+No: many values have decimals (e.g. 0.16 years). They are numeric, which is fine, but the codebook is wrong. Next, look for
+**constant columns**: a variable with a single value carries no information.
+
+```{r eda-constant-columns}
+cervical |>
+  select(where(\(x) n_distinct(x, na.rm = TRUE) == 1)) |>
+  names()
+```
+
+Nobody in the study had cervical condylomatosis or AIDS. These two columns can be removed:
+
+```{r eda-remove-constant}
+cervical <- cervical |>
+  select(-std_cervical_cond, -std_aids)
+```
+
+### Missing data {#eda-missing-cervical}
+
+Count the missing values per variable, and show only the variables that have any:
+
+```{r eda-missing-per-column}
+missing_per_column <- cervical |>
+  summarise(across(everything(), \(x) sum(is.na(x)))) |>
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") |>
+  filter(n_missing > 0) |>
+  arrange(desc(n_missing))
+missing_per_column
+```
+
+Two things stand out. First, the two "time since diagnosis" columns are missing for `r max(missing_per_column$n_missing)`
+of the `r nrow(cervical)` patients. That is not necessarily a problem: they only apply to patients who had an STD.
+Second, the numbers of missing values come in **blocks**: many variables are missing for exactly the same number of
+patients. Counting them shows this clearly:
+
+```{r eda-missing-blocks}
+missing_per_column |>
+  count(n_missing, name = "n_variables")
+```
+
+Probably the same patients skipped a whole block of questions (e.g. on STDs: privacy concerns!). Missing data are not
+always random, and that matters: patients who did not answer may differ from those who did.
+
+::: attention
+**Don't throw away all incomplete rows.** `drop_na()` without column names removes every row with at least one missing
+value:
+
+```{r eda-drop-na-trap}
+nrow(drop_na(cervical))
+```
+
+Only `r nrow(drop_na(cervical))` of the `r nrow(cervical)` patients are left, because of the two sparse STD time
+columns. Always name the columns that must be complete: `drop_na(first_sex, num_partners)`.
+:::
+
+### One variable at a time {#eda-univariate}
+
+Start with `summary()` of a few variables:
+
+```{r eda-summary-sex}
+cervical |>
+  select(age, num_partners, first_sex, num_preg) |>
+  summary()
+```
+
+Patients are between 13 and 84 years old, with a median age of 25. Ask yourself for each variable: is this what I would
+expect? Is there a minimum or maximum that is impossible, or a value that is suspicious? The maximum of 28 sexual
+partners, for instance, is far from the median of 2. A boxplot with all observations shows the distributions:
+
+```{r eda-partners-boxplots, fig.asp = 0.5, out.width = '90%', fig.align = 'center', fig.cap = "Number of sexual partners (left) and age of first intercourse (right). Each dot is a patient."}
+p_partners <- ggplot(cervical, aes(x = "", y = num_partners)) +
+  geom_boxplot(outlier.shape = NA, na.rm = TRUE) +
+  geom_jitter(width = 0.2, height = 0.1, alpha = 0.3, colour = "blue", na.rm = TRUE) +
+  labs(x = NULL, y = cc_labels[["num_partners"]])
+
+p_first_sex <- ggplot(cervical, aes(x = "", y = first_sex)) +
+  geom_boxplot(outlier.shape = NA, na.rm = TRUE) +
+  geom_jitter(width = 0.2, height = 0.1, alpha = 0.3, colour = "blue", na.rm = TRUE) +
+  labs(x = NULL, y = cc_labels[["first_sex"]])
+
+p_partners + p_first_sex
+```
+
+`outlier.shape = NA` keeps `geom_boxplot()` from drawing the outliers a second time on top of the jittered points. Both
+variables are discrete and right-skewed. Which patients have extreme values?
+
+```{r eda-extreme-partners}
+cervical |>
+  filter(num_partners > 10) |>
+  select(age, num_partners, first_sex, num_preg)
+```
+
+A 16-year-old with 28 partners since age 10 is possible, but it may also be a data-entry error. In a real analysis you
+would ask the researchers. Also ask yourself whether sensitive questions like these were answered truthfully.
+
+#### Which values are outliers? {-}
+
+A boxplot draws as outliers the points more than 1.5 times the interquartile range (IQR) beyond the box (the first or the
+third quartile). A function with the same rule lets you select those points:
+
+```{r eda-outlier-function}
+is_outlier <- function(x) {
+  q <- quantile(x, probs = c(0.25, 0.75), na.rm = TRUE)
+  iqr <- q[[2]] - q[[1]]
+  x < q[[1]] - 1.5 * iqr | x > q[[2]] + 1.5 * iqr
+}
+```
+
+With discrete data the outliers overlap completely. A trick is to jitter *only* the outliers: give `geom_jitter()` a
+function as `data` argument, which receives the plot data and returns the rows to draw. Here the years of hormonal
+contraceptive use are split on the biopsy result:
+
+```{r eda-outliers-jittered, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "Years of hormonal contraceptive use per biopsy result; only the outliers are jittered."}
+cervical |>
+  drop_na(hc_years) |>
+  mutate(outlier = is_outlier(hc_years), .by = target_biopsy) |>
+  ggplot(aes(x = target_biopsy, y = hc_years)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(data = \(d) filter(d, outlier), width = 0.2, height = 0, alpha = 0.5) +
+  labs(x = "Biopsy positive", y = cc_labels[["hc_years"]])
+```
+
+The outliers are computed per group (`.by = target_biopsy`), just like the boxplots. An outlier is not an error by
+definition: 20 years of contraceptive use is quite possible for a woman of 40. Remove outliers only when you have a
+reason to think the value is wrong, and report it.
+
+#### Smoking: is the data corrupt? {-}
+
+Three variables describe smoking:
+
+```{r eda-smoking-summary}
+cervical |>
+  select(smoker, smoke_years, smoke_packs_year) |>
+  summary()
+```
+
+What percentage of the patients smoke? The mean of a logical is the fraction `TRUE`:
+
+```{r eda-smoker-percentage}
+cervical |>
+  summarise(n_answered = sum(!is.na(smoker)),
+            n_smokers = sum(smoker, na.rm = TRUE),
+            percentage = 100 * mean(smoker, na.rm = TRUE))
+```
+
+Are the three variables consistent? Smokers should have smoked for more than zero years, non-smokers for zero years:
+
+```{r eda-smoking-consistency}
+cervical |>
+  count(smoker, smoked_years = smoke_years > 0)
+```
+
+They are. Note that the `r sum(cervical$smoke_years == 0, na.rm = TRUE)` non-smokers make up most of the distribution of
+`smoke_years`. That is why plots of the smokers alone are more informative:
+
+```{r eda-smoking-histograms, fig.asp = 0.45, out.width = '100%', fig.cap = "Years of smoking (left) and 'packs per year' (right), smokers only."}
+smokers <- cervical |>
+  filter(smoker)
+
+p_years <- ggplot(smokers, aes(x = smoke_years)) +
+  geom_histogram(binwidth = 2) +
+  labs(x = cc_labels[["smoke_years"]])
+
+p_packs <- ggplot(smokers, aes(x = smoke_packs_year)) +
+  geom_histogram(binwidth = 1) +
+  labs(x = cc_labels[["smoke_packs_year"]])
+
+p_years + p_packs
+```
+
+::: attention
+**Zooming with `ylim()` removes data.** To see the low bars in a histogram that is dominated by one high bar (such as
+the zeros of the non-smokers), you might try `ylim(0, 50)`. That doesn't zoom: it *removes* every bar higher than 50, here
+the bar of the non-smokers, and the plot suggests that there are no zeros at all. Use `coord_cartesian(ylim = c(0, 50))`
+to zoom (chapter \@ref(scales-basic)).
+:::
+
+The "packs per year" are strange: half of the smokers smoke at most 1.2 packs a year, which is almost nothing for a
+smoker. With some domain knowledge you can solve this: in epidemiology smoking is usually measured in **pack-years**,
+the number of packs per day times the number of years smoked. One pack-year is a pack a day for a year, or half a pack a
+day for two years. If the column holds pack-years, dividing it by the years smoked gives the packs per day:
+
+```{r eda-pack-years}
+smokers |>
+  mutate(packs_per_day = smoke_packs_year / smoke_years) |>
+  pull(packs_per_day) |>
+  summary()
+```
+
+A median of a quarter pack (five cigarettes) a day and a maximum of two packs a day are very plausible. The column is
+most likely in pack-years and is wrongly described in the documentation: the data are not corrupt. Without that
+knowledge you might have "corrected" or thrown away a perfectly good variable. When an important variable looks wrong,
+check with the people who collected the data before you change anything.
+
+### Recoding and transforming variables {#eda-transform}
+
+Often you will recode or transform variables:
+
+- **into categories**, to compare groups instead of values on a continuous scale;
+- **by a log transformation**, to make skewed data more symmetric;
+- **by normalisation**, to make variables with different units comparable.
+
+#### Numbers into categories {-}
+
+For plots and tables, a factor is often handier than a number. `cut()` (chapter \@ref(cut)) splits a number into
+intervals. Here the smoking variables become a single factor:
+
+```{r eda-cut-smoking}
+cervical <- cervical |>
+  mutate(smoking = cut(smoke_years,
+                       breaks = c(-Inf, 0, 5, 12, Inf),
+                       labels = c("never", "short", "medium", "long"),
+                       ordered_result = TRUE))
+cervical |>
+  count(smoking)
+```
+
+The first interval, `(-Inf, 0]`, contains only the zeros: the non-smokers. With breaks `c(0, 1, 5, ...)` and
+`right = FALSE` (an earlier version of this chapter did that), the smokers with less than one year would have ended up as
+"never".
+
+#### Log transformation {-}
+
+Right-skewed data (a long tail to the right) become more symmetric on a log scale. The number of sexual partners is
+an example:
+
+```{r eda-log-transform, fig.asp = 0.45, out.width = '100%', fig.cap = "Number of sexual partners on a linear (left) and a log10 scale (right)."}
+p_linear <- ggplot(cervical, aes(x = num_partners)) +
+  geom_histogram(binwidth = 1, na.rm = TRUE)
+p_log <- ggplot(cervical, aes(x = log10(num_partners))) +
+  geom_histogram(bins = 15, na.rm = TRUE)
+p_linear + p_log
+```
+
+Zero has no logarithm (`log10(0)` is `-Inf`). For counts that include zero (e.g. pregnancies) a common trick is
+`log10(x + 1)`. For a plot only, use `scale_x_log10()`: the axis then keeps the original values.
+
+#### Normalisation {-}
+
+Variables with different units and ranges are hard to compare: one year of contraceptive use is not "the same" as one
+pregnancy. Normalisation puts them on a common scale. Two methods are common:
+
+- **min-max normalisation** scales the values to the range 0 to 1: the lowest value becomes 0, the highest 1. It is easy
+  to understand, but one extreme value squeezes all the others together, and new data can fall outside 0 to 1.
+- **z-score normalisation** (standardisation, scaling) gives every variable a mean of 0 and a standard deviation of 1:
+  $z = \frac{x - \bar{x}}{s}$. A value of 2 means "two standard deviations above the mean".
+
+```{r eda-normalise}
+min_max <- function(x) {
+  (x - min(x, na.rm = TRUE)) / (max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
+}
+z_score <- function(x) {
+  (x - mean(x, na.rm = TRUE)) / sd(x, na.rm = TRUE)
+}
+
+cervical |>
+  select(num_preg, hc_years) |>
+  mutate(across(c(num_preg, hc_years),
+                list(mm = min_max, z = z_score))) |>
+  head(4)
+```
+
+`across()` with a named list of functions adds one column per function, named `<column>_<function name>`. Base R has
+`scale(x)` for z-scores, but it returns a matrix; use `as.numeric(scale(x))` inside `mutate()`. Normalisation is
+needed for methods that compare variables with each other, such as PCA (section \@ref(eda-pca)) and clustering.
+
+::: note
+Some modelling methods need numbers instead of categories. A factor is then converted into **dummy variables**:
+one 0/1 column per level. Modelling packages do this for you; it belongs to a statistics course.
+:::
+
+### The dependent variables {#eda-targets}
+
+There are four target variables: the results of four diagnostic tests. Which one should you use? First count the
+positive results:
+
+```{r eda-target-counts}
+cervical |>
+  summarise(across(starts_with("target_"), sum))
+```
+
+Correlation coefficients show how well the tests agree. For 0/1 data the correlation is the phi coefficient. A
+correlation matrix is easiest to plot as a heatmap after making it long:
+
+```{r eda-target-heatmap, fig.asp = 0.8, out.width = '70%', fig.align = 'center', fig.cap = "Correlations between the four diagnostic tests."}
+target_cor <- cervical |>
+  select(starts_with("target_")) |>
+  cor()
+
+target_cor_long <- target_cor |>
+  as_tibble(rownames = "test_1") |>
+  pivot_longer(-test_1, names_to = "test_2", values_to = "r")
+
+ggplot(target_cor_long, aes(x = test_1, y = test_2, fill = r)) +
+  geom_tile() +
+  geom_text(aes(label = round(r, 2))) +
+  scale_fill_gradient2(limits = c(-1, 1)) +
+  labs(x = NULL, y = NULL) +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+The Schiller test and the biopsy agree best ($r$ = `r round(target_cor["target_schiller", "target_biopsy"], 2)`);
+cytology agrees poorly with all others. A **contingency table** shows the agreement in counts:
+
+```{r eda-contingency}
+cervical |>
+  count(target_schiller, target_biopsy) |>
+  pivot_wider(names_from = target_biopsy, values_from = n, names_prefix = "biopsy_")
+```
+
+Of the `r sum(cervical$target_biopsy)` patients with a positive biopsy,
+`r sum(cervical$target_biopsy & cervical$target_schiller)` also had a positive Schiller test. Base R's `table()` gives the
+same as a compact table: `table(cervical$target_schiller, cervical$target_biopsy)`. In medicine, a biopsy (looking at
+the tissue under the microscope) is usually the reference test, so the rest of this EDA uses `target_biopsy` as the
+dependent variable.
+
+### Relations between variables {#eda-relations}
+
+A scatter plot is the default for two numeric variables. Does the age of first intercourse relate to the number of
+partners?
+
+```{r eda-scatter-1, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "Age of first intercourse against the number of partners."}
+sex_plot <- ggplot(cervical, aes(x = first_sex, y = num_partners)) +
+  labs(x = cc_labels[["first_sex"]], y = cc_labels[["num_partners"]])
+sex_plot + geom_point(na.rm = TRUE)
+```
+
+Both variables are discrete, so many points lie on top of each other: only about 130 points are visible, while there are
+`r nrow(drop_na(cervical, first_sex, num_partners))` patients with both values. Transparency and a bit of jitter (not
+too much, so the discreteness stays visible) show the real density. A smoother helps the reader to see a trend:
+
+```{r eda-scatter-2, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "The same data with transparency, jitter and a smoother."}
+jitter_smooth <- list(
+  geom_jitter(width = 0.2, height = 0.2, alpha = 0.2, shape = 16, size = 2,
+              colour = "darkgreen", na.rm = TRUE),
+  geom_smooth(method = "loess", formula = y ~ x, na.rm = TRUE)
+)
+sex_plot + jitter_smooth
+```
+
+The layers are stored in a list, so they can be reused: a list of layers can be added to a plot with `+`.
+
+Look at the smoother at the left: is that a real pattern? It is pulled up by the single patient with 28 partners, at age
+10. Without that one patient the curve is much flatter:
+
+```{r eda-scatter-3, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = "Without the patient with 28 partners."}
+cervical |>
+  filter(num_partners < 25) |>
+  ggplot(aes(x = first_sex, y = num_partners)) +
+  jitter_smooth +
+  labs(x = cc_labels[["first_sex"]], y = cc_labels[["num_partners"]])
+```
+
+The correlation confirms that the relation is weak:
+
+```{r eda-cor-sex}
+cervical |>
+  summarise(r_all = cor(first_sex, num_partners, use = "complete.obs"),
+            r_without_extreme = cor(first_sex[num_partners < 25], num_partners[num_partners < 25],
+                                    use = "complete.obs"))
+```
+
+So, contrary to common belief, there is hardly any relation between the age of first intercourse and the number of
+partners in these data. Note how much one extreme point can change the *impression* a smoother gives. For large
+datasets, binning is an alternative to transparency (section \@ref(binning)).
+
+To see all pairwise correlations of the numeric variables at once, use a heatmap as above, or `GGally::ggpairs()`
+(section \@ref(ggally)). The yeast case study below shows an example.
+
+### Relations with the dependent variable {#eda-cervical-target}
+
+The dependent variable is what the study is about, so check every variable against it. Making the data long lets you
+plot many numeric variables in one go (section \@ref(many-variables)):
+
+```{r eda-numeric-vs-biopsy, fig.asp = 0.7, out.width = '100%', fig.cap = "Numeric variables per biopsy result."}
+cervical |>
+  select(target_biopsy, age, num_partners, first_sex, num_preg, hc_years, iud_years) |>
+  pivot_longer(-target_biopsy, names_to = "variable", values_to = "value") |>
+  ggplot(aes(x = target_biopsy, y = value)) +
+  geom_boxplot(na.rm = TRUE) +
+  facet_wrap(~ variable, scales = "free_y", labeller = as_labeller(cc_labels)) +
+  labs(x = "Biopsy positive", y = NULL)
+```
+
+`as_labeller(cc_labels)` puts the full names from the codebook in the facet strips. The distributions are almost the
+same for both groups. For logical variables, compare the percentage `TRUE` per group:
+
+```{r eda-logical-vs-biopsy}
+cervical |>
+  summarise(n = n(),
+            across(c(smoker, hc_ever, iud_ever, std_ever),
+                   \(x) round(100 * mean(x, na.rm = TRUE), 1)),
+            .by = target_biopsy)
+```
+
+Patients with a positive biopsy have had an STD more often
+(`r round(100 * mean(cervical$std_ever[cervical$target_biopsy], na.rm = TRUE))`% versus
+`r round(100 * mean(cervical$std_ever[!cervical$target_biopsy], na.rm = TRUE))`%) and use an IUD a bit more often. But with
+only `r sum(cervical$target_biopsy)` positive patients these percentages are uncertain, and they don't prove a cause.
+Overall, no single variable separates the groups well: not a hopeful result if the goal is to predict cervical cancer.
+That is a valid outcome of an EDA too.
+
+## Case study: protein localisation in yeast {#eda-yeast}
+
+The second case study shows how to explore many numeric variables in relation to a class. The
+["Yeast" dataset](https://archive.ics.uci.edu/dataset/110/yeast) of the UCI Machine Learning Repository (copy in `data/`)
+has a very short abstract: *"Predicting the Cellular Localization Sites of Proteins"*. For each protein it gives the
+scores of eight prediction methods and the place in the cell where the protein is found. That place, the class, is the
+dependent variable.
+
+### The data {#eda-yeast-data}
+
+The documentation (the file `yeast.names`) describes the columns. I put the column names, their descriptions and a
+short label in a text file, with `:` as the delimiter:
+
+```{r eda-yeast-attributes}
+yeast_attributes <- read_delim("data/yeast_attribute_info.txt", delim = ":", show_col_types = FALSE)
+yeast_attributes |>
+  select(attribute, label)
+```
+
+Two methods (`mcg` and `gvh`) predict the same thing: a signal sequence, the N-terminal part of a protein that tells
+the cell to export it. The others score a signal for one location each: the membrane, mitochondria, the ER lumen,
+peroxisomes, the vacuole or the nucleus. `erl` is a binary attribute: the presence of the "HDEL" signal. The
+documentation also lists the number of proteins per class:
+
+```
+  CYT (cytosolic or cytoskeletal)                    463
+  NUC (nuclear)                                      429
+  MIT (mitochondrial)                                244
+  ME3 (membrane protein, no N-terminal signal)       163
+  ME2 (membrane protein, uncleaved signal)            51
+  ME1 (membrane protein, cleaved signal)              44
+  EXC (extracellular)                                 37
+  VAC (vacuolar)                                      30
+  POX (peroxisomal)                                   20
+  ERL (endoplasmic reticulum lumen)                    5
+```
+
+The classes are far from balanced: most proteins are cytosolic or nuclear, and there are only five ER-lumen proteins.
+
+The data file has no header, so the column names come from the attribute file:
+
+```{r eda-read-yeast}
+yeast <- read_csv("data/yeast.data",
+                  col_names = yeast_attributes$attribute,
+                  show_col_types = FALSE)
+yeast
+```
+
+### Verifying the data {#eda-yeast-verify}
+
+The documentation says 1484 proteins, no missing values, and gives the class counts above. Check all three:
+
+```{r eda-yeast-check}
+dim(yeast)
+sum(is.na(yeast))
+yeast |>
+  count(loc, sort = TRUE)
+```
+
+The class counts add up to `r nrow(yeast)`, but EXC has 35 proteins where the documentation says 37. The numbers in the
+documentation add up to 1486, so the documentation contains an error. Are there duplicates?
+
+```{r eda-yeast-duplicates}
+yeast |>
+  count(accno) |>
+  filter(n > 1) |>
+  nrow()
+nrow(distinct(yeast))
+```
+
+Twenty-two proteins occur twice, and the two rows are completely identical (`distinct()` removes exactly 22 rows). They
+may be proteins encoded by two genes, or an error; either way they would count twice in an analysis per protein.
+Here they are removed:
+
+```{r eda-yeast-distinct}
+yeast <- distinct(yeast)
+```
+
+### Distributions {#eda-yeast-distributions}
+
+All scores lie between 0 and 1. A histogram per variable, made in one go by making the data long:
+
+```{r eda-yeast-histograms, fig.asp = 0.6, out.width = '100%', fig.cap = "Distributions of the eight prediction scores."}
+yeast_labels <- setNames(yeast_attributes$label, yeast_attributes$attribute)
+
+yeast_long <- yeast |>
+  pivot_longer(mcg:nuc, names_to = "variable", values_to = "score")
+
+ggplot(yeast_long, aes(x = score)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~ variable, nrow = 2, labeller = as_labeller(yeast_labels))
+```
+
+`erl` (ER-retention) and `pox` (peroxisomal) are almost constant:
+
+```{r eda-yeast-erl-pox}
+yeast |>
+  count(erl)
+yeast |>
+  count(pox)
+```
+
+They are informative only for the very few proteins in these rare classes. Note that the binary `erl` is coded as 0.5 and
+1 instead of 0 and 1, and that none of the other scores shows the two peaks (signal or no signal) you might naively
+expect.
+
+### Relations between the scores {#eda-yeast-relations}
+
+`GGally::ggpairs()` shows all pairwise scatter plots, the distributions and the correlations (without `erl` and `pox`):
+
+```{r eda-yeast-pairs, fig.asp = 1, out.width = '100%', fig.cap = "Pairwise relations between six prediction scores."}
+yeast |>
+  select(mcg, gvh, alm, mit, vac, nuc) |>
+  GGally::ggpairs(progress = FALSE,
+                  lower = list(continuous = GGally::wrap("points", alpha = 0.2, size = 0.5)))
+```
+
+The only clear correlation is between `mcg` and `gvh`, the two methods that predict the same signal. It would be
+surprising if they did *not* correlate. Still, the correlation is moderate:
+
+```{r eda-yeast-r-squared}
+yeast |>
+  summarise(r = cor(mcg, gvh),
+            r_squared = cor(mcg, gvh)^2)
+```
+
+One score explains only a third of the variation in the other ($R^2$ = 0.34): the two methods disagree quite often.
+
+### Scores per class {#eda-yeast-classes}
+
+The real question is which scores separate the classes. Boxplots per class, with the classes in order of frequency
+(`fct_infreq()`, section \@ref(fct-order)):
+
+```{r eda-yeast-boxplots, fig.asp = 0.9, out.width = '100%', fig.cap = "Prediction scores per localisation class, most frequent class first."}
+yeast_long |>
+  filter(!variable %in% c("erl", "pox")) |>
+  mutate(loc = fct_infreq(loc)) |>
+  ggplot(aes(x = loc, y = score)) +
+  geom_boxplot(outlier.size = 0.5) +
+  facet_wrap(~ variable, ncol = 2, labeller = as_labeller(yeast_labels)) +
+  labs(x = "Localisation") +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5))
+```
+
+Several scores separate some classes: `alm` (membrane spanning) is low for the membrane classes ME1-ME3, `mit` is high
+for mitochondrial proteins, and `mcg`/`gvh` are high for the classes with a signal sequence (ME1, ME2, EXC, ERL). `nuc` is only a little
+higher for nuclear proteins, and `vac` separates nothing. A table of means per class gives the same in numbers:
+
+```{r eda-yeast-means}
+yeast |>
+  summarise(n = n(), across(mcg:nuc, mean), .by = loc) |>
+  arrange(desc(n))
+```
+
+A density plot per class shows the overlap well. To keep it readable, the small classes are lumped together with
+`fct_lump_n()`:
+
+```{r eda-yeast-density, fig.asp = 0.5, out.width = '90%', fig.align = 'center', fig.cap = "Density of the mitochondrial score per class."}
+yeast |>
+  mutate(loc = fct_lump_n(loc, n = 4)) |>
+  ggplot(aes(x = mit, colour = loc)) +
+  geom_density() +
+  labs(x = yeast_labels[["mit"]], colour = "Localisation")
+```
+
+Mitochondrial proteins tend to score higher, but the overlap with the other classes is large: on this score alone
+you can't predict the localisation of a protein.
+
+::: attention
+**One variable at a time can miss a pattern.** Density plots and boxplots look at one variable at a time. Two variables
+that are useless on their own can separate classes perfectly *together*. This simulated example follows an
+"exclusive or" (XOR) rule: patients are sick when exactly one of the two variables is positive.
+
+```{r eda-xor, fig.asp = 0.4, out.width = '100%'}
+set.seed(42)
+xor_data <- tibble(dosage = runif(600, min = -1, max = 1),
+                   response = runif(600, min = -1, max = 1),
+                   patient = if_else((dosage > 0) != (response > 0), "sick", "healthy"))
+
+p_density <- ggplot(xor_data, aes(x = dosage, colour = patient)) +
+  geom_density() +
+  theme(legend.position = "none")
+p_scatter <- ggplot(xor_data, aes(x = dosage, y = response, colour = patient)) +
+  geom_point(size = 0.8)
+
+p_density + p_scatter
+```
+
+The density plot (left) suggests that `dosage` is useless; the scatter plot (right) shows the perfect pattern. So also
+look at pairs of variables coloured by class.
+:::
+
+### An overview of all scores: PCA {#eda-pca}
+
+With many numeric variables you can't look at all combinations. A **principal component analysis** (PCA) combines the
+variables into new axes, the *principal components*: PC1 is the direction in which the data vary most, PC2 the direction
+with the most remaining variation (perpendicular to PC1), and so on. A plot of the first two components is then the
+most informative 2D view of all variables together.
+
+PCA compares variables with each other, so they must be on the same scale: `scale. = TRUE` normalises them to
+z-scores first. `erl` and `pox` are left out (almost constant):
+
+```{r eda-pca}
+yeast_pca <- yeast |>
+  select(mcg, gvh, alm, mit, vac, nuc) |>
+  prcomp(scale. = TRUE)
+summary(yeast_pca)
+```
+
+The "Proportion of Variance" row shows how much of the total variation each component captures. A plot of it (a "scree
+plot") helps to decide how many components matter:
+
+```{r eda-pca-variance, fig.asp = 0.5, out.width = '60%', fig.align = 'center', fig.cap = "Proportion of the variance per principal component."}
+tibble(component = seq_along(yeast_pca$sdev),
+       variance = yeast_pca$sdev^2 / sum(yeast_pca$sdev^2)) |>
+  ggplot(aes(x = factor(component), y = variance)) +
+  geom_col() +
+  labs(x = "Principal component", y = "Proportion of variance")
+```
+
+The variance is spread over all components (PC1 has 30%): the scores are largely independent of each other, as the
+correlations already showed. The **loadings** (in `rotation`) tell how much each original variable contributes to a
+component:
+
+```{r eda-pca-loadings}
+round(yeast_pca$rotation[, 1:2], 2)
+```
+
+PC1 is mainly `mcg` and `gvh` (the signal sequence), PC2 mainly `mit`, `alm` against `vac` and `nuc`. The new
+coordinates of the proteins (the *scores*) are in `yeast_pca$x`; plot the first two, coloured by class:
+
+```{r eda-pca-plot, fig.asp = 0.7, out.width = '80%', fig.align = 'center', fig.cap = "The proteins on the first two principal components."}
+as_tibble(yeast_pca$x) |>
+  mutate(loc = fct_lump_n(yeast$loc, n = 4)) |>
+  ggplot(aes(x = PC1, y = PC2, colour = loc)) +
+  geom_point(alpha = 0.5, size = 1) +
+  labs(colour = "Localisation")
+```
+
+The lumped small classes ("Other": mostly ME1, ME2 and EXC) lie on the left. The loadings explain why: a low PC1
+means high `mcg` and `gvh` scores, and these classes have a signal sequence. Mitochondrial proteins lean upwards (PC2
+is partly `mit`). But the large classes CYT, NUC and ME3 overlap almost completely. Separating all classes will need all variables together and a real classification model, and will not be perfect. Other ways to look
+for structure, such as clustering (k-means, hierarchical clustering), belong to a statistics or machine learning
+course.
+
+## Key points {#eda-key-points}
+
+::: definitions
+- An EDA checks whether a dataset can answer the question it was collected for. Follow the checklist
+  (section \@ref(eda-checklist)), describe every result in text and show your code.
+- Read with care: unusual missing-value codes (`na = "?"`), names and types from a codebook, and check the result
+  (`spec()`, `select(where(is.character))`).
+- Verify the data against the documentation: dimensions, counts per class, value ranges. Documentation can be wrong too.
+- Look for duplicates (`distinct()`), constant columns (`n_distinct() == 1`) and impossible values.
+- Count missing values per column: `summarise(across(everything(), \(x) sum(is.na(x))))`. Missing data often come in
+  blocks. Never `drop_na()` without naming the columns that must be complete.
+- Outliers: the boxplot rule is 1.5 × IQR beyond the first or third quartile. An outlier is not an error by definition.
+- Use domain knowledge before you call data corrupt (packs per year were pack-years).
+- `ylim()` removes data; zoom with `coord_cartesian()`.
+- Recode: `cut()` for categories, `log10()` for right-skewed data, min-max or z-scores to compare variables.
+- Relations: scatter plots with jitter and `alpha`, correlation heatmaps (`cor()` + `pivot_longer()` + `geom_tile()`),
+  `GGally::ggpairs()`. One extreme point can change a smoother completely.
+- Compare every variable with the dependent variable: boxplots per class with `pivot_longer()` + `facet_wrap()`,
+  percentages with `summarise(.by = )`, contingency tables with `count()`. Also look at pairs of variables (XOR).
+- PCA: `prcomp(scale. = TRUE)`; `summary()` for the variance per component, `rotation` for the loadings, `x` for the scores.
+:::

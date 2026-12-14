@@ -2514,82 +2514,6 @@
       "Maintainer": "Dean Attali <daattali@gmail.com>",
       "Repository": "CRAN"
     },
-    "ggarrow": {
-      "Package": "ggarrow",
-      "Version": "0.2.1",
-      "Source": "Repository",
-      "Title": "Arrows for 'ggplot2'",
-      "Authors@R": "person(given = \"Teun\", family = \"van den Brand\", role = c(\"aut\", \"cre\"), email = \"tahvdbrand@gmail.com\", comment = c(ORCID = \"0000-0002-9335-7468\"))",
-      "Description": "A 'ggplot2' extension that adds specialised arrow geometry layers.  It offers more arrow options than the standard 'grid' arrows that  are built-in many line-based geom layers.",
-      "License": "MIT + file LICENSE",
-      "Encoding": "UTF-8",
-      "Depends": [
-        "ggplot2 (>= 3.5.0)"
-      ],
-      "Imports": [
-        "cli",
-        "grid",
-        "lifecycle",
-        "polyclip",
-        "rlang (>= 1.1.0)",
-        "S7",
-        "scales",
-        "utils",
-        "vctrs"
-      ],
-      "Suggests": [
-        "covr",
-        "knitr",
-        "rmarkdown",
-        "testthat (>= 3.0.0)",
-        "vdiffr"
-      ],
-      "Config/testthat/edition": "3",
-      "VignetteBuilder": "knitr",
-      "URL": "https://teunbrand.github.io/ggarrow/, https://github.com/teunbrand/ggarrow",
-      "BugReports": "https://github.com/teunbrand/ggarrow/issues",
-      "Config/roxygen2/version": "8.1.1",
-      "NeedsCompilation": "no",
-      "Author": "Teun van den Brand [aut, cre] (ORCID: <https://orcid.org/0000-0002-9335-7468>)",
-      "Maintainer": "Teun van den Brand <tahvdbrand@gmail.com>",
-      "Repository": "CRAN"
-    },
-    "ggbiplot": {
-      "Package": "ggbiplot",
-      "Version": "0.6.5",
-      "Source": "Repository",
-      "Type": "Package",
-      "Title": "A Grammar of Graphics Implementation of Biplots",
-      "Date": "2026-09-06",
-      "Authors@R": "c( person(c(\"Vincent\", \"Q.\"), \"Vu\", , \"vqv@stat.osu.edu\", role = c(\"aut\"), comment = c(ORCID = \"0000-0002-4689-0497\")), person(\"Michael\", \"Friendly\", , \"friendly@yorku.ca\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0002-3237-0941\")), person(\"Aghasi\", \"Tavadyan\", ,  \"a.tavadyan@gmail.com\", role = \"ctb\") )",
-      "Description": "A 'ggplot2' based implementation of biplots, giving a representation of a dataset in a two dimensional space accounting for the greatest variance, together with variable vectors showing how the data variables relate to this space. It provides a  replacement for stats::biplot(), but with many enhancements to control the analysis and graphical display. It implements  biplot and scree plot methods which can be used with the results of prcomp(), princomp(), FactoMineR::PCA(), ade4::dudi.pca() or MASS::lda() and can be customized using 'ggplot2' techniques.",
-      "Depends": [
-        "R (>= 4.1.0)",
-        "ggplot2"
-      ],
-      "Imports": [
-        "ggarrow",
-        "scales"
-      ],
-      "Suggests": [
-        "corrplot",
-        "dplyr",
-        "MASS",
-        "broom",
-        "tidyr"
-      ],
-      "License": "GPL-2",
-      "Encoding": "UTF-8",
-      "Language": "en-US",
-      "URL": "https://github.com/friendly/ggbiplot, https://friendly.github.io/ggbiplot/",
-      "BugReports": "https://github.com/friendly/ggbiplot/issues",
-      "LazyData": "true",
-      "Config/roxygen2/version": "8.1.0",
-      "NeedsCompilation": "no",
-      "Author": "Vincent Q. Vu [aut] (ORCID: <https://orcid.org/0000-0002-4689-0497>), Michael Friendly [aut, cre] (ORCID: <https://orcid.org/0000-0002-3237-0941>), Aghasi Tavadyan [ctb]",
-      "Maintainer": "Michael Friendly <friendly@yorku.ca>",
-      "Repository": "CRAN"
-    },
     "ggplot2": {
       "Package": "ggplot2",
       "Version": "4.0.5",
@@ -4601,27 +4525,6 @@
       "NeedsCompilation": "no",
       "Author": "Carson Sievert [aut, cre] (ORCID: <https://orcid.org/0000-0002-4958-2844>), Chris Parmer [aut], Toby Hocking [aut], Scott Chamberlain [aut], Karthik Ram [aut], Marianne Corvellec [aut] (ORCID: <https://orcid.org/0000-0002-1994-3581>), Pedro Despouy [aut], Salim Brüggemann [ctb] (ORCID: <https://orcid.org/0000-0002-5329-5987>), Plotly Technologies Inc. [cph]",
       "Maintainer": "Carson Sievert <cpsievert1@gmail.com>",
-      "Repository": "CRAN"
-    },
-    "polyclip": {
-      "Package": "polyclip",
-      "Version": "1.10-7",
-      "Source": "Repository",
-      "Date": "2024-07-23",
-      "Title": "Polygon Clipping",
-      "Authors@R": "c(person(\"Angus\", \"Johnson\", role = \"aut\",  comment=\"C++ original, http://www.angusj.com/delphi/clipper.php\"), person(\"Adrian\", \"Baddeley\", role = c(\"aut\", \"trl\", \"cre\"), email = \"Adrian.Baddeley@curtin.edu.au\"), person(\"Kurt\", \"Hornik\", role = \"ctb\"), person(c(\"Brian\", \"D.\"), \"Ripley\", role = \"ctb\"), person(\"Elliott\", \"Sales de Andrade\", role=\"ctb\"), person(\"Paul\", \"Murrell\", role = \"ctb\"), person(\"Ege\", \"Rubak\", role=\"ctb\"), person(\"Mark\", \"Padgham\", role=\"ctb\"))",
-      "Maintainer": "Adrian Baddeley <Adrian.Baddeley@curtin.edu.au>",
-      "Depends": [
-        "R (>= 3.5.0)"
-      ],
-      "Description": "R port of Angus Johnson's open source library 'Clipper'. Performs polygon clipping operations (intersection, union, set minus, set difference) for polygonal regions of arbitrary complexity, including holes. Computes offset polygons (spatial buffer zones, morphological dilations, Minkowski dilations) for polygonal regions and polygonal lines. Computes Minkowski Sum of general polygons. There is a function for removing self-intersections from polygon data.",
-      "License": "BSL",
-      "URL": "https://www.angusj.com, https://sourceforge.net/projects/polyclipping, https://github.com/baddstats/polyclip",
-      "BugReports": "https://github.com/baddstats/polyclip/issues",
-      "ByteCompile": "true",
-      "Note": "built from Clipper C++ version 6.4.0",
-      "NeedsCompilation": "yes",
-      "Author": "Angus Johnson [aut] (C++ original, http://www.angusj.com/delphi/clipper.php), Adrian Baddeley [aut, trl, cre], Kurt Hornik [ctb], Brian D. Ripley [ctb], Elliott Sales de Andrade [ctb], Paul Murrell [ctb], Ege Rubak [ctb], Mark Padgham [ctb]",
       "Repository": "CRAN"
     },
     "polynom": {

@@ -14,10 +14,10 @@ wdi_countries.csv,book,World Bank countries,Region and income group of each econ
 monod_diauxic_growth.csv,book,Diauxic growth (Monod),"Growth (OD, Klett units) of E. coli on four sugar mixtures over time, digitised from Monod's 1941 figure.",real,"Monod (1941), digitised; data-raw/from_datasets_repo.R",Exercise Diauxic growth
 urine.csv,book,Urine analysis,Physical characteristics of 79 urine specimens and the presence of calcium oxalate crystals.,real,Andrews & Herzberg (1985); R package boot,Base R wrangling appendix (exercise Urine properties)
 dietox.csv,book,Pig growth (dietox),Weekly weights of pigs in a 3x3 factorial vitamin E and copper feeding experiment.,real,Lauridsen et al. (1999) J. Anim. Sci. 77:906-916; R package geepack,Exercises Pigs; Pigs (wide)
-yeast.data,book,Yeast protein localisation,Protein localisation sites in yeast with 8 predictive features.,real,UCI Machine Learning Repository,EDA I
-yeast_attribute_info.txt,book,Yeast attributes,Column descriptions of yeast.data.,real,UCI Machine Learning Repository,EDA I
-risk_factors_cervical_cancer.csv,book,Cervical cancer risk factors,Risk factors of 858 patients; missing values written as ?.,real,UCI Machine Learning Repository,EDA II
-risk_factors_cervical_cancer_codebook.csv,book,Cervical cancer codebook,Column descriptions of the cervical cancer dataset.,real,UCI Machine Learning Repository,EDA II
+yeast.data,book,Yeast protein localisation,Protein localisation sites in yeast with 8 predictive features.,real,UCI Machine Learning Repository,EDA
+yeast_attribute_info.txt,book,Yeast attributes,Column descriptions of yeast.data.,real,UCI Machine Learning Repository,EDA
+risk_factors_cervical_cancer.csv,book,Cervical cancer risk factors,Risk factors of 858 patients; missing values written as ?.,real,UCI Machine Learning Repository,EDA
+risk_factors_cervical_cancer_codebook.csv,book,Cervical cancer codebook,Column descriptions of the cervical cancer dataset.,real,UCI Machine Learning Repository,EDA
 distress_score_timeseries.txt,book,Distress scores,Distress scores of 33 clients at three time points; decimal commas.,unknown,,ggplot2 revisited
 eyecolor_data.csv,book,Eye colors,"Left and right eye colors (in Dutch) of 119 subjects, each determined by four student observers.",real,"First-year student project, Hanze UAS",Exercise Eye colors
 growth-exp-data.csv,book,Bacterial growth over two days,OD600 and glucose concentration measured hourly in one culture; date and time in separate columns.,fictitious,,Date-time: exercise Bacterial growth

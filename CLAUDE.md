@@ -21,10 +21,9 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-14)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)" and "ch. 13 (date-time)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `14-eda.Rmd`)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** ch. 14 + 15 (EDA): merge into one finished tidyverse EDA chapter (global decision); migrate from gridExtra to
-patchwork and then drop gridExtra from DESCRIPTION.
+**Next:** ch. 16 (Interactivity).
 Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -35,7 +34,7 @@ Decided 2026-12-10:
 - **Chapter order** of the wrangling block: dplyr → tidyr; base-R mangling (ch. 9) becomes an appendix (decided 2026-12-11).
   Re-confirmed 2026-12-11: tidy data + a first `pivot_longer()` are taught in ch. 5, so dplyr can come first;
   the tidyr chapter may use dplyr. Chapters are revised in this order (10, 8, 9).
-- **EDA**: merge ch. 14 + 15 into one finished tidyverse EDA chapter.
+- **EDA**: ch. 14 + 15 merged into `14-eda.Rmd` (`#eda`), done 2026-12-14; no EDA exercises (decided).
 - **Base-R plotting** (ch. 3): move to an appendix.
 - **Solutions** (ch. 19): stay in the book, also in the exam version.
 - **Output formats**: HTML is primary (theme: `bs4_book`, see 2026-12-14); epub is nice-to-have; drop PDF.
@@ -59,8 +58,7 @@ Decided 2026-12-11:
 - **Pipe**: first introduced at the end of ch. 3 (section `#pipe-intro`); later chapters may use it freely.
 - **File I/O**: one chapter, `04b-reading-writing-data.Rmd` (`#data-io`): readr first, base R alongside, readxl, write,
   saveRDS, ggsave, project-relative paths. Ch. 6 no longer has I/O sections.
-- **Plot panels**: patchwork (not gridExtra). The EDA chapters (14/15) still use gridExtra and migrate to patchwork in the EDA step;
-  then drop gridExtra from DESCRIPTION (noted 2026-12-14). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
+- **Plot panels**: patchwork (not gridExtra). gridExtra and ggbiplot are out of DESCRIPTION (EDA step, 2026-12-14). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
 - **Base R graphics**: appendix `92-appendix-base-graphics.Rmd` (`#base-graphics`), a trimmed reference.
 - **Base R data wrangling**: ch. 9 becomes appendix `93-appendix-base-wrangling.Rmd` (`#base-wrangling`; done 2026-12-14;
   its exercises and solutions live inside the appendix, not in ch. 18/19) (apply family, split, aggregate, merge, subset) with a
@@ -114,8 +112,7 @@ Decided 2026-12-14:
 | 11-regex-text-processing.Rmd | Text processing with stringr and regex | **done 2026-12-14** |
 | 12-advanced-ggplot.Rmd | ggplot2 revisited | **done 2026-12-14** |
 | 13-date-time.Rmd | Date-time | **done 2026-12-14** |
-| 14-eda-1.Rmd | EDA I | not started |
-| 15-eda-2.Rmd | EDA II | not started |
+| 14-eda.Rmd | Exploratory Data Analysis (merged ch. 14 + 15) | **done 2026-12-14** |
 | 16-interactivity.Rmd | Interactivity | not started |
 | 17-packages.Rmd | Packages (+ renv) | not started |
 | 18-exercises_base.Rmd | Exercises | revised per chapter |
