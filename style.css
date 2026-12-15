@@ -70,3 +70,17 @@ div.definitions {
     background-color: rgb(223,240,216);
     color: rgb(70,136,71);
 }
+
+/* Keep bs4_book's floating menus. bs4_book makes the book TOC (.sidebar-book, left) and "On this page"
+   (.sidebar-chapter, right) sticky, but widget dependencies loaded after bs4_book.css can switch that off: a
+   Bootstrap 3 grid (crosstalk's bscols()) sets `.col-md-3 { position: relative }`. style.css loads last. */
+@media (min-width: 768px) {
+  .sidebar-chapter {
+    position: sticky;
+  }
+}
+@media (min-width: 992px) {
+  .sidebar-book {
+    position: sticky;
+  }
+}

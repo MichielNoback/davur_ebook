@@ -33,9 +33,13 @@ is_web_output <- function() {
 #' @param df a data frame or tibble
 #' @param ... passed on to DT::datatable() (HTML only)
 #' @param n_static maximum number of rows shown in non-HTML output
+#' Wide tables scroll horizontally (`scrollX = TRUE`, added to `options` unless given), so they never run out of the
+#' text column into the "On this page" menu.
 show_table <- function(df, ..., n_static = 15) {
   if (is_web_output()) {
-    DT::datatable(df, ...)
+    args <- list(...)
+    args$options <- utils::modifyList(list(scrollX = TRUE), args$options %||% list())
+    do.call(DT::datatable, c(list(df), args))
   } else {
     knitr::kable(utils::head(df, n_static))
   }

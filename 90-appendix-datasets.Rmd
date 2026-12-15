@@ -31,7 +31,8 @@ dataset_table <- function(which) {
     d <- catalog[catalog$folder == which, ]
     path <- ifelse(d$folder == "lectures", paste0("lectures/", d$file), d$file)
     data.frame(
-        File = sprintf("[%s](data/%s)", d$file, path),
+        ## A zero-width space after each "_" lets long file names wrap, so the table fits the text column.
+        File = sprintf("[%s](data/%s)", gsub("_", "_\u200b", d$file, fixed = TRUE), path),
         Description = paste0("**", d$title, ".** ", d$description,
                              ifelse(is.na(d$source), "", paste0(" _Source:_ ", d$source))),
         Kind = d$kind,

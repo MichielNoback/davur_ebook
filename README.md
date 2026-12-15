@@ -96,6 +96,8 @@ tools/launch.sh build Rscript tools/build_book.R bs4_book   # HTML only
 - `logs/build-checks.txt`: findings of the build checks (`tools/book_checks.R`): chunks without a label,
   base-R reading (`read.table()` etc.) outside the base-R sections, and lifecycle (deprecation) warnings in the HTML.
   The checks only report; they never stop a build. Run the source checks alone with `Rscript tools/book_checks.R`.
+- Layout check of the built HTML book: `Rscript tools/check_layout.R` (headless Chrome, every page of `_book/`):
+  both menus must stay floating (sticky) and no widget, table or image may be wider than the text column.
 
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).

@@ -1413,3 +1413,30 @@ Renamed with `git mv` (history kept). Earlier log entries use the old names.
 Unchanged: index.Rmd, 02-toolbox.Rmd, 16-interactivity.Rmd, 90-93. Updated with it: `tools/book_checks.R` (base-R
 reading allowed in 05-…), the download link in ch. 18, README, CLAUDE.md. HTML page names come from the chapter IDs
 and titles, so the URLs of the published book do not change.
+
+### 2026-12-15: investigation "floating menus" (book TOC left, "On this page" right)
+- bs4_book already makes both sidebars sticky: `.sidebar-book` (left, the book TOC) from 992 px window width,
+  `.sidebar-chapter` (right, "On this page") from 768 px (`libs/bs4_book-1.0.0/bs4_book.css`). Below 992 px the book
+  TOC is a collapsible menu at the top (by design); below 768 px both are collapsed.
+- The live site (michielnoback.github.io/rbook, 2024) behaves like that: measured in headless Chrome, both sidebars
+  `position: sticky`, top 0 after scrolling.
+- **Regression in the current build**: both sidebars are `position: relative` and scroll away. Cause: crosstalk's
+  `bscols()` (ch. 16, commit d790a2a) adds the HTML dependency `bootstrap-grid-3.4.1/bootstrap-grid.min.css` (a
+  Bootstrap 3 grid); bs4_book puts every dependency on every page, and this file loads after `bs4_book.css`, so its
+  `.col-md-3 { position: relative }` (same specificity) overrides the sticky rule. It also shifts the layout a little
+  (left sidebar 41 vs 31 px from the edge).
+- Both fixes tested on a copy of `dplyr.html` at 1300/1000/800 px: removing the grid stylesheet, or re-asserting
+  `position: sticky` in `style.css` (loaded last), make both sidebars sticky again.
+Fix (2026-12-15, user's choice "remove the grid + CSS guard"):
+- Ch. 16 crosstalk example: the hidden render chunk stacks plot and table with `htmltools::tagList()` instead of
+  `bscols()` (the displayed code still shows `bscols()`, with a sentence why the book stacks them). The Bootstrap 3
+  grid stylesheet is no longer referenced by any page.
+- `style.css`: guard rules that keep `.sidebar-book` (>= 992 px) and `.sidebar-chapter` (>= 768 px) sticky if a future
+  widget brings such CSS again.
+- Wide content found while checking: DT tables now scroll horizontally (`show_table()` adds `scrollX = TRUE` by default;
+  the DT options example in ch. 16 shows it too); the Datasets appendix file names get zero-width spaces after `_` so
+  they can wrap. Tried and rejected: `main td { overflow-wrap: anywhere }` (squeezed narrow columns).
+- New tool `tools/check_layout.R`: headless Chrome at 1300 px over every `_book` page; reports whether both menus are
+  sticky and whether any widget/table/image is wider than the text column. Result: all 24 pages OK.
+  Narrower windows: at 1000 px both menus are sticky; below 992 px the book TOC becomes bs4_book's collapsed top menu
+  (by design) and "On this page" stays sticky down to 768 px.
