@@ -1,0 +1,31 @@
+---
+title: "CO2 uptake"
+output: html_document
+runtime: shiny
+---
+
+```{r setup, include = FALSE}
+library(ggplot2)
+library(shiny)
+```
+
+```{r shiny-inline-app, echo = FALSE}
+shinyApp(
+  ui = fluidPage(
+    selectInput(inputId = "method",
+                label = "Smoothing method",
+                choices = c("loess", "lm")),
+    plotOutput("uptake")
+  ),
+
+  server = function(input, output) {
+    output$uptake <- renderPlot({
+      ggplot(data = CO2, mapping = aes(x = conc, y = uptake, colour = Type)) +
+        geom_point() +
+        geom_smooth(method = input$method, se = FALSE, formula = y ~ x)
+    })
+  },
+
+  options = list(height = 500)
+)
+```

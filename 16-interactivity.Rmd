@@ -350,6 +350,10 @@ document but stands alone, in a folder with a file `app.R`. The example app of t
 cat(readLines("shiny/faithful-app/app.R"), sep = "\n")
 ```
 
+Running, the app looks like this:
+
+![The example app `shiny/faithful-app`](figures/shiny_faithful_app.png)
+
 The structure is the same as in the inline app:
 
 - **`ui`**: the layout. `page_sidebar()` (package `bslib`, installed with Shiny) puts the inputs in a sidebar and the

@@ -100,6 +100,18 @@ tools/launch.sh build Rscript tools/build_book.R bs4_book   # HTML only
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).
 
+### Shiny screenshots
+
+The Shiny screenshots of the chapter "Adding interactivity" (`figures/shiny_example_1.png`, `shiny_example_2.png`,
+`shiny_faithful_app.png`) are made with a headless Chrome. The script runs the Shiny documents in `tools/screenshots/`
+and the example app `shiny/faithful-app/`. It needs Google Chrome and the package `chromote`, a tool that is not in
+`renv.lock` (`renv::install("chromote")`). After changing the Shiny code in the chapter, update the documents
+in `tools/screenshots/` and run:
+
+```sh
+Rscript tools/screenshots/make_shiny_screenshots.R
+```
+
 With Docker (renv-locked packages, not yet tested):
 
 ```sh

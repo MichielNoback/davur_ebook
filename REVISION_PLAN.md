@@ -1330,3 +1330,12 @@ removed.
    the new light-green plot.
 Optional (new; I add it to the text when it exists):
 4. `figures/shiny_faithful_app.png` — the standalone app `shiny/faithful-app` running (sidebar with three inputs, text and plot).
+Ch. 16 screenshots made by Claude (2026-12-15, user's request): `tools/screenshots/make_shiny_screenshots.R` runs the
+Shiny documents `tools/screenshots/faithful_document.Rmd` and `co2_inline_app.Rmd` (same code as the chapter) and
+`shiny/faithful-app` in background R processes and photographs them with chromote (headless Chrome, device pixel
+ratio 2, so the Shiny plots are sharp). Lessons: `rmarkdown::run()` serves the whole folder (ask for the document by
+name, else you get the alphabetically first one); webshot2's `zoom` enlarges the page but Shiny still draws its plot at
+1x (blurry), hence chromote with `setDeviceMetricsOverride(deviceScaleFactor = 2)` + `screenshot(scale = 2)`.
+chromote/webshot2 are installed in the project library but not in DESCRIPTION/renv.lock (tooling). Shots 1, 2 and 4
+of the ch. 16 shot list are done (4 added to the standalone-app section); shot 3 (`shiny_input_output.png`) kept.
+The RStudio screenshots (index + ch. 2) still need the user (real RStudio GUI).
