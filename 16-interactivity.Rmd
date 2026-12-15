@@ -100,7 +100,8 @@ an unknown aesthetic.
 ### plotly's own syntax: `plot_ly()` {#plot-ly}
 
 plotly also has its own plotting function, `plot_ly()`. Variables are given with a tilde (`~bill_len`); without it, R
-looks for an object `bill_len` and gives the error "object 'bill_len' not found".
+looks for an object `bill_len` and gives the error "object 'bill_len' not found". The axis titles are the column
+names by default; `layout()` sets them (it plays the role of `labs()` and `theme()`):
 
 ```{r plot-ly, eval = FALSE}
 plot_ly(data = penguins_complete,
@@ -108,12 +109,16 @@ plot_ly(data = penguins_complete,
         y = ~bill_dep,
         color = ~species,
         type = "scatter",
-        mode = "markers")
+        mode = "markers") |>
+  layout(xaxis = list(title = "Bill length (mm)"),
+         yaxis = list(title = "Bill depth (mm)"))
 ```
 
 ```{r plot-ly-show, echo = FALSE}
 show_interactive(plot_ly(data = penguins_complete, x = ~bill_len, y = ~bill_dep, color = ~species,
-                         type = "scatter", mode = "markers"),
+                         type = "scatter", mode = "markers") |>
+                   layout(xaxis = list(title = "Bill length (mm)"),
+                          yaxis = list(title = "Bill depth (mm)")),
                  static = bill_plot)
 ```
 
@@ -164,7 +169,8 @@ library(crosstalk)
 shared_penguins <- SharedData$new(select(penguins_complete, species, island, bill_len, bill_dep))
 
 linked_plot <- ggplot(data = shared_penguins, mapping = aes(x = bill_len, y = bill_dep, colour = species)) +
-  geom_point()
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
 
 bscols(
   ggplotly(linked_plot) |> highlight(on = "plotly_selected", off = "plotly_deselect"),
@@ -176,7 +182,8 @@ bscols(
 library(crosstalk)
 shared_penguins <- SharedData$new(select(penguins_complete, species, island, bill_len, bill_dep))
 linked_plot <- ggplot(data = shared_penguins, mapping = aes(x = bill_len, y = bill_dep, colour = species)) +
-  geom_point()
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
 ## In the book the plot and the table are stacked instead of using bscols(): bscols() loads a Bootstrap 3 grid
 ## stylesheet on every page of the book, which breaks bs4_book's floating menus (REVISION_PLAN, 2026-12-15),
 ## and the text column is too narrow for the two side by side.

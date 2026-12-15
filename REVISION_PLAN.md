@@ -1463,8 +1463,7 @@ Decisions (user, 2026-12-15):
 - Other fixes (agreed as defaults): yeast histograms fewer breaks; yeast pairs plot larger with smaller tick text;
   duplicate legends merged (`many-y-lines-boxes`, `ggpubr-balloon`); ch. 16 `plot_ly()`/linked plot axis titles.
 
-Findings still to do (after ch. 6, 13 and 15):
-- ch. 16: `plot_ly()` and linked plot show raw names (`bill_len`).
+Findings still to do (after ch. 6, 13, 15 and 16):
 - Captions in ch. 4, 5, 7, 8, 9, 14, 17, 92, 93.
 - Solutions: `sol-tidyr-lung-*` ("type", "deaths"), `sol-bact-growth-d` (glucose unit; panels without y title),
   `base-barplot-2` (appendix 92, no y label).
@@ -1492,3 +1491,7 @@ Done:
   "Scale for x is already present" messages), smaller tick text, variable labels from `yeast_labels` wrapped
   (`label_wrap_gen(10)`). Labels: log-transform histograms, smoking histograms ("Number of smokers"), yeast boxplots
   and density ("Mitochondrial score").
+- **ch. 16** (2026-12-15): `plot_ly()` axis titles via `layout(xaxis = list(title = ...))` (+ one sentence),
+  linked crosstalk plot gets `labs()`. Checked in the widget JSON of `_book/interactivity.html` (all four plotly
+  widgets have "Bill length (mm)" / "Bill depth (mm)"). No captions: the figures are htmlwidgets (knitr gives them
+  no `fig.cap` numbering) and each is introduced by its section text.
