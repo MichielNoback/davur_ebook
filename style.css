@@ -3,6 +3,13 @@ p.caption {
   margin-top: 10px;
 }
 
+/* Images never wider than the text column (bs4_book/Bootstrap does not limit plain images).
+   Screenshots are made at double resolution, so they stay sharp when scaled down. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 p code {
   white-space: inherit;
 }

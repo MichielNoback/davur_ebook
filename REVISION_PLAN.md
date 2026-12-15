@@ -1382,3 +1382,7 @@ verified by building the package (check: 1 NOTE → 0 notes; tests PASS 3). New 
 renv in the RStudio-projects section. Tooling packages (usethis, devtools, testthat, chromote, webshot2) installed in
 the project library, not in DESCRIPTION/renv.lock. Build: bs4_book OK (3.1 min, 716/716), ch. 17 page 0 warnings /
 0 errors; unnamed chunks 2 → 1 (Basic R solutions), base-R reading 0, lifecycle 0.
+Fix (2026-12-15, user: generated screenshots ran out of the text column): bs4_book (Bootstrap 4) does not limit plain
+images, and the generated screenshots are 1800–2200 px (device pixel ratio 2). `style.css` now has
+`img { max-width: 100%; height: auto; }`. Measured in headless Chrome at a 1300 px window: text column 720 px, all
+images ≤ 674 px (also `RStudio_screen3.png`, 1400 px, which overflowed before). Build OK (716/716).
