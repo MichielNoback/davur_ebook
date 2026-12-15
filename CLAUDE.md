@@ -21,10 +21,9 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-15)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `14-eda.Rmd`)" and "ch. 16 (interactivity)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `14-eda.Rmd`)", "ch. 16 (interactivity)" and "ch. 17 (packages + renv)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** ch. 17 (Packages + renv).
-Open at the end (proposal K): offline exam build + publishing to `rbook`.
+**Next:** the chapter pass is complete except the exercises/solutions files as a whole (ch. 18/19 were revised per chapter). Open: proposal K (offline exam build, publishing to `rbook`, Docker/CI), final file renumbering, the remaining unnamed chunk in the solutions (Basic R).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -114,7 +113,7 @@ Decided 2026-12-14:
 | 13-date-time.Rmd | Date-time | **done 2026-12-14** |
 | 14-eda.Rmd | Exploratory Data Analysis (merged ch. 14 + 15) | **done 2026-12-14** |
 | 16-interactivity.Rmd | Adding interactivity (+ example app `shiny/faithful-app/`) | **done 2026-12-15** (screenshots pending, see shot list) |
-| 17-packages.Rmd | Packages (+ renv) | not started |
+| 17-packages.Rmd | Packages and renv | **done 2026-12-15** |
 | 18-exercises_base.Rmd | Exercises | revised per chapter |
 | 19-exercises_base-solutions.Rmd | Solutions | revised per chapter |
 | 90-appendix-datasets.Rmd | Appendix: Datasets | **done 2026-12-11** |
@@ -135,6 +134,8 @@ Decided 2026-12-14:
   such as `10c-` (tidyr, 2026-12-14); exercise/solution sections in ch. 18/19 follow the chapter order.
 - Quick check of one chapter without a full build: copy it to the scratchpad and `knitr::knit()` it with
   `opts_knit$set(root.dir = <repo>)`; delete the `figure/` folder that this leaves in the repo root.
+- Tooling packages (`chromote`, `webshot2`, `usethis`, `devtools`, `testthat`) are installed in the project library but are
+  not in DESCRIPTION/renv.lock: they only serve `tools/screenshots/` (generated screenshots, see README).
 - Data: chapters read only `data/…`. New data file → row in `data/datasets_catalog.csv` (the appendix build checks it);
   downloaded/generated files come from `data-raw/*.R` (constants at the top; rerun deliberately).
 

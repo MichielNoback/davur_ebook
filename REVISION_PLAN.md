@@ -1339,3 +1339,46 @@ name, else you get the alphabetically first one); webshot2's `zoom` enlarges the
 chromote/webshot2 are installed in the project library but not in DESCRIPTION/renv.lock (tooling). Shots 1, 2 and 4
 of the ch. 16 shot list are done (4 added to the standalone-app section); shot 3 (`shiny_input_output.png`) kept.
 The RStudio screenshots (index + ch. 2) still need the user (real RStudio GUI).
+
+### 2026-12-15: review of ch. 17 (Packages) — review done, decisions pending
+User: optional chapter, a cursory introduction; the subject is covered in depth by the book *R Packages* (r-pkgs.org).
+Findings:
+- **Errors**: "one of them your own" (none); the text says the data documentation ends with an `@export` tag, but it
+  has none, and datasets must not be exported that way (`LazyData` does it); `License: use_mit_license()` copied into
+  DESCRIPTION literally is invalid (run `usethis::use_mit_license()`); tidyr in `Imports` although only `data-raw/`
+  (build-ignored) uses it; `ggplot::` typo; `.gitignore` advice includes `*.Rproj`; `Version: 0.0.1.000`; `.Rd` called
+  "LaTeX format"; "which package I the function", "files.folders".
+- **Package code**: `plot_growth_curves()` prints the plot and returns nothing (`@returns Nothing`); returning the ggplot
+  is the convention (users can add layers); bare column names in `aes()` give an R CMD check NOTE ("no visible binding")
+  — `.data$minutes` is the package way; `se = F`, formula as a string.
+- **Missing (workflow)**: `usethis::use_r()`, `use_package()` (instead of editing Imports by hand), `use_mit_license()`,
+  `devtools::check()`, testing (`use_testthat()`, `use_test()`), `devtools::install()`; installing from GitHub with
+  `pak::pak()` / `remotes::install_github()` (devtools works too); `use_git()` / `use_github()` shown only as an aside.
+  No overview table of the development cycle (load_all → document → check), which would be the findable summary.
+- **renv**: not taught anywhere in the book (proposal G); ch. 4b has RStudio projects and `here`.
+- **Hygiene**: one unnamed chunk; `##` headings without IDs; no goals box / key points; `RoxygenNote: 7.2.3`; two
+  screenshots (`growth_data_help.png`, `growth_data_plot.png`) of 2024; no exercises.
+Decisions (2026-12-15): trimmed walkthrough of the growth-curve demo package as the thread, fixed, with the usethis
+helpers and pointers to R Packages per step; a `##` reference table of usethis/devtools functions; order: creating a
+package (Prerequisites merged in) → function + documentation → data (moved after functions) → check & test
+(`devtools::check()`, NOTE/WARNING/ERROR, the `.data` fix; `use_testthat()` + one `test_that()`) → sharing → reference
+table → `## Reproducible package versions: renv` (init, install, snapshot, restore, status, what to commit) → key
+points; title "Packages and renv"; one-sentence pointer to renv from ch. 4b's RStudio-projects section. Figures: the
+growth plot generated live in the book; the help page photographed headless from the rendered Rd (tools/screenshots).
+No exercises.
+Step "ch. 17 (packages + renv)" done (2026-12-15): chapter rewritten as "Packages and renv" (cursory; links to the
+R Packages chapters per step): goals box; creating a package (devtools/usethis install merged in, `create_package()`,
+folder structure, `use_mit_license()`); a function (`use_r()`, three rules: no `library()` / `use_package()` +
+`pkg::fun()`, return values, don't change settings; returns the ggplot) and roxygen documentation (`@export`,
+`document()`, `load_all()`); data (`use_data_raw()`, `use_data()`, tidyr not in Imports, data documented without
+`@export`; help page screenshot; plot generated live in the book); checking (`check()`, ERROR/WARNING/NOTE, the real
+"no visible binding" NOTE fixed with `.data` via `use_package_doc()` + `use_import_from("rlang", ".data")`) and
+testing (`use_testthat()`, `use_test()`, one `test_that()`); sharing (`install()`, GitHub with `use_git()`/
+`use_github()`, `pak::pak()` / `remotes::install_github()`, CRAN one line); function reference table; renv section
+(why, `init/install/snapshot/status/restore`, what to commit, projects vs packages note); key points. All package code
+verified by building the package (check: 1 NOTE → 0 notes; tests PASS 3). New tool
+`tools/screenshots/make_package_screenshots.R` (builds the demo package in a temp folder, check + test, photographs
+`?growth_data` from `Rd2HTML`); `figures/growth_data_plot.png` removed (plot is live). Ch. 4b: one sentence pointing to
+renv in the RStudio-projects section. Tooling packages (usethis, devtools, testthat, chromote, webshot2) installed in
+the project library, not in DESCRIPTION/renv.lock. Build: bs4_book OK (3.1 min, 716/716), ch. 17 page 0 warnings /
+0 errors; unnamed chunks 2 → 1 (Basic R solutions), base-R reading 0, lifecycle 0.

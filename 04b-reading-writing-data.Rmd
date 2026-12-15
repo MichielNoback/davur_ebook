@@ -45,6 +45,8 @@ Put your data in a subfolder `data/`, and read it with paths like `"data/whales.
 
 When you knit an R Markdown document, the working directory is the folder _of the document_.
 So keep your `.Rmd` files in the project folder, next to the `data/` folder.
+A project can also get its own package library with fixed package versions, with the package `renv`
+(section \@ref(renv)).
 
 ::: attention
 Don't use `setwd("C:/Users/...")` in scripts or R Markdown documents: the path only exists on your own computer,

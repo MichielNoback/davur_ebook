@@ -100,17 +100,21 @@ tools/launch.sh build Rscript tools/build_book.R bs4_book   # HTML only
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).
 
-### Shiny screenshots
+### Generated screenshots
 
-The Shiny screenshots of the chapter "Adding interactivity" (`figures/shiny_example_1.png`, `shiny_example_2.png`,
-`shiny_faithful_app.png`) are made with a headless Chrome. The script runs the Shiny documents in `tools/screenshots/`
-and the example app `shiny/faithful-app/`. It needs Google Chrome and the package `chromote`, a tool that is not in
-`renv.lock` (`renv::install("chromote")`). After changing the Shiny code in the chapter, update the documents
-in `tools/screenshots/` and run:
+Some screenshots are made with a headless Chrome instead of by hand. The tools are not in `renv.lock` (they are not
+needed to build the book); install them with `renv::install(c("chromote", "usethis", "devtools", "testthat"))`.
+Google Chrome must be installed. Run the scripts from the repository root:
 
 ```sh
-Rscript tools/screenshots/make_shiny_screenshots.R
+Rscript tools/screenshots/make_shiny_screenshots.R     # ch. "Adding interactivity": shiny_example_1/2.png, shiny_faithful_app.png
+Rscript tools/screenshots/make_package_screenshots.R   # ch. "Packages and renv": growth_data_help.png
 ```
+
+The Shiny script runs the Shiny documents in `tools/screenshots/` and the example app `shiny/faithful-app/`. The package
+script builds the chapter's demo package in a temporary folder, runs `devtools::check()` and `test()` (the chapter shows
+their output) and photographs the help page. Both contain a copy of the chapter code: after changing that code in a
+chapter, update the copy and rerun the script.
 
 With Docker (renv-locked packages, not yet tested):
 
