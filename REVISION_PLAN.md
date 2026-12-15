@@ -1445,12 +1445,42 @@ Fix (2026-12-15, user's choice "remove the grid + CSS guard"):
 bs4_book sets `body` to 18px from 992 px, next to 14.4px menus. Decided (user): the middle part gets the browser default,
 `main { font-size: 1rem; }` in `style.css` (text 16px, code 14px; menus unchanged). Layout check: all pages OK.
 
-### Open (agreed 2026-12-15, to do in a fresh chat before publishing): figure annotation scan
-User's request: scan all generated plots and suggest improvements where relevant: caption (`fig.cap`), x- and
-y-axis labels with quantity and unit, overlapping x-axis labels. Exception: the step-by-step build-up in
-"Case study: an experimental PTSD treatment" (`13-ggplot2-revisited.Rmd`, `#ptsd-case-study`) is intentionally
-unannotated at first. The user can supply a list of figures with overlapping x-axis labels.
-State now: few chunks have `fig.cap` (02: 6, 06: 4, 11: 1, 13: 4, 15: 15, 91: 3, 19: 8).
-Approach: list every plot chunk (label, chapter, current title/labs/caption), look at the rendered PNGs in
-`_book/`, suggest per figure, decide as multiple-choice (e.g. caption policy: all figures vs. only standalone ones;
-captions also number figures and change the look of the page).
+### 2026-12-15: figure annotation scan (in progress, one chapter per step)
+User's request: scan all generated plots and suggest improvements: caption (`fig.cap`), x- and y-axis labels with
+quantity and unit, overlapping x-axis labels. The step-by-step build-ups are intentionally unannotated at first.
+Scan: 123 generated PNGs of the 2026-12-15 build (contact sheets, script in the session scratchpad; older PNGs of
+removed chunks linger in `_book/DAVuR_files/figure-html/`). 33 had a caption.
+
+Decisions (user, 2026-12-15):
+- **Captions**: every standalone figure in the main text (ch. 2-17, appendices) gets a `fig.cap`. Not: build-up steps
+  (first ch. 6 plots before `labs()`, PTSD case study steps, first base-graphics plots), reference charts (color names,
+  palette, shapes) and solution plots (existing solution captions stay).
+- **Axis labels**: quantity + unit on axes and legend titles, in the main text **and** the solutions. Toy data
+  (dose/response, simulated x/y) keeps generic quantities (but known units, e.g. "Dose (mg)", are added).
+  Not: build-up steps and the deliberate mistake `color-scope-1`.
+- **Overlapping category labels**: `guides(x = guide_axis(angle = 45))`.
+- **Log-axis ticks**: `scales::label_number(drop0trailing = TRUE)` instead of 1e-01.
+- Other fixes (agreed as defaults): yeast histograms fewer breaks; yeast pairs plot larger with smaller tick text;
+  duplicate legends merged (`many-y-lines-boxes`, `ggpubr-balloon`); ch. 16 `plot_ly()`/linked plot axis titles.
+
+Findings still to do (after ch. 6):
+- ch. 13: `fct-reorder-demo` (feed names overlap; weight unit), `many-y-lines-boxes` (units, double Diet legend),
+  `many-vars-facets`/`-patchwork` (units, "value"), `ggpubr-balloon` (Hair/Eye titles, double Freq legend),
+  `ggally-demo`, `ggextra-demo`, `secondary-axis-facets` (units), `fct-infreq-demo` (y title); captions for all
+  standalone figures.
+- ch. 15: `eda-yeast-histograms` (facet ticks touch), `eda-yeast-pairs` (tiny overlapping ticks),
+  `eda-log-transform` (raw variable names), `eda-yeast-density` (x "Mitochondrial").
+- ch. 16: `plot_ly()` and linked plot show raw names (`bill_len`).
+- Captions in ch. 4, 5, 7, 8, 9, 14, 17, 92, 93 and the rest of ch. 13.
+- Solutions: `sol-tidyr-lung-*` ("type", "deaths"), `sol-bact-growth-d` (glucose unit; panels without y title),
+  `base-barplot-2` (appendix 92, no y label).
+
+Done:
+- **ch. 6 + its solutions** (2026-12-15): 27 new captions (31 numbered figures); labels/units on dose-response
+  (`dr_plot` now carries `labs()`), density, bar positions, color scales (`penguin_plot` legend "Species");
+  `barplot1` genus names rotated + one sentence on `guide_axis()`; `scales-log` with `label_number()` + one sentence on
+  scales label functions; both added to the function table. Solutions: Theoph legend no longer clipped (taller
+  figure; the exercise asks for color = Dose, linetype = Subject, so the cluttered legend is the point), Dose unit
+  (mg/kg); orchard sprays labels (help page gives no unit: "Decrease in solution volume"); global temperature
+  "Temperature anomaly (°C)". Known cosmetic point: in `barplot1` the left x title "Island" sits as low as the
+  rotated right axis (patchwork aligns the panels).

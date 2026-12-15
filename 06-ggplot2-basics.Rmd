@@ -190,9 +190,10 @@ head(dose_response_tidy)
 
 The data is tidy now: one row per patient per dose. Creating the plot is a breeze:
 
-```{r plot-tidy-basic, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r plot-tidy-basic, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'Response per dose (tidy `dose_response` data).'}
 ggplot(data = dose_response_tidy, mapping = aes(x = dose, y = response)) +
-  geom_boxplot()
+  geom_boxplot() +
+  labs(x = "Dose (mg)", y = "Response")
 ```
 
 Would you proceed with this hypothetical drug? (Section \@ref(geom-jitter) shows a surprise.)
@@ -219,7 +220,7 @@ There is an important difference between _mapping_ and _setting_ an aesthetic:
 When you mix them up, you get strange results. Here `"darkblue"` is treated as a variable with a single value,
 so the points get the first default color, and a useless legend appears:
 
-```{r color-scope-1, fig.asp = 0.6, out.width = '60%', fig.align = 'center'}
+```{r color-scope-1, fig.asp = 0.6, out.width = '60%', fig.align = 'center', fig.cap = 'A mistake: the color "darkblue" is mapped inside `aes()` instead of set, so the points get a default color and a useless legend.'}
 ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone)) +
   geom_point(aes(color = "darkblue"))
 ```
@@ -240,7 +241,7 @@ Compare this plot with the last airquality plot of section \@ref(ggplot-start). 
 `geom_point()` only, so `geom_smooth()` drew one smoother through all points. Here it is mapped in `ggplot()`, so it also
 applies to `geom_smooth()`, which now draws a smoother for each month:
 
-```{r first-plot-w-color3, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r first-plot-w-color3, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Ozone as a function of temperature, with one loess smoother per month because `color` is mapped in `ggplot()`.'}
 ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone, color = Month)) +
   geom_point() +
   geom_smooth(method = "loess", formula = y ~ x, se = FALSE) +
@@ -315,7 +316,7 @@ Lines have a `linetype`: `"solid"`, `"dashed"`, `"dotted"`, `"dotdash"`, `"longd
 Here the monthly deaths from lung diseases in the UK (1974–1979) are plotted for men and women, with the sex mapped to
 the line type:
 
-```{r linecolor-dim, fig.asp = 0.5, out.width = '80%', fig.align = 'center'}
+```{r linecolor-dim, fig.asp = 0.5, out.width = '80%', fig.align = 'center', fig.cap = 'Monthly deaths from lung diseases in the UK, 1974–1979, with sex mapped to the line type.'}
 deaths <- data.frame(month = rep(1:72, times = 2),
                      sex = rep(c("male", "female"), each = 72),
                      deaths = c(mdeaths, fdeaths))
@@ -329,7 +330,7 @@ ggplot(data = deaths, mapping = aes(x = month, y = deaths)) +
 The size of the plot symbol can represent an extra numeric variable. Here it is the solar radiation;
 `alpha = 0.5` makes the points half transparent, so overlapping points remain visible:
 
-```{r sizes-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r sizes-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Ozone as a function of wind speed; the point size shows the solar radiation.'}
 ggplot(data = airqual, mapping = aes(x = Wind, y = Ozone, size = Solar.R)) +
   geom_point(color = "darkred", alpha = 0.5) +
   labs(x = "Wind (mph)", y = "Ozone (ppb)", size = "Solar radiation (Langley)")
@@ -346,7 +347,7 @@ The scatter plot shows the relation between two numeric variables; you have seen
 Here is one with the `penguins` dataset (size measurements of three penguin species in Antarctica; part of R since
 version 4.5):
 
-```{r geom-point-penguins, warning = FALSE, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r geom-point-penguins, warning = FALSE, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Body mass as a function of flipper length of three penguin species.'}
 ggplot(data = penguins, mapping = aes(x = flipper_len, y = body_mass, color = species)) +
   geom_point(alpha = 0.7) +
   labs(x = "Flipper length (mm)", y = "Body mass (g)", color = "Species")
@@ -361,7 +362,7 @@ When the points have a logical order, usually in time, connect them with a line.
 points belong together with `group =` (or by mapping a variable to color or linetype, as in the `deaths` plot above).
 In `ChickWeight`, each chick has its own growth curve, and the chicks are colored by diet:
 
-```{r geom-line-group-example, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r geom-line-group-example, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Growth curves of chicks: one line per chick (`group = Chick`), colored by diet.'}
 ggplot(data = ChickWeight, mapping = aes(x = Time, y = weight, color = Diet)) +
   geom_line(aes(group = Chick)) +
   labs(x = "Time (days)", y = "Weight (g)")
@@ -371,7 +372,7 @@ To show both the measurements and the line, add both geoms. In this example, the
 measured every 10 minutes; the color of the points shows whether the beaver was active outside its lodge.
 The `time` column is written as hhmm (840 is 08:40), so first we calculate the hours since the start of the first day:
 
-```{r overlay-points-lines-beavers, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r overlay-points-lines-beavers, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Body temperature of two beavers, with lines (beaver) and points (activity) combined.'}
 beaver1$beaver <- "1"
 beaver2$beaver <- "2"
 beaver1$hours <- (beaver1$day - min(beaver1$day)) * 24 + beaver1$time %/% 100 + beaver1$time %% 100 / 60
@@ -394,8 +395,9 @@ The boxplot summarizes the distribution of a numeric variable, often split over 
 - The whiskers reach to the most extreme values that lie within 1.5 × IQR from the box.
 - Values further away are drawn as separate points: potential **_outliers_**.
 
-```{r plot-geom-boxplot, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
-dr_plot <- ggplot(data = dose_response_tidy, mapping = aes(x = dose, y = response))
+```{r plot-geom-boxplot, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'Boxplots of the response per dose.'}
+dr_plot <- ggplot(data = dose_response_tidy, mapping = aes(x = dose, y = response)) +
+  labs(x = "Dose (mg)", y = "Response", color = "Sex")
 dr_plot + geom_boxplot(fill = "#E69F00")
 ```
 
@@ -407,14 +409,14 @@ A boxplot hides the individual values. With small samples, show the values thems
 points would hide each other, so `geom_jitter()` moves each point a little, randomly. Use `width =` and `height =` to
 control the amount; here only horizontally, because the response values must stay exact:
 
-```{r plot-geom-jitter, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r plot-geom-jitter, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'The individual responses per dose, jittered horizontally.'}
 dr_plot + geom_jitter(width = 0.1, height = 0)
 ```
 
 Now color the points by sex. Suddenly, a dramatic effect of the dose becomes visible, which was hidden when the two
 sexes were combined:
 
-```{r plot-tidy-color, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r plot-tidy-color, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'The jittered responses per dose, colored by sex.'}
 dr_plot + geom_jitter(aes(color = sex), width = 0.1, height = 0)
 ```
 
@@ -424,7 +426,7 @@ Layers are drawn in the order you add them. Here a boxplot with the data points 
 in reverse order (right): the boxes now hide the points. The two plots are combined with patchwork
 (section \@ref(patchwork)).
 
-```{r plot-overlays, fig.asp = 0.45, out.width = '100%'}
+```{r plot-overlays, fig.asp = 0.45, out.width = '100%', fig.cap = 'Layer order matters: points on top of the boxes (left) and boxes on top of the points (right).'}
 p1 <- dr_plot +
   geom_boxplot(fill = "#E69F00") +
   geom_jitter(width = 0.1, height = 0, alpha = 0.5)
@@ -443,7 +445,7 @@ drawn twice.
 a straight regression line; with `method = "loess"` a flexible curve. Always give `method` and `formula`; otherwise
 ggplot prints a message about its choice.
 
-```{r plot-smoothers, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+```{r plot-smoothers, warning = FALSE, fig.asp = 0.45, out.width = '100%', fig.cap = 'Smoothers: a linear regression line (left) and a loess curve (right), both with a 95% confidence band.'}
 p_lm <- ggplot(penguins, aes(x = flipper_len, y = body_mass)) +
   geom_point(alpha = 0.3) +
   geom_smooth(method = "lm", formula = y ~ x) +
@@ -461,7 +463,7 @@ A **_histogram_** shows the distribution of a numeric variable by counting the v
 Always try a few bin sizes, with `binwidth =` (the width of a bin) or `bins =` (the number of bins): the shape can change
 a lot. Here are the waiting times between eruptions of the Old Faithful geyser:
 
-```{r histogram1, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r histogram1, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'Histogram of the waiting times between eruptions of the Old Faithful geyser (bin width 3 minutes).'}
 ggplot(data = faithful, mapping = aes(x = waiting)) +
   geom_histogram(binwidth = 3, fill = "steelblue", color = "white") +
   labs(x = "Waiting time to next eruption (min)", y = "Count")
@@ -471,7 +473,7 @@ The histogram layer calculates new variables: the count per bin (`count`), and t
 the x axis, so that the area of all bars is 1). By default the count is shown on the y axis. To use another one, map it
 with `after_stat()`:
 
-```{r histogram2, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r histogram2, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'The same histogram, with the percentage of eruptions per bin on the y axis.'}
 ggplot(data = faithful, mapping = aes(x = waiting)) +
   geom_histogram(aes(y = after_stat(count / sum(count) * 100)), binwidth = 3) +
   labs(x = "Waiting time to next eruption (min)", y = "Percentage of eruptions")
@@ -480,21 +482,21 @@ ggplot(data = faithful, mapping = aes(x = waiting)) +
 A **_density plot_** is a smoothed histogram. With `fill` mapped and some transparency, you can compare groups;
 combined with a histogram on the density scale, it shows both:
 
-```{r density-plot, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+```{r density-plot, warning = FALSE, fig.asp = 0.45, out.width = '100%', fig.cap = 'Density plots: flipper length per penguin species (left) and the Old Faithful waiting times on top of a density-scaled histogram (right).'}
 p_dens <- ggplot(penguins, aes(x = flipper_len, fill = species)) +
   geom_density(alpha = 0.5) +
-  labs(x = "Flipper length (mm)")
+  labs(x = "Flipper length (mm)", y = "Density", fill = "Species")
 p_hist_dens <- ggplot(faithful, aes(x = waiting)) +
   geom_histogram(aes(y = after_stat(density)), binwidth = 3, fill = "grey80") +
   geom_density(color = "darkblue", linewidth = 1) +
-  labs(x = "Waiting time (min)")
+  labs(x = "Waiting time (min)", y = "Density")
 p_dens + p_hist_dens
 ```
 
 A **_violin plot_** is a mirrored density plot, shown per group like a boxplot.
 It shows the shape of each distribution, for instance whether it has two peaks:
 
-```{r violinplot, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r violinplot, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'Violin plots of the daily maximum temperature per month.'}
 ggplot(data = airqual, mapping = aes(x = Month, y = Temp, fill = Month)) +
   geom_violin() +
   labs(y = "Temperature (°F)") +
@@ -508,7 +510,7 @@ There are two bar chart geoms:
 - `geom_bar()` **counts** the rows per category: you only map `x`;
 - `geom_col()` uses **values** from your data as bar heights: you map `x` and `y`.
 
-```{r barplot1, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+```{r barplot1, warning = FALSE, fig.asp = 0.45, out.width = '100%', fig.cap = 'Bar charts: `geom_bar()` counts the penguins per island (left); `geom_col()` uses the abundance values as bar heights (right).'}
 p_bar <- ggplot(penguins, aes(x = island)) +
   geom_bar(fill = "darkgreen") +
   labs(x = "Island", y = "Number of penguins", title = "geom_bar()")
@@ -518,22 +520,27 @@ gut_bacteria <- data.frame(genus = c("Bacteroides", "Prevotella", "Faecalibacter
                            abundance = c(32.1, 14.5, 9.8, 6.2, 3.4)) # example values, %
 p_col <- ggplot(gut_bacteria, aes(x = genus, y = abundance)) +
   geom_col(fill = "steelblue") +
-  labs(x = "Genus", y = "Relative abundance (%)", title = "geom_col()")
+  labs(x = "Genus", y = "Relative abundance (%)", title = "geom_col()") +
+  guides(x = guide_axis(angle = 45)) # rotated labels: the genus names are long
 p_bar + p_col
 ```
+
+Long category names overlap on the x axis. `guides(x = guide_axis(angle = 45))` rotates them, as in the right plot
+(`guide_axis(n.dodge = 2)` spreads them over two rows instead).
 
 When you map a second variable to `fill`, the bars are stacked. The `position =` argument changes that:
 `"dodge"` puts the bars side by side, and `"fill"` stacks them to 100%, to compare proportions:
 
-```{r barplot-positions, fig.asp = 0.45, out.width = '100%'}
+```{r barplot-positions, fig.asp = 0.45, out.width = '100%', fig.cap = 'The three bar positions for penguin species per island: stacked, side by side, and stacked to 100%.'}
 p_stack <- ggplot(penguins, aes(x = island, fill = species)) +
-  geom_bar() + labs(title = "stack (default)")
+  geom_bar() + labs(title = "stack (default)", y = "Number of penguins")
 p_dodge <- ggplot(penguins, aes(x = island, fill = species)) +
-  geom_bar(position = "dodge") + labs(title = "dodge")
+  geom_bar(position = "dodge") + labs(title = "dodge", y = "Number of penguins")
 p_fill <- ggplot(penguins, aes(x = island, fill = species)) +
-  geom_bar(position = "fill") + labs(title = "fill", y = "proportion")
+  geom_bar(position = "fill") + labs(title = "fill", y = "Proportion")
 p_stack + p_dodge + p_fill +
   plot_layout(guides = "collect") &
+  labs(x = "Island", fill = "Species") &
   theme(legend.position = "bottom")
 ```
 
@@ -556,7 +563,7 @@ It is a powerful alternative to colors when groups overlap.
 `facet_wrap(~ variable)` makes one panel per value of the variable, wrapped over rows; set the layout with `nrow =` or
 `ncol =`:
 
-```{r plot-tidy-facet, fig.asp = 0.45, out.width = '100%'}
+```{r plot-tidy-facet, fig.asp = 0.45, out.width = '100%', fig.cap = 'The dose-response data faceted by sex with `facet_wrap()`.'}
 dr_plot +
   geom_jitter(aes(color = sex), width = 0.1, height = 0) +
   facet_wrap(~ sex)
@@ -564,7 +571,7 @@ dr_plot +
 
 `facet_grid(rows ~ cols)` makes a grid with one variable in the rows and another in the columns:
 
-```{r facet-grid, warning = FALSE, fig.asp = 0.6, out.width = '90%', fig.align = 'center'}
+```{r facet-grid, warning = FALSE, fig.asp = 0.6, out.width = '90%', fig.align = 'center', fig.cap = 'Body mass as a function of flipper length, in a grid of sex (rows) by species (columns) with `facet_grid()`.'}
 ggplot(data = na.omit(penguins), mapping = aes(x = flipper_len, y = body_mass)) +
   geom_point(alpha = 0.5) +
   facet_grid(sex ~ species) +
@@ -582,7 +589,7 @@ A plot for others needs good labels. `labs()` sets them all: the title, subtitle
 legend titles (named after the aesthetic: `color =`, `fill =`, `size =`, ...).
 Write the quantity _and_ its unit in axis labels. Symbols like °, µ and ² can be typed directly.
 
-```{r labels-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r labels-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'A plot with all labels set with `labs()`: title, subtitle, axis labels, legend title and caption.'}
 ggplot(data = airqual, mapping = aes(x = Temp, y = Ozone, color = Month)) +
   geom_point() +
   labs(title = "Ozone increases with temperature",
@@ -607,16 +614,20 @@ Scale functions are named `scale_<aesthetic>_<type>()`.
 For data that spans several orders of magnitude, use a **log scale**. Here the brain and body weights of mammals
 (dataset `msleep` from ggplot2):
 
-```{r scales-log, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+```{r scales-log, warning = FALSE, fig.asp = 0.45, out.width = '100%', fig.cap = 'Brain weight as a function of body weight of mammals, on linear axes (left) and log axes (right).'}
 p_lin <- ggplot(msleep, aes(x = bodywt, y = brainwt)) +
   geom_point() +
   labs(x = "Body weight (kg)", y = "Brain weight (kg)", title = "Linear axes")
 p_log <- p_lin +
-  scale_x_log10() +
-  scale_y_log10() +
+  scale_x_log10(labels = scales::label_number(drop0trailing = TRUE)) +
+  scale_y_log10(labels = scales::label_number(drop0trailing = TRUE)) +
   labs(title = "Log axes")
 p_lin + p_log
 ```
+
+The `labels` argument takes a labelling function from the `scales` package (installed with ggplot2):
+`scales::label_number()` writes 0.001 instead of the default scientific notation 1e-03, and `drop0trailing = TRUE`
+drops the trailing zeros. `scales::label_percent()` and `scales::label_comma()` are other useful ones.
 
 ::: attention
 **Zooming in: limits remove data**
@@ -637,10 +648,10 @@ For a numeric variable: `scale_color_gradient(low = , high = )`, `scale_color_gr
 values around a midpoint (e.g. 0), and `scale_color_viridis_c()`.
 For fills, use the same functions with `fill` instead of `color`.
 
-```{r color-scales, warning = FALSE, fig.asp = 0.45, out.width = '100%'}
+```{r color-scales, warning = FALSE, fig.asp = 0.45, out.width = '100%', fig.cap = 'Two color scales: `scale_color_manual()` with the color-blind friendly palette (left) and `scale_color_viridis_d()` (right).'}
 penguin_plot <- ggplot(penguins, aes(x = bill_len, y = bill_dep, color = species)) +
   geom_point() +
-  labs(x = "Bill length (mm)", y = "Bill depth (mm)")
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", color = "Species")
 p_manual <- penguin_plot + scale_color_manual(values = c("#E69F00", "#56B4E9", "#009E73"))
 p_viridis <- penguin_plot + scale_color_viridis_d()
 p_manual + p_viridis + plot_layout(guides = "collect")
@@ -651,7 +662,7 @@ p_manual + p_viridis + plot_layout(guides = "collect")
 The **_theme_** sets the look of everything that is not data: background, grid lines, fonts, the position of the legend.
 ggplot2 has several complete themes; `base_size =` sets the font size of all text:
 
-```{r themes-demo, warning = FALSE, fig.asp = 0.75, out.width = '100%'}
+```{r themes-demo, warning = FALSE, fig.asp = 0.75, out.width = '100%', fig.cap = 'The same plot with four complete themes.'}
 (penguin_plot + theme_grey() + labs(title = "theme_grey() (default)") +
    penguin_plot + theme_bw() + labs(title = "theme_bw()")) /
   (penguin_plot + theme_minimal() + labs(title = "theme_minimal()") +
@@ -661,7 +672,7 @@ ggplot2 has several complete themes; `base_size =` sets the font size of all tex
 
 Individual elements are changed with `theme()`. The most used one is the legend position:
 
-```{r theme-legend, warning = FALSE, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r theme-legend, warning = FALSE, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = '`theme_bw(base_size = 14)` with the legend below the plot.'}
 penguin_plot +
   theme_bw(base_size = 14) +
   theme(legend.position = "bottom")
@@ -683,7 +694,7 @@ operators:
 merged legend below the plots; `&` applies a theme to all plots), and `plot_annotation(tag_levels = "A")` labels the panels
 A, B, C, as in a publication:
 
-```{r patchwork-demo, warning = FALSE, fig.asp = 0.8, out.width = '100%'}
+```{r patchwork-demo, warning = FALSE, fig.asp = 0.8, out.width = '100%', fig.cap = 'Three plots combined with patchwork, tagged A to C.'}
 library(patchwork)
 (p_bar | p_dens) / p_lm +
   plot_annotation(tag_levels = "A")
@@ -723,6 +734,8 @@ To save a plot or a combined figure to a file, use `ggsave()` (section \@ref(sav
 | `facet_wrap()`, `facet_grid()` | panels | `facet_wrap(~ species, nrow = 1)` |
 | `labs()` | titles and labels | `labs(x = "Dose (mg)", y = "Response", color = "Sex")` |
 | `scale_x_log10()`, `scale_y_continuous()` | axes | `scale_y_continuous(limits = c(0, NA))` |
+| `scales::label_number()` | tick labels without scientific notation | `scale_x_log10(labels = scales::label_number(drop0trailing = TRUE))` |
+| `guides()`, `guide_axis()` | rotate or stagger long axis labels | `guides(x = guide_axis(angle = 45))` |
 | `coord_cartesian()` | zoom without removing data | `coord_cartesian(ylim = c(0, 50))` |
 | `scale_color_manual()`, `_brewer()`, `_viridis_d()`, `_gradient()` | color scales | `scale_fill_brewer(palette = "Set2")` |
 | `theme_bw()`, `theme_minimal()`, `theme_classic()` | complete themes | `theme_bw(base_size = 14)` |

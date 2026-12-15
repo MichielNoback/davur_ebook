@@ -846,11 +846,11 @@ The `Theoph` dataset contains pharmacokinetics of theophylline, the anti-asthmat
 
 **A**  
 
-```{r theoph-decay-1}
+```{r theoph-decay-1, fig.asp = 0.85, out.width = '80%', fig.align = 'center'}
 ggplot(data = Theoph,
        mapping = aes(x = Time, y = conc, color = Dose, linetype = Subject)) +
   geom_line() +
-  labs(x = "Time (h)", y = "Concentration (mg/l)")
+  labs(x = "Time (h)", y = "Concentration (mg/l)", color = "Dose (mg/kg)")
 ```
 
 **B**  
@@ -860,7 +860,7 @@ ggplot(data = Theoph,
        mapping = aes(x = Time, y = conc)) +
   geom_line(aes(group = Subject, color = Dose)) +
   scale_color_gradient(low = "green", high = "red") +
-  labs(x = "Time (h)", y = "Concentration (mg/l)") +
+  labs(x = "Time (h)", y = "Concentration (mg/l)", color = "Dose (mg/kg)") +
   theme_minimal()
 ```
 
@@ -899,7 +899,8 @@ ggplot(data = USArrests,
 ggplot(data = OrchardSprays,
        mapping = aes(x = treatment, y = decrease)) +
   geom_boxplot() +
-  geom_jitter(color = "darkred", width = 0.2, alpha = 0.7)
+  geom_jitter(color = "darkred", width = 0.2, alpha = 0.7) +
+  labs(x = "Treatment", y = "Decrease in solution volume")
 ```
 
 **B**  
@@ -907,7 +908,9 @@ ggplot(data = OrchardSprays,
 ```{r orchard-sprays-2-a}
 ggplot(data = OrchardSprays,
        mapping = aes(x = treatment, y = decrease)) +
-  geom_violin(aes(fill=treatment))
+  geom_violin(aes(fill = treatment)) +
+  labs(x = "Treatment", y = "Decrease in solution volume") +
+  theme(legend.position = "none") # the colors repeat the x axis
 ```
 
 ### Diauxic growth 
@@ -1003,6 +1006,7 @@ ggplot(data = global_temp,
     geom_point(size = 0.5) +
     geom_line() +
     geom_smooth(se = FALSE, method = "loess", formula = 'y ~ x') +
+    labs(y = "Temperature anomaly (°C)") +
     theme_bw()
 ```
 
@@ -1013,6 +1017,7 @@ ggplot(data = global_temp[global_temp$Source == "GCAG", ],
        mapping = aes(x = Year, y = 1)) +
     geom_tile(aes(fill = Mean), colour = "white") + 
     scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+    labs(fill = "Anomaly (°C)") +
     theme_bw() +
     theme(axis.text.y = element_blank(), axis.ticks.y = element_blank(), axis.title.y = element_blank())
 ```
