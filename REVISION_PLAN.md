@@ -1386,3 +1386,30 @@ Fix (2026-12-15, user: generated screenshots ran out of the text column): bs4_bo
 images, and the generated screenshots are 1800–2200 px (device pixel ratio 2). `style.css` now has
 `img { max-width: 100%; height: auto; }`. Measured in headless Chrome at a 1300 px window: text column 720 px, all
 images ≤ 674 px (also `RStudio_screen3.png`, 1400 px, which overflowed before). Build OK (716/716).
+
+### 2026-12-15: file renumbering
+Decided: file number = chapter number, names match the chapter titles; `index.Rmd` stays; appendices stay 90-93.
+Renamed with `git mv` (history kept). Earlier log entries use the old names.
+
+| Old | New |
+|-----|-----|
+| 03-R-basics.Rmd | 03-basic-r.Rmd |
+| 04-complex-datatypes.Rmd | 04-factors-lists-dataframes.Rmd |
+| 04b-reading-writing-data.Rmd | 05-reading-writing-data.Rmd |
+| 05-ggplot-first.Rmd | 06-ggplot2-basics.Rmd |
+| 06-build-in-functions.Rmd | 07-statistics-functions.Rmd |
+| 07-flow-control-scripting.Rmd | 08-flow-control.Rmd |
+| 10-data-mangling-dplyr.Rmd | 09-dplyr.Rmd |
+| 10b-dplyr-advanced.Rmd | 10-dplyr-advanced.Rmd |
+| 10c-tidyr.Rmd | 11-tidyr.Rmd |
+| 11-regex-text-processing.Rmd | 12-regex.Rmd |
+| 12-advanced-ggplot.Rmd | 13-ggplot2-revisited.Rmd |
+| 13-date-time.Rmd | 14-date-time.Rmd |
+| 14-eda.Rmd | 15-eda.Rmd |
+| 17-packages.Rmd | 17-packages-renv.Rmd |
+| 18-exercises_base.Rmd | 18-exercises.Rmd |
+| 19-exercises_base-solutions.Rmd | 19-solutions.Rmd |
+
+Unchanged: index.Rmd, 02-toolbox.Rmd, 16-interactivity.Rmd, 90-93. Updated with it: `tools/book_checks.R` (base-R
+reading allowed in 05-…), the download link in ch. 18, README, CLAUDE.md. HTML page names come from the chapter IDs
+and titles, so the URLs of the published book do not change.

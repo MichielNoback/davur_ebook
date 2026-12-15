@@ -13,7 +13,7 @@
 # Where base-R reading is the topic (decision "Reading data = readr", 2026-12-11).
 # file name -> level-2 section headings (regex) where it is allowed; NA = the whole file.
 BASE_R_READ_ALLOWED <- list(
-    "04b-reading-writing-data.Rmd"        = "^Reading text files with base R",
+    "05-reading-writing-data.Rmd"         = "^Reading text files with base R",
     "93-appendix-base-wrangling.Rmd"      = NA
 )
 BASE_R_READ_PATTERN <- "\\bread\\.(table|csv2?|delim2?)\\("

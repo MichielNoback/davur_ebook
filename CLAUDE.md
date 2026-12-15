@@ -21,9 +21,11 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-15)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `14-eda.Rmd`)", "ch. 16 (interactivity)" and "ch. 17 (packages + renv)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `11-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `15-eda.Rmd`)", "ch. 16 (interactivity)" and "ch. 17 (packages + renv)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** the chapter pass is complete except the exercises/solutions files as a whole (ch. 18/19 were revised per chapter). Open: proposal K (offline exam build, publishing to `rbook`, Docker/CI), final file renumbering, the remaining unnamed chunk in the solutions (Basic R).
+**Next:** the chapter pass is complete except the exercises/solutions files as a whole (ch. 18/19 were revised per chapter). Order agreed 2026-12-15: (1) file renumbering (done 2026-12-15), (2) investigate floating menus (book TOC left, "On this page"
+right), (3) publishing to gh-pages (`rbook`), (4) the local/offline exam copy. Also open: the remaining unnamed chunk
+in the solutions (Basic R), Docker/CI (proposal K).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -33,7 +35,7 @@ Decided 2026-12-10:
 - **Chapter order** of the wrangling block: dplyr → tidyr; base-R mangling (ch. 9) becomes an appendix (decided 2026-12-11).
   Re-confirmed 2026-12-11: tidy data + a first `pivot_longer()` are taught in ch. 5, so dplyr can come first;
   the tidyr chapter may use dplyr. Chapters are revised in this order (10, 8, 9).
-- **EDA**: ch. 14 + 15 merged into `14-eda.Rmd` (`#eda`), done 2026-12-14; no EDA exercises (decided).
+- **EDA**: ch. 14 + 15 merged into `15-eda.Rmd` (`#eda`), done 2026-12-14; no EDA exercises (decided).
 - **Base-R plotting** (ch. 3): move to an appendix.
 - **Solutions** (ch. 19): stay in the book, also in the exam version.
 - **Output formats**: HTML is primary (theme: `bs4_book`, see 2026-12-14); epub is nice-to-have; drop PDF.
@@ -42,7 +44,8 @@ Decided 2026-12-10:
 - **Global setup**: `index.Rmd` chunk `global-setup` sources `scripts/utils.R`. `options(digits = 3)` starts
   in ch. 5 (ch. 2-4 keep R's default). Chapters must not set knitr options or digits themselves.
 - **Reporting tool**: teach R Markdown; the toolbox chapter also discusses Quarto. The book itself stays bookdown.
-- **File renumbering**: postponed until the whole chapter pass is finished (decided 2026-12-10).
+- **File renumbering**: done 2026-12-15: file number = chapter number, names match the titles; appendices stay 90-93.
+  Old → new names: REVISION_PLAN Log, 2026-12-15.
 Decided 2026-12-11:
 - **Data files**: code always reads local `data/xxx` (never remote URLs). An appendix table lists every data file
   with a link to this repo's raw GitHub URL for downloading.
@@ -55,7 +58,7 @@ Decided 2026-12-11:
 - **Code style**: tidyverse style guide (`1:5`, `TRUE`/`FALSE` never `T`/`F`, `<-`, snake_case, no `prompt = TRUE`),
   applied per chapter when it is revised.
 - **Pipe**: first introduced at the end of ch. 3 (section `#pipe-intro`); later chapters may use it freely.
-- **File I/O**: one chapter, `04b-reading-writing-data.Rmd` (`#data-io`): readr first, base R alongside, readxl, write,
+- **File I/O**: one chapter, `05-reading-writing-data.Rmd` (`#data-io`): readr first, base R alongside, readxl, write,
   saveRDS, ggsave, project-relative paths. Ch. 6 no longer has I/O sections.
 - **Plot panels**: patchwork (not gridExtra). gridExtra and ggbiplot are out of DESCRIPTION (EDA step, 2026-12-14). ggplot basics incl. `labs()`, scales and themes live in ch. 5; ch. 12 = advanced.
 - **Base R graphics**: appendix `92-appendix-base-graphics.Rmd` (`#base-graphics`), a trimmed reference.
@@ -67,7 +70,7 @@ Decided 2026-12-11:
   no superseded/deprecated functions (`top_n`, `sample_n`, `*_if/_at/_all`, `transmute`, `recode`, `~ .x` lambdas,
   `...` in `across()`, `%>%` except one note); newest additions (e.g. dplyr 1.2 `recode_values()`) at most as a note.
   Check the build log for lifecycle warnings.
-- **dplyr split**: ch. 10 "dplyr basics" + new `10b-…` "Combining and advanced dplyr" (decided 2026-12-11).
+- **dplyr split**: ch. 9 "dplyr basics" + ch. 10 "Combining and advanced dplyr" (decided 2026-12-11).
 - **Reading data = readr** (decided 2026-12-11): all reading code students see uses readr (`read_csv()`, `read_csv2()`,
   `read_tsv()`, `read_delim()`). Exceptions: the base-R section of ch. 4b and the base-R appendix (ch. 9) + its
   exercises. Hidden helper chunks follow the rule too.
@@ -99,23 +102,23 @@ Decided 2026-12-14:
 | _(global)_ | Data step: local data, data-raw/ scripts, Datasets appendix | **done 2026-12-11** |
 | index.Rmd | Getting started | **done 2026-12-11** (screenshots pending, see shot list) |
 | 02-toolbox.Rmd | The toolbox | **done 2026-12-11** (screenshots pending, see shot list) |
-| 03-R-basics.Rmd | Basic R | **done 2026-12-11** |
-| 04-complex-datatypes.Rmd | Factors, lists & data frames | **done 2026-12-11** |
-| 04b-reading-writing-data.Rmd | Reading and writing data (new) | **done 2026-12-11** |
-| 05-ggplot-first.Rmd | ggplot2 basics | **done 2026-12-11** |
-| 06-build-in-functions.Rmd | Statistics, sampling & other functions | **done 2026-12-11** |
-| 07-flow-control-scripting.Rmd | Flow control & scripting | **done 2026-12-11** |
-| 10-data-mangling-dplyr.Rmd | dplyr basics | **done 2026-12-11** |
-| 10b-dplyr-advanced.Rmd | Combining data and advanced dplyr (new) | **done 2026-12-11** |
-| 10c-tidyr.Rmd | Tidying data with tidyr (was 08-tidyr.Rmd) | **done 2026-12-14** |
-| 11-regex-text-processing.Rmd | Text processing with stringr and regex | **done 2026-12-14** |
-| 12-advanced-ggplot.Rmd | ggplot2 revisited | **done 2026-12-14** |
-| 13-date-time.Rmd | Date-time | **done 2026-12-14** |
-| 14-eda.Rmd | Exploratory Data Analysis (merged ch. 14 + 15) | **done 2026-12-14** |
-| 16-interactivity.Rmd | Adding interactivity (+ example app `shiny/faithful-app/`) | **done 2026-12-15** (screenshots pending, see shot list) |
-| 17-packages.Rmd | Packages and renv | **done 2026-12-15** |
-| 18-exercises_base.Rmd | Exercises | revised per chapter |
-| 19-exercises_base-solutions.Rmd | Solutions | revised per chapter |
+| 03-basic-r.Rmd | Basic R | **done 2026-12-11** |
+| 04-factors-lists-dataframes.Rmd | Factors, lists & data frames | **done 2026-12-11** |
+| 05-reading-writing-data.Rmd | Reading and writing data (new) | **done 2026-12-11** |
+| 06-ggplot2-basics.Rmd | ggplot2 basics | **done 2026-12-11** |
+| 07-statistics-functions.Rmd | Statistics, sampling & other functions | **done 2026-12-11** |
+| 08-flow-control.Rmd | Flow control & scripting | **done 2026-12-11** |
+| 09-dplyr.Rmd | dplyr basics | **done 2026-12-11** |
+| 10-dplyr-advanced.Rmd | Combining data and advanced dplyr (new) | **done 2026-12-11** |
+| 11-tidyr.Rmd | Tidying data with tidyr | **done 2026-12-14** |
+| 12-regex.Rmd | Text processing with stringr and regex | **done 2026-12-14** |
+| 13-ggplot2-revisited.Rmd | ggplot2 revisited | **done 2026-12-14** |
+| 14-date-time.Rmd | Date-time | **done 2026-12-14** |
+| 15-eda.Rmd | Exploratory Data Analysis (merged old ch. 14 + 15) | **done 2026-12-14** |
+| 16-interactivity.Rmd | Adding interactivity (+ example app `shiny/faithful-app/`) | **done 2026-12-15** |
+| 17-packages-renv.Rmd | Packages and renv | **done 2026-12-15** |
+| 18-exercises.Rmd | Exercises | revised per chapter |
+| 19-solutions.Rmd | Solutions | revised per chapter |
 | 90-appendix-datasets.Rmd | Appendix: Datasets | **done 2026-12-11** |
 | 91-appendix-quarto.Rmd | Appendix: Migrating to Quarto | **done 2026-12-11** |
 | 92-appendix-base-graphics.Rmd | Appendix: Base R graphics | **done 2026-12-11** |
@@ -130,8 +133,7 @@ Decided 2026-12-14:
   Preview: open `_book/index.html` after an HTML (bs4_book) build (`_book/` is not committed; stale pages of renamed chapters may linger there).
 - All chapters are knitted in **one R session** (no `new_session`): chunk labels must be unique book-wide, objects
   persist into later chapters, and built-in datasets must never be overwritten. Chapter order = file name order
-  (`04b`, `10b`, `10c` sort after `04`, `10`). Until the final renumbering, a chapter that moves gets a sorting name
-  such as `10c-` (tidyr, 2026-12-14); exercise/solution sections in ch. 18/19 follow the chapter order.
+  (file number = chapter number since 2026-12-15); exercise/solution sections in ch. 18/19 follow the chapter order.
 - Quick check of one chapter without a full build: copy it to the scratchpad and `knitr::knit()` it with
   `opts_knit$set(root.dir = <repo>)`; delete the `figure/` folder that this leaves in the repo root.
 - Tooling packages (`chromote`, `webshot2`, `usethis`, `devtools`, `testthat`) are installed in the project library but are

@@ -11,9 +11,9 @@ The book is written in R Markdown and built with [bookdown](https://bookdown.org
 | File | Chapter |
 |------|---------|
 | `index.Rmd` | Getting started |
-| `02-toolbox.Rmd` … `17-packages.Rmd` | Course chapters; `04b-reading-writing-data.Rmd` sits between ch. 4 and 5 until the files are renumbered |
-| `18-exercises_base.Rmd` | Exercises |
-| `19-exercises_base-solutions.Rmd` | Exercise solutions |
+| `02-toolbox.Rmd` … `17-packages-renv.Rmd` | Course chapters; the file number is the chapter number |
+| `18-exercises.Rmd` | Exercises |
+| `19-solutions.Rmd` | Exercise solutions |
 | `90-appendix-datasets.Rmd` | Appendix: all datasets, with download links |
 | `91-appendix-quarto.Rmd` | Appendix: migrating from R Markdown to Quarto |
 | `92-appendix-base-graphics.Rmd` | Appendix: base R graphics, a short reference |

@@ -6,7 +6,7 @@ The solutions of these exercises are in the next chapter, which also has a numbe
 **Data files.** All data files used in these exercises are listed, with download links, in the Datasets appendix (\@ref(datasets)).
 Download the ones you need into a folder `data/` of your RStudio project: the code in the exercises and solutions reads them from there, e.g. `read_delim("data/whale_selenium.txt", delim = " ")`.
 
-To work on the exercises it is best to download this chapter as separate RMarkdown file and work on that. You can download it [here](https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/18-exercises_base.Rmd). Before commencing you should put in a new Markdown YAML header at the top of the file, with at least these contents:
+To work on the exercises it is best to download this chapter as separate RMarkdown file and work on that. You can download it [here](https://raw.githubusercontent.com/MichielNoback/davur_ebook/main/18-exercises.Rmd). Before commencing you should put in a new Markdown YAML header at the top of the file, with at least these contents:
 
 ```
 ---
