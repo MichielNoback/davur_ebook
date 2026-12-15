@@ -1275,3 +1275,58 @@ boxplots per class with `fct_infreq()`, class means, density per class with `fct
 re-snapshotted (ggbiplot, ggarrow, polyclip out; gridExtra stays as an indirect dependency). Build: bs4_book OK
 (1.4 min, 690/690), EDA page 0 warnings / 0 errors, all cross-references resolve; unnamed chunks 44 → 3 (ch. 16, 17,
 solutions), base-R reading 6 → 0, lifecycle 3 → 0 (the 3 reported came from the stale `_book/eda-2.html`, now removed).
+
+### 2026-12-15: review of ch. 16 (Adding interactivity) — review done, decisions pending
+Findings:
+- **Bugs in the Shiny examples**: the slider "Bandwidth adjustment" is passed to `bw =` (the bandwidth itself; should be
+  `adjust =`); `selectInput()` returns text, so `bins = input$n_breaks` gets `"20"`; `..density..` (→ `after_stat()`);
+  `print(plt)` inside `renderPlot()` is not needed; `shinyAppDir("./autoimmune_cohort_analysis/")` points to a folder
+  that exists nowhere (the demo repo has `app-3-autoimmune_cohort_analysis`); `formula = "y ~ x"` as a string;
+  `output$x = ` (style); "regression method" offers `glm` (same line as `lm` here).
+- **Unfinished text**: empty link "download the markdown [here]()", "`runtime: shiny` (instead of )", `$input$bw_adjust`;
+  typos (toherwise, rather then, "a widgets"); the claim that only the inline app can be run as a separate chunk.
+- **Missing / outdated**: `ggplotly()` (turn an existing ggplot interactive: the obvious route in a ggplot book) is not
+  mentioned; DT tables (used throughout the book via `show_table()`) are never explained; the standard standalone app
+  (`app.R` with `ui` + `server` + `shinyApp()`, Run App) is not shown, only `runtime: shiny` documents (niche) and inline
+  apps; `reactive()` is not covered; current layouts (bslib `page_sidebar()`) not mentioned; Quarto `server: shiny` /
+  shinylive not mentioned.
+- **Material outside the book**: the working examples live in the external repo `MichielNoback/davur_shiny_material`
+  (app-0 … app-6); the chapter names only app-1 and app-2. Not available offline.
+- **Hygiene**: no chapter ID (`#adding-interactivity` by default), `##` headings without IDs, one unnamed chunk,
+  misnamed chunk `tabsets`; setup chunk loads shiny although no Shiny chunk is evaluated; no goals box / key points;
+  no exercises. Screenshots (2024) will change if the examples change (shot list).
+- **Offline**: plotly's JS is bundled in `_book/libs` (works under `file://`); links to GitHub and Mastering Shiny are
+  further reading only.
+Decisions (2026-12-15): chapter ID `#interactivity`. Order: interactive plots (`ggplotly()` first with custom tooltips,
+`plot_ly()` short) → interactive tables (DT) → crosstalk (linked plotly + DT, no server) → ggiraph (added to
+DESCRIPTION) → htmlwidgets overview table (heatmaply, visNetwork, leaflet, dygraphs, reactable; no examples) → Shiny in
+a document (`runtime: shiny`, inputs/outputs/reactivity, old example fixed; inline `shinyApp()` and `shinyAppDir()`
+merged in as a ### subsection) → standalone app last ("for the curious"; not a learning outcome) with its example app
+in this repo (copied into `_book` for offline download) → `## Further reading` (merges "More examples" and "Mastering
+Shiny"; external repo with all apps listed) → key points; shinylive one note (needs internet). Exercises: two small
+ones in ch. 18/19 (ggplotly with a tooltip; extend the example app with one input, solution `eval = FALSE`).
+Step "ch. 16 (interactivity)" done (2026-12-15): chapter rewritten (`#interactivity`): goals box; widgets vs Shiny;
+penguins data; `ggplotly()` with custom tooltips (`text` in the `aes()` of `ggplot()`: no unknown-aesthetic warning),
+`plot_ly()` short; DT (`rownames`, `filter = "top"`, `pageLength`, `formatRound()`); crosstalk (`SharedData`, `bscols()`,
+`highlight()`, `filter_select()` mentioned); ggiraph (`geom_point_interactive()`, `tooltip`, `data_id`, `girafe()`);
+htmlwidgets table (heatmaply, visNetwork, leaflet, dygraphs, reactable; not installed); Shiny in a document
+(`runtime: shiny`, Quarto `server: shiny`, inputs/outputs/reactivity, faithful example fixed: `adjust =`,
+`as.numeric(input$n_breaks)`, `after_stat()`, no `print()`); inline `shinyApp()` + `shinyAppDir()` as a ### subsection;
+standalone app last, with the example app `shiny/faithful-app/app.R` (bslib `page_sidebar()`, `reactive()`, shown
+via `readLines()`; tested with `testServer()`) linked so bookdown copies it into `_book`; shinylive note; Further
+reading; key points. Widgets in the book use a display chunk (`eval = FALSE`) + a hidden `show_interactive()` /
+`show_table()` chunk, so students see plain code. DESCRIPTION: ggiraph added (renv.lock: ggiraph 0.9.9 + font deps).
+`figures/shiny_example_3.png` removed (no longer used). Exercises: new section "Adding interactivity" in ch. 18/19:
+Interactive air quality A–B (evaluated) and Extend the Shiny app A (checkbox; solution `eval = FALSE`, tested with
+`testServer()` on a copy). Build: bs4_book OK (1.8 min, 710/710), ch. 16 page 0 warnings / 0 errors, 8 widgets
+rendered; unnamed chunks 3 → 2 (ch. 17, solutions), base-R reading 0, lifecycle 0. Stale `_book/adding-interactivity.html`
+removed.
+
+**Shot list for ch. 16** (same file names, so no code change is needed; general rules as in the index + ch. 2 list)
+1. `figures/shiny_example_1.png` — the Shiny document of section "Inputs, outputs and reactivity" (faithful, the fixed
+   code: light green bars, `adjust`), run with "Run Document"; both inputs and the plot visible.
+2. `figures/shiny_example_2.png` — the inline CO2 app (label "Smoothing method", choices loess/lm) in a running document.
+3. `figures/shiny_input_output.png` — keep (the input ids `n_breaks` / `bw_adjust` are unchanged); optionally redo with
+   the new light-green plot.
+Optional (new; I add it to the text when it exists):
+4. `figures/shiny_faithful_app.png` — the standalone app `shiny/faithful-app` running (sidebar with three inputs, text and plot).

@@ -2460,3 +2460,81 @@ ggplot(data = corrected, mapping = aes(x = date_time, y = corrected, group = sub
   labs(x = NULL, y = "Response minus control mean")
 ```
 
+
+## Adding interactivity
+
+### Interactive air quality
+
+**A**
+
+```{r sol-airquality-plotly-a, eval = FALSE}
+library(plotly)
+aq_plot <- ggplot(data = airquality,
+                  mapping = aes(x = Temp, y = Ozone, colour = factor(Month))) +
+  geom_point(na.rm = TRUE) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", colour = "Month")
+ggplotly(aq_plot)
+```
+
+```{r sol-airquality-plotly-a-show, echo = FALSE}
+aq_plot <- ggplot(data = airquality,
+                  mapping = aes(x = Temp, y = Ozone, colour = factor(Month))) +
+  geom_point(na.rm = TRUE) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", colour = "Month")
+show_interactive(ggplotly(aq_plot), static = aq_plot)
+```
+
+**B**  
+Map the text in the `aes()` of `ggplot()`, and show only that aesthetic:
+
+```{r sol-airquality-plotly-b, eval = FALSE}
+aq_tooltip_plot <- ggplot(data = airquality,
+                          mapping = aes(x = Temp, y = Ozone, colour = factor(Month),
+                                        text = paste0(Month, "/", Day, "/1973",
+                                                      "<br>Wind: ", Wind, " mph",
+                                                      "<br>Ozone: ", Ozone, " ppb"))) +
+  geom_point(na.rm = TRUE) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", colour = "Month")
+ggplotly(aq_tooltip_plot, tooltip = "text")
+```
+
+```{r sol-airquality-plotly-b-show, echo = FALSE}
+aq_tooltip_plot <- ggplot(data = airquality,
+                          mapping = aes(x = Temp, y = Ozone, colour = factor(Month),
+                                        text = paste0(Month, "/", Day, "/1973",
+                                                      "<br>Wind: ", Wind, " mph",
+                                                      "<br>Ozone: ", Ozone, " ppb"))) +
+  geom_point(na.rm = TRUE) +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)", colour = "Month")
+show_interactive(ggplotly(aq_tooltip_plot, tooltip = "text"), static = aq_tooltip_plot)
+```
+
+### Extend the Shiny app
+
+**A**  
+Add the checkbox to the sidebar in the `ui`:
+
+```{r sol-shiny-checkbox-ui, eval = FALSE}
+    sliderInput("min_waiting",
+                label = "Minimum waiting time (minutes):",
+                min = 40, max = 90, value = 40, step = 5),
+    checkboxInput("show_density", label = "Show density curve", value = TRUE)
+```
+
+and build the plot in steps in the server. The last value of the code block is the plot that `renderPlot()` shows:
+
+```{r sol-shiny-checkbox-server, eval = FALSE}
+  output$eruptions_plot <- renderPlot({
+    eruptions_plot <- ggplot(data = selected(), mapping = aes(x = eruptions)) +
+      geom_histogram(mapping = aes(y = after_stat(density)),
+                     bins = as.numeric(input$n_breaks),
+                     fill = "lightgreen", colour = "black") +
+      labs(x = "Duration (minutes)", y = "Density") +
+      theme_minimal()
+    if (input$show_density) {
+      eruptions_plot <- eruptions_plot +
+        geom_density(adjust = input$bw_adjust, colour = "darkblue", linewidth = 1.2)
+    }
+    eruptions_plot
+  })
+```

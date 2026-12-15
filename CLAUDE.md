@@ -19,11 +19,11 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
    no lifecycle warnings) plus warnings in the output.
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
-## Resume here (last session 2026-12-14)
+## Resume here (last session 2026-12-15)
 Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `14-eda.Rmd`)" are done (REVISION_PLAN Log;
+"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `10c-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `14-eda.Rmd`)" and "ch. 16 (interactivity)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
-**Next:** ch. 16 (Interactivity).
+**Next:** ch. 17 (Packages + renv).
 Open at the end (proposal K): offline exam build + publishing to `rbook`.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -113,7 +113,7 @@ Decided 2026-12-14:
 | 12-advanced-ggplot.Rmd | ggplot2 revisited | **done 2026-12-14** |
 | 13-date-time.Rmd | Date-time | **done 2026-12-14** |
 | 14-eda.Rmd | Exploratory Data Analysis (merged ch. 14 + 15) | **done 2026-12-14** |
-| 16-interactivity.Rmd | Interactivity | not started |
+| 16-interactivity.Rmd | Adding interactivity (+ example app `shiny/faithful-app/`) | **done 2026-12-15** (screenshots pending, see shot list) |
 | 17-packages.Rmd | Packages (+ renv) | not started |
 | 18-exercises_base.Rmd | Exercises | revised per chapter |
 | 19-exercises_base-solutions.Rmd | Solutions | revised per chapter |

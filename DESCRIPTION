@@ -12,6 +12,7 @@ Imports:
     DT,
     GGally,
     ggExtra,
+    ggiraph,
     ggplot2,
     ggpubr,
     here,

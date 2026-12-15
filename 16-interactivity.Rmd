@@ -1,170 +1,399 @@
-# Adding interactivity
+# Adding interactivity {#interactivity}
 
-```{r interactivity-setup, include=FALSE, message=FALSE}
-library(shiny)
+::: info
+**In this chapter you will learn**
+
+- how to make a ggplot interactive with `ggplotly()`, with your own tooltips;
+- how to show a data frame as an interactive table with `DT`;
+- how to link a plot and a table with `crosstalk`, and how to make interactive ggplots with `ggiraph`;
+- which other interactive widgets (*htmlwidgets*) exist;
+- how Shiny makes a document react to inputs, and (for the curious) what a standalone Shiny app looks like.
+:::
+
+```{r interactivity-setup, include = FALSE}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
 ```
 
-There are several ways to create interactive documents and apps using R:
+The plots and tables in this book are static: they look the same on screen and on paper. In a web page you can do more:
+show the values behind a point when you hover over it, zoom in, filter a table, or let the reader change the parameters
+of an analysis. This chapter goes from simple to complex:
 
-- Plotly
-- Shiny within RMarkdown
-- Shiny apps
+1. **interactive widgets** (*htmlwidgets*): plots and tables that react to the mouse. They need no R once the page is made,
+   so they work in any HTML document (an R Markdown report, this book), also offline;
+2. **Shiny**: R code that runs *while* the reader uses the page. Inputs such as sliders change the output. This needs a
+   running R session.
 
-They are discussed here, from low to high difficulty.
+::: note
+Interactive output only works in HTML. In the epub version of this book, a static version is shown instead (in this
+book that is done by the helper functions `show_interactive()` and `show_table()`; you don't need them in your own
+documents). Try the examples in the HTML version: hover, drag, click.
+:::
 
-## Plotly
+The examples use the `penguins` data (built into R since version 4.5), without the two penguins with missing measurements:
 
-This is the simplest form of interactivity. Note that it only works with html output.
+```{r interactivity-data}
+penguins_complete <- penguins |>
+  drop_na(bill_len, bill_dep)
+```
 
-```{r plotly, message=FALSE, warning=FALSE}
+## Interactive plots: plotly {#plotly}
+
+The package `plotly` makes interactive plots. The easiest way is to make a ggplot as usual and give it to
+`ggplotly()`:
+
+```{r plotly-ggplotly, eval = FALSE}
 library(plotly)
-p <- plot_ly(data = iris, 
-             x = ~Petal.Length, 
-             y = ~Petal.Width, 
-             color = ~Species, 
-             type = "scatter", 
-             mode = "markers")
-## In the HTML version of this book the interactive plot is shown;
-## in the epub version a static ggplot2 equivalent (helper from scripts/utils.R).
-show_interactive(p, static = ggplot(iris, aes(Petal.Length, Petal.Width, color = Species)) +
-                     geom_point())
+bill_plot <- ggplot(data = penguins_complete,
+                    mapping = aes(x = bill_len, y = bill_dep, colour = species)) +
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+ggplotly(bill_plot)
 ```
 
-Note the use of the tilde prefix with the variables (`~Petal.Length`); they are necessary in plotly, toherwise you get an error: `Error in plot_ly(...) object 'Petal.Length' not found`.  
+```{r plotly-ggplotly-show, echo = FALSE, message = FALSE}
+library(plotly)
+bill_plot <- ggplot(data = penguins_complete,
+                    mapping = aes(x = bill_len, y = bill_dep, colour = species)) +
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+show_interactive(ggplotly(bill_plot), static = bill_plot)
+```
 
 The plot is interactive in several ways:
 
-- you can hover points to get the values behind them
-- you can zoom a part of the plot
-- you can download the plot as png image
+- hover over a point to see the values behind it;
+- drag a rectangle to zoom in; double-click to zoom out again;
+- click a species in the legend to hide it (double-click: show only that one);
+- the toolbar (top right) has, among others, a button to download the plot as a PNG image.
 
-There is more; simply try it out!  
+### Your own tooltips {#plotly-tooltips}
 
-You should realise however that plotly is not (even close) as versatile and sophisticated as ggplot!
+By default the tooltip shows the mapped variables. To show other information, map a text to the aesthetic `text`
+(ggplot2 itself ignores it) and tell `ggplotly()` which aesthetics to show with `tooltip`. In the text, `<br>` starts a
+new line:
 
-## Shiny
+```{r plotly-tooltip, eval = FALSE}
+tooltip_plot <- ggplot(data = penguins_complete,
+                       mapping = aes(x = bill_len, y = bill_dep, colour = species,
+                                     text = paste0("Island: ", island, "<br>Sex: ", sex,
+                                                   "<br>Body mass: ", body_mass, " g"))) +
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+ggplotly(tooltip_plot, tooltip = c("colour", "text"))
+```
 
-Shiny is an R package that provides a framework for building web applications using only the R language. Shiny helps you turn your analyses into interactive web applications without requiring HTML, CSS, or JavaScript knowledge - ideally.
+```{r plotly-tooltip-show, echo = FALSE}
+tooltip_plot <- ggplot(data = penguins_complete,
+                       mapping = aes(x = bill_len, y = bill_dep, colour = species,
+                                     text = paste0("Island: ", island, "<br>Sex: ", sex,
+                                                   "<br>Body mass: ", body_mass, " g"))) +
+  geom_point() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+show_interactive(ggplotly(tooltip_plot, tooltip = c("colour", "text")), static = tooltip_plot)
+```
 
-Unfortunately, shiny will not run within the context of an ebook. Therefore, the code snippets below are all static examples. To see these in action, please download the markdown [here]() and run it in your own RStudio setting. The yaml header of your notebook should have this output statement: `runtime: shiny` (instead of )
+Put `text` in the `aes()` of `ggplot()`, as here: in the `aes()` of `geom_point()`, ggplot2 warns that it ignores
+an unknown aesthetic.
 
-All examples below assume you have installed and loaded shiny using `library(shiny)`.
+### plotly's own syntax: `plot_ly()` {#plot-ly}
 
-### Inputs and Outputs
+plotly also has its own plotting function, `plot_ly()`. Variables are given with a tilde (`~bill_len`); without it, R
+looks for an object `bill_len` and gives the error "object 'bill_len' not found".
 
-You can embed Shiny inputs and outputs in your document. Outputs are automatically updated whenever inputs change. 
+```{r plot-ly, eval = FALSE}
+plot_ly(data = penguins_complete,
+        x = ~bill_len,
+        y = ~bill_dep,
+        color = ~species,
+        type = "scatter",
+        mode = "markers")
+```
 
-An input is a graphical element (a widgets like a slider, a pull-down menu, or radio button) that dynamically provides input values to shiny reactive functions.  
+```{r plot-ly-show, echo = FALSE}
+show_interactive(plot_ly(data = penguins_complete, x = ~bill_len, y = ~bill_dep, color = ~species,
+                         type = "scatter", mode = "markers"),
+                 static = bill_plot)
+```
 
-What then, is reactivity?  
-This is the paradigm that when one of the dependants of a function changes, it will be automatically triggered to run again and generate a fresh new output based on the changed input value.  
+`plot_ly()` has some plot types that ggplot2 lacks (e.g. 3D scatter plots with `type = "scatter3d"`), but for most
+plots `ggplotly()` is easier: you already know ggplot2, and the static and interactive versions are the same plot.
+`ggplotly()` translates most, but not all, ggplot2 features; check the result.
 
-An output is on the receiving end of a reactive chain. This can be a table, or a plot, for instance.
+## Interactive tables: DT {#dt-tables}
 
-An example explains best. The snippet below demonstrates an output ggplot2 plot that depends on two inputs: `input$n_breaks` and `$input$bw_adjust`. These inputs are created by the select box (`selectInput`) and the slider (`sliderInput`). These functions create the input widgets and place values on the `input` reactive collection. The glue between the inputs and the output is the reactive `renderPlot` function. Whenever one of the two reactive inputs changes, the function executes again and updates the plot.
+The package `DT` shows a data frame as an interactive table: with pages, sorting (click a column header) and a search
+box. Throughout this book, the larger tables are shown this way.
 
-**None of the examples below work in the context of this e-Book!** Please clone the repo [at github](https://github.com/MichielNoback/davur_shiny_material) holding all demo materials (notebooks and apps) that do function within RStudio.
+```{r dt-basic, eval = FALSE}
+library(DT)
+datatable(penguins_complete)
+```
 
-```{r eruptions, echo=TRUE, eval=FALSE}
+```{r dt-basic-show, echo = FALSE, message = FALSE}
+library(DT)
+show_table(penguins_complete)
+```
+
+A few useful arguments (see `?datatable` for many more):
+
+```{r dt-options, eval = FALSE}
+datatable(penguins_complete,
+          rownames = FALSE,                 # no row numbers
+          filter = "top",                   # a filter box above every column
+          options = list(pageLength = 5))   # 5 rows per page
+```
+
+```{r dt-options-show, echo = FALSE}
+show_table(penguins_complete, rownames = FALSE, filter = "top", options = list(pageLength = 5))
+```
+
+The filter boxes work per column: a range slider for numbers, a list of values for factors. Use `formatRound()` to
+round numeric columns in the table, e.g. `datatable(df) |> formatRound(columns = "ratio", digits = 2)`.
+
+## Linking plots and tables: crosstalk {#crosstalk}
+
+Widgets can also react to *each other*, without Shiny. With the package `crosstalk`, a selection in one widget
+filters or highlights the others. Wrap the data in `SharedData$new()` and use that object in all widgets; `bscols()`
+puts them next to each other:
+
+```{r crosstalk, eval = FALSE}
+library(crosstalk)
+shared_penguins <- SharedData$new(select(penguins_complete, species, island, bill_len, bill_dep))
+
+linked_plot <- ggplot(data = shared_penguins, mapping = aes(x = bill_len, y = bill_dep, colour = species)) +
+  geom_point()
+
+bscols(
+  ggplotly(linked_plot) |> highlight(on = "plotly_selected", off = "plotly_deselect"),
+  datatable(shared_penguins, rownames = FALSE, options = list(pageLength = 5))
+)
+```
+
+```{r crosstalk-show, echo = FALSE, message = FALSE}
+library(crosstalk)
+shared_penguins <- SharedData$new(select(penguins_complete, species, island, bill_len, bill_dep))
+linked_plot <- ggplot(data = shared_penguins, mapping = aes(x = bill_len, y = bill_dep, colour = species)) +
+  geom_point()
+show_interactive(
+  bscols(
+    ggplotly(linked_plot) |> highlight(on = "plotly_selected", off = "plotly_deselect"),
+    datatable(shared_penguins, rownames = FALSE, options = list(pageLength = 5))
+  ),
+  static = bill_plot
+)
+```
+
+Drag a rectangle in the plot: the table shows only the selected penguins. Selecting rows in the table highlights them
+in the plot. `highlight()` (from plotly) sets which plot event selects and deselects. crosstalk also has filter inputs,
+e.g. `filter_select("island", "Island", shared_penguins, ~island)`, which you put in `bscols()` too. Because everything
+runs in the browser, this works in any HTML document, also without internet.
+
+## Interactive ggplots: ggiraph {#ggiraph}
+
+The package `ggiraph` takes another route: it adds interactive versions of the ggplot2 geoms, such as
+`geom_point_interactive()` and `geom_col_interactive()`, with extra aesthetics: `tooltip` (the hover text), `data_id`
+(points with the same id are highlighted together) and `onclick`. `girafe()` turns the ggplot into a widget:
+
+```{r ggiraph, eval = FALSE}
+library(ggiraph)
+giraffe_plot <- ggplot(data = penguins_complete,
+                       mapping = aes(x = bill_len, y = bill_dep, colour = species,
+                                     tooltip = paste0(species, " (", island, ")"),
+                                     data_id = species)) +
+  geom_point_interactive() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+girafe(ggobj = giraffe_plot)
+```
+
+```{r ggiraph-show, echo = FALSE, message = FALSE}
+library(ggiraph)
+giraffe_plot <- ggplot(data = penguins_complete,
+                       mapping = aes(x = bill_len, y = bill_dep, colour = species,
+                                     tooltip = paste0(species, " (", island, ")"),
+                                     data_id = species)) +
+  geom_point_interactive() +
+  labs(x = "Bill length (mm)", y = "Bill depth (mm)", colour = "Species")
+show_interactive(girafe(ggobj = giraffe_plot), static = giraffe_plot)
+```
+
+Hover over a point: all penguins of the same species light up. Compared to `ggplotly()`, the plot looks exactly like
+the ggplot (it is drawn by ggplot2 itself), and you decide per layer what is interactive. `ggplotly()` gives zooming
+and the toolbar for free.
+
+## Other htmlwidgets {#htmlwidgets}
+
+plotly, DT and ggiraph are *htmlwidgets*: R packages that wrap a JavaScript library. There are many more; a few that
+are useful in the life sciences:
+
+| Package | Shows | Example |
+|---------|-------|---------|
+| `heatmaply` | interactive heatmaps with dendrograms (e.g. gene expression) | `heatmaply(scale(mtcars))` |
+| `visNetwork` | networks (e.g. protein interactions) | `visNetwork(nodes, edges)` |
+| `leaflet` | maps (e.g. sampling locations) | `leaflet(sites)`, then `addTiles()` and `addMarkers(~lon, ~lat)` |
+| `dygraphs` | time series, with zooming on the time axis | `dygraph(ldeaths)` |
+| `reactable` | tables (alternative to DT) | `reactable(penguins)` |
+
+These packages are not installed with this book; install them when you need them. Note that `leaflet` loads its map
+tiles from the internet. The [htmlwidgets gallery](https://gallery.htmlwidgets.org/) lists many more.
+
+## Shiny in a document {#shiny-document}
+
+Widgets react to the mouse, but they can't run R code: the plot can't be recalculated with other settings. That is what
+**Shiny** does: a framework for web applications written in R only, without HTML, CSS or JavaScript. While the reader
+uses the page, an R session runs in the background and recalculates the output.
+
+::: attention
+Shiny needs a running R session, so it **does not work in this book**: the Shiny code below is not run, and the results
+are shown as screenshots. Run the examples in RStudio yourself.
+:::
+
+The easiest way to use Shiny is inside an R Markdown document. Add `runtime: shiny` to the YAML header:
+
+```yaml
+---
+title: "Old Faithful"
+output: html_document
+runtime: shiny
+---
+```
+
+RStudio then shows a "Run Document" button instead of "Knit". In Quarto (appendix \@ref(quarto)) the equivalent is
+`server: shiny` in the YAML header.
+
+### Inputs, outputs and reactivity {#shiny-reactivity}
+
+A Shiny document has three parts:
+
+- **inputs**: elements such as a slider, a drop-down menu or radio buttons, made with functions like `sliderInput()`,
+  `selectInput()` and `radioButtons()`. The first argument is an id; the current value is available as `input$<id>`;
+- **outputs**: a plot, table or text, made by a *render function*: `renderPlot()`, `renderTable()`, `renderText()`;
+- **reactivity**, the glue: a render function that uses `input$<id>` runs again automatically whenever that input
+  changes. You never call it yourself.
+
+The chunk below makes a select box and a slider, and a plot that depends on both:
+
+```{r shiny-eruptions, eval = FALSE}
 library(shiny)
 inputPanel(
-  selectInput("n_breaks", 
+  selectInput("n_breaks",
               label = "Number of bins:",
-              choices = seq(5, 50, 5), 
+              choices = seq(5, 50, 5),
               selected = 20),
-  
-  sliderInput("bw_adjust", 
+  sliderInput("bw_adjust",
               label = "Bandwidth adjustment:",
-              min = 0.1, 
-              max = 2, 
-              value = 0.6, 
-              step = 0.1)
+              min = 0.1, max = 2, value = 0.6, step = 0.1)
 )
 
 renderPlot({
-    plt <- ggplot(data = faithful,
-           mapping = aes(x = eruptions)) +
-        geom_histogram(mapping = aes(y = ..density..), 
-                       bins = input$n_breaks,
-                       fill = "green",
-                       color = "black") +
-        geom_density(bw = input$bw_adjust, color = "darkblue", linewidth = 1.5) +
-        labs(x= "Duration (minutes)", title = "Geyser eruption duration") +
-        theme_minimal()
-    print(plt)
+  ggplot(data = faithful, mapping = aes(x = eruptions)) +
+    geom_histogram(mapping = aes(y = after_stat(density)),
+                   bins = as.numeric(input$n_breaks),   # selectInput() returns text
+                   fill = "lightgreen", colour = "black") +
+    geom_density(adjust = input$bw_adjust, colour = "darkblue", linewidth = 1.2) +
+    labs(x = "Duration (minutes)", title = "Geyser eruption duration") +
+    theme_minimal()
 })
 ```
 
-The above, when run as notebook, will yield this: 
-![Embedded interactivity](figures/shiny_example_1.png)
+Run as a document, this gives:
 
-Below is a graphical representation of the dependencies in this reactive situation.
+![A Shiny document with two inputs and a plot](figures/shiny_example_1.png)
 
-![Shiny reactivity graph](figures/shiny_input_output.png)
+Two details: `selectInput()` always returns text, so `"20"` must be converted with `as.numeric()`; and `adjust`
+multiplies the default bandwidth of the density curve (`bw` would set the bandwidth itself). The figure below shows the
+reactive dependencies: both inputs feed `renderPlot()`, which produces the plot.
 
-## Inline application  
+![Reactivity: inputs, a render function and an output](figures/shiny_input_output.png)
 
-The next step up the ladder of complexity is an inline application.
-It has the added advantage that you can run the chunk separately from the notebook, which is not possible with the above example.
+### Whole apps in a document {#shiny-inline-app}
 
-```{r, echo=TRUE, eval=FALSE}
+You can also put a complete Shiny app in a chunk with `shinyApp()`. It has two parts: a `ui` (the user interface: the
+layout with inputs and outputs) and a `server` function (which fills the outputs). Outputs are placed in the `ui` with
+an output function such as `plotOutput("<id>")` and filled in the server with `output$<id> <- render...()`:
+
+```{r shiny-inline-app, eval = FALSE}
 shinyApp(
-
   ui = fluidPage(
     selectInput(inputId = "method",
-                label = "regression method",
-                choices = c("loess", "lm", "glm")),
+                label = "Smoothing method",
+                choices = c("loess", "lm")),
     plotOutput("uptake")
   ),
 
   server = function(input, output) {
-    output$uptake = renderPlot({
-        plt <- ggplot(data = CO2,
-               mapping = aes(x = conc, y = uptake, color = Type)) +
-            geom_point(aes(shape = Type)) + 
-            geom_smooth(method = input$method, se = FALSE, formula = "y ~ x")
-        print(plt)
+    output$uptake <- renderPlot({
+      ggplot(data = CO2, mapping = aes(x = conc, y = uptake, colour = Type)) +
+        geom_point() +
+        geom_smooth(method = input$method, se = FALSE, formula = y ~ x)
     })
   },
 
-  options = list(height = 400)
+  options = list(height = 500)
 )
 ```
 
-The above, when run as notebook, will yield this: 
-![Embedded interactivity](figures/shiny_example_2.png)
+![An app inside a document](figures/shiny_example_2.png)
 
+`options = list(height = 500)` sets how much vertical space the app gets in the document. An app that is stored in its
+own folder (see the next section) is embedded with `shinyAppDir("path/to/app")`.
 
-Note the use of the `height` parameter to determine how much vertical space the embedded application should occupy.
+## A standalone Shiny app {#shiny-app}
 
-## Embedded external application
+This section is for the curious: building Shiny apps is a subject of its own. Usually a Shiny app is not part of a
+document but stands alone, in a folder with a file `app.R`. The example app of this book is
+[`shiny/faithful-app/app.R`](shiny/faithful-app/app.R): download it, open it in RStudio and click "Run App" (or run
+`shiny::runApp("shiny/faithful-app")`). This is the code:
 
-Finally, it's also possible to embed an entire Shiny application within an R Markdown document using the `shinyAppDir` function. This example embeds a Shiny application located in another directory:
-
-```{r tabsets, echo=TRUE, eval=FALSE}
-shinyAppDir(
-    "./autoimmune_cohort_analysis/",
-    options = list(width = "100%", height = 500)
-)
+```{r shiny-app-code, echo = FALSE, comment = ""}
+cat(readLines("shiny/faithful-app/app.R"), sep = "\n")
 ```
 
-The above, when run as notebook, will yield this: 
-![Embedded interactivity](figures/shiny_example_3.png)
+The structure is the same as in the inline app:
 
-The app could of course also have been run standalone, which is maybe more the appropriate deployment.
+- **`ui`**: the layout. `page_sidebar()` (package `bslib`, installed with Shiny) puts the inputs in a sidebar and the
+  outputs (`textOutput()`, `plotOutput()`) in the main area;
+- **`server`**: a function with the arguments `input`, `output` and `session`, which fills `output$<id>` with render
+  functions;
+- **`shinyApp(ui, server)`** at the end starts the app.
 
-You can also use the `shinyApp` function to define an application inline rather then in an external directory.
+New is `reactive()`. The filtered data are used by two outputs (the text and the plot). Instead of filtering twice,
+`reactive()` makes a *reactive expression*: it is recalculated only when `input$min_waiting` changes, and is used like
+a function: `selected()`. When `input$n_breaks` changes, only the plot is redrawn, with the stored filtered data.
 
-In all of R code chunks above the `echo = TRUE` attribute is used. You should change that to 
-`echo = FALSE` if you want to prevent the R code within the chunk from rendering in the 
-document alongside the Shiny components.
+::: note
+A Shiny app needs an R session as a server: on your own computer (RStudio) or on a server such as
+[shinyapps.io](https://www.shinyapps.io/) or Posit Connect. With **shinylive** an app runs completely in the browser
+(R compiled to WebAssembly), so it can be put on a static web page. It loads R packages from the internet when it
+starts, so it does not work offline.
+:::
 
-## More examples
+## Further reading {#interactivity-further-reading}
 
-There is a small [repo](https://github.com/MichielNoback/davur_shiny_material) with this notebook with working examples, as well as two small demo apps that you can inspect: app-1 and app-2.
+- The example app of this chapter: [`shiny/faithful-app/app.R`](shiny/faithful-app/app.R).
+- More example apps and Shiny documents are in the repository
+  [davur_shiny_material](https://github.com/MichielNoback/davur_shiny_material): a minimal app (app-0), plot parameters
+  (app-1, app-2), an analysis of an autoimmune cohort (app-3), a COVID-19 dashboard (app-4), urine data (app-5) and
+  reactivity techniques (app-6).
+- [Mastering Shiny](https://mastering-shiny.org/) by Hadley Wickham: the free book on Shiny.
+- [Interactive web-based data visualization with R, plotly, and shiny](https://plotly-r.com/) by Carson Sievert, the
+  author of plotly for R (also on crosstalk and `highlight()`).
+- The documentation of [DT](https://rstudio.github.io/DT/), [crosstalk](https://rstudio.github.io/crosstalk/) and
+  [ggiraph](https://davidgohel.github.io/ggiraph/).
 
+## Key points {#interactivity-key-points}
 
-## Mastering Shiny 
-
-This was only skimming the subject. For further details, I suggest you start with the excellent free ebook.
-[Mastering Shiny](https://mastering-shiny.org/)
+::: definitions
+- Interactive widgets (htmlwidgets) work in any HTML output, without R; Shiny needs a running R session.
+- `ggplotly(p)` makes a ggplot interactive; map `text` in `aes()` of `ggplot()` and use
+  `ggplotly(p, tooltip = c("text"))` for your own tooltips. `plot_ly()` is plotly's own syntax (variables with `~`).
+- `DT::datatable(df)` gives a table with pages, sorting and search; `rownames = FALSE`, `filter = "top"`,
+  `options = list(pageLength = 5)`.
+- crosstalk links widgets without Shiny: `SharedData$new(df)` in all widgets, side by side with `bscols()`.
+- ggiraph: `geom_*_interactive()` with the aesthetics `tooltip` and `data_id`, shown with `girafe(ggobj = p)`.
+- Shiny: inputs (`sliderInput()`, `selectInput()`, ...) give `input$<id>`; render functions (`renderPlot()`, ...)
+  rerun when an input they use changes. `selectInput()` returns text.
+- In a document: `runtime: shiny` in the YAML header. A standalone app: `app.R` with `ui`, `server` and
+  `shinyApp(ui, server)`; `reactive()` for a calculation that several outputs share.
+:::

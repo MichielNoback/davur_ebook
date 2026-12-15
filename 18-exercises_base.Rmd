@@ -1625,3 +1625,29 @@ Hint: compute the control means in a separate tibble and join it.
 Plot the corrected responses of the treated subjects against time, with a line per subject. Does the effect of the
 treatment change over the days?
 
+
+## Adding interactivity
+
+These exercises only work in HTML output (a knitted R Markdown document or RStudio's Viewer) and in RStudio.
+
+### Interactive air quality
+
+Use the built-in dataset `airquality` (New York, May to September 1973).
+
+**A** [&#10059;&#10059;]  
+Make a scatter plot of the ozone concentration against the temperature, coloured by month (as a factor). Make it
+interactive with `ggplotly()`.
+
+**B** [&#10059;&#10059;]  
+Change the tooltip so it shows the date (e.g. "5/6/1973"), the wind speed and the ozone concentration, and not the
+default values. Hint: section \@ref(plotly-tooltips).
+
+### Extend the Shiny app
+
+Download the example app [`shiny/faithful-app/app.R`](shiny/faithful-app/app.R) of chapter \@ref(interactivity) into a
+folder of your RStudio project, and run it.
+
+**A** [&#10059;&#10059;]  
+Add a checkbox (`checkboxInput()`, see its help page) with the label "Show density curve". The density curve is only
+drawn when the box is ticked. Hint: build the plot in steps in `renderPlot()`, and add the `geom_density()` layer
+inside an `if`.
