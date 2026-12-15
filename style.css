@@ -84,3 +84,7 @@ div.definitions {
     position: sticky;
   }
 }
+
+/* Body text size: bs4_book sets body to 18px on screens >= 992 px, which looks large next to the 14.4px menus.
+   The middle part (text, tables, code) gets the browser default (16px); the menus keep their own (rem-based) sizes. */
+main { font-size: 1rem; }

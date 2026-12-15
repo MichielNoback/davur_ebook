@@ -1440,3 +1440,17 @@ Fix (2026-12-15, user's choice "remove the grid + CSS guard"):
   sticky and whether any widget/table/image is wider than the text column. Result: all 24 pages OK.
   Narrower windows: at 1000 px both menus are sticky; below 992 px the book TOC becomes bs4_book's collapsed top menu
   (by design) and "On this page" stays sticky down to 768 px.
+
+### 2026-12-15: body font size
+bs4_book sets `body` to 18px from 992 px, next to 14.4px menus. Decided (user): the middle part gets the browser default,
+`main { font-size: 1rem; }` in `style.css` (text 16px, code 14px; menus unchanged). Layout check: all pages OK.
+
+### Open (agreed 2026-12-15, to do in a fresh chat before publishing): figure annotation scan
+User's request: scan all generated plots and suggest improvements where relevant: caption (`fig.cap`), x- and
+y-axis labels with quantity and unit, overlapping x-axis labels. Exception: the step-by-step build-up in
+"Case study: an experimental PTSD treatment" (`13-ggplot2-revisited.Rmd`, `#ptsd-case-study`) is intentionally
+unannotated at first. The user can supply a list of figures with overlapping x-axis labels.
+State now: few chunks have `fig.cap` (02: 6, 06: 4, 11: 1, 13: 4, 15: 15, 91: 3, 19: 8).
+Approach: list every plot chunk (label, chapter, current title/labs/caption), look at the rendered PNGs in
+`_book/`, suggest per figure, decide as multiple-choice (e.g. caption policy: all figures vs. only standalone ones;
+captions also number figures and change the look of the page).
