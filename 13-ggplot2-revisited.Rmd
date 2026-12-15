@@ -29,7 +29,7 @@ themes and patchwork. It uses the data wrangling of chapters \@ref(dplyr) and \@
 With thousands of points, a scatter plot becomes one big blob. Transparency (`alpha`) helps a bit; binning
 helps more: the plot area is divided into small bins, and the color shows how many points fall in each bin.
 
-```{r binning-demo, fig.asp = 0.45, out.width = '100%'}
+```{r binning-demo, fig.asp = 0.45, out.width = '100%', fig.cap = '10,000 simulated points: transparent points (left) and hexagonal bins colored by count (right).'}
 set.seed(123)
 sim_data <- tibble(x = rnorm(10000, mean = 100, sd = 10),
                    y = x + rnorm(10000, mean = 5, sd = 5))
@@ -51,16 +51,17 @@ Other binning geoms are `geom_bin_2d()` (rectangular bins) and `geom_density_2d(
 The built-in dataset `ChickWeight` has the weight of 50 chicks on four diets, measured every two days.
 Growth is roughly exponential, so the y-axis has a log scale. There are several ways to show it:
 
-```{r many-y-lines-boxes, fig.asp = 0.45, out.width = '100%'}
+```{r many-y-lines-boxes, fig.asp = 0.45, out.width = '100%', fig.cap = 'Chick weight over time on a log scale: one line per chick (left) and boxplots per time point (right).'}
 p_lines <- ggplot(data = ChickWeight, mapping = aes(x = Time, y = weight, color = Diet)) +
   geom_line(mapping = aes(group = Chick)) +   # one line per chick
   scale_y_log10() +
-  labs(title = "A line per chick")
+  labs(x = "Time (days)", y = "Weight (g)", title = "A line per chick") +
+  guides(color = "none")   # the boxplots on the right have the legend
 p_boxes <- ggplot(data = ChickWeight, mapping = aes(x = factor(Time), y = weight, fill = Diet)) +
   geom_boxplot(outlier.size = 0.5) +
   scale_y_log10() +
-  labs(x = "Time", title = "Boxplots per time point")
-p_lines + p_boxes + plot_layout(guides = "collect")
+  labs(x = "Time (days)", y = "Weight (g)", title = "Boxplots per time point")
+p_lines + p_boxes
 ```
 
 - A line per individual (`aes(group = ...)`) shows individual patterns, but quickly gets cluttered.
@@ -72,7 +73,7 @@ For the last option, compute the summary with dplyr first. `position_dodge()` sh
 so the ranges don't overlap. It needs equally spaced x positions, so `Time` is used as a factor here
 (the last two measurements, day 20 and 21, are only one day apart):
 
-```{r many-y-summary, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r many-y-summary, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Chick weight over time: mean and range per diet, dodged sideways.'}
 ChickWeight |>
   summarise(mean = mean(weight), min = min(weight), max = max(weight), .by = c(Diet, Time)) |>
   ggplot(mapping = aes(x = factor(Time), y = mean, ymin = min, ymax = max, color = Diet)) +
@@ -100,23 +101,24 @@ one. The `forcats` package (part of the tidyverse) has functions to reorder fact
 
 Boxplots of chick weight per feed (built-in dataset `chickwts`), in alphabetical order and ordered by the median:
 
-```{r fct-reorder-demo, fig.asp = 0.4, out.width = '100%'}
+```{r fct-reorder-demo, fig.asp = 0.5, out.width = '100%', fig.cap = 'Chick weight per feed, with the feeds in alphabetical order (left) and ordered by median weight with `fct_reorder()` (right).'}
 p_alpha <- ggplot(data = chickwts, mapping = aes(x = feed, y = weight)) +
   geom_boxplot() +
-  labs(title = "Alphabetical")
+  labs(x = "Feed", y = "Weight (g)", title = "Alphabetical")
 p_ordered <- ggplot(data = chickwts, mapping = aes(x = fct_reorder(feed, weight), y = weight)) +
   geom_boxplot() +
-  labs(x = "feed", title = "Ordered by median weight")
-p_alpha + p_ordered
+  labs(x = "Feed", y = "Weight (g)", title = "Ordered by median weight")
+p_alpha + p_ordered &
+  guides(x = guide_axis(angle = 45))   # `&` applies it to both plots
 ```
 
 A horizontal bar chart of the number of car models per class (dataset `mpg` from ggplot2), most frequent at the top.
 `fct_infreq()` puts the most frequent class first, which is at the bottom of the y-axis, so `fct_rev()` turns it around:
 
-```{r fct-infreq-demo, fig.asp = 0.5, out.width = '70%', fig.align = 'center'}
+```{r fct-infreq-demo, fig.asp = 0.5, out.width = '70%', fig.align = 'center', fig.cap = 'Number of car models per vehicle class, ordered by frequency with `fct_infreq()` and `fct_rev()`.'}
 ggplot(data = mpg, mapping = aes(y = fct_rev(fct_infreq(class)))) +
   geom_bar() +
-  labs(x = "Number of models", y = NULL)
+  labs(x = "Number of models", y = "Vehicle class")
 ```
 
 You can reorder inside `aes()` as above, or change the column first with `mutate()`. The latter is better when the
@@ -127,7 +129,7 @@ same order is needed in several plots: `mpg |> mutate(class = fct_infreq(class))
 `geom_text()` writes text at the x and y positions of the data, `geom_label()` the same in a box. Labelling every point
 is rarely readable; usually you label a few, by giving the geom its own `data`:
 
-```{r point-labels-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r point-labels-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Fuel use against horse power; the models with more than 30 miles per gallon are labelled.'}
 car_models <- tibble::rownames_to_column(mtcars, var = "model")   # the model names are row names in mtcars
 efficient <- filter(car_models, mpg > 30)
 ggplot(data = car_models, mapping = aes(x = hp, y = mpg)) +
@@ -145,17 +147,26 @@ they don't overlap.
 ## Plots for many variables {#many-variables}
 
 You often want the same plot for several variables, for instance a histogram of every numeric column.
+Each variable has its own unit, so first store the axis labels in a named vector:
+
+```{r air-labels}
+air_labels <- c(Ozone = "Ozone (ppb)", Solar.R = "Solar radiation (Langley)",
+                Wind = "Wind speed (mph)", Temp = "Temperature (°F)")
+```
 
 **The tidy way.** Make the data long with `pivot_longer()` (section \@ref(pivot-longer)), and make one panel per
 variable with `facet_wrap()`. `scales = "free"` gives each panel its own axes:
 
-```{r many-vars-facets, warning = FALSE, fig.asp = 0.6, out.width = '90%', fig.align = 'center'}
+```{r many-vars-facets, warning = FALSE, fig.asp = 0.6, out.width = '90%', fig.align = 'center', fig.cap = 'Histograms of four airquality variables: long data and `facet_wrap()`.'}
 airquality |>
   pivot_longer(cols = Ozone:Temp, names_to = "variable", values_to = "value") |>
   ggplot(mapping = aes(x = value)) +
   geom_histogram(bins = 20) +
-  facet_wrap(~ variable, scales = "free")
+  facet_wrap(~ variable, scales = "free", labeller = as_labeller(air_labels)) +
+  labs(x = NULL, y = "Count")
 ```
+
+`as_labeller(air_labels)` replaces the panel titles (the variable names) by the labels with units.
 
 This is usually all you need. When the plots must differ more (other geoms, other titles), write a function that makes
 one plot, and combine the plots with patchwork.
@@ -164,25 +175,24 @@ one plot, and combine the plots with patchwork.
 for a column called `var`. Use the `.data` pronoun instead: `.data[[var]]` is the column whose name is in `var`.
 
 ```{r many-vars-function}
-plot_histogram <- function(data, var) {
+plot_histogram <- function(data, var, x_label = var) {
   ggplot(data = data, mapping = aes(x = .data[[var]])) +
     geom_histogram(bins = 20, na.rm = TRUE) +
-    labs(title = var)
+    labs(x = x_label, y = "Count")
 }
 ```
 
 Make a list of plots with a `for` loop (section \@ref(loops)), and combine them with `wrap_plots()` from patchwork:
 
-```{r many-vars-patchwork, fig.asp = 0.6, out.width = '90%', fig.align = 'center'}
-variables <- c("Ozone", "Solar.R", "Wind", "Temp")
+```{r many-vars-patchwork, fig.asp = 0.6, out.width = '90%', fig.align = 'center', fig.cap = 'The same histograms, made with a plot function and combined with `wrap_plots()`.'}
 plots <- list()
-for (var in variables) {
-  plots[[var]] <- plot_histogram(airquality, var)
+for (var in names(air_labels)) {
+  plots[[var]] <- plot_histogram(airquality, var, x_label = air_labels[[var]])
 }
 wrap_plots(plots, ncol = 2)
 ```
 
-`lapply(variables, \(var) plot_histogram(airquality, var))` makes the same list in one line
+`lapply(names(air_labels), \(var) plot_histogram(airquality, var, air_labels[[var]]))` makes the same list in one line
 (appendix \@ref(base-wrangling)).
 
 ::: attention
@@ -201,22 +211,24 @@ head(hair_eye, n = 4)
 
 A bar chart with dodged bars, faceted by sex. The counts are already in the data, so `geom_col()` is used:
 
-```{r categorical-bars, fig.asp = 0.45, out.width = '90%', fig.align = 'center'}
+```{r categorical-bars, fig.asp = 0.45, out.width = '90%', fig.align = 'center', fig.cap = 'Hair and eye color of statistics students per sex, as dodged bars.'}
 eye_colors <- c(Brown = "sienna4", Blue = "steelblue", Hazel = "goldenrod3", Green = "seagreen")
 ggplot(data = hair_eye, mapping = aes(x = Hair, y = Freq, fill = Eye)) +
   geom_col(position = "dodge") +
   scale_fill_manual(values = eye_colors) +
-  facet_wrap(~ Sex)
+  facet_wrap(~ Sex) +
+  labs(x = "Hair color", y = "Number of students", fill = "Eye color")
 ```
 
 A **_balloon plot_** shows a count as the size of a point in a grid of two categorical variables.
 With plain ggplot2, map the count to `size` (with raw data instead of counts, `geom_count()` does the counting):
 
-```{r categorical-balloon, fig.asp = 0.45, out.width = '90%', fig.align = 'center'}
+```{r categorical-balloon, fig.asp = 0.45, out.width = '90%', fig.align = 'center', fig.cap = 'The same counts as a balloon plot with plain ggplot2.'}
 ggplot(data = hair_eye, mapping = aes(x = Hair, y = Eye, size = Freq)) +
   geom_point(color = "steelblue") +
   scale_size_area(max_size = 12) +   # the area, not the radius, is proportional to the count
-  facet_wrap(~ Sex)
+  facet_wrap(~ Sex) +
+  labs(x = "Hair color", y = "Eye color", size = "Number of students")
 ```
 
 ## Extension packages {#ggplot-extensions}
@@ -229,20 +241,25 @@ their help pages.
 `ggpubr` ("ggplot2 based publication ready plots") has ready-made functions for common plots, with
 statistics added. `ggballoonplot()` makes a balloon plot with the count in both size and color:
 
-```{r ggpubr-balloon, fig.asp = 0.45, out.width = '90%', fig.align = 'center'}
+```{r ggpubr-balloon, fig.asp = 0.45, out.width = '90%', fig.align = 'center', fig.cap = 'The same counts as a balloon plot with `ggpubr::ggballoonplot()`, the count shown by both size and color.'}
 ggpubr::ggballoonplot(hair_eye, x = "Hair", y = "Eye", size = "Freq", fill = "Freq",
                       facet.by = "Sex", ggtheme = theme_bw()) +
-  scale_fill_viridis_c(option = "C")
+  scale_fill_viridis_c(option = "C") +
+  labs(x = "Hair color", y = "Eye color", size = "Number of students", fill = "Number of students") +
+  guides(size = guide_legend(reverse = TRUE), fill = guide_legend(reverse = TRUE)) +
+  theme(axis.title.x = element_text(), axis.title.y = element_text(angle = 90))
 ```
 
-Note that the column names are given as text here, unlike in `aes()`.
+Note that the column names are given as text here, unlike in `aes()`. The result is a ggplot, so you can add to it,
+with one catch: `ggballoonplot()` hides the axis titles, so `theme()` has to switch them on again. Size and fill show
+the same count; with the same title and both shown as a legend (`guide_legend()`), ggplot2 merges them into one.
 
 ### Correlation matrices: `corrplot` {#corrplot}
 
 `corrplot()` visualises a correlation matrix. It is not based on ggplot2 but on base R graphics, so it can't be
 combined with ggplot2 layers or patchwork:
 
-```{r corrplot-demo, fig.asp = 0.8, out.width = '60%', fig.align = 'center'}
+```{r corrplot-demo, fig.asp = 0.8, out.width = '60%', fig.align = 'center', fig.cap = 'Correlations between the airquality variables with `corrplot()`.'}
 air_cor <- cor(airquality[, 1:4], use = "complete.obs")   # only rows without NA
 corrplot::corrplot(air_cor, type = "lower", order = "AOE")
 ```
@@ -252,8 +269,10 @@ corrplot::corrplot(air_cor, type = "lower", order = "AOE")
 `GGally::ggpairs()` makes a scatter plot matrix: a scatter plot for each pair of variables (lower left), the
 correlations (upper right) and the distribution of each variable (diagonal):
 
-```{r ggally-demo, fig.asp = 0.8, out.width = '85%', fig.align = 'center'}
-GGally::ggpairs(na.omit(airquality[, 1:4]), progress = FALSE)
+```{r ggally-demo, fig.asp = 0.8, out.width = '85%', fig.align = 'center', fig.cap = 'A scatter plot matrix of the airquality variables with `GGally::ggpairs()`.'}
+GGally::ggpairs(na.omit(airquality[, 1:4]), progress = FALSE,
+                columnLabels = air_labels[names(airquality)[1:4]],   # the labels with units, in column order
+                labeller = label_wrap_gen(width = 12))                # wrap long labels over several lines
 ```
 
 ### Marginal distributions: `ggExtra` {#ggextra}
@@ -261,9 +280,10 @@ GGally::ggpairs(na.omit(airquality[, 1:4]), progress = FALSE)
 `ggExtra::ggMarginal()` adds the distribution of x and y at the margins of a scatter plot.
 `type` can be `"histogram"`, `"density"` or `"boxplot"`:
 
-```{r ggextra-demo, fig.asp = 0.8, out.width = '60%', fig.align = 'center'}
+```{r ggextra-demo, fig.asp = 0.8, out.width = '60%', fig.align = 'center', fig.cap = 'Ozone against temperature, with histograms in the margins by `ggExtra::ggMarginal()`.'}
 p_scatter <- ggplot(data = na.omit(airquality), mapping = aes(x = Temp, y = Ozone)) +
-  geom_point()
+  geom_point() +
+  labs(x = "Temperature (°F)", y = "Ozone (ppb)")
 ggExtra::ggMarginal(p_scatter, type = "histogram")
 ```
 
@@ -275,7 +295,7 @@ Sometimes you want to show two variables with different units over the same x-ax
 per day. ggplot2 allows a second y-axis only as a _transformation_ of the first one: you scale the second variable
 to the range of the first, and `sec_axis()` labels the right axis with the inverse transformation.
 
-```{r secondary-axis, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+```{r secondary-axis, fig.asp = 0.5, out.width = '90%', fig.align = 'center', fig.cap = 'Daily ozone (left axis) and temperature (right axis) in New York, May to September 1973.'}
 aq <- airquality |>
   mutate(date = as.Date(paste(1973, Month, Day, sep = "-")))   # a local copy with a date column
 coeff <- 1.5   # temperature (°F) * 1.5 has about the same range as ozone (ppb)
@@ -295,12 +315,12 @@ ggplot(data = aq, mapping = aes(x = date)) +
 Two y-axes are easily misread: the factor `coeff` is arbitrary, and with another factor the lines cross at other
 places and seem to tell another story. Often panels below each other, with the same x-axis, are clearer:
 
-```{r secondary-axis-facets, fig.asp = 0.5, out.width = '90%', fig.align = 'center'}
+```{r secondary-axis-facets, fig.asp = 0.5, out.width = '90%', fig.align = 'center', fig.cap = 'The same data in two panels with a shared x axis: usually clearer than two y axes.'}
 aq |>
   pivot_longer(cols = c(Ozone, Temp), names_to = "variable", values_to = "value") |>
   ggplot(mapping = aes(x = date, y = value)) +
   geom_line(na.rm = TRUE) +
-  facet_wrap(~ variable, ncol = 1, scales = "free_y") +
+  facet_wrap(~ variable, ncol = 1, scales = "free_y", labeller = as_labeller(air_labels)) +
   labs(x = NULL, y = NULL)
 ```
 :::
@@ -323,7 +343,7 @@ With `theme()` you can change every single element of a plot. Each element is se
 The names of the elements are hierarchical: `axis.text` sets the text of both axes, `axis.text.x` only that of the
 x-axis. `?theme` lists them all. A (deliberately colorful) example:
 
-```{r theme-elements-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r theme-elements-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'A (deliberately colorful) plot with changed theme elements.'}
 aq <- aq |>
   mutate(month = factor(month.abb[Month], levels = month.abb[5:9]))
 ggplot(data = aq, mapping = aes(x = Temp, y = Ozone)) +
@@ -347,7 +367,7 @@ complete theme.
 with values that you give directly, not from the data. Here an arrow points at the outlier, and a shaded rectangle
 marks a region of interest:
 
-```{r annotation-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r annotation-demo, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Annotations with `annotate()`: a text with an arrow pointing at the outlier, and a shaded rectangle.'}
 outlier <- filter(aq, Ozone > 150)
 ggplot(data = aq, mapping = aes(x = Temp, y = Ozone)) +
   annotate("rect", xmin = 72, xmax = 77, ymin = 0, ymax = 50, alpha = 0.1, fill = "blue") +
@@ -462,7 +482,8 @@ control group.
   `geom_pointrange()` / `geom_errorbar()` and `position_dodge()`.
 - Order categories with forcats: `fct_reorder(f, x)`, `fct_infreq(f)`, `fct_rev(f)`, `fct_relevel(f, ...)`.
 - Label a few points with `geom_text()` / `geom_label()` and their own `data =`.
-- Many variables: `pivot_longer()` + `facet_wrap(~ variable, scales = "free")`; or a plot function with
+- Many variables: `pivot_longer()` + `facet_wrap(~ variable, scales = "free")` (panel titles with units:
+  `labeller = as_labeller(named_vector)`); or a plot function with
   `aes(x = .data[[var]])` and `patchwork::wrap_plots(list_of_plots)`.
 - Counts of categories: `geom_col()`, a balloon plot (`geom_point(aes(size = n))`, `ggpubr::ggballoonplot()`).
 - Extensions: `corrplot::corrplot()`, `GGally::ggpairs()`, `ggExtra::ggMarginal()`.

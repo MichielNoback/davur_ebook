@@ -1463,15 +1463,11 @@ Decisions (user, 2026-12-15):
 - Other fixes (agreed as defaults): yeast histograms fewer breaks; yeast pairs plot larger with smaller tick text;
   duplicate legends merged (`many-y-lines-boxes`, `ggpubr-balloon`); ch. 16 `plot_ly()`/linked plot axis titles.
 
-Findings still to do (after ch. 6):
-- ch. 13: `fct-reorder-demo` (feed names overlap; weight unit), `many-y-lines-boxes` (units, double Diet legend),
-  `many-vars-facets`/`-patchwork` (units, "value"), `ggpubr-balloon` (Hair/Eye titles, double Freq legend),
-  `ggally-demo`, `ggextra-demo`, `secondary-axis-facets` (units), `fct-infreq-demo` (y title); captions for all
-  standalone figures.
+Findings still to do (after ch. 6 and 13):
 - ch. 15: `eda-yeast-histograms` (facet ticks touch), `eda-yeast-pairs` (tiny overlapping ticks),
   `eda-log-transform` (raw variable names), `eda-yeast-density` (x "Mitochondrial").
 - ch. 16: `plot_ly()` and linked plot show raw names (`bill_len`).
-- Captions in ch. 4, 5, 7, 8, 9, 14, 17, 92, 93 and the rest of ch. 13.
+- Captions in ch. 4, 5, 7, 8, 9, 14, 17, 92, 93.
 - Solutions: `sol-tidyr-lung-*` ("type", "deaths"), `sol-bact-growth-d` (glucose unit; panels without y title),
   `base-barplot-2` (appendix 92, no y label).
 
@@ -1484,3 +1480,11 @@ Done:
   (mg/kg); orchard sprays labels (help page gives no unit: "Decrease in solution volume"); global temperature
   "Temperature anomaly (°C)". Known cosmetic point: in `barplot1` the left x title "Island" sits as low as the
   rotated right axis (patchwork aligns the panels).
+- **ch. 13** (2026-12-15): 18 new captions (22 numbered figures; the PTSD steps already had theirs). A named vector
+  `air_labels` (new chunk `air-labels`) holds the airquality labels with units; used by `facet_wrap(labeller =
+  as_labeller(air_labels))` (many-vars, secondary-axis panels), by the plot function (new argument `x_label`) and by
+  `ggpairs(columnLabels = , labeller = label_wrap_gen(12))`. `fct-reorder-demo`: feed names at 45° (`&` on the
+  patchwork), "Weight (g)". `many-y-lines-boxes`: units, one Diet legend (`guides(color = "none")` on the lines).
+  Hair/eye plots: "Number of students", axis titles. `ggpubr-balloon`: size and fill merged into one legend
+  (same title + `guide_legend(reverse = TRUE)` for both) and axis titles switched on again (ggballoonplot blanks
+  them), with two sentences of explanation. Key points mention `as_labeller()`.
