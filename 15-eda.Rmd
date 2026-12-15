@@ -356,11 +356,11 @@ smokers <- cervical |>
 
 p_years <- ggplot(smokers, aes(x = smoke_years)) +
   geom_histogram(binwidth = 2) +
-  labs(x = cc_labels[["smoke_years"]])
+  labs(x = cc_labels[["smoke_years"]], y = "Number of smokers")
 
 p_packs <- ggplot(smokers, aes(x = smoke_packs_year)) +
   geom_histogram(binwidth = 1) +
-  labs(x = cc_labels[["smoke_packs_year"]])
+  labs(x = cc_labels[["smoke_packs_year"]], y = "Number of smokers")
 
 p_years + p_packs
 ```
@@ -423,9 +423,11 @@ an example:
 
 ```{r eda-log-transform, fig.asp = 0.45, out.width = '100%', fig.cap = "Number of sexual partners on a linear (left) and a log10 scale (right)."}
 p_linear <- ggplot(cervical, aes(x = num_partners)) +
-  geom_histogram(binwidth = 1, na.rm = TRUE)
+  geom_histogram(binwidth = 1, na.rm = TRUE) +
+  labs(x = "Number of sexual partners", y = "Number of patients")
 p_log <- ggplot(cervical, aes(x = log10(num_partners))) +
-  geom_histogram(bins = 15, na.rm = TRUE)
+  geom_histogram(bins = 15, na.rm = TRUE) +
+  labs(x = "log10(number of sexual partners)", y = "Number of patients")
 p_linear + p_log
 ```
 
@@ -687,7 +689,9 @@ yeast_long <- yeast |>
 
 ggplot(yeast_long, aes(x = score)) +
   geom_histogram(bins = 30) +
-  facet_wrap(~ variable, nrow = 2, labeller = as_labeller(yeast_labels))
+  facet_wrap(~ variable, nrow = 2, labeller = as_labeller(yeast_labels)) +
+  scale_x_continuous(breaks = c(0.25, 0.5, 0.75)) +   # no ticks at 0 and 1: there the labels of neighbouring panels touch
+  labs(x = "Score", y = "Number of proteins")
 ```
 
 `erl` (ER-retention) and `pox` (peroxisomal) are almost constant:
@@ -707,11 +711,16 @@ expect.
 
 `GGally::ggpairs()` shows all pairwise scatter plots, the distributions and the correlations (without `erl` and `pox`):
 
-```{r eda-yeast-pairs, fig.asp = 1, out.width = '100%', fig.cap = "Pairwise relations between six prediction scores."}
+```{r eda-yeast-pairs, message = FALSE, fig.asp = 1, out.width = '100%', fig.cap = "Pairwise relations between six prediction scores."}
+pair_vars <- c("mcg", "gvh", "alm", "mit", "vac", "nuc")
 yeast |>
-  select(mcg, gvh, alm, mit, vac, nuc) |>
+  select(all_of(pair_vars)) |>
   GGally::ggpairs(progress = FALSE,
-                  lower = list(continuous = GGally::wrap("points", alpha = 0.2, size = 0.5)))
+                  columnLabels = yeast_labels[pair_vars],
+                  labeller = label_wrap_gen(width = 10),
+                  lower = list(continuous = GGally::wrap("points", alpha = 0.2, size = 0.5))) +
+  scale_x_continuous(breaks = c(0.25, 0.75)) +   # applies to every panel; no labels at the panel edges
+  theme(axis.text = element_text(size = 7))
 ```
 
 The only clear correlation is between `mcg` and `gvh`, the two methods that predict the same signal. It would be
@@ -737,7 +746,7 @@ yeast_long |>
   ggplot(aes(x = loc, y = score)) +
   geom_boxplot(outlier.size = 0.5) +
   facet_wrap(~ variable, ncol = 2, labeller = as_labeller(yeast_labels)) +
-  labs(x = "Localisation") +
+  labs(x = "Localisation", y = "Score") +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5))
 ```
 
@@ -759,7 +768,7 @@ yeast |>
   mutate(loc = fct_lump_n(loc, n = 4)) |>
   ggplot(aes(x = mit, colour = loc)) +
   geom_density() +
-  labs(x = yeast_labels[["mit"]], colour = "Localisation")
+  labs(x = "Mitochondrial score", y = "Density", colour = "Localisation")
 ```
 
 Mitochondrial proteins tend to score higher, but the overlap with the other classes is large: on this score alone
@@ -770,7 +779,7 @@ you can't predict the localisation of a protein.
 that are useless on their own can separate classes perfectly *together*. This simulated example follows an
 "exclusive or" (XOR) rule: patients are sick when exactly one of the two variables is positive.
 
-```{r eda-xor, fig.asp = 0.4, out.width = '100%'}
+```{r eda-xor, fig.asp = 0.4, out.width = '100%', fig.cap = 'Simulated XOR data: the dosage alone separates nothing (left); dosage and response together separate the patients perfectly (right).'}
 set.seed(42)
 xor_data <- tibble(dosage = runif(600, min = -1, max = 1),
                    response = runif(600, min = -1, max = 1),
@@ -778,9 +787,11 @@ xor_data <- tibble(dosage = runif(600, min = -1, max = 1),
 
 p_density <- ggplot(xor_data, aes(x = dosage, colour = patient)) +
   geom_density() +
+  labs(x = "Dosage", y = "Density") +
   theme(legend.position = "none")
 p_scatter <- ggplot(xor_data, aes(x = dosage, y = response, colour = patient)) +
-  geom_point(size = 0.8)
+  geom_point(size = 0.8) +
+  labs(x = "Dosage", y = "Response", colour = "Patient")
 
 p_density + p_scatter
 ```

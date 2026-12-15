@@ -1463,9 +1463,7 @@ Decisions (user, 2026-12-15):
 - Other fixes (agreed as defaults): yeast histograms fewer breaks; yeast pairs plot larger with smaller tick text;
   duplicate legends merged (`many-y-lines-boxes`, `ggpubr-balloon`); ch. 16 `plot_ly()`/linked plot axis titles.
 
-Findings still to do (after ch. 6 and 13):
-- ch. 15: `eda-yeast-histograms` (facet ticks touch), `eda-yeast-pairs` (tiny overlapping ticks),
-  `eda-log-transform` (raw variable names), `eda-yeast-density` (x "Mitochondrial").
+Findings still to do (after ch. 6, 13 and 15):
 - ch. 16: `plot_ly()` and linked plot show raw names (`bill_len`).
 - Captions in ch. 4, 5, 7, 8, 9, 14, 17, 92, 93.
 - Solutions: `sol-tidyr-lung-*` ("type", "deaths"), `sol-bact-growth-d` (glucose unit; panels without y title),
@@ -1488,3 +1486,9 @@ Done:
   Hair/eye plots: "Number of students", axis titles. `ggpubr-balloon`: size and fill merged into one legend
   (same title + `guide_legend(reverse = TRUE)` for both) and axis titles switched on again (ggballoonplot blanks
   them), with two sentences of explanation. Key points mention `as_labeller()`.
+- **ch. 15** (2026-12-15): `eda-xor` got the only missing caption (inside the attention box) and labels.
+  Facet tick labels of neighbouring panels touched at 1.0|0.0: `eda-yeast-histograms` breaks 0.25/0.5/0.75,
+  `eda-yeast-pairs` breaks 0.25/0.75 (added to the ggmatrix, applies to every panel; `message = FALSE` hides the
+  "Scale for x is already present" messages), smaller tick text, variable labels from `yeast_labels` wrapped
+  (`label_wrap_gen(10)`). Labels: log-transform histograms, smoking histograms ("Number of smokers"), yeast boxplots
+  and density ("Mitochondrial score").
