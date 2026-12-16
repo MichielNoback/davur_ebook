@@ -66,6 +66,7 @@ cmd_prepare() {
     say "copying _book/ into $SITE_DIR (files not in the book are removed; .git is kept)"
     rsync -a --delete --exclude ".git" "$ROOT/_book/" "$SITE_DIR/"
     touch "$SITE_DIR/.nojekyll"   # serve the files as they are (no Jekyll processing)
+    find "$SITE_DIR" -name .DS_Store -not -path "*/.git/*" -delete   # macOS Finder files are not part of the book
 
     local tag; tag="publish-$(date +%Y%m%d-%H%M)"
     echo "$tag" > "$STATE"
