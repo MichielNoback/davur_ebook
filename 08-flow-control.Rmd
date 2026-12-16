@@ -415,7 +415,7 @@ function(x) x^2 + 1 # the full form
 For example, `geom_function()` draws any function of `x` (you used it with `dnorm` in
 chapter \@ref(builtin-functions)). Here it draws the growth curve of the bacteria from the `while` example:
 
-```{r fc-anonymous-2, fig.asp = 0.5, out.width = '70%', fig.align = 'center'}
+```{r fc-anonymous-2, fig.asp = 0.5, out.width = '70%', fig.align = 'center', fig.cap = 'Exponential growth of the bacteria, drawn with an anonymous function in `geom_function()`.'}
 ggplot() +
   geom_function(fun = \(t) 100 * 2^t, xlim = c(0, 14)) +
   labs(x = "Time (h)", y = "Number of cells")

@@ -1445,7 +1445,7 @@ Fix (2026-12-15, user's choice "remove the grid + CSS guard"):
 bs4_book sets `body` to 18px from 992 px, next to 14.4px menus. Decided (user): the middle part gets the browser default,
 `main { font-size: 1rem; }` in `style.css` (text 16px, code 14px; menus unchanged). Layout check: all pages OK.
 
-### 2026-12-15: figure annotation scan (in progress, one chapter per step)
+### 2026-12-15/16: figure annotation scan (done 2026-12-16)
 User's request: scan all generated plots and suggest improvements: caption (`fig.cap`), x- and y-axis labels with
 quantity and unit, overlapping x-axis labels. The step-by-step build-ups are intentionally unannotated at first.
 Scan: 123 generated PNGs of the 2026-12-15 build (contact sheets, script in the session scratchpad; older PNGs of
@@ -1462,11 +1462,6 @@ Decisions (user, 2026-12-15):
 - **Log-axis ticks**: `scales::label_number(drop0trailing = TRUE)` instead of 1e-01.
 - Other fixes (agreed as defaults): yeast histograms fewer breaks; yeast pairs plot larger with smaller tick text;
   duplicate legends merged (`many-y-lines-boxes`, `ggpubr-balloon`); ch. 16 `plot_ly()`/linked plot axis titles.
-
-Findings still to do (after ch. 6, 13, 15 and 16):
-- Captions in ch. 4, 5, 7, 8, 9, 14, 17, 92, 93.
-- Solutions: `sol-tidyr-lung-*` ("type", "deaths"), `sol-bact-growth-d` (glucose unit; panels without y title),
-  `base-barplot-2` (appendix 92, no y label).
 
 Done:
 - **ch. 6 + its solutions** (2026-12-15): 27 new captions (31 numbered figures); labels/units on dose-response
@@ -1495,3 +1490,11 @@ Done:
   linked crosstalk plot gets `labs()`. Checked in the widget JSON of `_book/interactivity.html` (all four plotly
   widgets have "Bill length (mm)" / "Bill depth (mm)"). No captions: the figures are htmlwidgets (knitr gives them
   no `fig.cap` numbering) and each is introduced by its section text.
+- **Remaining captions + solution labels** (2026-12-16): captions in ch. 4 (2), 5, 7 (3), 8, 9, 14, 17 and appendix 92
+  (8; not the bare first `base-plot-1` and the `base-parameters` reference chart). `eye-color-3` got `labs()`.
+  Solutions: lung deaths ("Deaths of", "Deaths per month"), bacterial growth: "Glucose concentration" (the fictitious
+  data file gives no unit, so none is shown), facet labels via `as_labeller()`. `base-barplot-2`: y label, and
+  `ylim = c(0, 16)` so the legend no longer covers the chemistry bar. Not captioned by policy: solution plots
+  (incl. `sol-whale-d` in appendix 93), build-up steps, reference charts, htmlwidgets.
+  Result: 96 numbered figures (ch. 2: 3, 4: 2, 5: 1, 6: 31, 7: 3, 8: 1, 9: 1, 11: 1, 13: 22, 14: 1, 15: 16, 17: 1,
+  92: 8, solutions: 8 existing).

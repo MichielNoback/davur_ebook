@@ -64,7 +64,7 @@ quantile(ChickWeight$weight, probs = 0.75) - quantile(ChickWeight$weight, probs 
 
 `summary()` gives the five numbers that a boxplot shows (section \@ref(geom-boxplot)), plus the mean:
 
-```{r box-demo, fig.asp = 0.5, out.width = '50%', fig.align = 'center'}
+```{r box-demo, fig.asp = 0.5, out.width = '50%', fig.align = 'center', fig.cap = 'Boxplot of all chick weights.'}
 summary(ChickWeight$weight)
 ggplot(data = ChickWeight, mapping = aes(y = weight)) +
   geom_boxplot() +
@@ -157,7 +157,7 @@ sd(random_normal)
 A histogram of these values should look like the bell-shaped normal curve. `geom_function()` draws the theoretical
 density curve (made with `dnorm()`) on top:
 
-```{r rnorm-plot, fig.asp = 0.6, out.width = '80%', fig.align = 'center'}
+```{r rnorm-plot, fig.asp = 0.6, out.width = '80%', fig.align = 'center', fig.cap = 'Histogram of random values from a normal distribution (mean 100, sd 8), with the theoretical density curve.'}
 ggplot(data = data.frame(x = random_normal), mapping = aes(x = x)) +
   geom_histogram(aes(y = after_stat(density)), bins = 40,
                  fill = "lightblue", color = "white") +
@@ -305,7 +305,7 @@ my_data$bmi_class <- cut(my_data$bmi,
 head(my_data)
 ```
 
-```{r cut-demo-2, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r cut-demo-2, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'Income per BMI class; the classes were made with `cut()`.'}
 ggplot(data = my_data, mapping = aes(x = bmi_class, y = income)) +
   geom_boxplot() +
   labs(x = "BMI class", y = "Income (x 1000 euro)")

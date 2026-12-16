@@ -114,7 +114,7 @@ Put each step on its own line, with the `|>` at the end of the line. The verbs u
 A pipeline can end in a plot: the data frame then goes into the `data` argument of `ggplot()`. Note that within
 ggplot2 the layers are added with `+`, not with `|>`:
 
-```{r dplyr-pipe-plot, fig.asp = 0.6, out.width = '70%', fig.align = 'center'}
+```{r dplyr-pipe-plot, fig.asp = 0.6, out.width = '70%', fig.align = 'center', fig.cap = 'Body mass per penguin species and sex: a pipeline that ends in a plot.'}
 penguins_tbl |>
   filter(!is.na(sex)) |>
   ggplot(mapping = aes(x = species, y = body_mass, fill = sex)) +

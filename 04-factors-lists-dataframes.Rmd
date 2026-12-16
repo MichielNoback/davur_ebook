@@ -53,11 +53,12 @@ table(eye_colors_f)
 Factors are the natural way to represent groups in a plot.
 Here is a preview of a bar chart made with the `ggplot2` package, which you will learn in chapter \@ref(ggplot2):
 
-```{r eye-color-3, out.width = '70%', fig.asp = 0.6, fig.align = 'center'}
+```{r eye-color-3, out.width = '70%', fig.asp = 0.6, fig.align = 'center', fig.cap = 'Number of persons per eye color: one bar per factor level.'}
 library(ggplot2)
 ggplot(data = data.frame(eye_color = eye_colors_f),
        mapping = aes(x = eye_color)) +
-  geom_bar()
+  geom_bar() +
+  labs(x = "Eye color", y = "Number of persons")
 ```
 
 ### Levels, labels and order {#factor-levels}
@@ -126,7 +127,7 @@ You will see factors all the time, for groups like diet, treatment or genotype.
 The built-in dataset `ChickWeight` (the weights of chicks on four diets) has a factor column `Diet`,
 so ggplot automatically makes one box per diet:
 
-```{r factor-plotting-ggplot, out.width = '70%', fig.asp = 0.6, fig.align = 'center'}
+```{r factor-plotting-ggplot, out.width = '70%', fig.asp = 0.6, fig.align = 'center', fig.cap = 'Chick weight per diet: one box per level of the factor `Diet`.'}
 ggplot(data = ChickWeight,
        mapping = aes(x = Diet, y = weight, fill = Diet)) +
   geom_boxplot() +

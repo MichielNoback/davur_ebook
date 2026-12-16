@@ -173,7 +173,7 @@ And the function works on the data:
 plot_growth_curves(growth_data, add_smoother = TRUE)
 ```
 
-```{r growth-plot, echo = FALSE, fig.asp = 0.55, out.width = '80%', fig.align = 'center'}
+```{r growth-plot, echo = FALSE, fig.asp = 0.55, out.width = '80%', fig.align = 'center', fig.cap = 'The plot made by `plot_growth_curves()` of the example package, with smoothers.'}
 growth_data <- tibble::tibble(
   minutes = seq(0, 160, by = 16),
   OD600_control_A = c(0.023, 0.035, 0.059, 0.099, 0.167, 0.256, 0.349, 0.491, 0.684, 0.821, 0.916),

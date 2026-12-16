@@ -210,7 +210,7 @@ dplyr::glimpse(whales)
 summary(whales)
 ```
 
-```{r whales-plot, out.width = '70%', fig.asp = 0.6, fig.align = 'center'}
+```{r whales-plot, out.width = '70%', fig.asp = 0.6, fig.align = 'center', fig.cap = 'Selenium in the teeth against selenium in the liver of whales.'}
 ggplot(data = whales, mapping = aes(x = liver.Se, y = tooth.Se)) +
   geom_point() +
   labs(x = "Selenium in liver (µg/g)", y = "Selenium in teeth (µg/g)")

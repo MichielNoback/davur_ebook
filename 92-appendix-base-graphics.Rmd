@@ -47,7 +47,7 @@ The most used arguments of `plot()`:
 | `lty`, `lwd` | line type and width | `lty = 2, lwd = 2` |
 | `xlim`, `ylim` | axis ranges | `xlim = c(0, 8)` |
 
-```{r base-plot-2, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+```{r base-plot-2, fig.asp = 0.75, out.width = '70%', fig.align = 'center', fig.cap = 'A finished base R scatter plot with lines, labels and a title.'}
 plot(x = time, y = response, type = "b", pch = 19, col = "blue", xlim = c(0, 8),
      xlab = "Time (hours)", ylab = "Systemic response (a.u.)",
      main = "Systemic response to agent X")
@@ -55,7 +55,7 @@ plot(x = time, y = response, type = "b", pch = 19, col = "blue", xlim = c(0, 8),
 
 With many data points, use small symbols and a transparent color (`rgb()` with `alpha =`, or `adjustcolor()`):
 
-```{r base-plot-3, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+```{r base-plot-3, fig.asp = 0.75, out.width = '70%', fig.align = 'center', fig.cap = 'Many points: small, transparent symbols.'}
 set.seed(1)
 x <- rnorm(1000, mean = 10, sd = 2)
 y <- x + rnorm(1000, mean = 0.5, sd = 0.5)
@@ -68,7 +68,7 @@ Add a second data series with `points()` (or `lines()`), and explain the series 
 `abline()` draws helper lines: horizontal (`h =`), vertical (`v =`), with intercept and slope (`a =`, `b =`),
 or the regression line of a linear model fitted with `lm()`.
 
-```{r base-legend-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+```{r base-legend-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center', fig.cap = 'Two series with a legend, a threshold line and a regression line.'}
 response2 <- c(0.07, 0.10, 0.17, 0.28, 0.46, 0.61)
 plot(x = time, y = response, type = "b", pch = 19, col = "blue",
      xlab = "Time (hours)", ylab = "Systemic response (a.u.)")
@@ -83,22 +83,23 @@ abline(lm(response ~ time), lwd = 2, col = "darkgreen") # linear regression line
 `barplot()` takes a vector of bar heights, or a frequency table made with `table()`.
 (`plot()` on a factor also gives a bar chart of the level counts.)
 
-```{r base-barplot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+```{r base-barplot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center', fig.cap = 'A bar chart of a vector of frequencies.'}
 frequencies <- c(22, 54, 12, 29)
 barplot(frequencies, names.arg = c("one", "two", "three", "four"))
 ```
 
 A two-way table gives a **stacked** bar chart; with `beside = TRUE` the bars are placed side by side:
 
-```{r base-barplot-2, fig.asp = 0.5, fig.width = 8}
+```{r base-barplot-2, fig.asp = 0.5, fig.width = 8, fig.cap = 'A stacked (left) and a side-by-side (right) bar chart of a two-way table.'}
 set.seed(1234)
 course <- rep(c("biology", "chemistry"), each = 10)
 passed <- sample(c("Passed", "Failed"), size = 20, replace = TRUE)
 tbl <- table(passed, course) # the first variable gives the bar segments
 tbl
 par(mfrow = c(1, 2)) # two plots side by side
-barplot(tbl, col = c("red", "darkblue"), legend.text = rownames(tbl))
-barplot(tbl, col = c("red", "darkblue"), beside = TRUE)
+barplot(tbl, col = c("red", "darkblue"), legend.text = rownames(tbl), ylab = "Number of students",
+        ylim = c(0, 16)) # room above the bars for the legend
+barplot(tbl, col = c("red", "darkblue"), beside = TRUE, ylab = "Number of students")
 ```
 
 ## Distributions: `hist()` and `density()` {#base-hist}
@@ -106,7 +107,7 @@ barplot(tbl, col = c("red", "darkblue"), beside = TRUE)
 A histogram shows the distribution of a numeric variable. Always try a few values for `breaks` (the number of bins):
 the picture can change a lot.
 
-```{r base-hist-1, fig.asp = 0.4, fig.width = 8}
+```{r base-hist-1, fig.asp = 0.4, fig.width = 8, fig.cap = 'The same data in histograms with 5 and 25 breaks.'}
 set.seed(42)
 male_weights <- rnorm(500, mean = 80, sd = 8)
 par(mfrow = c(1, 2))
@@ -116,7 +117,7 @@ hist(male_weights, breaks = 25, col = "gold", main = "25 breaks", xlab = "Weight
 
 A density plot is a smoothed version of the histogram; `polygon()` fills the area under the curve:
 
-```{r base-density-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+```{r base-density-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center', fig.cap = 'A density plot, filled with `polygon()`.'}
 plot(density(male_weights), main = "Male weights", xlab = "Weight (kg)", lwd = 2)
 polygon(density(male_weights), col = "lightblue")
 ```
@@ -128,7 +129,7 @@ the whiskers reach to the most extreme values within 1.5 × the box length (the 
 values beyond that are drawn as separate points (outliers).
 With the formula notation you get one box per group:
 
-```{r base-boxplot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center'}
+```{r base-boxplot-1, fig.asp = 0.75, out.width = '70%', fig.align = 'center', fig.cap = 'Boxplots per group with the formula notation `weight ~ sex`.'}
 set.seed(7)
 sex <- rep(c("male", "female"), each = 100)
 weight <- c(rnorm(100, mean = 80, sd = 6), rnorm(100, mean = 70, sd = 8))
