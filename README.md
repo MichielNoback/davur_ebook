@@ -102,6 +102,32 @@ tools/launch.sh build Rscript tools/build_book.R bs4_book   # HTML only
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).
 
+### Publishing
+
+The HTML book is published to GitHub Pages: repo `MichielNoback/rbook`, branch `gh-pages`
+(<https://michielnoback.github.io/rbook/>), from a local clone next to this repo (`../rbook_site`, override with the
+environment variable `RBOOK_SITE_DIR`).
+
+```mermaid
+flowchart LR
+    A[committed source] --> B["prepare: clean build (bs4_book)"]
+    B --> C["rsync --delete _book/ into the clone"]
+    C --> D[change summary + preview]
+    D -->|"yes"| E["commit: commit + tag publish-YYYYMMDD-HHMM in both repos"]
+    E -->|"yes"| F["push: gh-pages + tags"]
+```
+
+```sh
+tools/publish.sh prepare   # clean build, copy into the clone, show added/removed/changed files
+tools/publish.sh commit    # asks for "yes"; tags the site commit and the source commit
+tools/publish.sh push      # asks for "yes"; pushes gh-pages and the tags
+tools/publish.sh status    # state of the clone and the publish tags
+```
+
+`prepare` refuses to run with uncommitted changes, so every tag names the exact source of a published build.
+Rollback: in the clone, `git reset --hard <earlier publish tag>` and push `gh-pages` with `--force-with-lease`.
+The first scripted publish tags the old (2024) site as `site-before-<tag>`.
+
 ### Generated screenshots
 
 Some screenshots are made with a headless Chrome instead of by hand. The tools are not in `renv.lock` (they are not
