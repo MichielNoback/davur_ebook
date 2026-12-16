@@ -95,6 +95,11 @@ Decided 2026-12-14:
   `rsync --delete` of `_book/` into the clone (keeps `.git`, `.nojekyll`) → show the diff → commit/push only after the
   user confirms. The same clone is the source for the exam zip. Built with proposal K (end of the chapter pass).
 
+Decided 2026-12-15:
+- **Figures**: every standalone figure in the main text gets a `fig.cap` (not: build-up steps, reference charts,
+  solution plots, htmlwidgets). Axes and legends show quantity + unit (main text and solutions); overlapping category
+  labels: `guides(x = guide_axis(angle = 45))`; log ticks: `scales::label_number(drop0trailing = TRUE)`.
+
 ## Chapter status
 | File | Chapter | Status |
 |------|---------|--------|
