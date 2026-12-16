@@ -24,6 +24,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SITE_DIR="${RBOOK_SITE_DIR:-$ROOT/../rbook_site}"
 STATE="$ROOT/logs/publish.state"                        # tag name of the prepared (not yet committed) publish
 
+# git on the site clone: store the built files byte for byte (the user's global autocrlf=input + safecrlf=true
+# refuses data files with CRLF line endings, which the book offers for download as they are).
+site_git() { git -C "$SITE_DIR" -c core.autocrlf=false -c core.safecrlf=false "$@"; }
 say() { echo "publish: $*"; }
 die() { echo "publish: ERROR: $*" >&2; exit 1; }
 confirm() {  # confirm "question": only the literal answer "yes" continues
@@ -44,7 +47,7 @@ ensure_clone() {
 cmd_prepare() {
     [[ -z "$(git -C "$ROOT" status --porcelain)" ]] || die "uncommitted changes in $ROOT: commit first, so the tag names the built source"
     ensure_clone
-    [[ -z "$(git -C "$SITE_DIR" status --porcelain)" ]] || die "uncommitted changes in $SITE_DIR (an earlier prepare? run commit, or 'git -C $SITE_DIR checkout . && git -C $SITE_DIR clean -fd')"
+    [[ -z "$(site_git status --porcelain)" ]] || die "uncommitted changes in $SITE_DIR (an earlier prepare? run commit, or 'git -C $SITE_DIR checkout . && git -C $SITE_DIR clean -fd')"
     say "updating the clone"
     git -C "$SITE_DIR" pull --ff-only --quiet
 
@@ -66,14 +69,14 @@ cmd_prepare() {
 
     local tag; tag="publish-$(date +%Y%m%d-%H%M)"
     echo "$tag" > "$STATE"
-    git -C "$SITE_DIR" add -A
+    site_git add -A
     say "changes for $tag (source commit $(git -C "$ROOT" rev-parse --short HEAD)):"
-    git -C "$SITE_DIR" diff --cached --stat | tail -1
-    echo "  added:    $(git -C "$SITE_DIR" diff --cached --name-only --diff-filter=A | wc -l | tr -d ' ') files"
-    echo "  removed:  $(git -C "$SITE_DIR" diff --cached --name-only --diff-filter=D | wc -l | tr -d ' ') files"
-    echo "  modified: $(git -C "$SITE_DIR" diff --cached --name-only --diff-filter=M | wc -l | tr -d ' ') files"
-    echo "  removed pages:"; git -C "$SITE_DIR" diff --cached --name-only --diff-filter=D -- '*.html' | sed 's/^/    /'
-    echo "  new pages:";     git -C "$SITE_DIR" diff --cached --name-only --diff-filter=A -- '*.html' | sed 's/^/    /'
+    site_git diff --cached --stat | tail -1
+    echo "  added:    $(site_git diff --cached --name-only --diff-filter=A | wc -l | tr -d ' ') files"
+    echo "  removed:  $(site_git diff --cached --name-only --diff-filter=D | wc -l | tr -d ' ') files"
+    echo "  modified: $(site_git diff --cached --name-only --diff-filter=M | wc -l | tr -d ' ') files"
+    echo "  removed pages:"; site_git diff --cached --name-only --diff-filter=D -- '*.html' | sed 's/^/    /'
+    echo "  new pages:";     site_git diff --cached --name-only --diff-filter=A -- '*.html' | sed 's/^/    /'
     echo "  book size: $(du -sh "$ROOT/_book" | cut -f1)"
     say "preview: open $SITE_DIR/index.html; then: tools/publish.sh commit"
 }
@@ -82,16 +85,16 @@ cmd_commit() {
     ensure_clone
     [[ -f "$STATE" ]] || die "nothing prepared (run: tools/publish.sh prepare)"
     local tag src; tag="$(cat "$STATE")"; src="$(git -C "$ROOT" rev-parse --short HEAD)"
-    [[ -n "$(git -C "$SITE_DIR" status --porcelain)" ]] || die "no changes in $SITE_DIR"
+    [[ -n "$(site_git status --porcelain)" ]] || die "no changes in $SITE_DIR"
     confirm "Commit the prepared site as $tag (source $src)?"
     # Rollback point for the site as it was before the first scripted publish.
     if [[ -z "$(git -C "$SITE_DIR" tag -l 'publish-*')" ]]; then
-        git -C "$SITE_DIR" tag -a "site-before-$tag" -m "Site before $tag" HEAD
+        site_git tag -a "site-before-$tag" -m "Site before $tag" HEAD
         say "tagged the previous site state as site-before-$tag"
     fi
-    git -C "$SITE_DIR" add -A
-    git -C "$SITE_DIR" commit --quiet -m "Publish book build $tag from davur_ebook $src"
-    git -C "$SITE_DIR" tag -a "$tag" -m "Book build from davur_ebook $src"
+    site_git add -A
+    site_git commit --quiet -m "Publish book build $tag from davur_ebook $src"
+    site_git tag -a "$tag" -m "Book build from davur_ebook $src"
     git -C "$ROOT" tag -a "$tag" -m "Source of the site build $tag (rbook gh-pages)"
     rm -f "$STATE"
     say "committed and tagged $tag in both repos; next: tools/publish.sh push"
