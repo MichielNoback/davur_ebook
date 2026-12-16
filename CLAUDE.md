@@ -24,7 +24,7 @@ Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", 
 "readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `11-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `15-eda.Rmd`)", "ch. 16 (interactivity)" and "ch. 17 (packages + renv)" are done (REVISION_PLAN Log;
 shot list for new screenshots is there).
 **Next:** the chapter pass is complete except the exercises/solutions files as a whole (ch. 18/19 were revised per chapter). Order agreed 2026-12-15: (1) file renumbering (done 2026-12-15), (2) floating menus (book TOC left, "On this page"
-right; done 2026-12-15: crosstalk's Bootstrap 3 grid had broken them; check with `Rscript tools/check_layout.R`), (2b) body font size (done 2026-12-15), (2c) figure annotation scan (done 2026-12-16; caption/label policy in REVISION_PLAN "figure annotation scan": new plots follow it), (3) publishing to gh-pages (`rbook`), (4) the local/offline exam copy. Also open: the remaining unnamed chunk
+right; done 2026-12-15: crosstalk's Bootstrap 3 grid had broken them; check with `Rscript tools/check_layout.R`), (2b) body font size (done 2026-12-15), (2c) figure annotation scan (done 2026-12-16; caption/label policy in REVISION_PLAN "figure annotation scan": new plots follow it), (3) publishing to gh-pages (`rbook`; done 2026-12-16 with `tools/publish.sh prepare|commit|push`, tag `publish-20261216-1044`), (4) the local/offline exam copy. Also open: the remaining unnamed chunk
 in the solutions (Basic R), Docker/CI (proposal K).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -91,7 +91,7 @@ Decided 2026-12-14:
   `bs4_book` was unused). The live site https://michielnoback.github.io/rbook/ (repo `MichielNoback/rbook`, built
   2024-03-25 with bookdown 0.29 + `bs4_book`) is a copy of a build of this repo. bs4_book also loads CDN scripts and
   `fetch()`es `search.json`, so the offline fix above applies to it too.
-- **Publishing**: a sibling clone of the `rbook` repo (e.g. `../rbook_site`) and `tools/publish.sh`: clean build →
+- **Publishing** (built 2026-12-16; clone path `../rbook_site`, env `RBOOK_SITE_DIR`; branch `gh-pages` only; old page names 404, no redirects; every publish tagged `publish-YYYYMMDD-HHMM` in both repos for rollback): a sibling clone of the `rbook` repo and `tools/publish.sh`: clean build →
   `rsync --delete` of `_book/` into the clone (keeps `.git`, `.nojekyll`) → show the diff → commit/push only after the
   user confirms. The same clone is the source for the exam zip. Built with proposal K (end of the chapter pass).
 

@@ -1498,3 +1498,15 @@ Done:
   (incl. `sol-whale-d` in appendix 93), build-up steps, reference charts, htmlwidgets.
   Result: 96 numbered figures (ch. 2: 3, 4: 2, 5: 1, 6: 31, 7: 3, 8: 1, 9: 1, 11: 1, 13: 22, 14: 1, 15: 16, 17: 1,
   92: 8, solutions: 8 existing).
+
+### 2026-12-16: publishing to GitHub Pages (`rbook`, branch `gh-pages`)
+- Decisions (user): old page names of the 2024 site get no redirects (they 404); publish now, the offline fixes come
+  later with the exam copy; clone path `../rbook_site` with env override `RBOOK_SITE_DIR`; only `gh-pages` is
+  updated (`main` of `rbook` is a stale 2023 copy, left alone); every build is tagged for an easy rollback.
+- `tools/publish.sh prepare | commit | push | status`: clean build (detached, with watcher), `rsync --delete` into the
+  clone (keeps `.git`, adds `.nojekyll`, drops `.DS_Store`), change summary; commit and push each ask for "yes".
+  Site files are committed byte for byte (`core.autocrlf=false`, `core.safecrlf=false` for the clone only: the user's
+  global `safecrlf=true` refused CRLF data files).
+- First publish: `publish-20261216-1044` (site commit 1299a60, source 5147a31); the 2024 site is tagged
+  `site-before-publish-20261216-1044`. 474 files changed; 11 old pages removed, 11 new. Checked live: index and eda
+  200, old `flow-control-and-scripting.html` 404, 31 figure captions on the ggplot2 page.
