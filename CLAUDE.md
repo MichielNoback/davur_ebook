@@ -26,7 +26,10 @@ publishing (`tools/publish.sh`) and the **offline exam copy** (2026-12-17, both 
 (tag `publish-20261217-1038`) is offline-capable, and the exam zip is `dist/davur-book-20261217-1038.zip`
 (made by `tools/publish.sh zip`, tested offline). Details: REVISION_PLAN Log, last two entries.
 The user checked the exam zip (quick scan: OK). All chunks are named now (check unnamed-chunks OK).
-Open: the screenshot shot list (user, REVISION_PLAN Log). The ch. 3 `ls()` fix and the named solutions chunk are in
+**Planned by the user (2026-12-17): after the next deploy (publish + exam zip), address the examination: its style
+and contents.** Ask at the start what exactly that covers (scope, materials) before planning.
+Open: the screenshot shot list: only ch. 2 shots 2-4 remain (`R_code_plain.png`, `R_code_highlighted.png`,
+`markdownOverview.png`, all 2023), see REVISION_PLAN Log 2026-12-17. The ch. 3 `ls()` fix and the named solutions chunk are in
 `main` but not yet on the site or in the exam zip (next publish + zip).
 
 ## Global decisions (fill in as they are made; apply to every chapter)

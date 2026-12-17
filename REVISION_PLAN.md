@@ -1554,3 +1554,13 @@ Done:
 - User checked the exam zip `davur-book-20261217-1038.zip` (quick scan): OK.
 - Last unnamed chunk fixed: `19-solutions.Rmd` "Math in the console" → `math-console-sol` (also `^` instead of `**`,
   operator spacing per the style rule; output unchanged). Check unnamed-chunks: OK, build 719/719.
+
+### 2026-12-17: screenshot status (shot lists of index + ch. 2 and ch. 16)
+- Done: shot 1 `RStudio_screen3.png` (user, 2026-12-11); ch. 16 shots 1, 2, 4 and ch. 17 `growth_data_help.png`
+  (generated, 2026-12-15); `shiny_input_output.png` kept on purpose.
+- Remaining (ch. 2): shots 2 + 3 `R_code_plain.png` / `R_code_highlighted.png` (2023; the comparison still works,
+  but the code is old style: `##` comments, `data.frame` with `[1:12, "meanWght"]`); shot 4 `markdownOverview.png`
+  (2023, RStudio of ~2012: "Knit HTML", separate "Preview HTML" window, setext heading). Optional shots 5 + 6 never
+  made, not referenced. Other old images (logos, ggplot layer diagrams, exercise figures) are not screenshots.
+- Note (user): after the next deploy, address the examination (style and contents).
+
