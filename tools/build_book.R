@@ -65,7 +65,8 @@ local({
         })
         options(lifecycle_verbosity = "warning")
         write_hb()
-        bookdown::render_book("index.Rmd", paste0("bookdown::", one_format), quiet = FALSE)
+        ## envir: render_book() defaults to its caller's environment, which is this local() one.
+        bookdown::render_book("index.Rmd", paste0("bookdown::", one_format), quiet = FALSE, envir = globalenv())
         cat(sprintf("CHUNKS_DONE %d %d\n", st$done, n_total))
         quit(status = 0)
     }
