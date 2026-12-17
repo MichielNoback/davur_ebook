@@ -21,14 +21,14 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 
 ## Resume here (last session 2026-12-17)
 Done: the whole chapter pass (status table below; ch. 18/19 revised per chapter), file renumbering, floating menus
-(`Rscript tools/check_layout.R`), body font size, figure annotation scan (policy: Global decisions 2026-12-15), the
-**first publish** of the revised book to https://michielnoback.github.io/rbook/ (2026-12-16, `tools/publish.sh`,
-tag `publish-20261216-1044`) and **offline step 1** (2026-12-17): own template, local JS libs, search under `file://`,
-MathJax 3, offline build checks, browser test `tools/test_offline.R` (details: REVISION_PLAN Log, last entry).
-**Next: offline step 2** (agreed plan, waits for the user's go-ahead): `tools/publish.sh zip` → `dist/davur-book-YYYYMMDD.zip`
-(git-ignored) from the `../rbook_site` clone; remove the Dockerfile and its README mention; republish after the
-user's OK; the user checks the zip in their own browser(s).
-Also open: the remaining unnamed chunk in the solutions (Basic R); the screenshot shot list (user, REVISION_PLAN Log).
+(`Rscript tools/check_layout.R`), body font size, figure annotation scan (policy: Global decisions 2026-12-15),
+publishing (`tools/publish.sh`) and the **offline exam copy** (2026-12-17, both steps): the published site
+(tag `publish-20261217-1038`) is offline-capable, and the exam zip is `dist/davur-book-20261217-1038.zip`
+(made by `tools/publish.sh zip`, tested offline). Details: REVISION_PLAN Log, last two entries.
+**Waiting for the user:** a manual check of the exam zip in their own browser(s).
+Open: `ls()` in ch. 3 (`workspace-demo`) lists objects of earlier chapters and of `scripts/utils.R` (suggestion:
+show a static output, decision pending); the remaining unnamed chunk in the solutions (Basic R); the screenshot
+shot list (user, REVISION_PLAN Log); `main` of this repo is not pushed since `b4579ee` (push only after the user's OK).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -88,7 +88,7 @@ Decided 2026-12-14:
   must work fully offline: make search work under `file://` (bs4_book `fetch()`es `search.json`, which browsers block there),
   **bundle MathJax locally**, and no CDN scripts (e.g. fuse.js). Done **at the end, together with proposal K**
   (infrastructure), plus a build check "no http(s) script/CSS links in `_book/`" and a test in a browser via `file://`.
-  Step 1 (offline book) done 2026-12-17, see Decided 2026-12-17; step 2 (zip, Docker removal, republish) open.
+  Done 2026-12-17 (offline book, exam zip, republish), see Decided 2026-12-17.
 
 - **Function arguments** (user's design choice): chapters teach only the most important arguments of a function;
   students are explicitly encouraged to read the documentation (`?fun`). Exercises may need an argument that is not
@@ -108,7 +108,8 @@ Decided 2026-12-17 (offline exam copy + proposal K):
   `.vendor-cache/`, env `DAVUR_VENDOR_CACHE`), Font Awesome from the R package and writes `search_index.js`.
   Math: MathJax 3 (tex-svg) locally. External function links (downlit) stay: they only work online.
 - **Testing**: `tools/test_offline.R` (headless Chrome via `file://`, network off) + the user checks the zip by hand.
-- **Exam zip**: written to `dist/` in the repo (git-ignored).
+- **Exam zip**: `tools/publish.sh zip` → `dist/davur-book-<publish tag date>.zip` (git-ignored, env `DAVUR_DIST_DIR`):
+  the committed, tagged site clone; unpacked and tested with `tools/test_offline.R`, removed if the test fails.
 - **Docker**: the Dockerfile is removed (renv.lock suffices for a single maintainer); no CI (GitHub Actions).
 
 Decided 2026-12-15:
@@ -148,14 +149,16 @@ Decided 2026-12-15:
 ## Environment and tooling
 - `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports, incl. the `tidyverse` meta-package),
   snapshot type "explicit". Add a package: add it to DESCRIPTION, `renv::install()`, `renv::snapshot()`.
-- Publishing: `tools/publish.sh prepare|commit|push|status` (README "Publishing"); commit and push ask for "yes" and
+- Publishing: `tools/publish.sh prepare|commit|push|zip|status` (README "Publishing"); commit and push ask for "yes" and
   run only after the user's explicit OK.
 - Long jobs (builds, installs) run detached: `tools/launch.sh [--stall-min N] [--slow-min N] <name> <cmd>`;
   watcher log in `logs/<name>.watch.log` (OK/SLOW/STALLED/FINISHED/ENDED). `logs/` is not committed.
 - Build script `tools/build_book.R [format ...]` writes a per-chunk heartbeat and a per-format summary.
   Preview: open `_book/index.html` after an HTML (bs4_book) build (`_book/` is not committed; stale pages of renamed chapters may linger there).
-- All chapters are knitted in **one R session** (no `new_session`): chunk labels must be unique book-wide, objects
-  persist into later chapters, and built-in datasets must never be overwritten. Chapter order = file name order
+- All chapters are knitted in **one R session** (no `new_session`), in the global environment: chunk labels must be
+  unique book-wide, objects persist into later chapters, and built-in datasets must never be overwritten.
+  `tools/build_book.R` runs inside `local()` and passes `envir = globalenv()`, so its own objects stay out of the
+  book (before 2026-12-17 they showed in `ls()` output, and its `now()` masked `lubridate::now()`). Chapter order = file name order
   (file number = chapter number since 2026-12-15); exercise/solution sections in ch. 18/19 follow the chapter order.
 - Quick check of one chapter without a full build: copy it to the scratchpad and `knitr::knit()` it with
   `opts_knit$set(root.dir = <repo>)`; delete the `figure/` folder that this leaves in the repo root.

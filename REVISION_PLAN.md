@@ -1532,3 +1532,21 @@ Done:
 - Note: the first search right after focusing the box returns nothing if typed before the index is loaded (same as
   stock bs4_book); the next keystroke gives results.
 
+### 2026-12-17: offline exam copy, step 2 (zip, Docker, republish) done
+- `tools/publish.sh zip`: `git archive` of the committed site clone at its publish tag into
+  `dist/davur-book-<YYYYMMDD-HHMM>.zip` (one top folder, without `.nojekyll`), then unpacks it into a temporary folder
+  and runs `tools/test_offline.R` on it; a failing zip is removed. Trial on the old 2026-12-16 site: rejected (CDN
+  requests, no math, no search), as expected.
+- Dockerfile removed; README: reproducibility = renv.lock, no Docker, no CI; exam copy section.
+- Bug found in the site diff (already in the 2026-12-16 publish): the build script's objects lived in the global
+  environment the book is knitted in, so ch. 3's `ls()` listed ~35 build internals, and its `now()` masked
+  `lubridate::now()` (ch. 14 showed `class(now())` = "character"). First attempt (`render_book(envir = new.env())`)
+  changed ch. 8's `source()` demo (x = 100 instead of 42, because `source()` assigns globally): reverted. Fix:
+  `tools/build_book.R` runs inside `local()` (helpers sourced with `local = TRUE`) and renders with
+  `envir = globalenv()`. Verified in the site diff: only template changes, dates, widget IDs, the `ls()` output and
+  the corrected `class(now())`; `x = 42` unchanged.
+- Published `publish-20261217-1038` (site 85da67e, source 0621fd1); exam zip `dist/davur-book-20261217-1038.zip`
+  (26 MB, 328 files), offline test of the unpacked zip ALL OK. Pending: the user's manual check in their browser(s).
+- Still open: ch. 3 `ls()` also lists objects of earlier chapters and `scripts/utils.R` (aq, bib_new, demo, measles,
+  show_table, ...): a student sees only body_weight and n_patients. Suggestion: static output; to be decided.
+
