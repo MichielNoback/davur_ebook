@@ -185,10 +185,24 @@ The rules for variable names:
 All variables you create live in your **_workspace_** (the "Global Environment"), shown in the Environment pane.
 `ls()` lists them and `rm()` removes them:
 
-```{r workspace-demo}
+<!-- ls() is not evaluated: the book is knitted in one session, so it would also list the objects of earlier
+     chapters and of scripts/utils.R. The output below is what a fresh session shows. -->
+```{r workspace-demo, eval = FALSE}
 body_weight <- 70
 n_patients <- 25
 ls()
+```
+
+```{r workspace-demo-run, include = FALSE}
+body_weight <- 70
+n_patients <- 25
+```
+
+```
+## [1] "body_weight" "n_patients"
+```
+
+```{r workspace-demo-rm}
 rm(n_patients)
 ```
 

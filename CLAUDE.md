@@ -26,9 +26,8 @@ publishing (`tools/publish.sh`) and the **offline exam copy** (2026-12-17, both 
 (tag `publish-20261217-1038`) is offline-capable, and the exam zip is `dist/davur-book-20261217-1038.zip`
 (made by `tools/publish.sh zip`, tested offline). Details: REVISION_PLAN Log, last two entries.
 **Waiting for the user:** a manual check of the exam zip in their own browser(s).
-Open: `ls()` in ch. 3 (`workspace-demo`) lists objects of earlier chapters and of `scripts/utils.R` (suggestion:
-show a static output, decision pending); the remaining unnamed chunk in the solutions (Basic R); the screenshot
-shot list (user, REVISION_PLAN Log); `main` of this repo is not pushed since `b4579ee` (push only after the user's OK).
+Open: the remaining unnamed chunk in the solutions (Basic R); the screenshot
+shot list (user, REVISION_PLAN Log). The ch. 3 `ls()` fix is in `main` but not yet on the site (next publish).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:

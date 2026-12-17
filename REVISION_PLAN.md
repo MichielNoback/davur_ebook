@@ -1547,6 +1547,8 @@ Done:
   the corrected `class(now())`; `x = 42` unchanged.
 - Published `publish-20261217-1038` (site 85da67e, source 0621fd1); exam zip `dist/davur-book-20261217-1038.zip`
   (26 MB, 328 files), offline test of the unpacked zip ALL OK. Pending: the user's manual check in their browser(s).
-- Still open: ch. 3 `ls()` also lists objects of earlier chapters and `scripts/utils.R` (aq, bib_new, demo, measles,
-  show_table, ...): a student sees only body_weight and n_patients. Suggestion: static output; to be decided.
+- Ch. 3 `ls()` also listed objects of earlier chapters and `scripts/utils.R` (aq, bib_new, demo, measles,
+  show_table, ...). Decision (user): static output. `workspace-demo` is now display-only (`eval = FALSE`) with the
+  output of a fresh session below it; a hidden chunk `workspace-demo-run` makes the objects, `workspace-demo-rm`
+  removes `n_patients` as before. Build OK (719/719). Not yet published (goes with the next publish).
 
