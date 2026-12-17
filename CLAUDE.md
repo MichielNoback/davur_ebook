@@ -22,15 +22,11 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
 ## Resume here (last session 2026-12-17)
 Done: the whole chapter pass (status table below; ch. 18/19 revised per chapter), file renumbering, floating menus
 (`Rscript tools/check_layout.R`), body font size, figure annotation scan (policy: Global decisions 2026-12-15),
-publishing (`tools/publish.sh`) and the **offline exam copy** (2026-12-17, both steps): the published site
-(tag `publish-20261217-1038`) is offline-capable, and the exam zip is `dist/davur-book-20261217-1038.zip`
-(made by `tools/publish.sh zip`, tested offline). Details: REVISION_PLAN Log, last two entries.
-The user checked the exam zip (quick scan: OK). All chunks are named now (check unnamed-chunks OK).
-**Planned by the user (2026-12-17): after the next deploy (publish + exam zip), address the examination: its style
-and contents.** Ask at the start what exactly that covers (scope, materials) before planning.
-Screenshots: all done (the last three became text, 2026-12-17). Changes since publish-20261217-1038 (ch. 2 text
-instead of screenshots, ch. 3 `ls()`, the named solutions chunk) are in `main` but not yet on the site or in the
-exam zip (next publish + zip).
+publishing (`tools/publish.sh`), the **offline exam copy** (2026-12-17) and all screenshots (ch. 2 code/Markdown as
+text). Latest deploy: `publish-20261217-1651` (site 78ed378, source 0307e8e); exam zip
+`dist/davur-book-20261217-1651.zip`, offline test ALL OK. Details: REVISION_PLAN Log, last entries.
+**Next (user, 2026-12-17): address the examination: its style and contents.** Ask at the start what exactly that
+covers (scope, materials) before planning.
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:

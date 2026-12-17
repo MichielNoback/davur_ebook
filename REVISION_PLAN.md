@@ -1570,3 +1570,11 @@ Done:
   `div.md-result` (style.css). The three PNGs are removed. Build OK (720/720, all checks OK); checked visually in
   headless Chrome. All screenshots of the shot lists are now done.
 
+### 2026-12-17: deploy publish-20261217-1651 + exam zip
+- Contents since publish-20261217-1038: ch. 2 code/Markdown examples as text (3 PNGs removed), ch. 3 static `ls()`,
+  named solutions chunk. Site diff checked with code-block IDs, widget IDs and bytecode addresses normalized: only
+  toolbox, basic-r, solutions, the `now()` time and plotly IDs differ.
+- Published (site 78ed378, source 0307e8e); exam zip `dist/davur-book-20261217-1651.zip` (26 MB, 325 files), offline
+  test of the unpacked zip ALL OK. The older zip `davur-book-20261217-1038.zip` is still in `dist/`.
+- Next (user): the examination, style and contents.
+
