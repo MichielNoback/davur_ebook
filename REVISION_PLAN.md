@@ -1510,3 +1510,25 @@ Done:
 - First publish: `publish-20261216-1044` (site commit 1299a60, source 5147a31); the 2024 site is tagged
   `site-before-publish-20261216-1044`. 474 files changed; 11 old pages removed, 11 new. Checked live: index and eda
   200, old `flow-control-and-scripting.html` 404, 31 figure captions on the ggplot2 page.
+
+### 2026-12-17: offline exam copy, step 1 (offline book) done
+- Decisions (user): own template (one build = website + exam copy); MathJax 3 local; external function links stay,
+  Datasets appendix keeps linking file names to the local `data/` copy (was already so); exam zip to `dist/`
+  (git-ignored); JS libraries downloaded at build time into the git-ignored cache `.vendor-cache/`; no CI and the
+  Dockerfile is removed (step 2); automated browser test plus a manual check by the user.
+- Found: the remote loads were 4 cdnjs scripts (clipboard 2.0.6, fuse 6.4.6, autocomplete 0.38.0, mark 8.11.1), the
+  Font Awesome kit (kit.fontawesome.com) and MathJax 2.7.9; search `fetch('search.json')`. The downloaded files'
+  hashes equal the SRI values in bookdown 0.48's template, so the book uses exactly the same library files as before.
+- Built: `templates/bs4_book.html` (`template:` in `_output.yml`; header lists the 3 changes), `tools/offline_book.R`
+  (pinned URLs + SHA-256, cache, Font Awesome 6 from the R package fontawesome 0.5.3, `search_index.js`), a `file://`
+  fetch shim in the template (lazy-loads `search_index.js` on the first search; over http the normal fetch is used),
+  MathJax 3.2.2 tex-svg with a MathJax 3 port of bookdown's footnote-popover code, build checks template-drift,
+  offline-html and local-links (`tools/book_checks.R`), `tools/test_offline.R` (chromote, network off).
+- Verified: clean bs4_book build OK (717/717 chunks), all checks OK; the checks find planted faults (CDN script,
+  protocol-relative CSS, missing data file). Browser test ALL OK: 23 pages, 0 network requests, 0 JS errors,
+  35 formulas on 6 pages rendered, Font Awesome loaded, search hits for 3 queries; on a deliberately broken copy
+  (no search index, no mark.js, no fonts) it fails on each. Over http (local server) search still fetches
+  `search.json` and no external request is made.
+- Note: the first search right after focusing the box returns nothing if typed before the index is loaded (same as
+  stock bs4_book); the next keystroke gives results.
+

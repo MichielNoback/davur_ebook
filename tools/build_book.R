@@ -11,8 +11,10 @@
 # objects (e.g. airquality in ch. 2), so a second render in the same session would break.
 # Per-format results go to logs/build-summary.txt; a failing format does not stop the others.
 # Build checks (tools/book_checks.R, report only): unnamed chunks and base-R reading before rendering, lifecycle
-# warnings in the HTML after rendering bs4_book or gitbook. The child sets lifecycle_verbosity = "warning", so every
-# use of a deprecated function warns (not only the first one in 8 hours).
+# warnings in the HTML after rendering bs4_book or gitbook. After bs4_book, tools/offline_book.R makes _book/ work
+# offline (file://) and the offline checks run (no network loads, every local link exists).
+# The child sets lifecycle_verbosity = "warning", so every use of a deprecated function warns (not only the first
+# one in 8 hours).
 
 args <- commandArgs(trailingOnly = TRUE)
 keep_going <- "--keep-going" %in% args
@@ -21,6 +23,7 @@ skip <- if (length(skip_arg)) strsplit(sub("^--skip=", "", skip_arg), ",")[[1]] 
 formats <- setdiff(args, c("--keep-going", skip_arg))
 if (!length(formats)) formats <- c("bs4_book", "epub_book")
 source("tools/book_checks.R")
+source("tools/offline_book.R")
 
 hb_file <- Sys.getenv("HEARTBEAT_FILE", "logs/build.heartbeat")
 dir.create("logs", showWarnings = FALSE)
@@ -84,4 +87,11 @@ for (fmt in formats) {
                    if (length(chunks)) paste0(", chunks ", sub(" ", "/", chunks)) else "")
     cat(msg); cat(msg, file = "logs/build-summary.txt", append = TRUE)
     if (status == 0 && fmt %in% c("bs4_book", "gitbook")) report_check("lifecycle", check_lifecycle_html())
+    if (status == 0 && fmt == "bs4_book") {
+        ## Offline copy: local vendor libraries, Font Awesome and the search index (tools/offline_book.R).
+        off <- tryCatch({ make_offline("_book"); "OK" }, error = function(e) paste("FAILED:", conditionMessage(e)))
+        msg <- sprintf("%s %-10s %s\n", now(), "offline", off)
+        cat(msg); cat(msg, file = "logs/build-summary.txt", append = TRUE)
+        run_offline_checks("_book")
+    }
 }

@@ -22,6 +22,8 @@ The book is written in R Markdown and built with [bookdown](https://bookdown.org
 | `data/datasets_catalog.csv` | Description of every data file; the Datasets appendix is built from it |
 | `data-raw/` | R scripts that download or generate the data files (fixed sources and seeds) |
 | `figures/`, `pics/`, `scripts/` | Images and helper scripts used by the chapters |
+| `templates/bs4_book.html` | The HTML template: bookdown's `bs4_book` template made offline-capable (see "Offline book") |
+| `tools/` | Build, check, test and publish scripts |
 
 A revision for the 2027 course round is in progress; see [REVISION_PLAN.md](REVISION_PLAN.md).
 
@@ -94,10 +96,36 @@ tools/launch.sh build Rscript tools/build_book.R bs4_book   # HTML only
 - `logs/build.watch.log`: watcher status (OK / SLOW / STALLED / FINISHED / ENDED)
 - `logs/build-summary.txt`: result and duration per format, plus one line per build check
 - `logs/build-checks.txt`: findings of the build checks (`tools/book_checks.R`): chunks without a label,
-  base-R reading (`read.table()` etc.) outside the base-R sections, and lifecycle (deprecation) warnings in the HTML.
-  The checks only report; they never stop a build. Run the source checks alone with `Rscript tools/book_checks.R`.
+  base-R reading (`read.table()` etc.) outside the base-R sections, lifecycle (deprecation) warnings in the HTML,
+  a changed bookdown template (template-drift), anything the HTML loads from the network (offline-html) and local
+  links to files that are not in `_book/` (local-links). The checks only report; they never stop a build.
+  Run the source checks alone with `Rscript tools/book_checks.R`.
 - Layout check of the built HTML book: `Rscript tools/check_layout.R` (headless Chrome, every page of `_book/`):
   both menus must stay floating (sticky) and no widget, table or image may be wider than the text column.
+
+### Offline book (exam copy)
+
+The HTML book is also used during an offline exam, opened from a local folder (`file://`). So it loads nothing
+from the internet:
+
+- `templates/bs4_book.html` is bookdown's `bs4_book` template with local script paths instead of CDN links,
+  MathJax 3 instead of MathJax 2 from a CDN, and a small shim that makes the search work under `file://`
+  (browsers block `fetch()` of local files there). Its header lists the changes. When bookdown's own template
+  changes, the build check `template-drift` says so: merge the change into the copy and update the hash in
+  `tools/book_checks.R`.
+- `tools/offline_book.R` runs after every bs4_book render (`tools/build_book.R` and `_build.sh` call it). It copies
+  the JavaScript libraries (clipboard, fuse, autocomplete, mark: the versions bookdown uses; MathJax 3.2.2) into
+  `_book/libs/vendor/`, Font Awesome from the R package `fontawesome` into `_book/libs/fontawesome/`, and writes
+  `_book/search_index.js` from `search.json`. The libraries are downloaded once into `.vendor-cache/` (git-ignored;
+  override with the environment variable `DAVUR_VENDOR_CACHE`) and checked against pinned SHA-256 hashes; after
+  that a build needs no internet. A render without this step (e.g. RStudio's Build button) gives an HTML book
+  without search and icons.
+- `Rscript tools/test_offline.R [book dir]` opens every page via `file://` in headless Chrome with the network off
+  and checks: no network requests, no JavaScript errors, libraries and Font Awesome loaded, formulas rendered by
+  MathJax, search gives results. Result in `logs/test-offline.txt`.
+
+Function names in code link to their online documentation (rdrr.io, tidyverse.org); those links only work online.
+The file names in the Datasets appendix link to the book's own copy in `_book/data/`, so they also work offline.
 
 The watcher stops a job that shows no progress and no CPU use for `--stall-min` minutes (default 10)
 and warns when one chunk runs longer than `--slow-min` minutes (default 5).

@@ -19,15 +19,15 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
    no lifecycle warnings) plus warnings in the output.
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
-## Resume here (last session 2026-12-16)
+## Resume here (last session 2026-12-17)
 Done: the whole chapter pass (status table below; ch. 18/19 revised per chapter), file renumbering, floating menus
-(`Rscript tools/check_layout.R`), body font size, figure annotation scan (policy: Global decisions 2026-12-15) and the
+(`Rscript tools/check_layout.R`), body font size, figure annotation scan (policy: Global decisions 2026-12-15), the
 **first publish** of the revised book to https://michielnoback.github.io/rbook/ (2026-12-16, `tools/publish.sh`,
-tag `publish-20261216-1044`; details: REVISION_PLAN Log, last entries). `main` is pushed to GitHub.
-**Next (new chat):** (4) the local/offline exam copy together with Docker/CI (proposal K): bs4_book search without
-`fetch('search.json')`, MathJax bundled, no CDN scripts (fuse, autocomplete, mark, clipboard, Font Awesome), a build
-check "no http(s) script/CSS links in `_book/`", a browser test via `file://`, then republish with `tools/publish.sh`.
-See REVISION_PLAN "2026-12-14 — New issue: exam delivery / offline rendered book" and proposal K.
+tag `publish-20261216-1044`) and **offline step 1** (2026-12-17): own template, local JS libs, search under `file://`,
+MathJax 3, offline build checks, browser test `tools/test_offline.R` (details: REVISION_PLAN Log, last entry).
+**Next: offline step 2** (agreed plan, waits for the user's go-ahead): `tools/publish.sh zip` → `dist/davur-book-YYYYMMDD.zip`
+(git-ignored) from the `../rbook_site` clone; remove the Dockerfile and its README mention; republish after the
+user's OK; the user checks the zip in their own browser(s).
 Also open: the remaining unnamed chunk in the solutions (Basic R); the screenshot shot list (user, REVISION_PLAN Log).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
@@ -50,8 +50,9 @@ Decided 2026-12-10:
 - **File renumbering**: done 2026-12-15: file number = chapter number, names match the titles; appendices stay 90-93.
   Old → new names: REVISION_PLAN Log, 2026-12-15.
 Decided 2026-12-11:
-- **Data files**: code always reads local `data/xxx` (never remote URLs). An appendix table lists every data file
-  with a link to this repo's raw GitHub URL for downloading.
+- **Data files**: code always reads local `data/xxx` (never remote URLs). An appendix table lists every data file:
+  the file name links to the book's own copy (`_book/data/`, works offline; re-confirmed 2026-12-17), plus an
+  "Online" column with this repo's raw GitHub URL.
 - **Quarto**: a short comparison box in the toolbox chapter plus an appendix "Migrating to Quarto".
 - **Screenshots**: Claude writes a shot list per chapter; the user makes the new screenshots.
 - **Data layout**: `data/` book data, `data/lectures/` lecture-only sets, `data-raw/` seeded generator + download scripts.
@@ -80,12 +81,14 @@ Decided 2026-12-11:
 - **Chunk IDs**: every chunk gets a unique ID (also display-only `eval = FALSE` chunks).
 - **Build checks** (built 2026-12-14, `tools/book_checks.R`, run by `tools/build_book.R`): reports unnamed chunks, base-R read calls outside the
   allowed files, and lifecycle (deprecation) warnings in `logs/build-summary.txt`; report only, never fail.
+  Added 2026-12-17: template-drift, offline-html (nothing loaded from the network), local-links (every local link exists).
 
 Decided 2026-12-14:
 - **Exam delivery**: students open the HTML book as a **local folder / zip on the exam PCs** (`file://`). The rendered book
   must work fully offline: make search work under `file://` (bs4_book `fetch()`es `search.json`, which browsers block there),
   **bundle MathJax locally**, and no CDN scripts (e.g. fuse.js). Done **at the end, together with proposal K**
   (infrastructure), plus a build check "no http(s) script/CSS links in `_book/`" and a test in a browser via `file://`.
+  Step 1 (offline book) done 2026-12-17, see Decided 2026-12-17; step 2 (zip, Docker removal, republish) open.
 
 - **Function arguments** (user's design choice): chapters teach only the most important arguments of a function;
   students are explicitly encouraged to read the documentation (`?fun`). Exercises may need an argument that is not
@@ -94,9 +97,19 @@ Decided 2026-12-14:
   `bs4_book` was unused). The live site https://michielnoback.github.io/rbook/ (repo `MichielNoback/rbook`, built
   2024-03-25 with bookdown 0.29 + `bs4_book`) is a copy of a build of this repo. bs4_book also loads CDN scripts and
   `fetch()`es `search.json`, so the offline fix above applies to it too.
-- **Publishing** (built 2026-12-16; clone path `../rbook_site`, env `RBOOK_SITE_DIR`; branch `gh-pages` only; old page names 404, no redirects; every publish tagged `publish-YYYYMMDD-HHMM` in both repos for rollback): a sibling clone of the `rbook` repo and `tools/publish.sh`: clean build →
+- **Publishing** (built and first used 2026-12-16; clone path `../rbook_site`, env `RBOOK_SITE_DIR`; branch `gh-pages` only; old page names 404, no redirects; every publish tagged `publish-YYYYMMDD-HHMM` in both repos for rollback): a sibling clone of the `rbook` repo and `tools/publish.sh`: clean build →
   `rsync --delete` of `_book/` into the clone (keeps `.git`, `.nojekyll`) → show the diff → commit/push only after the
-  user confirms. The same clone is the source for the exam zip. Built with proposal K (end of the chapter pass).
+  user confirms. The same clone is the source for the exam zip.
+
+Decided 2026-12-17 (offline exam copy + proposal K):
+- **Offline book**: one build serves both the website and the exam copy. Own template `templates/bs4_book.html`
+  (bookdown's, with local paths; check `template-drift` warns when bookdown's changes); `tools/offline_book.R` after
+  each bs4_book render copies pinned JS libs (SHA-256 checked, downloaded at build time into the git-ignored cache
+  `.vendor-cache/`, env `DAVUR_VENDOR_CACHE`), Font Awesome from the R package and writes `search_index.js`.
+  Math: MathJax 3 (tex-svg) locally. External function links (downlit) stay: they only work online.
+- **Testing**: `tools/test_offline.R` (headless Chrome via `file://`, network off) + the user checks the zip by hand.
+- **Exam zip**: written to `dist/` in the repo (git-ignored).
+- **Docker**: the Dockerfile is removed (renv.lock suffices for a single maintainer); no CI (GitHub Actions).
 
 Decided 2026-12-15:
 - **Figures**: every standalone figure in the main text gets a `fig.cap` (not: build-up steps, reference charts,
@@ -146,6 +159,8 @@ Decided 2026-12-15:
   (file number = chapter number since 2026-12-15); exercise/solution sections in ch. 18/19 follow the chapter order.
 - Quick check of one chapter without a full build: copy it to the scratchpad and `knitr::knit()` it with
   `opts_knit$set(root.dir = <repo>)`; delete the `figure/` folder that this leaves in the repo root.
+- The HTML book needs `tools/offline_book.R` after rendering (build_book.R and _build.sh run it); a bare
+  `render_book()` / RStudio Build gives a book without search and icons. Test: `Rscript tools/test_offline.R`.
 - Tooling packages (`chromote`, `webshot2`, `usethis`, `devtools`, `testthat`) are installed in the project library but are
   not in DESCRIPTION/renv.lock: they only serve `tools/screenshots/` (generated screenshots, see README).
 - Data: chapters read only `data/…`. New data file → row in `data/datasets_catalog.csv` (the appendix build checks it);

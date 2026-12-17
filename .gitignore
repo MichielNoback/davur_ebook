@@ -9,3 +9,4 @@ DAVuR.Rmd
 DAVuR_files/
 *.epub
 .DS_Store
+.vendor-cache/

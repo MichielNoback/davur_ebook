@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="$if(lang)$$lang$$else$en$endif$">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <title>$pagetitle$</title>
+
+  $for(author-meta)$
+  <meta name="author" content="$author-meta$" />
+  $endfor$
+
+   $if(description)$<meta name="description" content="$description$" />$endif$
+   <meta name="generator" content="placeholder" />
+  <meta property="og:title" content="$pagetitle$" />
+  <meta property="og:type" content="book" />
+  $if(url)$<meta property="og:url" content="$url$" />$endif$
+  $if(cover-image)$<meta property="og:image" content="$url$/$cover-image$" />$endif$
+  $if(description)$<meta property="og:description" content="$description$" />$endif$
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="$pagetitle$" />
+  $if(twitter-handle)$<meta name="twitter:site" content="@$twitter-handle$" />$endif$
+  $if(description)$<meta name="twitter:description" content="$description$" />$endif$
+  $if(cover-image)$<meta name="twitter:image" content="$url$/$cover-image$" />$endif$
+  $-- DAVuR: offline copy of bookdown's bs4_book.html (bookdown 0.48). Changes, all for the offline exam copy (file://):
+  $--   1. the CDN scripts and the Font Awesome kit are replaced by local files in libs/vendor/ and libs/fontawesome/,
+  $--      copied there after rendering by tools/offline_book.R (same file versions as the CDN ones, checked by SHA-256);
+  $--   2. a fetch() shim serves search.json from search_index.js under file:// (browsers block fetch() of local files);
+  $--   3. MathJax 3 (local, libs/vendor/mathjax/tex-svg.js) instead of MathJax 2.7.9 from a CDN.
+  $-- When bookdown's own template changes, tools/book_checks.R reports it (check "template-drift"): merge the changes here.
+  <!-- JS -->
+  <script src="libs/vendor/clipboard.min.js"></script>
+  <script src="libs/vendor/fuse.js"></script>
+  <link rel="stylesheet" href="libs/fontawesome/css/all.min.css" />
+  <script>
+    /* Offline search: bs4_book.js loads its index with fetch('search.json'), which browsers block under file://.
+       There the index comes from search_index.js (window.BOOK_SEARCH_INDEX), loaded on the first search. */
+    (function () {
+      if (location.protocol !== "file:") return;
+      var realFetch = window.fetch;
+      window.fetch = function (url) {
+        if (String(url) !== "search.json") return realFetch.apply(this, arguments);
+        return new Promise(function (resolve, reject) {
+          function done() {
+            resolve({ json: function () { return Promise.resolve(window.BOOK_SEARCH_INDEX); } });
+          }
+          if (window.BOOK_SEARCH_INDEX) return done();
+          var s = document.createElement("script");
+          s.src = "search_index.js";
+          s.onload = done;
+          s.onerror = function () { reject(new Error("search_index.js not found")); };
+          document.head.appendChild(s);
+        });
+      };
+    })();
+  </script>
+  $for(header-includes)$
+  $header-includes$
+  $endfor$
+  <script src="libs/vendor/autocomplete.jquery.min.js"></script>
+  <script src="libs/vendor/mark.min.js"></script>
+
+  <!-- CSS -->
+  <style type="text/css">
+    $-- Taken From Pandoc 'styles.html'
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+  $if(csl-css)$
+  <style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    $if(csl-entry-spacing)$
+      margin-bottom: $csl-entry-spacing$;
+    $endif$
+    }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+  $endif$
+  $for(css)$
+  <link rel="stylesheet" href="$css$" />
+  $endfor$
+
+</head>
+
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<!--bookdown:title:start-->
+<!--bookdown:title:end-->
+
+<!--bookdown:toc:start-->
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book">
+    <a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="$subtitle$">$title$</a>$if(subtitle)$:
+        <small class="text-muted">$subtitle$</small>$endif$
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+      </form>
+
+      <nav aria-label="Table of contents">
+        <h2>Table of contents</h2>
+        <div id="book-toc"></div>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="#">View book source <i class="fab fa-github"></i></a></li></p>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="col-sm-12 col-md-9 col-lg-7" id="content">
+$for(include-before)$
+$include-before$
+$endfor$
+<!--bookdown:toc:end-->
+<!--bookdown:body:start-->
+$body$
+<!--bookdown:body:end-->
+$for(include-after)$
+$include-after$
+$endfor$
+  </main>
+
+  <div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <div id="book-on-this-page"></div>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          <li><a id="book-source" href="#">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="#">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5">
+  <div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>$title$</strong>$if(subtitle)$: $subtitle$$endif$" was written by $for(author)$$author$$sep$, $endfor$. $if(date)$It was last built on $date$.$endif$</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+
+
+$if(math)$
+<!-- MathJax 3, local copy (DAVuR offline change 3). Footnote popovers with math are typeset once the page is ready
+     (port of bookdown's MathJax 2 code). -->
+<script>
+  window.MathJax = {
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          var popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+          popovers.forEach(function (popover) {
+            var div = document.createElement("div");
+            div.setAttribute("style", "position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: hidden; visibility: hidden;");
+            div.innerHTML = popover.getAttribute("data-content");
+            if (!div.querySelector("span.math")) return;
+            document.body.appendChild(div);
+            MathJax.typesetPromise([div]).then(function () {
+              popover.setAttribute("data-content", div.innerHTML);
+              document.body.removeChild(div);
+            });
+          });
+        });
+      }
+    }
+  };
+</script>
+<script id="MathJax-script" async src="libs/vendor/mathjax/tex-svg.js"></script>
+$endif$
+</body>
+
+</html>

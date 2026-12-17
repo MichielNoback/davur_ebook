@@ -2,6 +2,7 @@
 # PDF was dropped in the 2027 revision; the theme switched from gitbook to bs4_book on 2026-12-14 (see REVISION_PLAN.md).
 bookdown::bs4_book:
   css: style.css
+  template: templates/bs4_book.html   # bookdown's template with local scripts, for the offline exam copy
   repo:
     base: https://github.com/MichielNoback/davur_ebook
     branch: main

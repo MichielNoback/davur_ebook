@@ -6,4 +6,5 @@
 set -ev
 
 Rscript -e "bookdown::render_book('index.Rmd', 'bookdown::bs4_book')"
+Rscript tools/offline_book.R   # local JS libraries + search index: without it the HTML book has no search or icons
 Rscript -e "bookdown::render_book('index.Rmd', 'bookdown::epub_book')"
