@@ -32,6 +32,11 @@ A revision for the 2027 course round is in progress; see [REVISION_PLAN.md](REVI
 - R (the version is recorded in `renv.lock`) and Pandoc (bundled with RStudio).
 - [renv](https://rstudio.github.io/renv/): the project uses its own package library, so the book always
   builds with the same package versions.
+- Internet for the first HTML build only: it downloads the pinned JavaScript libraries into `.vendor-cache/`
+  (see "Offline book").
+
+Reproducibility rests on `renv.lock` (package versions and the R version). There is no Docker image and no CI:
+the book is built and published by hand with the scripts below.
 
 ## Setup
 
@@ -143,18 +148,25 @@ flowchart LR
     C --> D[change summary + preview]
     D -->|"yes"| E["commit: commit + tag publish-YYYYMMDD-HHMM in both repos"]
     E -->|"yes"| F["push: gh-pages + tags"]
+    E --> Z["zip: dist/davur-book-YYYYMMDD-HHMM.zip, tested offline"]
 ```
 
 ```sh
 tools/publish.sh prepare   # clean build, copy into the clone, show added/removed/changed files
 tools/publish.sh commit    # asks for "yes"; tags the site commit and the source commit
 tools/publish.sh push      # asks for "yes"; pushes gh-pages and the tags
+tools/publish.sh zip       # exam copy of the committed site, see below
 tools/publish.sh status    # state of the clone and the publish tags
 ```
 
 `prepare` refuses to run with uncommitted changes, so every tag names the exact source of a published build.
 Rollback: in the clone, `git reset --hard <earlier publish tag>` and push `gh-pages` with `--force-with-lease`.
 The first scripted publish tags the old (2024) site as `site-before-<tag>`.
+
+**Exam copy.** `tools/publish.sh zip` packs the committed site (exactly the tagged publish) into
+`dist/davur-book-<YYYYMMDD-HHMM>.zip` (git-ignored; override the folder with `DAVUR_DIST_DIR`). The zip unpacks to one
+folder `davur-book-<YYYYMMDD-HHMM>/`; students open its `index.html` in a browser, no internet needed. The command
+unpacks the zip into a temporary folder and runs `tools/test_offline.R` on it; a zip that fails the test is removed.
 
 ### Generated screenshots
 
@@ -171,13 +183,6 @@ The Shiny script runs the Shiny documents in `tools/screenshots/` and the exampl
 script builds the chapter's demo package in a temporary folder, runs `devtools::check()` and `test()` (the chapter shows
 their output) and photographs the help page. Both contain a copy of the chapter code: after changing that code in a
 chapter, update the copy and rerun the script.
-
-With Docker (renv-locked packages, not yet tested):
-
-```sh
-docker build -t davur-ebook .
-docker run --rm -v "$PWD/_book:/book/_book" davur-ebook
-```
 
 ## Data
 

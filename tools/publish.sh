@@ -5,6 +5,7 @@
 # Usage: tools/publish.sh prepare   clean build, copy _book/ into the site clone, show what changes
 #        tools/publish.sh commit    commit the prepared site + tag it (asks for "yes")
 #        tools/publish.sh push      push gh-pages and the tags of both repos (asks for "yes")
+#        tools/publish.sh zip       exam copy: zip the committed site (its publish tag) into dist/ and test it offline
 #        tools/publish.sh status    show the clone's state and the publish tags
 #
 # Rollback: every publish gets the tag publish-YYYYMMDD-HHMM, in the site clone (the published commit) and in this
@@ -15,6 +16,7 @@
 # Parameters:
 #   RBOOK_SITE_DIR  path of the local clone of the site repo (default ../rbook_site, a sibling of this repo).
 #                   A global setting with an env override: another machine may keep the clone elsewhere.
+#   DAVUR_DIST_DIR  where the exam zip is written (default dist/ in this repo, git-ignored).
 #   SITE_REPO, SITE_BRANCH: fixed by the design (the live site), hard-coded below.
 set -euo pipefail
 
@@ -22,6 +24,7 @@ SITE_REPO="https://github.com/MichielNoback/rbook.git"   # the repo GitHub Pages
 SITE_BRANCH="gh-pages"                                  # the served branch; 'main' is a stale 2023 copy, left alone
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SITE_DIR="${RBOOK_SITE_DIR:-$ROOT/../rbook_site}"
+DIST_DIR="${DAVUR_DIST_DIR:-$ROOT/dist}"
 STATE="$ROOT/logs/publish.state"                        # tag name of the prepared (not yet committed) publish
 
 # git on the site clone: store the built files byte for byte (the user's global autocrlf=input + safecrlf=true
@@ -113,6 +116,36 @@ cmd_push() {
     say "pushed; GitHub Pages updates the site in a minute or two"
 }
 
+# Exam copy (offline, opened via file://): the site exactly as committed and tagged, so the zip, the live site and
+# the tagged source belong together. Unpacks to one folder davur-book-<tag>/ with index.html at its top.
+cmd_zip() {
+    ensure_clone
+    [[ -z "$(site_git status --porcelain)" ]] || die "uncommitted changes in $SITE_DIR: run tools/publish.sh commit first"
+    local tag; tag="$(git -C "$SITE_DIR" tag --points-at HEAD -l 'publish-*' | sort | tail -1)"
+    [[ -n "$tag" ]] || die "the site clone's HEAD has no publish tag: prepare + commit a publish first"
+    local name="davur-book-${tag#publish-}" zip
+    mkdir -p "$DIST_DIR"
+    zip="$(cd "$DIST_DIR" && pwd)/$name.zip"
+    say "writing $zip (site commit $(git -C "$SITE_DIR" rev-parse --short HEAD), tag $tag)"
+    site_git archive --format=zip --prefix="$name/" -o "$zip" HEAD -- . ':(exclude).nojekyll'
+    echo "  size: $(du -h "$zip" | cut -f1), files: $(unzip -Z1 "$zip" | grep -vc '/$')"
+
+    say "testing the unpacked zip offline (tools/test_offline.R)"
+    local tmp; tmp="$(mktemp -d)"
+    unzip -q "$zip" -d "$tmp"
+    local status=0
+    (cd "$ROOT" && Rscript tools/test_offline.R "$tmp/$name" > /dev/null 2>&1) || status=$?
+    rm -r "$tmp"
+    if [[ $status -ne 0 ]]; then
+        grep '^FAIL' "$ROOT/logs/test-offline.txt" | head -10 | sed 's/^/  /'
+        echo "  ... $(grep -c '^FAIL' "$ROOT/logs/test-offline.txt") failure(s) in total"
+        rm -f "$zip"
+        die "offline test of the zip failed (logs/test-offline.txt); the zip is not fit for the exam and was removed"
+    fi
+    grep -v '^FAIL' "$ROOT/logs/test-offline.txt" | tail -n +2 | sed 's/^/  /'
+    say "exam copy OK: $zip (students unpack it and open $name/index.html)"
+}
+
 cmd_status() {
     ensure_clone
     git -C "$SITE_DIR" status --short --branch | head -5
@@ -125,6 +158,7 @@ case "${1:-}" in
     prepare) cmd_prepare ;;
     commit)  cmd_commit ;;
     push)    cmd_push ;;
+    zip)     cmd_zip ;;
     status)  cmd_status ;;
-    *) sed -n '2,18p' "$0"; exit 2 ;;
+    *) sed -n '2,20p' "$0"; exit 2 ;;
 esac
