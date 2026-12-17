@@ -19,13 +19,16 @@ Roadmap and findings: `REVISION_PLAN.md`. Per-chapter workflow, one chapter per 
    no lifecycle warnings) plus warnings in the output.
 5. **Commit**, update the status table below, report, then **halt** for the user's go-ahead.
 
-## Resume here (last session 2026-12-15)
-Steps "Data", "index + ch. 2", "ch. 3", "ch. 4 + new I/O chapter 04b", "ch. 5", "ch. 6", "ch. 7", "ch. 10 + new 10b (dplyr)",
-"readr + chunk IDs + build checks + bs4_book", "`here` in ch. 4b", "ch. 8 (tidyr, now `11-tidyr.Rmd`)", "ch. 9 (→ appendix 93)", "ch. 11 (regex)", "ch. 12 (ggplot2 revisited)", "ch. 13 (date-time)" and "EDA (ch. 14 + 15 → `15-eda.Rmd`)", "ch. 16 (interactivity)" and "ch. 17 (packages + renv)" are done (REVISION_PLAN Log;
-shot list for new screenshots is there).
-**Next:** the chapter pass is complete except the exercises/solutions files as a whole (ch. 18/19 were revised per chapter). Order agreed 2026-12-15: (1) file renumbering (done 2026-12-15), (2) floating menus (book TOC left, "On this page"
-right; done 2026-12-15: crosstalk's Bootstrap 3 grid had broken them; check with `Rscript tools/check_layout.R`), (2b) body font size (done 2026-12-15), (2c) figure annotation scan (done 2026-12-16; caption/label policy in REVISION_PLAN "figure annotation scan": new plots follow it), (3) publishing to gh-pages (`rbook`; done 2026-12-16 with `tools/publish.sh prepare|commit|push`, tag `publish-20261216-1044`), (4) the local/offline exam copy. Also open: the remaining unnamed chunk
-in the solutions (Basic R), Docker/CI (proposal K).
+## Resume here (last session 2026-12-16)
+Done: the whole chapter pass (status table below; ch. 18/19 revised per chapter), file renumbering, floating menus
+(`Rscript tools/check_layout.R`), body font size, figure annotation scan (policy: Global decisions 2026-12-15) and the
+**first publish** of the revised book to https://michielnoback.github.io/rbook/ (2026-12-16, `tools/publish.sh`,
+tag `publish-20261216-1044`; details: REVISION_PLAN Log, last entries). `main` is pushed to GitHub.
+**Next (new chat):** (4) the local/offline exam copy together with Docker/CI (proposal K): bs4_book search without
+`fetch('search.json')`, MathJax bundled, no CDN scripts (fuse, autocomplete, mark, clipboard, Font Awesome), a build
+check "no http(s) script/CSS links in `_book/`", a browser test via `file://`, then republish with `tools/publish.sh`.
+See REVISION_PLAN "2026-12-14 — New issue: exam delivery / offline rendered book" and proposal K.
+Also open: the remaining unnamed chunk in the solutions (Basic R); the screenshot shot list (user, REVISION_PLAN Log).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -132,6 +135,8 @@ Decided 2026-12-15:
 ## Environment and tooling
 - `renv` project library: run `renv::restore()` once; package list lives in `DESCRIPTION` (Imports, incl. the `tidyverse` meta-package),
   snapshot type "explicit". Add a package: add it to DESCRIPTION, `renv::install()`, `renv::snapshot()`.
+- Publishing: `tools/publish.sh prepare|commit|push|status` (README "Publishing"); commit and push ask for "yes" and
+  run only after the user's explicit OK.
 - Long jobs (builds, installs) run detached: `tools/launch.sh [--stall-min N] [--slow-min N] <name> <cmd>`;
   watcher log in `logs/<name>.watch.log` (OK/SLOW/STALLED/FINISHED/ENDED). `logs/` is not committed.
 - Build script `tools/build_book.R [format ...]` writes a per-chunk heartbeat and a per-format summary.
