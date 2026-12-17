@@ -28,9 +28,9 @@ publishing (`tools/publish.sh`) and the **offline exam copy** (2026-12-17, both 
 The user checked the exam zip (quick scan: OK). All chunks are named now (check unnamed-chunks OK).
 **Planned by the user (2026-12-17): after the next deploy (publish + exam zip), address the examination: its style
 and contents.** Ask at the start what exactly that covers (scope, materials) before planning.
-Open: the screenshot shot list: only ch. 2 shots 2-4 remain (`R_code_plain.png`, `R_code_highlighted.png`,
-`markdownOverview.png`, all 2023), see REVISION_PLAN Log 2026-12-17. The ch. 3 `ls()` fix and the named solutions chunk are in
-`main` but not yet on the site or in the exam zip (next publish + zip).
+Screenshots: all done (the last three became text, 2026-12-17). Changes since publish-20261217-1038 (ch. 2 text
+instead of screenshots, ch. 3 `ls()`, the named solutions chunk) are in `main` but not yet on the site or in the
+exam zip (next publish + zip).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:
@@ -56,7 +56,8 @@ Decided 2026-12-11:
   the file name links to the book's own copy (`_book/data/`, works offline; re-confirmed 2026-12-17), plus an
   "Online" column with this repo's raw GitHub URL.
 - **Quarto**: a short comparison box in the toolbox chapter plus an appendix "Migrating to Quarto".
-- **Screenshots**: Claude writes a shot list per chapter; the user makes the new screenshots.
+- **Screenshots**: Claude writes a shot list per chapter; the user makes the new screenshots. Where text can show the
+  same (code, Markdown), use text instead: searchable in the exam (decided 2026-12-17).
 - **Data layout**: `data/` book data, `data/lectures/` lecture-only sets, `data-raw/` seeded generator + download scripts.
   Appendix "Datasets" lists every file (name, description, used in, download link). Details: REVISION_PLAN Log, "Data files audit".
 - **Chapter frame**: every chapter starts with a learning-goals box (`::: info`, "In this chapter you will learn") and ends
@@ -124,8 +125,8 @@ Decided 2026-12-15:
 |------|---------|--------|
 | _(global)_ | Global setup (knitr setup, formats, cleanup) | **done 2026-12-10** |
 | _(global)_ | Data step: local data, data-raw/ scripts, Datasets appendix | **done 2026-12-11** |
-| index.Rmd | Getting started | **done 2026-12-11** (screenshots pending, see shot list) |
-| 02-toolbox.Rmd | The toolbox | **done 2026-12-11** (screenshots pending, see shot list) |
+| index.Rmd | Getting started | **done 2026-12-11** |
+| 02-toolbox.Rmd | The toolbox | **done 2026-12-11** (screenshots done 2026-12-17) |
 | 03-basic-r.Rmd | Basic R | **done 2026-12-11** |
 | 04-factors-lists-dataframes.Rmd | Factors, lists & data frames | **done 2026-12-11** |
 | 05-reading-writing-data.Rmd | Reading and writing data (new) | **done 2026-12-11** |

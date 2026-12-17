@@ -1563,4 +1563,10 @@ Done:
   (2023, RStudio of ~2012: "Knit HTML", separate "Preview HTML" window, setext heading). Optional shots 5 + 6 never
   made, not referenced. Other old images (logos, ggplot layer diagrams, exercise figures) are not screenshots.
 - Note (user): after the next deploy, address the examination (style and contents).
+- Decisions (user): shots 2-4 become text, shots 5 + 6 dropped. Ch. 2: the plain-vs-highlighted comparison is a
+  `text` block and a display-only R chunk (`syntax-highlighting-demo`) with a beginner BMI snippet; the Markdown
+  overview is a "You write | You get" table (headings, emphasis, code, super/subscript, link, image, lists, quote,
+  code block, horizontal line, paragraph) plus a short example as source (`md` block) and rendered result in a framed
+  `div.md-result` (style.css). The three PNGs are removed. Build OK (720/720, all checks OK); checked visually in
+  headless Chrome. All screenshots of the shot lists are now done.
 

@@ -129,13 +129,30 @@ as scripts and R Markdown documents.
 
 The source editor is much more than a plain text editor such as Notepad or TextEdit: it knows the structure of R code,
 and helps you read and write it with colours, auto-completion and error alerts.
-Here is the same piece of code in the macOS TextEdit app and in the RStudio editor:
+In a plain text editor, all code looks the same:
 
-![Code in TextEdit](figures/R_code_plain.png)
+```text
+# body mass index (BMI) of three patients
+weight_kg <- c(72, 85.5, 60)
+height_m <- c(1.80, 1.75, 1.62)
+bmi <- weight_kg / height_m^2
+round(bmi, digits = 1)
+paste("Mean BMI:", round(mean(bmi), digits = 1))
+```
 
-![The same file in the RStudio editor](figures/R_code_highlighted.png)
+The RStudio editor (like this book) gives the parts of the code their own colour:
 
-In RStudio you can clearly see which parts are code, numbers and text.
+```{r syntax-highlighting-demo, eval = FALSE}
+# body mass index (BMI) of three patients
+weight_kg <- c(72, 85.5, 60)
+height_m <- c(1.80, 1.75, 1.62)
+bmi <- weight_kg / height_m^2
+round(bmi, digits = 1)
+paste("Mean BMI:", round(mean(bmi), digits = 1))
+```
+
+With colours you see at a glance which parts are comments, numbers, text and function names.
+A missing quote or bracket shows up at once: everything after it gets the wrong colour.
 
 ### Setting up RStudio {#rstudio-setup}
 
@@ -269,7 +286,45 @@ These are the chunk options you will use most:
 
 Here are the most used Markdown elements:
 
-![Markdown syntax](figures/markdownOverview.png)
+| You write | You get |
+|-----------|---------|
+| `# Title`, `## Section`, `### Subsection` | a heading of level 1, 2 or 3 (with a space after the last `#`, and an empty line above the heading) |
+| `*italic*` or `_italic_` | *italic* |
+| `**bold**` | **bold** |
+| `` `code` `` (backticks) | `code` in a fixed-width font |
+| `x^2^`, `H~2~O` | x^2^ (superscript), H~2~O (subscript) |
+| `[link text](https://www.r-project.org)` | [link text](https://www.r-project.org) |
+| `![caption](figures/plot.png)` | the image, with its caption |
+| `- item` (or `* item`), one per line | a bulleted list (indent with 2 spaces for a sublist) |
+| `1. item`, one per line | a numbered list |
+| `> text` | a block quote |
+| a line with three backticks before and after the lines | a code block; `` ```{r} `` starts an R code chunk |
+| `---` on a line of its own | a horizontal line |
+| an empty line | a new paragraph (a single line break is not enough) |
+
+A short example. This Markdown:
+
+```md
+Penguins in the *Palmer* archipelago were measured from **2007 to 2009**:
+
+- bill length, in mm (`bill_length_mm`)
+- body mass, in grams (`body_mass_g`)
+
+> The data are in the R package
+> [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/).
+```
+
+gives this result:
+
+::: md-result
+Penguins in the *Palmer* archipelago were measured from **2007 to 2009**:
+
+- bill length, in mm (`bill_length_mm`)
+- body mass, in grams (`body_mass_g`)
+
+> The data are in the R package
+> [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/).
+:::
 
 You can also write equations, in LaTeX syntax. This:
 

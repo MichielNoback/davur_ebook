@@ -88,3 +88,12 @@ div.definitions {
 /* Body text size: bs4_book sets body to 18px on screens >= 992 px, which looks large next to the 14.4px menus.
    The middle part (text, tables, code) gets the browser default (16px); the menus keep their own (rem-based) sizes. */
 main { font-size: 1rem; }
+
+/* Rendered result of a Markdown example (ch. 2, "Markdown syntax"): framed, so it reads as output, not as book text. */
+div.md-result {
+    border: 1px solid rgb(180,180,180);
+    border-radius: 3px;
+    padding: 0.75em 1em 0.1em 1em;
+    margin: 0 0 1em 0;
+    background-color: rgb(250,250,250);
+}
