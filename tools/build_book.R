@@ -61,7 +61,10 @@ if (nzchar(one_format)) {
     })
     options(lifecycle_verbosity = "warning")
     write_hb()
-    bookdown::render_book("index.Rmd", paste0("bookdown::", one_format), quiet = FALSE)
+    ## The book gets its own environment: in the global one, ls() in the chapters (e.g. ch. 3 "workspace-demo")
+    ## would also list this script's objects and the build-check functions.
+    bookdown::render_book("index.Rmd", paste0("bookdown::", one_format), quiet = FALSE,
+                          envir = new.env(parent = globalenv()))
     cat(sprintf("CHUNKS_DONE %d %d\n", st$done, n_total))
     quit(status = 0)
 }
