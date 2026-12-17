@@ -1551,4 +1551,6 @@ Done:
   show_table, ...). Decision (user): static output. `workspace-demo` is now display-only (`eval = FALSE`) with the
   output of a fresh session below it; a hidden chunk `workspace-demo-run` makes the objects, `workspace-demo-rm`
   removes `n_patients` as before. Build OK (719/719). Not yet published (goes with the next publish).
-
+- User checked the exam zip `davur-book-20261217-1038.zip` (quick scan): OK.
+- Last unnamed chunk fixed: `19-solutions.Rmd` "Math in the console" → `math-console-sol` (also `^` instead of `**`,
+  operator spacing per the style rule; output unchanged). Check unnamed-chunks: OK, build 719/719.

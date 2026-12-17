@@ -25,9 +25,9 @@ Done: the whole chapter pass (status table below; ch. 18/19 revised per chapter)
 publishing (`tools/publish.sh`) and the **offline exam copy** (2026-12-17, both steps): the published site
 (tag `publish-20261217-1038`) is offline-capable, and the exam zip is `dist/davur-book-20261217-1038.zip`
 (made by `tools/publish.sh zip`, tested offline). Details: REVISION_PLAN Log, last two entries.
-**Waiting for the user:** a manual check of the exam zip in their own browser(s).
-Open: the remaining unnamed chunk in the solutions (Basic R); the screenshot
-shot list (user, REVISION_PLAN Log). The ch. 3 `ls()` fix is in `main` but not yet on the site (next publish).
+The user checked the exam zip (quick scan: OK). All chunks are named now (check unnamed-chunks OK).
+Open: the screenshot shot list (user, REVISION_PLAN Log). The ch. 3 `ls()` fix and the named solutions chunk are in
+`main` but not yet on the site or in the exam zip (next publish + zip).
 
 ## Global decisions (fill in as they are made; apply to every chapter)
 Decided 2026-12-10:

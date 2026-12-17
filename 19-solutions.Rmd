@@ -37,13 +37,13 @@ and your Quarto version with the example in appendix \@ref(quarto).
 
 ### Math in the console
 
-```{r results = 'hold'}
+```{r math-console-sol, results = 'hold'}
 31 + 11
 66 - 24
 126 / 3
-12^2 
-256**0.5
-(3 * (4 + 8^0.5))/(5^3)
+12^2
+256^0.5
+(3 * (4 + 8^0.5)) / 5^3
 ```
 
 
